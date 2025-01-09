@@ -1,5 +1,9 @@
 package com.ja.kilometer.jwm.momsmapper;
 
-public class MomsSqlMapper {
+import org.apache.ibatis.annotations.Mapper;
 
+@Mapper
+public interface MomsSqlMapper {
+
+    
 }
