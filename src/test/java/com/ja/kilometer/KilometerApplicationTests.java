@@ -1,0 +1,13 @@
+package com.ja.kilometer;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class KilometerApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}
