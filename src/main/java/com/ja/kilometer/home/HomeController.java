@@ -5,17 +5,21 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 
 @Controller
-@RequestMapping("/")
 public class HomeController {
 
     @RequestMapping("/")
     public String home() {
-        return "redirect:/welcom/home";
+        return "redirect:/welcome/home";
     }
 
-    @RequestMapping("welcom/home")
-    public String welcom() {
-        return "home/home";
+    @RequestMapping("/welcome/home")
+    public String welcome() {
+        return "home/welcome";
+    }
+
+    @RequestMapping("/home/login")
+    public String login() {
+        return "home/login";
     }
     
 }
