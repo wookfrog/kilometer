@@ -14,6 +14,21 @@ public class MomsController {
         return "jwm/moms/loginPage";
     }
 
+    @RequestMapping("mainPage")
+    public String mainPage(){
+
+
+
+        return "jwm/moms/mainPage";
+    }
+    @RequestMapping("loginProcess")
+    public String loginProcess(){
+
+
+
+        return "redirect:/moms/mainPage";
+    }
+
 
 
 
