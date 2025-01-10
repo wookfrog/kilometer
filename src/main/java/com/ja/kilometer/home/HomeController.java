@@ -22,4 +22,8 @@ public class HomeController {
         return "home/login";
     }
     
+    @RequestMapping("/home/main")
+    public String main(){
+        return "home/main";
+    }
 }
