@@ -8,6 +8,7 @@ import lombok.Data;
 public class GiftProductDto {
     private int id;
     private int staff_id;
+	private int category_id;
 	private String name;
 	private String brand;
 	private String content;
