@@ -9,13 +9,18 @@
     <title>킬로미터-로그인</title>
     <style>
         /* 초기 설정 */
-        body {
+        body, html{
             margin: 0;
             padding: 0;
-            overflow: hidden;
+            width: 100%;
+            height: 100%;
+            /* display: flex;
+            justify-content: center;
+            align-items: center; */
         }
-        /* 페이지가 들어오는 효과를 위한 설정 */
-        .page-content {
+
+         /* 페이지가 들어오는 효과를 위한 설정 */
+         .page-content {
             display: flex; /* Flexbox 사용 */
             flex-direction: column !important; /* 수직 방향 정렬 */
             justify-content: center !important; /* 수직 가운데 정렬 */
@@ -29,62 +34,74 @@
             transform: translateY(0); /* 화면 중앙에 위치 */
         }
 
-        /* 로그인 박스 스타일 */
+        /* 로고 */
+        .logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -300%);
+            text-align: center;
+            z-index: 10;
+        }
+
+        .logo img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* 로그인 UI */
         .login-box {
-            margin-top: 50px; /* 이미지와 로그인 UI 사이 간격 */
+            position: absolute;
+            top: calc(50% + 5.5rem ); /* 로고 아래에 위치 (조정 가능) */
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 400px;
+            padding: 30px;
+            background-color: white;
+            /* border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); */
+            z-index: 5; /* 로고보다 뒤에 배치 */
         }
     </style>
 </head>
 <body>
+    <!-- 메인 컨테이너 -->
     <div class="container-fluid centered-content page-content">
         <!-- 로고 -->
-        <div class="row text-center mb-4">
-            <div class="col-10 mx-auto">
-                <img class="img-fluid" src="/public/image/home/logo.png" alt="Logo">
+        <div class="logo">
+            <img src="/public/image/home/logo.png" alt="Logo">
+        </div>
+
+        <!-- 로그인 UI -->
+        <div class="login-box">
+            <form action="/home/main" method="post">
+                <div class="mb-2">
+                    <input type="text" class="form-control form-control-sm" placeholder="아이디" id="username" required>
+                </div>
+                <div class="mb-2">
+                    <input type="password" class="form-control form-control-sm" placeholder="비밀번호" id="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm w-100">로그인</button>
+            </form>
+            <div class="row mt-5 text-secondary text-center">
+                <div class="col fs-0-7">SNS 계정으로 로그인 및 간편 가입하기</div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-3 ms-auto">
+                    <img class="img-fluid" src="/public/image/home/kakao_logo.png" alt="">
+                </div>
+                <div class="col-3 me-auto">
+                    <img class="img-fluid" src="/public/image/home/naver_logo.png" alt="">
+                </div>
+            </div>
+            <div class="row mt-3 text-center">
+                <div class="col fs-0-9">
+                <a class="text-secondary" href="#" >비회원 문의하기</a>
+                </div>
             </div>
         </div>
-        <!-- <div class="row text-center login-box">
-            <div class="col-10 col-md-6 mx-auto">
-                <form>
-                    <div class="mb-3">
-                        <input type="email" class="form-control" placeholder="이메일" required>
-                    </div>
-                    <div class="mb-3">
-                        <input type="password" class="form-control" placeholder="비밀번호" required>
-                    </div>
-                    <button type="submit" class="btn btn-primary w-100">로그인</button>
-                    <p class="mt-3">
-                        계정이 없으신가요? <a href="/register">회원가입</a>
-                    </p>
-                </form>
-            </div>
-        </div> -->
     </div>
-    <!-- <div class="container-fluid centered-content page-content position-relative">
-        <div class="row position-absolute top-50 start-50 translate-middle">
-            <div class="col">
-                <img class="img-fluid" src="/public/image/home/logo.png" alt="">
-            </div>
-        </div>
-        
-        <div class="row position-absolute top-50 start-50 translate-middle text-center login-box">
-            <div class="col-12">
-                <h3>로그인</h3>
-                <form>
-                    <div class="mb-3">
-                        <input type="email" class="form-control" placeholder="이메일" required>
-                    </div>
-                    <div class="mb-3">
-                        <input type="password" class="form-control" placeholder="비밀번호" required>
-                    </div>
-                    <button type="submit" class="btn btn-primary w-100">로그인</button>
-                    <p class="mt-3">
-                        계정이 없으신가요? <a href="/register">회원가입</a>
-                    </p>
-                </form>
-            </div>
-        </div>
-    </div> -->
     <script>
         // 페이지가 로드되었을 때 애니메이션 효과를 추가
         window.onload = () => {

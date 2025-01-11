@@ -1,8 +1,17 @@
 package com.ja.kilometer.psh.controller;
 
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
+@RequestMapping("cafe")
 public class CafeController {
 
+    @RequestMapping("loginPage")
+    public String loginPage() {
+
+        return "psh/loginPage";
+    }
+
+    
 }
