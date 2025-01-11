@@ -1,8 +1,23 @@
 package com.ja.kilometer.jwm.momsservice;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import com.ja.kilometer.jwm.dto.ParentUserDto;
+import com.ja.kilometer.jwm.momsmapper.MomsSqlMapper;
 
 @Service
 public class MomsService {
+
+    @Autowired
+    private MomsSqlMapper momsSqlMapper;
+
+    public ParentUserDto findParentUserByEmail(String email){
+        return momsSqlMapper.findParentUserByEmail(email);
+    }
+
+    
+
+
 
 }
