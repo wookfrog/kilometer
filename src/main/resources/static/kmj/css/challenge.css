@@ -1,0 +1,152 @@
+.total_btn {
+    font-size: 0.75rem;
+    border-radius: 0.313rem;
+    background-color: #fff;
+    color: gray;
+    border: 0.12rem solid gray;
+    padding: 0.063rem;
+    min-height: 2.3rem;
+    width: 2.3rem;
+    text-decoration: gray;
+    font-weight: 540;
+}
+
+.sum_count_btn {
+    font-size: 0.75rem;
+    border-radius: 0.313rem;
+    background-color: #fff;
+    color: gray;
+    border: 0.12rem solid gray;
+    padding: 0.063rem;
+    min-height: 2.3rem;
+    width: 4.8rem;
+    text-decoration: gray;
+    font-weight: 540;
+}
+
+.daily_count_btn {
+    font-size: 0.75rem;
+    border-radius: 0.313rem;
+    background-color: #fff;
+    color: gray;
+    border: 0.12rem solid gray;
+    padding: 0.063rem;
+    min-height: 2.3rem;
+    width: 5.5rem;
+    text-decoration: gray;
+    font-weight: 540;
+}
+
+.my_btn:hover,
+.my_btn:active,
+.big_btn:hover,
+.big_btn:active{
+    border: 0.12rem solid #6F14DC;
+    background-color:#FDF7FF;
+    color: #6F14DC;
+    font-weight: 540;
+}
+
+.image-container {
+position: relative;
+display: block;
+padding: 0;
+border-radius: 0.4rem; /* 이미지 둥근 모서리 */
+overflow: hidden; /* 모서리 밖 요소 숨기기 */
+width: 8rem; /* 이미지 크기 조정 */
+height: 8rem;
+}
+
+.image-container img {
+    display: block;
+    width: 100%; /* 컨테이너 너비에 맞춤 */
+    height: 100%;
+    object-fit: cover; /* 비율 유지하며 잘림 */
+}
+
+.image-text {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%; /* 텍스트가 이미지 너비와 동일하게 설정 */
+    background-color: rgba(0, 0, 0, 0.7); /* 검정 바탕, 투명도 조절 */
+    color: white;
+    padding: 0.5rem 0; /* 상하 여백 추가 */
+    font-size: 0.68rem; /* 텍스트 크기 */
+    text-align: center; /* 텍스트 중앙 정렬 */
+}
+
+.type_btn{
+    font-size: 0.75rem;
+    border-radius: 0.313rem;
+    background-color: #ddc2fd;
+    color: #6F14DC;
+    border: #6F14DC;
+    min-height: 1.7rem;
+    width: auto;
+    font-weight: 700;
+}
+
+.point_btn{
+    font-size: 0.75rem;
+    border-radius: 0.313rem;
+    background-color: rgb(235, 233, 233);
+    color: gray;
+    border: gray;
+    min-height: 1.7rem;
+    width: auto;
+}
+
+.plus_btn{
+    position: fixed;
+    bottom: 1rem; /* 화면 아래쪽에서 1rem 떨어짐 */
+    right: 0.8rem; /* 화면 오른쪽에서 1rem 떨어짐 */
+    background: none;
+    border: none;
+    color: #6F14DC;
+    font-size: 2.8rem;
+}
+
+.mypage_btn{
+    position: fixed;
+    bottom: 5rem; /* 화면 아래쪽에서 1rem 떨어짐 */
+    right: 1.58rem; /* 화면 오른쪽에서 1rem 떨어짐 */
+    background-color: white;
+    border: none;
+    color: #fff;
+    font-size: 2.8rem; /* 아이콘 크기 */
+    text-align: center;
+    width: 2.8rem; /* 버튼 크기 설정 */
+    height: 2.8rem; /* 버튼 크기 설정 */
+    box-shadow: 0rem 0.25rem 0.375rem rgba(0, 0, 0, 0.3); /* 그림자 효과 */
+    border-radius: 50%; /* 원형 버튼 */
+}
+
+.mypage_btn i {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+} 
+
+.mypage_btn_text{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1rem; /* 텍스트 크기 */
+    font-weight: bold;
+    color: black; /* 텍스트 색상 */
+    z-index: 2; /* 아이콘 위에 텍스트 표시 */
+    pointer-events: none; /* 텍스트 클릭 방지 */
+}
+
+.custom-border {
+    border-top-left-radius: 2rem;
+    border-top-right-radius: 2rem;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    background-color: #fff;
+    box-shadow: 0rem 0rem 0.25rem rgba(184, 184, 184, 0.1);
+}
