@@ -35,4 +35,9 @@ public class HomeController {
     public String main(){
         return "home/main";
     }
+
+    @RequestMapping("/admin/main")
+    public String logout(){
+        return "home/common/sidebar";
+    }
 }
