@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -89,7 +89,9 @@
             </div>
             <div class="row mt-3">
                 <div class="col-3 ms-auto">
-                    <img class="img-fluid" src="/public/image/home/kakao_logo.png" alt="">
+                    <a th:href="${kakaourl}">
+                        <img class="img-fluid" src="/public/image/home/kakao_logo.png" alt="">
+                    </a>
                 </div>
                 <div class="col-3 me-auto">
                     <img class="img-fluid" src="/public/image/home/naver_logo.png" alt="">
