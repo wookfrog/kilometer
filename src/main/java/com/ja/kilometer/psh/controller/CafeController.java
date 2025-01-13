@@ -13,5 +13,10 @@ public class CafeController {
         return "psh/loginPage";
     }
 
+    @RequestMapping("roomPage")
+    public String roomPage() {
+
+        return "psh/roomPage";
+    }
     
 }
