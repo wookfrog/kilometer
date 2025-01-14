@@ -17,10 +17,10 @@
     </style>
 </head>
 <body>
-    <div class="container-fluid container-mv">
+    <div class="container-fluid container-mv"> 
         <!-- <div class="row" style="position: fixed; z-index: 10;">
         </div> -->
-        <div class="row position-fixed bg-white" style="width: 100%; z-index: 1;">
+        <div class="row position-fixed bg-white" style="width: 100%; max-width: 600px; z-index: 1;">
             <div class="col-3 py-2 p-0 ms-2"><img class="img-fluid" src="/public/image/home/logo.png" alt=""></div>
             <div class="col fs-1-3 text-end align-self-center">
                 <i class="bi bi-geo-alt"></i>
@@ -28,7 +28,13 @@
             </div>
         </div>
         <div class="row bg-maint-img position-relative" style="height: 35vh;">
+
             <img id="scroll-image" class="img-fluid position-absolute bottom-0 end-0 me-3 mb-4" src="/public/image/home/레오_v3.png" style="width: 35%; height: auto;" alt="">
+            <div class="col" style="height: 100%;">
+                    <div class="row d-flex align-items-center text-white">
+                    
+                    </div>
+            </div>
         </div>
         <div class="row px-3 border-0 rounded-4 " style="margin-top: -15px; background-color: white; position: sticky !important; top: 800px; " >
             <div class="col">
@@ -84,13 +90,46 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col">떳다! 킬리즈 REPORT</div>
+                        <div class="row mt-5">
+                            <div class="col">
+                                <div class="row">
+                                    <div class="col-1 p-0 ps-1">
+                                        <img class="img-fluid" src="/public/image/home/report_icon.png" alt="">
+                                    </div>
+                                    <div class="col fs-0-9 align-self-center fw-bold">떳다! 킬리즈 REPORT</div>
+                                </div>
+                                <div class="row">
+                                    <div class="col">
+                                        <div id="adInterval" class="carousel slide" data-bs-ride="carousel">
+                                            <div class="carousel-inner">
+                                              <div class="carousel-item active">
+                                                <div class="row px-4">
+                                                    <div class="col py-5 border"></div>
+                                                </div>
+                                              </div>
+                                              <div class="carousel-item" >
+                                                <img src="/public/image/home/ad_banner1.png" class="d-block w-100" alt="...">
+                                              </div>
+                                            </div>
+                                            <button class="carousel-control-prev" type="button" data-bs-target="#adInterval" data-bs-slide="prev">
+                                              <!-- <span class="carousel-control-prev-icon fs-0-6" aria-hidden="true"></span> -->
+                                              <span class="visually-hidden">Previous</span>
+                                            </button>
+                                            <button class="carousel-control-next" type="button" data-bs-target="#adInterval" data-bs-slide="next">
+                                              <!-- <span class="carousel-control-next-icon fs-0-6" aria-hidden="true"></span> -->
+                                              <span class="visually-hidden">Next</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
+                        <div class="row py-5"></div>
                     </div>
                 </div>
             </div>
         </div>
+        
         <div class="row shadow-lg fixed-bottom text-center" style="max-width: 600px; margin: auto; background-color: white; border-top-left-radius: 1rem !important; border-top-right-radius: 1rem !important;">
             <div class="col">
                 <div class="row px-3 mt-2 fs-1-5">
