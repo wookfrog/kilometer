@@ -21,4 +21,8 @@ public class HomeService {
     public ParentUserDto getParentUserInfo(String email){
         return homeMapper.findByEmailParent(email);
     }
+
+    public UserDto userInfoFindById(int id){
+        return homeMapper.findById(id);
+    }
 }
