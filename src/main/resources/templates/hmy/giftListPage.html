@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+    <title>기프티콘 관리</title>
+    <style>
+      .card {
+        margin: 0.25rem; /* Reduced margin for both horizontal and vertical gaps */
+      }
+      .card:hover {
+        cursor: pointer;
+        transform: scale(1.05);
+        transition: transform 0.2s;
+      }
+      .modal-dialog-centered {
+        display: flex;
+        align-items: center;
+        min-height: calc(100% - 1rem);
+      }
+      .modal-dialog-centered .modal-content {
+        margin: auto;
+      }
+      .menu-bar {
+        height: 100vh;
+        background-color: #f8f9fa;
+        padding: 1rem;
+      }
+      .button-container {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: -3rem; /* Adjusted to be at the top right of the card container */
+        margin-right: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row" style="margin-top: 7em">
+        <!-- 사이드바 -->
+        <div class="col-2 menu-bar text-center">
+          <h4>사이드바</h4>
+        </div>
+
+        <!-- 기프티콘 리스트 -->
+        <div class="col-10">
+          <div class="row">
+            <div class="col-md-3">
+              <span class="fs-3 fw-bold">기프티콘 관리 페이지</span>
+            </div>
+          </div>
+          
+
+          <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+              <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                  <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                      브랜드
+                    </a>
+                    <ul class="dropdown-menu">
+                      <li><a class="dropdown-item" href="#">Action</a></li>
+                      <li><a class="dropdown-item" href="#">Another action</a></li>
+                      <li><hr class="dropdown-divider"></li>
+                      <li><a class="dropdown-item" href="#">Something else here</a></li>
+                    </ul>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                      판매상태
+                    </a>
+                    <ul class="dropdown-menu">
+                      <li><a class="dropdown-item" href="#">판매중</a></li>
+                      <li><a class="dropdown-item" href="#">판매중지</a></li>
+                      <li><hr class="dropdown-divider"></li>
+                      <li><a class="dropdown-item" href="#">품절</a></li>
+                    </ul>
+                  </li>
+                </ul>
+                <form class="d-flex" role="search">
+                  <input class="form-control me-2" type="search" placeholder="상품명" aria-label="Search">
+                  <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+                <div class="button-container ms-2 my-1">
+                  <button type="button" class="btn btn-outline-primary border-2 btn-lg" data-bs-toggle="modal" data-bs-target="#registerGiftModal" style="border-color: #682cd4; color: #682cd4">+</button>
+                </div>
+              </div>
+            </div>
+          </nav>
+
+          <div class="row border-bottom"></div>
+          <div class="row text-center fw-bold">
+            <div class="col">이미지</div>
+            <div class="col">상품명</div>
+            <div class="col">브랜드</div>
+            <div class="col">수량</div>
+            <div class="col">가격</div>
+          </div>
+          <div class="row border-bottom mb-3"></div>
+          <div class="row text-center d-flex align-items-center">
+            <div class="col">
+              <img src="/public/image/home/cake_1.jpg" style="width: 3em; height: 3em; margin-top: 0em;" class="img-fluid" alt="상품 이미지" />
+            </div>
+            <div class="col">플라워 과일맛 설기케익 3호</div>
+            <div class="col">빚은</div>
+            <div class="col">560</div>
+            <div class="col">43,000P</div>
+          </div>
+          <div class="row border-bottom mt-3 mb-3"></div>
+          <div class="row text-center d-flex align-items-center">
+            <div class="col">
+              <img src="/public/image/home/cake_1.jpg" style="width: 3em; height: 3em; margin-top: 0em;" class="img-fluid" alt="상품 이미지" />
+            </div>
+            <div class="col">플라워 과일맛 설기케익 3호</div>
+            <div class="col">빚은</div>
+            <div class="col">560</div>
+            <div class="col">43,000P</div>
+          </div>
+          <div class="row border-bottom mt-3 mb-3"></div>
+          <div class="row text-center d-flex align-items-center">
+            <div class="col">
+              <img src="/public/image/home/cake_1.jpg" style="width: 3em; height: 3em; margin-top: 0em;" class="img-fluid" alt="상품 이미지" />
+            </div>
+            <div class="col">플라워 과일맛 설기케익 3호</div>
+            <div class="col">빚은</div>
+            <div class="col">560</div>
+            <div class="col">43,000P</div>
+          </div>
+          <div class="row border-bottom mt-3 mb-3"></div>
+          <div class="row text-center d-flex align-items-center">
+            <div class="col">
+              <img src="/public/image/home/cake_1.jpg" style="width: 3em; height: 3em; margin-top: 0em;" class="img-fluid" alt="상품 이미지" />
+            </div>
+            <div class="col">플라워 과일맛 설기케익 3호</div>
+            <div class="col">빚은</div>
+            <div class="col">560</div>
+            <div class="col">43,000P</div>
+          </div>
+          <div class="row border-bottom mt-3 mb-3"></div>
+
+
+          <!-- 페이지네이션 -->
+          <nav aria-label="Page navigation example">
+            <ul class="pagination justify-content-center">
+              <li class="page-item disabled">
+                <a class="page-link">Previous</a>
+              </li>
+              <li class="page-item"><a class="page-link" href="#">1</a></li>
+              <li class="page-item"><a class="page-link" href="#">2</a></li>
+              <li class="page-item"><a class="page-link" href="#">3</a></li>
+              <li class="page-item">
+                <a class="page-link" href="#">Next</a>
+              </li>
+            </ul>
+          </nav>
+
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- Modal for Registering a New GiftProduct -->
+    <div class="modal fade" id="registerGiftModal" tabindex="-1" aria-labelledby="registerRoomModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="registerRoomModalLabel">기프티콘 등록</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <!-- Registration form here -->
+            <form>
+              <div class="mb-3">
+                <label for="name" class="form-label">상품 이름</label>
+                <input type="text" class="form-control" id="name" required />
+              </div>
+              <div class="mb-3">
+                <label for="brand" class="form-label">브랜드</label>
+                <input type="text" class="form-control" id="brand" required />
+              </div>
+              <div class="mb-3">
+                <label for="content" class="form-label">내용</label>
+                <input type="text" class="form-control" id="content" required />
+              </div>
+              <div class="mb-3">
+                <label for="title_image" class="form-label">상품 이미지</label>
+                <input type="file" class="form-control" id="title_image" required />
+              </div>
+              <div class="mb-3">
+                <label for="quantity" class="form-label">수량</label>
+                <input type="number" class="form-control" id="quantity" required />
+              </div>
+              <div class="mb-3">
+                <label for="price" class="form-label">가격</label>
+                <input type="number" class="form-control" id="price" required />
+              </div>
+              <button type="submit" class="btn btn-primary">등록</button>
+            </form>
+          </div>
+
+    <!-- Bootstrap 스크립트 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  </body>
+</html>
