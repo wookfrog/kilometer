@@ -22,106 +22,133 @@
                 --bs-btn-disabled-bg: #ededed;
                 --bs-btn-disabled-border-color: #ededed;
             }
-            
+            .fs-09{
+                font-size: 0.9em;
+            }
+            .fs-08{
+                font-size: 0.8em;
+            }
+            .fs-07{
+                font-size: 0.7em;
+            }
+            .border{
+                border-top: none !important ;
+                border-left: none !important;
+                border-right: none !important;
+                outline-style:none !important;
+            }
+            input:focus::placeholder{
+                color: transparent;
+            }
+
+
+
 
         </style>
     </head>
     <body>
 
         <div class="container-fluid">
-            <div class="row sticky-top mt-3">
-                <div class="col text-start">
-                    <span class="fw-bold fs-4">간편 가입</span>
-                </div>
-            </div>
-            <div class="row mt-4">
-                <div class="col">   
-                    <div class="row">
-                        <div class="col">
-                            <span class="text-secondary " style="font-size: 0.8em;">이름</span>
+            <form class="row" action="./registerProcess">
+                <div class="col">
+
+
+                    <div class="row sticky-top mt-3">
+                        <div class="col text-start">
+                            <span class="fw-bold fs-5">회원정보 입력</span>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col d-grid">
-                            <input type="text  " class="border rounded-2 py-1 fw-bold" >
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row mt-3">
-                <div class="col">   
-                    <div class="row">
-                        <div class="col">
-                            <span class="text-secondary " style="font-size: 0.8em;">생년월일</span>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col d-grid">
-                            <input type="text  " class="border rounded-2 py-1 fw-bold" >
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row mt-3">
-                <div class="col">   
-                    <div class="row">
-                        <div class="col">
-                            <span class="text-secondary " style="font-size: 0.8em;">휴대폰 번호</span>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col d-grid">
-                            <input type="text  " class="border rounded-2 py-1 fw-bold">
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row mt-3">
-                <div class="col">   
-                    <div class="row">
-                        <div class="col">
-                            <span class="text-secondary" style="font-size: 0.8em;">성별</span>
-                        </div>
-                    </div>
-                    <div class="row ">
-                        <div class="col ">
-                            <div class="input-group">
-                                <input id="male" type="radio" class=" d-none" name="gender">
-                                <label for="male" class="form-control border btn btn-secondary  fw-bold" style="font-size: 0.9em;" >남자</label>
-                                <input id="female" type="radio" class=" d-none" name="gender" >
-                                <label for="female" class="form-control border btn   btn-secondary fw-bold" style="font-size: 0.9em;">여자</label>
+                    <div class="row mt-4 textbox">
+                        <div class="col">   
+                            <div class="row invisible invisiblebox">
+                                <div class="col">
+                                    <span class="text-secondary fs-07"  >이름</span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col d-grid">
+                                    <input name="name" type="text  " class=" border-2 border  py-2 fw-bold fs-09"    placeholder="이름" >
+                                </div>
                             </div>
                         </div>
-                        
                     </div>
-                </div>
-            </div>
-
-            <div class="row mt-3">
-                <div class="col">   
-                    <div class="row">
-                        <div class="col">
-                            <span class="text-secondary " style="font-size: 0.8em;">닉네임</span>
+                    <div class="row mt-3 textbox">
+                        <div class="col">   
+                            <div class="row invisible invisiblebox">
+                                <div class="col">
+                                    <span class="text-secondary fs-07">생년월일</span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col d-grid">
+                                    <input name="birth" type="text  " class="border border-2 py-2 fw-bold fs-09" placeholder="생년월일 8자리">
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row mt-3 textbox">
+                        <div class="col">   
+                            <div class="row invisible invisiblebox">
+                                <div class="col">
+                                    <span class="text-secondary fs-07 " >휴대폰 번호</span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col d-grid">
+                                    <input name="phone" type="text  " class="border border-2 py-2 fw-bold fs-09 " placeholder="휴대폰 번호">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col">   
+                            <div class="row ">
+                                <div class="col">
+                                    <span class="text-secondary fs-07" >성별</span>
+                                </div>
+                            </div>
+                            <div class="row ">
+                                <div class="col ">
+                                    <div class="input-group gap-1">
+                                        <input id="male" type="radio" class=" d-none" name="gender" value="M">
+                                        <label for="male" class="form-control border btn btn-secondary  fw-bold rounded-2" style="font-size: 0.9em;" >남자</label>
+                                        <input id="female" type="radio" class=" d-none" name="gender" value="F">
+                                        <label for="female" class="form-control border btn   btn-secondary fw-bold rounded-2" style="font-size: 0.9em;">여자</label>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+        
+                    <div class="row mt-3 textbox">
+                        <div class="col">   
+                            <div class="row invisible invisiblebox">
+                                <div class="col">
+                                    <span class="text-secondary fs-07" >닉네임</span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col d-grid">
+                                    <input name="nickname" type="text  " class="border border-2 py-2 fw-bold fs-09" placeholder="닉네임">
+                                </div>
+                            </div>
+                            <div class="row mt-1">
+                                <div class="col d-grid">
+                                    <span class="" style="font-size: 0.7em;color: #6F14DC;">한글,영어,숫자 2자~12자까지 입력 가능</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+        
+                    <div class="row mb-3 fixed-bottom nextbar">
                         <div class="col d-grid">
-                            <input type="text  " class="border rounded-2 py-1 fw-bold">
+                            <button class="btn fw-bold sticky-bottom" style="background-color: #6F14DC; color: #fff; font-size: 0.9em;" >다음</button>
                         </div>
                     </div>
-                    <div class="row mt-1">
-                        <div class="col d-grid">
-                            <span class="" style="font-size: 0.7em;color: #6F14DC;">한글,영어,숫자 2자~12자까지 입력 가능</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
 
-            <div class="row mt-5 fixed-bottom">
-                <div class="col d-grid">
-                    <button class="btn fw-bold sticky-bottom" style="background-color: #6F14DC; color: #fff; font-size: 0.9em;" >다음</button>
                 </div>
-            </div>
+            </form>
 
             
         </div>
@@ -131,8 +158,47 @@
         <script type="text/javascript" src="https://static.nid.naver.com/js/naverLogin_implicit-1.0.3.js" charset="utf-8"></script>
         <script type="text/javascript" src="http://code.jquery.com/jquery-1.11.3.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-        <script type="text/javascript">
-           
+        <script >
+            const urlparam = new URLSearchParams(window.location.search);
+            const email= urlparam.get("email");
+
+
+
+           function bordercolor(){
+            const target= event.target;
+            const border= target.closest(".border");
+            border.style.cssText = 
+              "border-color :  #6F14DC !important";
+            const textbox =  target.closest(".textbox");
+            const invisiblebox = textbox.querySelector(".invisiblebox");
+            invisiblebox.classList.remove("invisible");
+        }
+           function bordercolorremove(){
+            const target= event.target;
+            const border= target.closest(".border");
+            
+            border.style.cssText = 
+              "border-color :  #6F14DC ";
+            if(border.value == ''){
+                const textbox =  target.closest(".textbox");
+                const invisiblebox = textbox.querySelector(".invisiblebox");
+                invisiblebox.classList.add("invisible");
+            }
+              
+
+           }
+           window.addEventListener("DOMContentLoaded",()=>{
+            const inputborder = document.getElementsByClassName("border-2");
+            for(e of inputborder){
+                e.setAttribute("onfocus" , "bordercolor()" );
+                e.setAttribute("onblur" , "bordercolorremove()" );
+            }
+            const hiddeninput = document.createElement("input");
+            
+
+
+
+           })
 
             
         </script>

@@ -15,6 +15,18 @@ public class MomsController {
     @Autowired
     private MomsService momsService;
 
+    @RequestMapping("")
+    public String welcomemoms(){
+
+        return "redirect:/moms/welcomeMoms";
+    }
+
+    @RequestMapping("welcomeMoms")
+    public String welcomeMoms(){
+
+        return "jwm/moms/welcomemoms";
+    }
+
     @RequestMapping("loginPage")
     public String momsLoginPage(){
         return "jwm/moms/loginPage";
@@ -42,6 +54,11 @@ public class MomsController {
         return "redirect:/moms/mainPage";
     }
 
+    @RequestMapping("registerProcess")
+    public String registerProcess(){
+        
+        return "redirect:/moms/mainPage";
+    }
 
 
 
