@@ -2,11 +2,14 @@ package com.ja.kilometer.jwm.momscontroller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.ja.kilometer.jwm.dto.ParentUserDto;
 import com.ja.kilometer.jwm.momsservice.MomsService;
+
+import jakarta.servlet.http.HttpSession;
 
 @Controller
 @RequestMapping("moms")
@@ -42,22 +45,51 @@ public class MomsController {
     }
 
     @RequestMapping("loginProcess")
-    public String loginProcess(@RequestParam("email") String email){
+    public String loginProcess(Model model,HttpSession session ,@RequestParam("email") String email , @RequestParam("register_sns") String register_sns){
         // System.out.println(email);
+        // System.out.println(register_sns);
         ParentUserDto parentUserDto = momsService.findParentUserByEmail(email);
         // System.out.println(parentUserDto);
         if(parentUserDto == null){
 
             return "jwm/moms/simpleRegistration";
         }
+        if (parentUserDto.getRegister_sns() != register_sns) {
+                model.addAttribute("alreadyParentInfo", parentUserDto);
+            return "jwm/moms/alreadyRegistrationPage";
+        }
 
-        return "redirect:/moms/mainPage";
+        session.setAttribute("parentUser", parentUserDto);
+
+        return "redirect:/moms/mainPage";   
+    }
+    
+    
+    @RequestMapping("simpleRegistration")
+    public String simpleRegistration(ParentUserDto parentUserDto){
+        
+        return "jwm/moms/simpleRegistration";
+    }
+    
+    @RequestMapping("nicknameInputPage")
+    public String nicknameInputPage(ParentUserDto parentUserDto){
+
+        
+        return "jwm/moms/nicknameInputPage";
     }
 
     @RequestMapping("registerProcess")
-    public String registerProcess(){
-        
-        return "redirect:/moms/mainPage";
+    public String registerProcess(HttpSession session,ParentUserDto parentUserDto){
+        momsService.insertParentUser(parentUserDto);
+        session.setAttribute("parentUser", momsService.findParentUserByEmail(parentUserDto.getEmail()));
+
+        return "redirect:/moms/registerComplete";
+    }
+
+    @RequestMapping("registerComplete")
+    public String registerComplete(){
+
+        return "jwm/moms/registerCompletePage";
     }
 
 

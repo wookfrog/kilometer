@@ -9,51 +9,20 @@
     <body>
 
         <div class="container-fluid ">
-            <div class="row">
-                <div class="col d-flex justify-content-center align-items-center" style="min-height: 60vh;">
-                    <h3 class="mx-auto my-auto text-center"><img class="img-fluid mx-auto text-center " style="width: 70%;" src="/public/image/home/logo.png" alt="" > </h3>
-
+            <div class="row pt-4 pb-2" style="background-color: gainsboro;">
+                <div class="col-4">
+                    <img src="/public/image/home/logo_mom.png" class="img-fluid" style="height: 70%;" alt="">
                 </div>
-            </div>
-            <div class="row">
-                <div class="col d-flex">
-                    <div class="mx-auto text-secondary " style="font-size: 0.8em;">sns 계정으로 로그인 및 간편 가입하기</div>
+                <div class="col-8 text-end  ms-auto pb-1 hstack gap-4">
+                    <span class="text-end ms-auto"><i class="bi bi-bell fs-3"></i></span>
+                    <span class="text-end "><i class="bi bi-justify fs-3"></i></span>
                 </div>
-            </div>
-            <div class="row mt-3">
-                <div class="col d-flex justify-content-center hstack gap-3">
-                    <!-- 네이버 로그인 버튼 노출 영역 -->
-                        <div id="naver_id_login" class="d-none"  ></div>
-                        <a href="#" id="naverLogin" class="btn sns-naver"  title="새창"><img class="img-fluid" style="height: 3em;" src="/public/image/home/btnG_아이콘원형.png" alt=""></a>
-                        <a href="#" id="naverLogin" class="btn sns-naver"  title="새창"><img class="img-fluid" style="height: 3em;" src="/public/image/home/btnG_아이콘원형.png" alt=""></a>
-                        <a href="#" id="naverLogin" class="btn sns-naver"  title="새창"><img class="img-fluid" style="height: 3em;" src="/public/image/home/btnG_아이콘원형.png" alt=""></a>
-  <!-- //네이버 로그인 버튼 노출 영역 -->
+                <div class="col-auto ms-auto text-start">
+                    
                 </div>
-            </div>
-
-        </div>
-
+            </div>    
         
 
-        <script type="text/javascript" src="https://static.nid.naver.com/js/naverLogin_implicit-1.0.3.js" charset="utf-8"></script>
-        <script type="text/javascript" src="http://code.jquery.com/jquery-1.11.3.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-        <script type="text/javascript">
-            var naver_id_login = new naver_id_login("0ymH9D5FEHazCyJ33CnK", "http://localhost:8888/moms/loginProcess");
-            var state = naver_id_login.getUniqState();
-            // naver_id_login.setButton("green", 1 ,40);
-            naver_id_login.setDomain("http://localhost:8888/moms/loginProcess");
-            naver_id_login.setState(state);
-            // naver_id_login.setPopup();
-            naver_id_login.init_naver_id_login();
-
-            
-	 
-            $(document).on("click", "#naverLogin", function(){ 
-                var btnNaverLogin = document.getElementById("naver_id_login").firstChild;
-                btnNaverLogin.click();
-            });
-
-        </script>
+        </div>
     </body>
 </html>

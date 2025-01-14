@@ -9,7 +9,9 @@
         SELECT * FROM parent_user pu where email = #{email}
     </select>
 
-
+    <select id="confirmnickname" resultType="int">
+        SELECT count(pu.nickname) FROM parent_user pu where nickname like #{nickname}
+    </select>
     
     
 </mapper>

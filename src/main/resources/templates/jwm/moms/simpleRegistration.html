@@ -8,19 +8,19 @@
         <style>
             .btn-secondary {
                 --bs-btn-color: #fff;
-                --bs-btn-bg: #ededed;
-                --bs-btn-border-color: #ededed;
+                --bs-btn-bg: #dee2e6;
+                --bs-btn-border-color: #dee2e6;
                 --bs-btn-hover-color: #fff;
                 --bs-btn-hover-bg: #6F14DC;
-                --bs-btn-hover-border-color: #ededed;
+                --bs-btn-hover-border-color: #dee2e6;
                 --bs-btn-focus-shadow-rgb: 130, 138, 145;
                 --bs-btn-active-color: #fff;
                 --bs-btn-active-bg: #6F14DC;
-                --bs-btn-active-border-color: #ededed;
+                --bs-btn-active-border-color: #dee2e6;
                 --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
                 --bs-btn-disabled-color: #fff;
-                --bs-btn-disabled-bg: #ededed;
-                --bs-btn-disabled-border-color: #ededed;
+                --bs-btn-disabled-bg: #dee2e6;
+                --bs-btn-disabled-border-color: #dee2e6;
             }
             .fs-09{
                 font-size: 0.9em;
@@ -49,17 +49,20 @@
     <body>
 
         <div class="container-fluid">
-            <form class="row" action="./registerProcess">
+            <form class="row" action="./nicknameInputPage" id="registerform" >
                 <div class="col">
 
 
                     <div class="row sticky-top mt-3">
                         <div class="col text-start">
                             <span class="fw-bold fs-5">회원정보 입력</span>
+                            <input type="hidden" name="email" id="email">
+                            <input type="hidden" name="register_sns" id="register_sns">
                         </div>
                     </div>
                     <div class="row mt-4 textbox">
                         <div class="col">   
+
                             <div class="row invisible invisiblebox">
                                 <div class="col">
                                     <span class="text-secondary fs-07"  >이름</span>
@@ -110,8 +113,8 @@
                             <div class="row ">
                                 <div class="col ">
                                     <div class="input-group gap-1">
-                                        <input id="male" type="radio" class=" d-none" name="gender" value="M">
-                                        <label for="male" class="form-control border btn btn-secondary  fw-bold rounded-2" style="font-size: 0.9em;" >남자</label>
+                                        <input id="male" type="radio" class=" d-none" name="gender" value="M" >
+                                        <label for="male" class="form-control border btn btn-secondary  fw-bold rounded-2"  style="font-size: 0.9em;"  >남자</label>
                                         <input id="female" type="radio" class=" d-none" name="gender" value="F">
                                         <label for="female" class="form-control border btn   btn-secondary fw-bold rounded-2" style="font-size: 0.9em;">여자</label>
                                     </div>
@@ -121,7 +124,7 @@
                         </div>
                     </div>
         
-                    <div class="row mt-3 textbox">
+                    <!-- <div class="row mt-3 textbox">
                         <div class="col">   
                             <div class="row invisible invisiblebox">
                                 <div class="col">
@@ -139,11 +142,11 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </div> -->
         
                     <div class="row mb-3 fixed-bottom nextbar">
-                        <div class="col d-grid">
-                            <button class="btn fw-bold sticky-bottom" style="background-color: #6F14DC; color: #fff; font-size: 0.9em;" >다음</button>
+                        <div class="col d-grid mx-2">
+                            <button onclick="event.preventDefault(); nicknameInputPage()" type="submit" class="btn fw-bold sticky-bottom py-2" style="background-color: #6F14DC; color: #fff; font-size: 0.9em;" >다음</button>
                         </div>
                     </div>
 
@@ -161,7 +164,9 @@
         <script >
             const urlparam = new URLSearchParams(window.location.search);
             const email= urlparam.get("email");
+            const register_sns= urlparam.get("register_sns");
 
+            // const hiddenemail = document.getElementById("hiddenemail");
 
 
            function bordercolor(){
@@ -177,9 +182,9 @@
             const target= event.target;
             const border= target.closest(".border");
             
+            if(border.value == ''){
             border.style.cssText = 
               "border-color :  #6F14DC ";
-            if(border.value == ''){
                 const textbox =  target.closest(".textbox");
                 const invisiblebox = textbox.querySelector(".invisiblebox");
                 invisiblebox.classList.add("invisible");
@@ -187,18 +192,57 @@
               
 
            }
+
+           function nicknameInputPage(){
+               const nicknameInputPage = document.getElementById("registerform");
+
+               const inputborder = document.getElementsByClassName("border-2");
+               for(e of inputborder){
+                   if(e.value == ''){
+                       alert("입력");
+                       return;
+                    }
+                }
+                
+                const gender = document.getElementsByName("gender");
+                var chenkgender ='';
+                for(e of gender){
+                 if(e.checked){
+                     chenkgender= e.value;
+                 }
+                }
+                if(chenkgender == ''){
+                    alert("성별을 체크해주세요.")
+                    return;
+                }
+
+
+                nicknameInputPage.submit();
+
+
+           }
+
+
+
+
            window.addEventListener("DOMContentLoaded",()=>{
             const inputborder = document.getElementsByClassName("border-2");
             for(e of inputborder){
                 e.setAttribute("onfocus" , "bordercolor()" );
                 e.setAttribute("onblur" , "bordercolorremove()" );
             }
-            const hiddeninput = document.createElement("input");
+            const hiddenemail = document.getElementById("email");
+            const hiddensns = document.getElementById("register_sns");            
+            hiddenemail.value = email;
+            hiddensns.value= register_sns;
+           
             
 
-
-
            })
+
+
+
+
 
             
         </script>
