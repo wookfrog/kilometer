@@ -10,5 +10,6 @@ public class StudyRoomDto {
     private String room_type;
     private String room_description;
     private String room_status;
+    private String image_link;
 
 }
