@@ -1,0 +1,14 @@
+package com.ja.kilometer.kdy.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.ja.kilometer.kdy.mapper.UserSqlMapper;
+
+@Service
+public class UserService {
+
+  @Autowired
+  private UserSqlMapper userSqlMapper;
+
+}
