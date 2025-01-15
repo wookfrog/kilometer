@@ -40,6 +40,17 @@
             input:focus::placeholder{
                 color: transparent;
             }
+            .invisible {
+            margin: 0;
+            padding: 0;
+            overflow: hidden; /* 스크롤 방지 */
+            transition: transform 0.3s ease; /* 부드러운 이동 효과 */
+        }
+
+        /* 화면이 위로 올라갈 때 적용할 클래스 */
+        .invisible.slide-up {
+            transform: translateY(-100%); /* 화면을 위로 완전히 이동 */
+        }
 
 
 
@@ -63,7 +74,7 @@
                     <div class="row mt-4 textbox">
                         <div class="col">   
 
-                            <div class="row invisible invisiblebox">
+                            <div class="row invisible invisiblebox" >
                                 <div class="col">
                                     <span class="text-secondary fs-07"  >이름</span>
                                 </div>
