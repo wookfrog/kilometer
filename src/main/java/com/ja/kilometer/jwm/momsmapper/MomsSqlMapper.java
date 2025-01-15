@@ -9,5 +9,6 @@ public interface MomsSqlMapper {
 
     public void insertParentUser(ParentUserDto parentUserDto);
     public ParentUserDto findParentUserByEmail(String email);
+    public Integer confirmnickname(String nickname);
 
 }

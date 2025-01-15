@@ -1,8 +1,7 @@
-package com.ja.kilometer.home;
+package com.ja.kilometer.home.controller;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 
@@ -25,9 +24,7 @@ public class HomeController {
     }
 
     @RequestMapping("/home/login")
-    public String login(Model model) {
-        String kakaourl = "https://kauth.kakao.com/oauth/authorize?response_type=code&client_id=" + client_id + "&redirect_uri=" + redirect_uri;
-        model.addAttribute("kakaourl", kakaourl);
+    public String loginPage(){
         return "home/login";
     }
     
@@ -36,8 +33,4 @@ public class HomeController {
         return "home/main";
     }
 
-    @RequestMapping("/admin/main")
-    public String logout(){
-        return "home/common/sidebar";
-    }
 }

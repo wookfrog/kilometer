@@ -3,6 +3,67 @@
 
 <mapper namespace="com.ja.kilometer.kim.mapper.ReservationMapper">
 
+    <!--스터디룸-->
+    <insert id="insertStudyroom">
+        <selectKey keyProperty="id" resultType="int" order="AFTER">
+            SELECT max(id) from study_room;
+        </selectKey>
+        INSERT INTO study_room(study_cafe_id,room_type,room_description,room_status,image_link)
+        VALUES(#{study_cafe_id},#{room_type},#{room_description},#{room_status},#{image_link});
+    </insert>
+
+    <select id="findStudyroomList" resultType="com.ja.kilometer.kim.dto.StudyRoomDto">
+        SELECT * FROM room_reservation
+        WHERE date between #{startDate} and #{endDate}
+        and studyroom_id = #{studyroom_id};
+    </select>
+
+     <select id="findByStudyRoomId" resultType="com.ja.kilometer.kim.dto.StudyRoomDto">
+        SELECT * FROM study_room WHERE id = #{id}
+    </select>
+
+    <select id="findByStudyRoomType" resultType="com.ja.kilometer.kim.dto.StudyRoomDto">
+        SELECT * FROM study_room WHERE room_type = #{room_type} AND study_cafe_id = 1;
+    </select>
+
+
+
+
+    <!--이미지-->
+    <insert id="insertRoomImage">
+        INSERT INTO room_image(study_room_id,location,original_filename)
+        VALUES(#{study_room_id},#{location},#{original_filename});
+    </insert>
+
+    <select id="findImageByArticleId" resultType="com.ja.kilometer.kim.dto.RoomImageDto">
+        SELECT * FROM room_image 
+        WHERE study_room_id = #{study_room_id};
+    </select>
+
+
+    <!--스터디룸 예약-->
+    <insert id="insertRoomReservation">
+        INSERT INTO room_reservation(studyroom_id,student_id,status,date,check_in_time,check_out_time)
+        VALUES(#{studyroom_id},#{student_id},#{status},#{date},#{check_in_time},#{check_out_time});
+    </insert>
+
+    <select id="findReservationStudyroomList" resultType="com.ja.kilometer.kim.dto.RoomReservationDto">
+        SELECT * FROM room_reservation
+        WHERE studyroom_id = #{studyroom_id};
+    </select>
+
+    <!--부가시설-->
+    <select id="findAmenitiesAll" resultType="com.ja.kilometer.kim.dto.AmenitiesDto">
+        SELECT * FROM amenities ORDER BY id ASC;
+    </select>
+
+    <insert id="createUserHobby">
+        INSERT INTO room_amenities (amenities_id, room_id)
+        VALUES(#{amenities_id}, #{room_id});
+    </insert>
+
+
+
 
 
 </mapper>
