@@ -94,8 +94,22 @@ public class MomsController {
     }
 
 
+    @RequestMapping("reportPage")
+    public String reportPage(){
 
+        return "jwm/moms/reportPage";
+    }
 
+    @RequestMapping("momchancePage")
+    public String momchancePage(){
 
+        return "jwm/moms/momchancePage";
+    }
+
+    @RequestMapping("appendChild")
+    public String appendChild(){
+
+        return "jwm/moms/appendChild";
+    }
 
 }
