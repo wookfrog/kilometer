@@ -53,7 +53,6 @@
             </div>
           </div>
           
-
           <nav class="navbar navbar-expand-lg">
             <div class="container-fluid">
               <div class="collapse navbar-collapse" id="navbarSupportedContent">
@@ -105,7 +104,9 @@
             <div class="col">
               <img src="/public/image/home/cake_1.jpg" style="width: 3em; height: 3em; margin-top: 0em;" class="img-fluid" alt="상품 이미지" />
             </div>
-            <div class="col">플라워 과일맛 설기케익 3호</div>
+            <div class="col">
+              <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#editGiftModal">플라워 과일맛 설기케익 3호</button>
+            </div>
             <div class="col">빚은</div>
             <div class="col">560</div>
             <div class="col">43,000P</div>
@@ -115,8 +116,9 @@
             <div class="col">
               <img src="/public/image/home/cake_1.jpg" style="width: 3em; height: 3em; margin-top: 0em;" class="img-fluid" alt="상품 이미지" />
             </div>
-            <div class="col">플라워 과일맛 설기케익 3호</div>
-            <div class="col">빚은</div>
+            <div class="col">
+              <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#editGiftModal">플라워 과일맛 설기케익 3호</button>
+            </div>            <div class="col">빚은</div>
             <div class="col">560</div>
             <div class="col">43,000P</div>
           </div>
@@ -125,8 +127,9 @@
             <div class="col">
               <img src="/public/image/home/cake_1.jpg" style="width: 3em; height: 3em; margin-top: 0em;" class="img-fluid" alt="상품 이미지" />
             </div>
-            <div class="col">플라워 과일맛 설기케익 3호</div>
-            <div class="col">빚은</div>
+            <div class="col">
+              <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#editGiftModal">플라워 과일맛 설기케익 3호</button>
+            </div>            <div class="col">빚은</div>
             <div class="col">560</div>
             <div class="col">43,000P</div>
           </div>
@@ -135,8 +138,9 @@
             <div class="col">
               <img src="/public/image/home/cake_1.jpg" style="width: 3em; height: 3em; margin-top: 0em;" class="img-fluid" alt="상품 이미지" />
             </div>
-            <div class="col">플라워 과일맛 설기케익 3호</div>
-            <div class="col">빚은</div>
+            <div class="col">
+              <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#editGiftModal">플라워 과일맛 설기케익 3호</button>
+            </div>            <div class="col">빚은</div>
             <div class="col">560</div>
             <div class="col">43,000P</div>
           </div>
@@ -162,14 +166,12 @@
       </div>
     </div>
 
-
-
     <!-- Modal for Registering a New GiftProduct -->
-    <div class="modal fade" id="registerGiftModal" tabindex="-1" aria-labelledby="registerRoomModalLabel" aria-hidden="true">
+    <div class="modal fade" id="registerGiftModal" tabindex="-1" aria-labelledby="registerGiftModalLabel" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title" id="registerRoomModalLabel">기프티콘 등록</h5>
+            <h5 class="modal-title" id="registerGiftModalLabel">기프티콘 등록</h5>
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body">
@@ -202,6 +204,52 @@
               <button type="submit" class="btn btn-primary">등록</button>
             </form>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal for edit a GiftProduct -->
+    <div class="modal fade" id="editGiftModal" tabindex="-1" aria-labelledby="editGiftModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="editGiftModalLabel">기프티콘 수정</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <!-- Registration form here -->
+            <form>
+              <div class="mb-3">
+                <label for="name" class="form-label">상품 이름</label>
+                <input type="text" class="form-control" id="name" required />
+              </div>
+              <div class="mb-3">
+                <label for="brand" class="form-label">브랜드</label>
+                <input type="text" class="form-control" id="brand" required />
+              </div>
+              <div class="mb-3">
+                <label for="content" class="form-label">내용</label>
+                <input type="text" class="form-control" id="content" required />
+              </div>
+              <div class="mb-3">
+                <label for="title_image" class="form-label">상품 이미지</label>
+                <input type="file" class="form-control" id="title_image" required />
+              </div>
+              <div class="mb-3">
+                <label for="quantity" class="form-label">수량</label>
+                <input type="number" class="form-control" id="quantity" required />
+              </div>
+              <div class="mb-3">
+                <label for="price" class="form-label">가격</label>
+                <input type="number" class="form-control" id="price" required />
+              </div>
+              <button type="submit" class="btn btn-primary">수정</button>
+              <button type="submit" class="btn btn-danger">삭제</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- Bootstrap 스크립트 -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
