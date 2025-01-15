@@ -10,48 +10,50 @@
 
         <div class="container-fluid ">
             <div class="row">
-                <div class="col text-center">
-                        로고
+                <div class="col d-flex justify-content-center align-items-center" style="min-height: 40vh;">
+                    <h4 class="mx-auto my-auto text-center"><img class="img-fluid mx-auto text-center rounded" style="width: 100%;height: 3em;" src="/public/image/home/alreadyregisterlogo.jpg" alt="" > </h4>
+
+                </div>
+            </div>
+            <div class="row " style="margin-top: -5em;" >
+                <div class="col text-center fw-bold" >
+                    <h5 class="fw-bold ">이미 밀리언즈 맘에</h5>
                 </div>
             </div>    
             <div class="row">
-                <div class="col text-center">
-                    이미 밀리언즈 맘에
+                <div class="col text-center fw-bold">
+                    <h5 class="fw-bold">가입한 계정이 있어요</h5>
                 </div>
             </div>    
             <div class="row">
-                <div class="col text-center">
-                    가입한 계정이 있어요
-                </div>
-            </div>    
-            <div class="row">
-                <div class="col text-center">
-                    아래 정보로 가입한 이전 계정으로 로그인 하세요.
+                <div class="col text-center  mt-2 mb-4" style="font-size: 0.8em;">
+                    해당 이메일로 가입한 이전 계정으로 로그인 하세요.
                 </div>
             </div> 
-            <div class="row form-control mx-2" style="background-color: palevioletred;">
+            <div class="row form-control mx-auto py-2" style="background-color:#f9f6fd; font-size: 0.8em;">
                 <div class="col">
                     <div class="row">
-                        <div class="col">
-                            <span>가입된 SNS:</span> <span>카카오</span>
+                        <div class="col py-2 fw-bold">
+                            <span class="text-secondary">이메일 :</span> <span th:text="${alreadyParentInfo.email}">wpdnjsah@icloud.com</span>
+                        </div>
+                    </div>
+                    <div class="row ">
+                        <div class="col py-2 fw-bold">
+                            <span class="text-secondary">가입된 SNS :</span> <span th:text="${alreadyParentInfo.register_sns}">카카오</span>
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col">
-                            <span>가입일:</span><span>2025.01.07</span>
+                        <div class="col py-2 fw-bold">
+                            <span class="text-secondary">가입일 :</span> <span th:text="${#dates.format(alreadyParentInfo.created_at , 'yyyy.MM.dd')}">2025.01.07</span>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col">
-                            <span>문의:</span><span>wpdnjsah@icloud.com</span>
-                        </div>
-                    </div>
+                    
                 </div>
             </div>  
             
             <div class="row mb-3 fixed-bottom ">
                 <div class="col d-grid mx-2">
-                    <button   class="btn fw-bold sticky-bottom py-2" style="background-color: #6F14DC; color: #fff; font-size: 0.9em;" >바로 로그인</button>
+                    <a  th:href="@{/moms/loginProcess?(email=${alreadyParentInfo.email},register_sns=${alreadyParentInfo.register_sns})}" class="btn fw-bold sticky-bottom py-2" style="background-color: #6F14DC; color: #fff; font-size: 0.9em;" >바로 로그인</a>
                 </div>
             </div>
         

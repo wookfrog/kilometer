@@ -59,13 +59,14 @@
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                   <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                      브랜드
+                      카테고리
                     </a>
                     <ul class="dropdown-menu">
-                      <li><a class="dropdown-item" href="#">Action</a></li>
-                      <li><a class="dropdown-item" href="#">Another action</a></li>
-                      <li><hr class="dropdown-divider"></li>
-                      <li><a class="dropdown-item" href="#">Something else here</a></li>
+                      <li><a class="dropdown-item" href="#">카페</a></li>
+                      <li><a class="dropdown-item" href="#">편의점</a></li>
+                      <li><a class="dropdown-item" href="#">음식점</a></li>
+                      <li><a class="dropdown-item" href="#">쇼핑</a></li>
+                      <li><a class="dropdown-item" href="#">문화</a></li>
                     </ul>
                   </li>
                   <li class="nav-item dropdown">
@@ -80,7 +81,13 @@
                     </ul>
                   </li>
                 </ul>
+                
                 <form class="d-flex" role="search">
+                  <select class="form-select d-flex ms-2 me-2" aria-label="Default select example">
+                    <option selected>검색 유형을 선택하세요</option>
+                    <option value="1">상품명</option>
+                    <option value="2">브랜드</option>
+                  </select>
                   <input class="form-control me-2" type="search" placeholder="상품명" aria-label="Search">
                   <button class="btn btn-outline-success" type="submit">Search</button>
                 </form>
@@ -94,55 +101,68 @@
           <div class="row border-bottom"></div>
           <div class="row text-center fw-bold">
             <div class="col">이미지</div>
-            <div class="col">상품명</div>
+            <div class="col-3">상품명</div>
             <div class="col">브랜드</div>
+            <div class="col">카테고리</div>
             <div class="col">수량</div>
             <div class="col">가격</div>
+            <div class="col">판매상태</div>
           </div>
           <div class="row border-bottom mb-3"></div>
           <div class="row text-center d-flex align-items-center">
             <div class="col">
               <img src="/public/image/home/cake_1.jpg" style="width: 3em; height: 3em; margin-top: 0em;" class="img-fluid" alt="상품 이미지" />
             </div>
-            <div class="col">
+            <div class="col-3">
               <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#editGiftModal">플라워 과일맛 설기케익 3호</button>
             </div>
             <div class="col">빚은</div>
+            <div class="col">음식점</div>
             <div class="col">560</div>
             <div class="col">43,000P</div>
+            <div class="col">판매중</div>
           </div>
           <div class="row border-bottom mt-3 mb-3"></div>
           <div class="row text-center d-flex align-items-center">
             <div class="col">
               <img src="/public/image/home/cake_1.jpg" style="width: 3em; height: 3em; margin-top: 0em;" class="img-fluid" alt="상품 이미지" />
             </div>
-            <div class="col">
+            <div class="col-3">
               <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#editGiftModal">플라워 과일맛 설기케익 3호</button>
-            </div>            <div class="col">빚은</div>
+            </div>            
+            <div class="col">빚은</div>
+            <div class="col">음식점</div>
             <div class="col">560</div>
             <div class="col">43,000P</div>
+            <div class="col">판매중지</div>
           </div>
           <div class="row border-bottom mt-3 mb-3"></div>
           <div class="row text-center d-flex align-items-center">
             <div class="col">
               <img src="/public/image/home/cake_1.jpg" style="width: 3em; height: 3em; margin-top: 0em;" class="img-fluid" alt="상품 이미지" />
             </div>
-            <div class="col">
+            <div class="col-3">
               <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#editGiftModal">플라워 과일맛 설기케익 3호</button>
-            </div>            <div class="col">빚은</div>
-            <div class="col">560</div>
+            </div>            
+            <div class="col">빚은</div>
+            <div class="col">음식점</div>
+            <div class="col">0</div>
             <div class="col">43,000P</div>
+            <div class="col">품절</div>
           </div>
           <div class="row border-bottom mt-3 mb-3"></div>
           <div class="row text-center d-flex align-items-center">
             <div class="col">
               <img src="/public/image/home/cake_1.jpg" style="width: 3em; height: 3em; margin-top: 0em;" class="img-fluid" alt="상품 이미지" />
             </div>
-            <div class="col">
+            <div class="col-3">
               <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#editGiftModal">플라워 과일맛 설기케익 3호</button>
-            </div>            <div class="col">빚은</div>
+            </div>            
+            <div class="col">빚은</div>
+            <div class="col">음식점</div>
             <div class="col">560</div>
             <div class="col">43,000P</div>
+            <div class="col">판매중</div>
           </div>
           <div class="row border-bottom mt-3 mb-3"></div>
 
