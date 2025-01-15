@@ -16,7 +16,15 @@ public class MomsService {
         return momsSqlMapper.findParentUserByEmail(email);
     }
 
-    
+    public boolean confirmnickname(String nickname){
+        return momsSqlMapper.confirmnickname(nickname) > 0;
+    }
+
+    public void insertParentUser(ParentUserDto parentUserDto){
+        momsSqlMapper.insertParentUser(parentUserDto);
+    }
+
+
 
 
 

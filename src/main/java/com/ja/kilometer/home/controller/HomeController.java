@@ -2,7 +2,6 @@ package com.ja.kilometer.home.controller;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 
@@ -22,6 +21,11 @@ public class HomeController {
     @RequestMapping("/welcome/home")
     public String welcome() {
         return "home/welcome";
+    }
+
+    @RequestMapping("/home/login")
+    public String loginPage(){
+        return "home/login";
     }
     
     @RequestMapping("/home/main")
