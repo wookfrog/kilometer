@@ -6,47 +6,7 @@
     <link rel="stylesheet" th:href="@{/public/css/home/home.css}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <title>리스트 페이지</title>
-    <script>
-        function studyRoomList() { // 리스트 조회
-            let startDate = document.getElementById("check_in_time").value;
-            let endDate = document.getElementById("check_out_time").value;
-            let roomType = document.getElementById("room_Type").value;
-
-            
-            fetch('/api/studyroom/getCommentList')
-            .then((r) => r.json())
-            .then((response) => {
-                const listBox = document.getElementById("reservationList");
-                listBox.innerHTML="";
-                for(listData of response.data.list){
-
-                // document.getElementById("templete").getElementByClassName("commentWrapper"); == const document.querySelector("#templete commentWrapper");
-
-                const reservationWrapper =  document.querySelector("#templete .reservationListWrapper").cloneNode(true); //리턴은 딱 한개만 해줌 , 배열이 아니라.
-                const commentContent =  reservationWrapper.querySelector(".commentContent");
-                const content = commentData.commentDto.content;
-                const commentDate = commentWrapper.querySelector(".commentDate");
-                const date = new Date(commentData.commentDto.created_at);
-                commentDate.innerText = commentData.commentDto.created_at;
-                commentDate.innerText = `${date.getFullYear()}.${date.getMonth()+1}.${date.getDate()}`;
-                commentContent.innerText = content;
-                
-                if(commentData.commentDto.user_id == sessionId){
-                    const commentButton =  commentWrapper.querySelector(".commentButton")
-                    commentButton.classList.remove("invisible");
-                }
-                
-                const buttonDelete = commentWrapper.querySelector(".buttonDelete");
-                buttonDelete.setAttribute("onclick" , `deleteComment(${commentData.commentDto.id})`);
-
-                const updateButtonForProcess = commentWrapper.querySelector(".updateButtonForProcess");
-                updateButtonForProcess.setAttribute("onclick" , `updateComment(${commentData.commentDto.id})`);
-                listBox.appendChild(commentWrapper);
-
-                }
-            });
-        }
-    </script>
+        
 </head>
 
 <body>
@@ -75,9 +35,9 @@
                                     <label for="room_Type" class="form-label">유형</label>
                                     <select id="room_Type" class="form-select" name="room_Type">
                                         <option selected>선택...</option>
-                                        <option value="#">1-2인실</option>
-                                        <option value="#">4-6인실</option>
-                                        <option value="#">8인실 이상</option>
+                                        <option value="1">2-4인실</option>
+                                        <option value="2">4-6인실</option>
+                                        <option value="3">8인실 이상</option>
                                     </select>
                                 </div>
                                 <div class="col-3 d-flex align-items-end">
@@ -92,6 +52,25 @@
                 <div id="resultContainer" class="row form-control mt-4">
                     <div class="col">
                         <h5 class="text-muted fw-bold mt-3">검색내역</h5>
+
+                    </div>
+                    <div class="row border-bottom mt-4 fw-bold">
+                        <div class="col  ms-2">
+                            이름
+                        </div>
+                        <div class="col  ms-2">
+                            호실 유형
+                        </div>
+                        <div class="col  ms-2">
+                            입실시간
+                        </div>
+                        <div class="col  ms-2">
+                            퇴실시간
+                        </div>
+                        <!-- <div class="col text-end invisible commentButton">
+                          <span onclick="showUpdateForm()" class="btn btn-danger buttonUpdate">수정</span>
+                          <span class="btn btn-primary buttonDelete">삭제</span>
+                        </div> -->
                     </div>
                     <div class="row mt-3">
                         <div id="reservationList" class="col">
@@ -103,24 +82,31 @@
                     <div class="d-none" id="templete">
                         <div class="row reservationListWrapper">
                           <div class="col">
-                            <div class="row">
+                            <!-- <div class="row">
                               <div class="col text-start">
                                 <span>작성자</span><span class="commentWriter">제원모</span>
                               </div>
-                          </div>
-                          <div class="row">
-                              <div class="col text-start">
+                          </div> -->
+                          
+                          <div class="row border-bottom">
+                              <div class="col text-start ms-2">
                                 <span class="userName">학생이름</span>
                               </div>
-                              <div class="col text-start">
+                              <div class="col text-start ms-2">
                                 <span class="roomType">호실 유형</span>
                               </div>
-                              <div class="col text-end invisible commentButton">
+                              <div class="col text-start ms-2">
+                                <span class="check_in_time">입실시간</span>
+                              </div>
+                              <div class="col text-star ms-2">
+                                <span class="check_out_time">퇴실시간</span>
+                              </div>
+                              <!-- <div class="col text-end invisible commentButton">
                                 <span onclick="showUpdateForm()" class="btn btn-danger buttonUpdate">수정</span>
                                 <span class="btn btn-primary buttonDelete">삭제</span>
-                              </div>
+                              </div> -->
                          </div>
-                         <div class="updateRow row d-none">
+                         <!-- <div class="updateRow row d-none">
                           <div class="col">
                             <textarea class="inputTextForUpdate form-control"></textarea>
                           </div>
@@ -129,7 +115,7 @@
                           </div>
                          </div>
                           </div>
-                        </div>
+                        </div> -->
                         
                       </div>
                     <!-- <div class="row mt-3">
@@ -144,11 +130,59 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  
     <script>
-        function filterResults() {
-            alert('검색 버튼이 클릭되었습니다.');
-            // 필터 로직을 여기에 추가하세요.
+        function studyRoomList() { // 리스트 조회
+            let startDate = document.getElementById("check_in_time").value;
+            let endDate = document.getElementById("check_out_time").value;
+            let roomType = document.getElementById("room_Type").value;
+            console.log("tlghof");
+            
+            fetch('/api/studyroom/getCommentList',{
+                method: "post",
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'// body: "a=10&2=10"
+                    // 'Content-Type': 'multipart/form-data' //ajax 파일 업로드 시에 사용 JSON.stringify({ a:10, b:20}) //json으로 보낼때 사용
+                    // 'Content-Type': 'application/json' 
+                },
+                 body: `startDate=${startDate}&endDate=${endDate}&roomType=${roomType}` 
+            }) 
+            .then((r) => r.json())
+            .then((response) => {
+                const listBox = document.getElementById("reservationList");
+                // listBox.innerHTML="";
+                
+                for(listData of response.data.list){
+
+                // document.getElementById("templete").getElementByClassName("commentWrapper"); == const document.querySelector("#templete commentWrapper");
+
+                const reservationWrapper =  document.querySelector("#templete .reservationListWrapper").cloneNode(true); //리턴은 딱 한개만 해줌 , 배열이 아니라.
+                const userName =  reservationWrapper.querySelector(".userName");
+                const roomType = reservationWrapper.querySelector(".roomType");
+                const check_in_time = listData.roomReservationDto.check_in_time;
+                const check_out_time = listData.roomReservationDto.check_out_time;
+                // commentDate.innerText = `${date.getFullYear()}.${date.getMonth()+1}.${date.getDate()}`;
+                userName.innerText = listData.userDto.name;
+                roomType.innerText = listData.studyroomDto.room_type;
+                
+                
+                // if(commentData.commentDto.user_id == sessionId){
+                //     const commentButton =  commentWrapper.querySelector(".commentButton")
+                //     commentButton.classList.remove("invisible");
+                // }
+                
+                // const buttonDelete = commentWrapper.querySelector(".buttonDelete");
+                // buttonDelete.setAttribute("onclick" , `deleteComment(${commentData.commentDto.id})`);
+
+                // const updateButtonForProcess = commentWrapper.querySelector(".updateButtonForProcess");
+                // updateButtonForProcess.setAttribute("onclick" , `updateComment(${commentData.commentDto.id})`);
+                listBox.appendChild(reservationWrapper);
+
+                }
+                console.log(response);
+            });
         }
+
     </script>
 </body>
 </html>
