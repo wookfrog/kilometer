@@ -13,8 +13,21 @@
     </insert>
 
     <select id="findStudyroomList" resultType="com.ja.kilometer.kim.dto.StudyRoomDto">
-        SELECT * FROM study_room WHERE study_cafe_id = #{study_cafe_id};
+        SELECT * FROM room_reservation
+        WHERE date between #{startDate} and #{endDate}
+        and studyroom_id = #{studyroom_id};
     </select>
+
+     <select id="findByStudyRoomId" resultType="com.ja.kilometer.kim.dto.StudyRoomDto">
+        SELECT * FROM study_room WHERE id = #{id}
+    </select>
+
+    <select id="findByStudyRoomType" resultType="com.ja.kilometer.kim.dto.StudyRoomDto">
+        SELECT * FROM study_room WHERE room_type = #{room_type} AND study_cafe_id = 1;
+    </select>
+
+
+
 
     <!--이미지-->
     <insert id="insertRoomImage">

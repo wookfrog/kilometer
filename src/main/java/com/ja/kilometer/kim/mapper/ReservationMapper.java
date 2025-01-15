@@ -15,5 +15,11 @@ public interface ReservationMapper {
 
     public List<StudyRoomDto> findStudyroomList(int study_cafe_id);
 
-    public List<RoomReservationDto> findReservationStudyroomList(RoomReservationDto roomReservationDto);
+    public List<RoomReservationDto> findReservationStudyroomList(@Param("startDate") String startDate, @Param("endDate") String endDate, @Param("studyroom_id") int studyroom_id);
+
+    public StudyRoomDto findByStudyRoomId(int id);
+
+    public StudyRoomDto findByStudyRoomType(String room_type);
+
+
 }

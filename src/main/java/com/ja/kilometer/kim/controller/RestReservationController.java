@@ -24,10 +24,11 @@ public class RestReservationController {
     private ReservationService reservationService;
 
     @RequestMapping("getCommentList")
-    public RestResponseDto getTotalCartCount(RoomReservationDto roomReservationDto){
+    public RestResponseDto getTotalCartCount(@RequestParam("startDate")String startDate, @RequestParam("endDate") String endDate, @RequestParam("roomType")String roomType){
         RestResponseDto restResponseDto = new RestResponseDto();
         restResponseDto.setResult("success");
-        restResponseDto.add("list", reservationService.findReservationStudyroomList(roomReservationDto));
+        restResponseDto.add("list", reservationService.findReservationStudyroomList(startDate, endDate, roomType));
+        System.out.println(reservationService.findReservationStudyroomList(startDate, endDate, roomType));
         return restResponseDto;
     }
 }

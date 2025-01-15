@@ -1,10 +1,15 @@
 package com.ja.kilometer.kim.service;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.ja.kilometer.home.service.HomeService;
+import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.kim.dto.RoomReservationDto;
 import com.ja.kilometer.kim.dto.StudyRoomDto;
 import com.ja.kilometer.kim.mapper.ReservationMapper;
@@ -15,6 +20,9 @@ public class ReservationService {
     @Autowired
     private ReservationMapper reservationMapper;
 
+    @Autowired
+    private HomeService homeService;
+
     public void insertStudyroom(StudyRoomDto studyRoomDto) {
         reservationMapper.insertStudyroom(studyRoomDto);
     }
@@ -23,9 +31,27 @@ public class ReservationService {
         return reservationMapper.findStudyroomList(study_cafe_id);
     }
 
-    public List<RoomReservationDto> findReservationStudyroomList(RoomReservationDto roomReservationDto) {
+    public List<Map<String,Object>> findReservationStudyroomList(String startDate, String endDate, String roomType) {
 
-        
-        return reservationMapper.findReservationStudyroomList(roomReservationDto);
+        List<Map<String,Object>> list = new ArrayList<>();
+
+        StudyRoomDto studyRoomDto = reservationMapper.findByStudyRoomType(roomType);
+
+        List<RoomReservationDto> reservationList = reservationMapper.findReservationStudyroomList(startDate,endDate,studyRoomDto.getId());
+
+        for(RoomReservationDto roomReservationDto : reservationList){
+
+            Map<String,Object> map = new HashMap<>();
+
+            UserDto userDto =  homeService.userInfoFindById(roomReservationDto.getStudent_id());
+            map.put("studyroomDto", studyRoomDto);
+            map.put("roomReservationDto", roomReservationDto);
+            map.put("userDto", userDto);
+
+            list.add(map);
+
+        }
+
+        return list;
     }
 }
