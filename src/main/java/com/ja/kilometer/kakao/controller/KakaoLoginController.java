@@ -4,15 +4,12 @@ import java.io.IOException;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.ja.kilometer.home.service.HomeService;
-import com.ja.kilometer.jwm.dto.ParentChildrenDto;
 import com.ja.kilometer.jwm.dto.ParentUserDto;
 import com.ja.kilometer.kakao.dto.KakaoUserInfoResponseDto;
 import com.ja.kilometer.kakao.service.KakaoService;
@@ -72,20 +69,25 @@ public class KakaoLoginController {
 
         
 
+        handleUserType(type, email, servletResponse, session);
+    }
+    
+    private void handleUserType(String type, String email, HttpServletResponse servletResponse, HttpSession session) throws IOException {
         if (type.equals("parent")) {
-            // ParentUserDto parentUserDto = 
-            servletResponse.sendRedirect("/");
-            
-        }else if(type.equals("user")){
+            ParentUserDto parentUserDto = homeService.getParentUserInfo(email);
+            if (parentUserDto == null) {
+                servletResponse.sendRedirect("/moms/simpleRegistration");
+            } else {
+                servletResponse.sendRedirect("/moms/mainPage");
+            }
+        } else if (type.equals("user")) {
             UserDto userDto = homeService.getUserInfo(email);
-
-            if(userDto == null){
+            if (userDto == null) {
                 servletResponse.sendRedirect("/user/registerPage");
-            }else{
+            } else {
                 session.setAttribute("userInfo", userDto);
                 servletResponse.sendRedirect("/user/mainPage");
             }
         }
     }
-    
 }

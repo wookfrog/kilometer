@@ -1,14 +1,21 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.ja.kilometer.home.mapper.HomeMapper">
+
     <select id="findById" resultType="com.ja.kilometer.kdy.dto.UserDto">
         SELECT  *
         FROM    user u
         WHERE   u.id = #{id}
     </select>
-    <select id="findByEmailUser">
+    <select id="findByEmailUser" resultType="com.ja.kilometer.kdy.dto.UserDto">
+        SELECT  *
+        FROM    user u
+        WHERE   u.email = #{email}
     </select>
-    <select id="findByEmailParent">
+    <select id="findByEmailParent" resultType="com.ja.kilometer.jwm.dto.ParentUserDto">
+        SELECT  *
+        FROM    parent_user p
+        WHERE   p.email = #{email}
     </select>
 
 
