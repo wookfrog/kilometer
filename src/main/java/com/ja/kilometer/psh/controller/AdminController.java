@@ -5,7 +5,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 @RequestMapping("cafe")
-public class CafeController {
+public class AdminController {
 
     @RequestMapping("loginPage")
     public String loginPage() {
