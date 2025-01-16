@@ -34,4 +34,11 @@ public class UserController {
   public String mainPage(){
     return "home/common/main";
   }
+
+  // 스터디 카페 리스트 페이지
+  @RequestMapping("cafeListPage")
+  public String cafeListPage() {
+
+      return "psh/cafeListPage";
+  }
 }
