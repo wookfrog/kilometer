@@ -29,7 +29,16 @@ public class ReservationService {
     , List<RoomImageDto> roomImageDtoList
     ) {
         reservationMapper.insertStudyroom(studyRoomDto);
-
+        System.out.println();
+        System.out.println();
+        System.out.println();
+        System.out.println("=============================");
+        System.out.println("스터디룸 dto " + studyRoomDto);
+        System.out.println("스터디룸 이미지 리스트 " + roomImageDtoList);
+        System.out.println("=============================");
+        System.out.println();
+        System.out.println();
+        System.out.println();
         for(RoomImageDto roomImageDto : roomImageDtoList){
             roomImageDto.setStudy_room_id(studyRoomDto.getId());
             reservationMapper.insertRoomImage(roomImageDto);
