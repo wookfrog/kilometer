@@ -8,8 +8,8 @@
         <selectKey keyProperty="id" resultType="int" order="AFTER">
             SELECT max(id) from study_room;
         </selectKey>
-        INSERT INTO study_room(study_cafe_id,room_type,room_description,room_status,image_link)
-        VALUES(#{study_cafe_id},#{room_type},#{room_description},#{room_status},#{image_link});
+        INSERT INTO study_room(study_cafe_id,study_room_name,room_type,room_description,room_status,image_link)
+        VALUES(#{study_cafe_id},#{study_room_name},#{room_type},#{room_description},#{room_status},#{image_link});
     </insert>
 
     <select id="findStudyroomList" resultType="com.ja.kilometer.kim.dto.StudyRoomDto">
@@ -24,6 +24,10 @@
 
     <select id="findByStudyRoomType" resultType="com.ja.kilometer.kim.dto.StudyRoomDto">
         SELECT * FROM study_room WHERE room_type = #{room_type} AND study_cafe_id = 1;
+    </select>
+
+    <select id="studyRoomList" resultType="com.ja.kilometer.kim.dto.StudyRoomDto">
+        SELECT * FROM study_room  ORDER BY id desc;
     </select>
 
 

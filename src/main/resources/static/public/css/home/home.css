@@ -65,3 +65,9 @@ html, body {
     text-decoration: none;
     color: inherit;
 }
+
+.study-h{
+    font-size: 0.7rem !important;
+    color: #F18E17 !important;
+    background-color: #E6E6E6;
+}
