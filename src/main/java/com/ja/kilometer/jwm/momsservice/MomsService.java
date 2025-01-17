@@ -1,8 +1,11 @@
 package com.ja.kilometer.jwm.momsservice;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.ja.kilometer.jwm.dto.ParentChildrenDto;
 import com.ja.kilometer.jwm.dto.ParentUserDto;
 import com.ja.kilometer.jwm.momsmapper.MomsSqlMapper;
 
@@ -22,6 +25,16 @@ public class MomsService {
 
     public void insertParentUser(ParentUserDto parentUserDto){
         momsSqlMapper.insertParentUser(parentUserDto);
+    }
+    public Integer findUserByPhoneNum(String phone){
+        return momsSqlMapper.findUserByPhoneNum(phone);
+    }
+    public List<ParentChildrenDto> parentChildrenList(int parent_id){
+
+        return momsSqlMapper.findParentChildByParentId(parent_id);
+    }
+    public void applicationParentChild(ParentChildrenDto pc){
+        momsSqlMapper.applicationParentChild(pc);
     }
 
 

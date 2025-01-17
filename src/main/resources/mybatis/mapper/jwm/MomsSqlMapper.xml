@@ -12,6 +12,18 @@
     <select id="confirmnickname" resultType="int">
         SELECT count(pu.nickname) FROM parent_user pu where nickname like #{nickname}
     </select>
+
+    <select id="findUserByPhoneNum" resultType="int">
+        SELECT u.id FROM `user` u  WHERE phone = #{phone}
+    </select>
+    <select id="findParentChildByParentId" resultType="com.ja.kilometer.jwm.dto.ParentChildrenDto">
+        select * from parent_children where parent_id = #{parent_id};
+    </select>
+    
+    <insert id="applicationParentChild">
+        insert into parent_children (parent_id,user_id)
+        values(#{parent_id},#{user_id})
+    </insert>
     
     
 </mapper>

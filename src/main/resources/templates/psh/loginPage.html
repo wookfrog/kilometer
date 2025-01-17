@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Login Page</title>
+    <title>Login Pagee</title>
     <link rel="stylesheet" href="styles.css" />
     <style>
       /* styles.css */
@@ -127,5 +127,25 @@
         </div>
       </div>
     </div>
+    <script>
+      function loginCheck(){
+        fetch(`/api/staff/studyCafeLogin`,{
+                method : "POST",
+                headers:{
+                    "Content-Type" : "application/x-www-form-urlencoded",
+                },
+                body: `&account_name=${username}&password=${password}`
+        })
+        .then(r => r.json())
+        .then(response => {
+          const data = response.data.studyCafeAdminDto;
+          if(data == null){
+            return alert("아이디와 비밀번호를 확인해주세요");
+          }
+
+          location.href='';
+        })
+      }
+    </script>
   </body>
 </html>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ja.kilometer.lhr.mapper.StaffMapper">
+    <select id="userFindByIdAndPassword" resultType="com.ja.kilometer.kdy.dto.UserDto">
+        SELECT  *
+        FROM    user u
+        WHERE   u.account_name = #{id}
+        AND     u.password = #{password}
+    </select>
+
+    <select id="studyCarfeAdminAdminFindByIdAndPassword" resultType="com.ja.kilometer.psh.dto.StudyCafeDto">
+        SELCT   *
+        FROM    study_cafe_admin sc 
+        WHERE   sc.
+    </select>
+</mapper>
