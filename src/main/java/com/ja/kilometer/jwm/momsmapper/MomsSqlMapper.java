@@ -6,6 +6,8 @@ import org.apache.ibatis.annotations.Mapper;
 
 import com.ja.kilometer.jwm.dto.ParentChildrenDto;
 import com.ja.kilometer.jwm.dto.ParentUserDto;
+import com.ja.kilometer.kdy.dto.AttendanceLogDto;
+import com.ja.kilometer.kdy.dto.UserDto;
 
 @Mapper
 public interface MomsSqlMapper {
@@ -17,4 +19,11 @@ public interface MomsSqlMapper {
     public List<ParentChildrenDto> findParentChildByParentId(int parent_id);
 
     public void applicationParentChild(ParentChildrenDto pc);
+    public Integer findParentChildrenFirstUserId(int parent_id);
+
+    public UserDto findUserById(int id);
+    public AttendanceLogDto todayUserInfo(int user_id);
+    public Double userTotalDuration(int user_id);
+    public List<UserDto> parentChildrenInfoList(int parent_id);
+
 }

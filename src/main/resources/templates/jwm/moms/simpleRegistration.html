@@ -51,6 +51,9 @@
         .invisible.slide-up {
             transform: translateY(-100%); /* 화면을 위로 완전히 이동 */
         }
+        button:disabled {
+               background: #dee2e6 !important;
+            }
 
 
 
@@ -100,20 +103,9 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row mt-3 textbox">
-                        <div class="col">   
-                            <div class="row invisible invisiblebox">
-                                <div class="col">
-                                    <span class="text-secondary fs-07 " >휴대폰 번호</span>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col d-grid">
-                                    <input name="phone" type="text  " class="border border-2 py-2 fw-bold fs-09 " placeholder="휴대폰 번호">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    
+
+
                     <div class="row mt-3">
                         <div class="col">   
                             <div class="row ">
@@ -134,6 +126,22 @@
                             </div>
                         </div>
                     </div>
+                    
+                    <div class="row mt-3 textbox">
+                        <div class="col">   
+                            <div class="row invisible invisiblebox">
+                                <div class="col">
+                                    <span class="text-secondary fs-07 " >휴대폰 번호</span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col d-grid">
+                                    <input name="phone" type="text  " oninput="disabledremove()" id="phoneNum" class="border border-2 py-2 fw-bold fs-09 " placeholder="휴대폰 번호">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
         
                     <!-- <div class="row mt-3 textbox">
                         <div class="col">   
@@ -157,7 +165,7 @@
         
                     <div class="row mb-3 fixed-bottom nextbar">
                         <div class="col d-grid mx-2">
-                            <button onclick="event.preventDefault(); nicknameInputPage()" type="submit" class="btn fw-bold sticky-bottom py-2" style="background-color: #6F14DC; color: #fff; font-size: 0.9em;" >다음</button>
+                            <button onclick="event.preventDefault(); nicknameInputPage()"  disabled id="nextbtn" type="submit" class="btn fw-bold sticky-bottom py-2" style="background-color: #6F14DC; color: #fff; font-size: 0.9em;" >다음</button>
                         </div>
                     </div>
 
@@ -232,6 +240,32 @@
 
 
            }
+           function disabledremove(){
+
+            let phoneNum =document.getElementById("phoneNum");
+
+            const nextbtn =document.getElementById("nextbtn");
+
+            if (event.inputType === 'deleteContentBackward') {
+                nextbtn.disabled = true;
+                return; // 삭제 중이면 하이픈 추가를 하지 않음
+            }
+
+            if(phoneNum.value.length == 3 || phoneNum.value.length == 8  ){
+
+                phoneNum.value += '-';
+
+            }
+
+            if(phoneNum.value.length == 13){
+                nextbtn.disabled = false;
+                
+            }else{
+                nextbtn.disabled = true;
+            }
+
+
+            }
 
 
 

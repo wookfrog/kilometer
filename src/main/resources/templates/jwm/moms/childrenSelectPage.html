@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- 모바일 최적화 -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+        <style>
+            
+            .fs-09{
+                font-size: 0.9em;
+            }
+            .fs-08{
+                font-size: 0.8em;
+            }
+            .fs-07{
+                font-size: 0.7em;
+            }
+            .fs-06{
+                font-size: 0.6em;
+            }
+            
+
+
+
+        </style>
+    </head>
+    <body>
+
+        <div class="container-fluid">
+            <div class="row  pt-4 pb-2" >
+                <div class="col-5 ">
+                </div>
+                <div class="col-7 text-end  ms-auto pb-1 hstack gap-4">
+                    <span class="text-end ms-auto"><img src="/public/image/home/alram.jpg" class="img-fluid" style="height: 1.5em;" alt=""></span>
+                    <span class="text-end "><a href="./mainPage"><img src="/public/image/home/closebtn.jpg" class="img-fluid" style="height: 1.4em;" alt=""></a></span>
+                </div>
+                <div class="col-auto ms-auto text-start">
+                    
+                </div>
+            </div>  
+            
+            <div class="row mt-2">
+                <div class="col">
+                    <span class="fw-bold">원모모</span>
+                    <span class="text-secondary fs-08 fw-bold py-auto"> 내정보관리 <span class="">></span></span>
+                </div>
+            </div>
+            
+
+            <div class="row mt-3" th:if="${parentChildrenListInfo == null}">
+                <div class="col">
+                    <a href="./appendChild" class="text-decoration-none">
+                        <div class="card py-4 mx-2 border-4 rounded-4 " style="border-color: #ebebeb; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
+                            <div class="row" >
+                                <div class="col d-flex justify-content-center align-items-center py-2">
+                                    <div><img src="/public/image/home/bugPlusbtn.jpg" class="img-fluid " style="height: 4em;" alt=""></div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col d-flex justify-content-center align-items-center pb-2 fw-bold fs-08">
+                                    자녀 추가
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    
+                </div>
+            </div>
+
+            <div class="row mt-3" th:unless="${parentChildrenListInfo == null}" >
+                <div class="col">
+                    <div id="carouselExample" class="carousel slide" >
+                        <div class="carousel-inner pb-2">
+                          <div class="carousel-item active" th:each="childrenList : ${parentChildrenListInfo}" >
+                            <div class="card pt-4 pb-3  fw-bold mx-4 border border-0 rounded-4" style="background-color: #f9f6fd; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
+                                <div class="row">
+                                    <div class="col-6 ms-4">
+                                        <img src="/public/image/home/레오_v3.png " class="img-fluid" style="height: 7em;" alt="">
+                                    </div>
+                                    <div class="col fw-bold ">
+                                        <div class="row">
+                                            <div class="col text-end me-3">
+                                                <button class="btn btn-primary btn-check" id="offcanvas" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasBottom" aria-controls="offcanvasBottom">Toggle bottom offcanvas</button>
+                                                <label for="offcanvas"><i class="bi bi-three-dots-vertical" ></i></label>
+
+                                                <div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvasBottom" aria-labelledby="offcanvasBottomLabel">
+                                                <div class="offcanvas-header">
+                                                    <h5 class="offcanvas-title" id="offcanvasBottomLabel">Offcanvas bottom</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                                                </div>
+                                                <div class="offcanvas-body small">
+                                                    ...
+                                                </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row mt-5">
+                                            <div class="col text-end me-3">
+                                                <span class="badge   text-white  " style="background-color: #6F14DC;font-size: 0.7em; ">뉴비</span>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col text-end me-3 fs-09 purplecolor fw-bold" th:text="${childrenList.nickname}"  >
+                                                원모
+                                            </div>
+                                        </div>
+                                        
+                                    </div>
+                                </div>
+        
+                            </div>
+                            
+                          </div>
+                          <div class="carousel-item">
+                            <a href="./appendChild" class="text-decoration-none">
+                                <div class="card pt-4 pb-3 py-auto mx-2 border-4 rounded-4 " style="border-color: #ebebeb; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
+                                    <div class="row" >
+                                        <div class="col d-flex justify-content-center align-items-center py-2">
+                                            <div><img src="/public/image/home/bugPlusbtn.jpg" class="img-fluid " style="height: 4em;" alt=""></div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col d-flex justify-content-center align-items-center pb-2 fw-bold fs-08">
+                                            자녀 추가
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                          </div>
+                        </div>
+                        <div class="carousel-indicators" >
+                            <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1" style="background-color: #6F14DC; "></button>
+                            <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="1" aria-label="Slide 2" style="background-color: #6F14DC; "></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+           
+
+
+
+
+
+
+
+           
+
+
+
+
+            <div class="row fixed-bottom py-3" style="background-color:#f8f9fa;">
+                <div class="col text-center fw-bold border-end ms-3" >
+                    <a href="#" class="text-decoration-none fs-07 text-body "  >공지사항</a>
+                </div>
+                <div class="col text-center fw-bold  border-end" >
+                    <a href="#" class="text-decoration-none fs-07 text-body"  >이용안내</a>
+                </div>
+                <div class="col text-center fw-bold  border-end" >
+                    <a href="#" class="text-decoration-none fs-07 text-body"  >문의</a>
+                </div>
+                <div class="col text-center fw-bold me-3" >
+                    <a href="./setupPage" class="text-decoration-none fs-07 text-body"  >설정</a>
+                </div>
+                
+                
+            </div>
+            
+            
+        </div>
+
+
+
+        <script type="text/javascript" src="https://static.nid.naver.com/js/naverLogin_implicit-1.0.3.js" charset="utf-8"></script>
+        <script type="text/javascript" src="http://code.jquery.com/jquery-1.11.3.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+        <script >
+
+
+
+
+
+            
+        </script>
+    </body>
+</html>
