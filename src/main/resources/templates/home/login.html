@@ -75,15 +75,15 @@
 
         <!-- 로그인 UI -->
         <div class="login-box">
-            <form action="/home/main" method="post">
+           
                 <div class="mb-2">
                     <input type="text" class="form-control form-control-sm" placeholder="아이디" id="username" required>
                 </div>
                 <div class="mb-2">
                     <input type="password" class="form-control form-control-sm" placeholder="비밀번호" id="password" required>
                 </div>
-                <button type="submit" class="btn btn-primary btn-sm w-100">로그인</button>
-            </form>
+                <button onclick="loginCheck()" class="btn btn-primary btn-sm w-100">로그인</button>
+
             <div class="row mt-5 text-secondary text-center">
                 <div class="col fs-0-7">SNS 계정으로 로그인 및 간편 가입하기</div>
             </div>
@@ -110,6 +110,29 @@
             const pageContent = document.querySelector('.page-content');
             pageContent.classList.add('show'); // .show 클래스 추가
         };
+
+        function loginCheck(){
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            fetch(`/api/staff/userLogin`,{
+                method : "POST",
+                headers:{
+                    "Content-Type" : "application/x-www-form-urlencoded",
+                },
+                body: `&account_name=${username}&password=${password}`
+            })
+            .then(r => r.json())
+            .then(response => {
+                console.log(response);
+                const data = response.data.userDto;
+                if(data == null){
+                    return alert("회원 정보가 없습니다.");
+                }
+
+                location.href = "/home/main"
+
+            })
+        }
     </script>
 </body>
 </html>

@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 
 import com.ja.kilometer.home.service.HomeService;
 import com.ja.kilometer.kdy.dto.UserDto;
+import com.ja.kilometer.kim.dto.RoomImageDto;
 import com.ja.kilometer.kim.dto.RoomReservationDto;
 import com.ja.kilometer.kim.dto.StudyRoomDto;
 import com.ja.kilometer.kim.mapper.ReservationMapper;
@@ -23,8 +24,25 @@ public class ReservationService {
     @Autowired
     private HomeService homeService;
 
-    public void insertStudyroom(StudyRoomDto studyRoomDto) {
+
+    public void insertStudyroom(StudyRoomDto studyRoomDto 
+    , List<RoomImageDto> roomImageDtoList
+    ) {
         reservationMapper.insertStudyroom(studyRoomDto);
+        System.out.println();
+        System.out.println();
+        System.out.println();
+        System.out.println("=============================");
+        System.out.println("스터디룸 dto " + studyRoomDto);
+        System.out.println("스터디룸 이미지 리스트 " + roomImageDtoList);
+        System.out.println("=============================");
+        System.out.println();
+        System.out.println();
+        System.out.println();
+        for(RoomImageDto roomImageDto : roomImageDtoList){
+            roomImageDto.setStudy_room_id(studyRoomDto.getId());
+            reservationMapper.insertRoomImage(roomImageDto);
+        }
     }
 
     public List<StudyRoomDto> findStudyroomList(int study_cafe_id) {
@@ -50,6 +68,22 @@ public class ReservationService {
 
             list.add(map);
 
+        }
+
+        return list;
+    }
+
+    public List<Map<String,Object>> studyRoomList(){
+        
+        List<Map<String,Object>> list = new ArrayList<>();
+
+        List<StudyRoomDto> studyRoomList = reservationMapper.studyRoomList();
+
+        for(StudyRoomDto studyRoomDto : studyRoomList){
+            Map<String,Object> map = new HashMap<>();
+            map.put("studyRoomDto", studyRoomDto);
+
+            list.add(map);
         }
 
         return list;

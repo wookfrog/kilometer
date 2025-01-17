@@ -6,7 +6,7 @@ import lombok.Data;
 public class RoomImageDto {
 
     private int id;
-    private int studyroom_id;
+    private int study_room_id;
     private String location;
     private String original_filename;
     
