@@ -33,9 +33,8 @@ public class ReservatationController {
     public String roomPage(Model model) {
 
         model.addAttribute("roomList", reservationService.studyRoomList());
-        System.out.println("테스트");
-        System.out.println(reservationService.studyRoomList());
-    
+        // model.addAttribute("amenitiesList", reservationService.findAmenitiesAll());
+        
 
         return "psh/roomPage";
     }
