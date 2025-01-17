@@ -7,4 +7,10 @@
         WHERE   u.account_name = #{id}
         AND     u.password = #{password}
     </select>
+
+    <select id="studyCarfeAdminAdminFindByIdAndPassword" resultType="com.ja.kilometer.psh.dto.StudyCafeDto">
+        SELCT   *
+        FROM    study_cafe_admin sc 
+        WHERE   sc.
+    </select>
 </mapper>
