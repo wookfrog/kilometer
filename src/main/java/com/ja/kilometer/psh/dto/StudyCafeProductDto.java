@@ -9,11 +9,11 @@ import lombok.Data;
 public class StudyCafeProductDto {
     private int id;
     private int study_cafe_id;
-    private String name;
+    private String product_name;
     private String product_type;
     private String product_description;
     private int product_price;
-    private int available_slot;
+    private int available_slots;
     private Date created_at;
     private Date updated_at;
     private String is_deleted;

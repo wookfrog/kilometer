@@ -9,7 +9,8 @@
     <title>Document</title>
     <style>
         .bg-maint-img{
-            background-image: url("/public/image/home/main.png");
+            /* background-image: url("/public/image/home/main.png"); */
+            background-color: #F9F6FD !important;
             background-size: cover !important;
             background-position: center !important;
             /* background-repeat: no-repeat; */
@@ -29,6 +30,7 @@
             max-width: 600px; /* 최대 너비 설정 */
             overflow-x: auto !important; /* 가로 스크롤 활성화 */
             white-space: nowrap !important; /* 줄 바꿈 방지 */
+            cursor: grab;
         }
 
         .custom-scroll-container::-webkit-scrollbar {
@@ -38,6 +40,9 @@
         .custom-scroll-container {
             -ms-overflow-style: none !important; /* IE 및 Edge에서 스크롤바 숨기기 */
             scrollbar-width: none !important; /* Firefox에서 스크롤바 숨기기 */
+        }
+        .custom-scroll-container:active {
+            cursor: grabbing; /* 드래그 중일 때 */
         }
         .top-button-select{
             background-color: #F9F6FD !important;
@@ -56,13 +61,65 @@
             padding-top: 0.1rem;
             padding-bottom: 0.1rem;
         }
+
+
+        /* 캐러셀 */
+
+        /* 캐러셀 컨테이너 */
+        .carousel-cus {
+        width: 80%;
+        margin: 50px auto;
+        overflow: hidden;
+        border: 2px solid #ddd;
+        border-radius: 10px;
+        position: relative;
+        }
+
+        /* 슬라이드 트랙 */
+        .carousel-track-cus {
+        display: flex;
+        transition: transform 0.3s ease-in-out; /* 부드러운 이동 효과 */
+        }
+
+        /* 슬라이드 */
+        .carousel-track-cus img {
+        width: 100%; /* 각 슬라이드의 크기 */
+        flex-shrink: 0;
+        user-select: none; /* 드래그 금지 */
+        }
+
+        /* 버튼 */
+        .carousel-button-cus {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: rgba(0, 0, 0, 0.5);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        cursor: pointer;
+        z-index: 10;
+        }
+
+        .carousel-button-cus.left {
+        left: 10px;
+        }
+
+        .carousel-button-cus.right {
+        right: 10px;
+        }
+
+        .text-804FDE{
+            color: #804FDE !important;
+        }
+
+
+
     </style>
 </head>
 <body>
     <div class="container-fluid container-mv"> 
-        <!-- <div class="row" style="position: fixed; z-index: 10;">
-        </div> -->
-        <div class="row position-fixed bg-white py-1" style="width: 100%; max-width: 600px; z-index: 1;">
+        <div class="row position-fixed bg-white container-mv" style="width: 100% !important; z-index: 1;">
             <div class="col-3 py-2 p-0 ms-2"><img class="img-fluid" src="/public/image/home/logo.png" alt=""></div>
             <div class="col fs-1-3 text-end align-self-center">
                 <i class="bi bi-geo-alt"></i>
@@ -70,12 +127,24 @@
             </div>
         </div>
         <div class="row bg-maint-img position-relative" style="height: 35vh;">
-
             <img id="scroll-image" class="img-fluid position-absolute bottom-0 end-0 me-3 mb-4" src="/public/image/home/레오_v3.png" style="width: 37%; height: auto;" alt="">
-            <div class="col" style="height: 100%;">
-                    <div class="row d-flex align-items-center text-white">
-                        
+            <div class="col align-self-end mb-4">
+                <div class="row">
+                    <div class="col ms-2 mb-2">
+                        <span class="py-1 px-2 text-white text-center bg-secondary rounded-3 fs-0-7" style="background-color: #804FDE !important;">뉴비</span>
                     </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col ms-2">
+                        <span class="text-white text-804FDE fw-bold fs-0-9">별명입니다.</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col ms-2 text-804FDE fw-bold">
+                        <span class="text-white text-804FDE fw-bold fs-1-3">00h 00m</span><span class="ms-2">기록</span> 
+                        <i class="bi bi-arrow-right fw-bold bg-body-secondary px-1 rounded-5 ms-2"></i>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="row px-3 border-0 rounded-4 " style="margin-top: -15px; background-color: white; position: sticky !important; top: 800px; " >
@@ -87,7 +156,7 @@
                     <div class="col">
                         <div class="row">
                             <div class="col p-0">
-                                <div id="adInterval" class="carousel slide" data-bs-ride="carousel">
+                                <div id="adInterval1" class="carousel slide" data-bs-ride="carousel">
                                     <div class="carousel-inner rounded-4">
                                       <div class="carousel-item active" data-bs-interval="3000">
                                         <img src="/public/image/home/ad_banner1.png" class="d-block w-100" alt="...">
@@ -96,11 +165,11 @@
                                         <img src="/public/image/home/ad_banner1.png" class="d-block w-100" alt="...">
                                       </div>
                                     </div>
-                                    <button class="carousel-control-prev" type="button" data-bs-target="#adInterval" data-bs-slide="prev">
+                                    <button class="carousel-control-prev" type="button" data-bs-target="#adInterval1" data-bs-slide="prev">
                                       <!-- <span class="carousel-control-prev-icon fs-0-6" aria-hidden="true"></span> -->
                                       <span class="visually-hidden">Previous</span>
                                     </button>
-                                    <button class="carousel-control-next" type="button" data-bs-target="#adInterval" data-bs-slide="next">
+                                    <button class="carousel-control-next" type="button" data-bs-target="#adInterval1" data-bs-slide="next">
                                       <!-- <span class="carousel-control-next-icon fs-0-6" aria-hidden="true"></span> -->
                                       <span class="visually-hidden">Next</span>
                                     </button>
@@ -149,13 +218,14 @@
                                 </div>
                                 <div class="row mt-2">
                                     <div class="col p-0 border rounded-4 shadow-sm">
-                                        <div id="carouselExampleIndicators" class="carousel slide position-relative" data-bs-touch="true">
-                                            <div class="carousel-indicators position-absolute " style="bottom: -40px;" >
-                                                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-                                                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
-                                                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                                        <div id="reportCarousel" class="carousel slide position-relative" data-bs-ride="carousel" data-bs-touch="true">
+                                            <div class="carousel-indicators position-absolute ">
+                                                <button  type="button" data-bs-target="#reportCarousel" data-bs-slide-to="0" class="active " aria-current="true" aria-label="Slide 1"></button>
+                                                <button  type="button" data-bs-target="#reportCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                                                <button  type="button" data-bs-target="#reportCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                                                <button  type="button" data-bs-target="#reportCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
                                             </div>
-                                            <div class="carousel-inner"  data-bs-touch="true">
+                                            <div class="carousel-inner">
                                               <div class="carousel-item active">
                                                 <div class="row">
                                                     <div class="col">
@@ -168,7 +238,7 @@
                                                             <div class="col fs-0-9 fw-bold">열정 뿜뿜 킬리즈는<br>어제 평균 <span style="color: #804FDE !important;">06h 59m</span> 공부 완료!</div>
                                                         </div>
                                                         <div class="row py-2">
-                                                            <div class="col-8 mx-auto"><img class="img-fluid" src="/public/image/home/kil_report1.jpg" alt=""></div>
+                                                            <div class="col-8 mx-auto"><img class="img-fluid" src="/public/image/home/kilo_report1.jpg" alt=""></div>
                                                         </div>
                                                         <div class="row mb-3 px-3">
                                                             <div class="col">
@@ -192,7 +262,7 @@
                                                             <div class="col fs-0-9 fw-bold">열정 뿜뿜 킬리즈는<br>어제 평균 <span style="color: #804FDE !important;">06h 59m</span> 공부 완료!</div>
                                                         </div>
                                                         <div class="row py-2">
-                                                            <div class="col-8 mx-auto"><img class="img-fluid" src="/public/image/home/kil_report1.jpg" alt=""></div>
+                                                            <div class="col-8 mx-auto"><img class="img-fluid" src="/public/image/home/kilo_report2.jpg" alt=""></div>
                                                         </div>
                                                         <div class="row mb-3 px-3">
                                                             <div class="col">
@@ -216,7 +286,31 @@
                                                             <div class="col fs-0-9 fw-bold">열정 뿜뿜 킬리즈는<br>어제 평균 <span style="color: #804FDE !important;">06h 59m</span> 공부 완료!</div>
                                                         </div>
                                                         <div class="row py-2">
-                                                            <div class="col-8 mx-auto"><img class="img-fluid" src="/public/image/home/kil_report1.jpg" alt=""></div>
+                                                            <div class="col-11 mx-auto"><img class="img-fluid" src="/public/image/home/kilo_report3.jpg" alt=""></div>
+                                                        </div>
+                                                        <div class="row mb-3 px-3">
+                                                            <div class="col">
+                                                                <button class="btn btn-primary py-2 my_study_h fs-0-8 " disabled>
+                                                                    <span class="fw-bold">어제 <span class="fw-nomal">나의 공부시간 </span> 00h 00m</span>
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                              </div>
+                                              <div class="carousel-item">
+                                                <div class="row">
+                                                    <div class="col">
+                                                        <div class="row py-2 ms-1 mt-2">
+                                                            <div class="col fs-0-8">
+                                                                <span class="study-h fw-bold rounded-5 p-1">공부시간</span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row ms-1">
+                                                            <div class="col fs-0-9 fw-bold">열정 뿜뿜 킬리즈는<br>어제 평균 <span style="color: #804FDE !important;">06h 59m</span> 공부 완료!</div>
+                                                        </div>
+                                                        <div class="row py-2">
+                                                            <div class="col-8 mx-auto"><img class="img-fluid" src="/public/image/home/kilo_report4.jpg" alt=""></div>
                                                         </div>
                                                         <div class="row mb-3 px-3">
                                                             <div class="col">
@@ -229,11 +323,11 @@
                                                 </div>
                                               </div>
                                             </div>
-                                            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                                            <button class="custom-carousel-btn carousel-control-prev" type="button" data-bs-target="#reportCarousel" data-bs-slide="prev">
                                               <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                                               <span class="visually-hidden">Previous</span>
                                             </button>
-                                            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                                            <button class="custom-carousel-btn  carousel-control-next" type="button" data-bs-target="#reportCarousel" data-bs-slide="next">
                                               <span class="carousel-control-next-icon" aria-hidden="true"></span>
                                               <span class="visually-hidden">Next</span>
                                             </button>
@@ -243,7 +337,7 @@
                             </div>
                         </div>
                         <!-- 리포트 end -->
-                         <div class="row mt-5">
+                         <div class="row mt-5 pt-2">
                             <div class="col-auto mx-auto">
                                 <span class="border rounded-5 p-2 px-3 fs-0-8">더 비교해보기 > </span>
                             </div>
@@ -271,6 +365,25 @@
                                 </div>
                             </div>
                         </div>
+
+                        <!-- <div class="row my-5">
+                            <div class="col">
+                                <div class="carousel-cus">
+                                    <div class="carousel-track-cus">
+                                      <img src="/public/image/home/ad_banner1.png" alt="Slide 1">
+                                      <img src="/public/image/home/ad_banner1.png" alt="Slide 2">
+                                      <img src="/public/image/home/ad_banner1.png" alt="Slide 3">
+                                      <img src="/public/image/home/ad_banner1.png" alt="Slide 4">
+                                    </div>
+                                    <button class="carousel-button-cus left"></button>
+                                    <button class="carousel-button-cus right"></button>
+                                  </div>
+
+
+
+                            </div>
+                        </div> -->
+
                         <!-- 광고 end -->
                         <div class="row p-0 mt-4">
                             <div class="col">
@@ -284,35 +397,35 @@
                                 <div class="row mt-2">
                                     <div class="col p-0 d-inline custom-scroll-container ms-1">
                                         <button class="top-button-select py-2 px-3 rounded-3 fs-0-7 d-flex align-items-center me-1">
-                                            <img class="img-fluid" src="/public/image/home/새싹.png" alt="" style="width: 20px; height: 20px; vertical-align: middle;">
+                                            <img class="img-fluid" src="/public/image/icon/sprout_icon.png" alt="" style="width: 20px; height: 20px; vertical-align: middle;">
                                             <span class="fw-bold" style="line-height: 1; vertical-align: middle;">공부왕 꿈나무</span>
                                         </button>
                                         <button class="top-button py-2 px-3 rounded-3 fs-0-7 d-flex align-items-center me-1">
-                                            <img class="img-fluid" src="/public/image/home/새싹.png" alt="" style="width: 20px; height: 20px; vertical-align: middle;">
+                                            <img class="img-fluid" src="/public/image/icon/tree_icon.png" alt="" style="width: 20px; height: 20px; vertical-align: middle;">
                                             <span class="fw-bold" style="line-height: 1; vertical-align: middle;">다 큰 공부왕</span>
                                         </button>
                                         <button class="top-button py-2 px-3 rounded-3 fs-0-7 d-flex align-items-center me-1">
-                                            <img class="img-fluid" src="/public/image/home/새싹.png" alt="" style="width: 20px; height: 20px; vertical-align: middle;">
+                                            <img class="img-fluid" src="/public/image/icon/star_icon.png" alt="" style="width: 20px; height: 20px; vertical-align: middle;">
                                             <span class="fw-bold" style="line-height: 1; vertical-align: middle;">라이징 스타</span>
                                         </button>
                                         <button class="top-button py-2 px-3 rounded-3 fs-0-7 d-flex align-items-center me-1">
-                                            <img class="img-fluid" src="/public/image/home/새싹.png" alt="" style="width: 20px; height: 20px; vertical-align: middle;">
+                                            <img class="img-fluid" src="/public/image/icon/car_icon.png" alt="" style="width: 20px; height: 20px; vertical-align: middle;">
                                             <span class="fw-bold" style="line-height: 1; vertical-align: middle;">챌린지 달려</span>
                                         </button>
                                         <button class="top-button py-2 px-3 rounded-3 fs-0-7 d-flex align-items-center me-1">
-                                            <img class="img-fluid" src="/public/image/home/새싹.png" alt="" style="width: 20px; height: 20px; vertical-align: middle;">
+                                            <img class="img-fluid" src="/public/image/icon/dolar_icon.png" alt="" style="width: 20px; height: 20px; vertical-align: middle;">
                                             <span class="fw-bold" style="line-height: 1; vertical-align: middle;">브루주아</span>
                                         </button>
                                         <button class="top-button py-2 px-3 rounded-3 fs-0-7 d-flex align-items-center me-1">
-                                            <img class="img-fluid" src="/public/image/home/새싹.png" alt="" style="width: 20px; height: 20px; vertical-align: middle;">
+                                            <img class="img-fluid" src="/public/image/icon/flex_icon.png" alt="" style="width: 20px; height: 20px; vertical-align: middle;">
                                             <span class="fw-bold" style="line-height: 1; vertical-align: middle;">FLEX</span>
                                         </button>
                                         <button class="top-button py-2 px-3 rounded-3 fs-0-7 d-flex align-items-center me-1">
-                                            <img class="img-fluid" src="/public/image/home/새싹.png" alt="" style="width: 20px; height: 20px; vertical-align: middle;">
+                                            <img class="img-fluid" src="/public/image/icon/thumbsup_icon.png" alt="" style="width: 20px; height: 20px; vertical-align: middle;">
                                             <span class="fw-bold" style="line-height: 1; vertical-align: middle;">리스팩</span>
                                         </button>
                                         <button class="top-button py-2 px-3 rounded-3 fs-0-7 d-flex align-items-center me-1">
-                                            <img class="img-fluid" src="/public/image/home/새싹.png" alt="" style="width: 20px; height: 20px; vertical-align: middle;">
+                                            <img class="img-fluid" src="/public/image/icon/fire_icon.png" alt="" style="width: 20px; height: 20px; vertical-align: middle;">
                                             <span class="fw-bold" style="line-height: 1; vertical-align: middle;">중.꺾.출</span>
                                         </button>
                                     </div>
@@ -322,7 +435,7 @@
                                     <div class="col p-0 border rounded-4 shadow-sm">
                                         <div class="row mt-3">
                                             <div class="col-2 text-center align-self-center">1</div>
-                                            <div class="col-2"><img class="img-fluid rounded-5" src="/public/image/cart/cart_레오.png" alt=""></div>
+                                            <div class="col-2"><img class="img-fluid rounded-5" src="/public/image/cart/cart_neo2.png" alt=""></div>
                                             <div class="col p-0 fs-0-7 align-self-center">
                                                 <div class="row">
                                                     <div class="col">고3</div>
@@ -335,7 +448,7 @@
                                         </div>
                                         <div class="row mt-3">
                                             <div class="col-2 text-center align-self-center">2</div>
-                                            <div class="col-2"><img class="img-fluid rounded-5" src="/public/image/cart/cart_레오.png" alt=""></div>
+                                            <div class="col-2"><img class="img-fluid rounded-5" src="/public/image/cart/cart_neo2.png" alt=""></div>
                                             <div class="col p-0 fs-0-7 align-self-center">
                                                 <div class="row">
                                                     <div class="col">고3</div>
@@ -348,7 +461,7 @@
                                         </div>
                                         <div class="row mt-3">
                                             <div class="col-2 text-center align-self-center">3</div>
-                                            <div class="col-2"><img class="img-fluid rounded-5" src="/public/image/cart/cart_레오.png" alt=""></div>
+                                            <div class="col-2"><img class="img-fluid rounded-5" src="/public/image/cart/cart_neo2.png" alt=""></div>
                                             <div class="col p-0 fs-0-7 align-self-center">
                                                 <div class="row">
                                                     <div class="col">고3</div>
@@ -361,7 +474,7 @@
                                         </div>
                                         <div class="row mt-3">
                                             <div class="col-2 text-center align-self-center">4</div>
-                                            <div class="col-2"><img class="img-fluid rounded-5" src="/public/image/cart/cart_레오.png" alt=""></div>
+                                            <div class="col-2"><img class="img-fluid rounded-5" src="/public/image/cart/cart_neo2.png" alt=""></div>
                                             <div class="col p-0 fs-0-7 align-self-center">
                                                 <div class="row">
                                                     <div class="col">고3</div>
@@ -374,7 +487,7 @@
                                         </div>
                                         <div class="row my-3">
                                             <div class="col-2 text-center align-self-center">5</div>
-                                            <div class="col-2"><img class="img-fluid rounded-5" src="/public/image/cart/cart_레오.png" alt=""></div>
+                                            <div class="col-2"><img class="img-fluid rounded-5" src="/public/image/cart/cart_neo2.png" alt=""></div>
                                             <div class="col p-0 fs-0-7 align-self-center">
                                                 <div class="row">
                                                     <div class="col">고3</div>
@@ -409,7 +522,7 @@
 
         </div>
         
-        <div class="row shadow-lg fixed-bottom text-center" style="max-width: 600px; margin: auto; background-color: white; border-top-left-radius: 1rem !important; border-top-right-radius: 1rem !important;">
+        <div class="row fixed-bottom text-center container-mv" style=" box-shadow: 0 -1px 6px rgba(0, 0, 0, 0.1); /* 위쪽 연한 그림자 */ margin: auto; background-color: white; border-top-left-radius: 1rem !important; border-top-right-radius: 1rem !important;">
             <div class="col">
                 <div class="row px-3 mt-2 fs-1-5">
                     <div class="col d-inline"><i class="bi bi-house"></i></div>
@@ -465,6 +578,38 @@
             });
         });
 
+
+        const scrollContainer = document.querySelector('.custom-scroll-container');
+
+        let isDragging = false;
+        let startX, scrollLeft;
+
+        scrollContainer.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            startX = e.pageX - scrollContainer.offsetLeft;
+            scrollLeft = scrollContainer.scrollLeft;
+            scrollContainer.style.cursor = 'grabbing';
+        });
+
+        scrollContainer.addEventListener('mouseleave', () => {
+            isDragging = false;
+            scrollContainer.style.cursor = 'grab';
+        });
+
+        scrollContainer.addEventListener('mouseup', () => {
+            isDragging = false;
+            scrollContainer.style.cursor = 'grab';
+        });
+
+        scrollContainer.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            e.preventDefault();
+            const x = e.pageX - scrollContainer.offsetLeft;
+            const walk = (x - startX) * 2; // 드래그 이동 속도 조절
+            scrollContainer.scrollLeft = scrollLeft - walk;
+        });
+
+
         window.addEventListener('scroll', function() {
             const image = document.getElementById('scroll-image');
             const maxScroll = 300; // 이미지가 줄어들기 시작하는 스크롤 위치
@@ -481,6 +626,8 @@
             image.style.bottom = newOffset + 'px';
             image.style.right = 'calc(50% - ' + (newSize / 2) + '%)';
         });
+
+
     </script>
 </body>
 </html>

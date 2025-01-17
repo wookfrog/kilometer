@@ -5,11 +5,9 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -17,13 +15,9 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.ja.kilometer.jwm.dto.RestResponseDto;
-import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.kim.dto.RoomImageDto;
-import com.ja.kilometer.kim.dto.RoomReservationDto;
 import com.ja.kilometer.kim.dto.StudyRoomDto;
 import com.ja.kilometer.kim.service.ReservationService;
-
-import jakarta.servlet.http.HttpSession;
 
 @RestController
 @RequestMapping("api/studyroom")
@@ -33,17 +27,15 @@ public class RestReservationController {
     private ReservationService reservationService;
 
     @PostMapping("studyRoomRegisterProcess1")
-    public String studyRoomRegisterProcess1(
+    public RestResponseDto studyRoomRegisterProcess1(
         StudyRoomDto studyroomDto,
         @RequestParam("uploadFile") MultipartFile roomMainImage,
-        @RequestParam("uploadFiles") MultipartFile[] roomDetailImages
+        @RequestParam("uploadFiles") MultipartFile[] roomDetailImages,
+        @RequestParam("selectedValues") int []selectedValues
     ) {
-        System.out.println("Study Room Name: " + studyroomDto.getStudy_room_name());
-        System.out.println("Room Type: " + studyroomDto.getRoom_type());
-        System.out.println("Room Status: " + studyroomDto.getRoom_status());
-        System.out.println("Room Description: " + studyroomDto.getRoom_description());
-        System.out.println("Main Image Name: " + roomMainImage.getOriginalFilename());
-        System.out.println("Detail Images Count: " + roomDetailImages.length);
+
+         System.out.println("부가시설 정보" + selectedValues[0]);
+        RestResponseDto responseDto = new RestResponseDto();
 
         String rootPath = "C:/kilometerImage/";
 
@@ -120,10 +112,9 @@ public class RestReservationController {
            roomImageDtoList.add(roomImageDto);
        }
        
-       reservationService.insertStudyroom(studyroomDto, roomImageDtoList);
-       System.out.println(studyroomDto + roomMainImage.getOriginalFilename() + roomDetailImages);
+       reservationService.insertStudyroom(studyroomDto, roomImageDtoList, selectedValues);
 
-       return "redirect:/cafe/roomPage";
+       return responseDto;
     }
 
     // @RequestMapping("studyRoomRegisterProcess")
@@ -218,6 +209,14 @@ public class RestReservationController {
 
     //     return "redirect:/cafe/roomPage";
     // }
+    @RequestMapping("getlist")
+    public RestResponseDto getlist(@RequestParam("startDate")String startDate, @RequestParam("endDate") String endDate, @RequestParam("roomType")String roomType){
+        RestResponseDto restResponseDto = new RestResponseDto();
+        restResponseDto.setResult("success");
+        restResponseDto.add("list", reservationService.findReservationStudyroomList(startDate, endDate, roomType));
+        System.out.println(reservationService.findReservationStudyroomList(startDate, endDate, roomType));
+        return restResponseDto;
+    }
 
     @RequestMapping("getCommentList")
     public RestResponseDto getTotalCartCount(@RequestParam("startDate")String startDate, @RequestParam("endDate") String endDate, @RequestParam("roomType")String roomType){
@@ -228,9 +227,13 @@ public class RestReservationController {
         return restResponseDto;
     }
 
-    public RestResponseDto studyRoomData(){
+    @RequestMapping("studyRoomData")
+    public RestResponseDto studyRoomData(@RequestParam("id")int id){
         RestResponseDto restResponseDto = new RestResponseDto();
         restResponseDto.setResult("success");
+        restResponseDto.add("studyRoomDto", reservationService.findByStudyRoomId(id));
+        System.out.println(">>>>>>>" +  reservationService.findByStudyRoomId(id));
+        restResponseDto.add("ImageDto", reservationService.findImageByStudyRoomid(id));
 
         return restResponseDto;
     }

@@ -2,7 +2,10 @@ package com.ja.kilometer.home.controller;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
+
+import com.ja.kilometer.kdy.dto.UserDto;
 
 import jakarta.servlet.http.HttpSession;
 
@@ -31,7 +34,9 @@ public class HomeController {
     }
     
     @RequestMapping("/home/main")
-    public String main(HttpSession session){
+    public String main(HttpSession session, Model model){
+        UserDto userInfo = (UserDto)session.getAttribute("userInfo");
+        model.addAttribute("userInfo", userInfo);
         return "home/main";
     }
 
