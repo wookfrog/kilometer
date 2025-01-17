@@ -1,6 +1,7 @@
 package com.ja.kilometer.jwm.momscontroller;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -8,8 +9,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.ja.kilometer.jwm.dto.ParentChildrenDto;
+import com.ja.kilometer.jwm.dto.ParentUserDto;
 import com.ja.kilometer.jwm.dto.RestResponseDto;
 import com.ja.kilometer.jwm.momsservice.MomsService;
+import com.ja.kilometer.kdy.dto.UserDto;
+
+import jakarta.servlet.http.HttpSession;
 
 @RestController
 @RequestMapping("api/moms")
@@ -23,6 +29,35 @@ public class RestMomsController {
         RestResponseDto responseDto = new RestResponseDto();
         responseDto.setResult("success");
         responseDto.add("isnickname",  momsService.confirmnickname(nickname));
+
+        return responseDto;
+    }
+
+    @RequestMapping("confirmchildUser")
+    public RestResponseDto confirmchildUser(HttpSession session,@RequestParam("phone") String phone){
+        RestResponseDto responseDto = new RestResponseDto();
+        responseDto.setResult("success");
+        ParentUserDto parentUserDto = (ParentUserDto)session.getAttribute("parentUser");
+        Integer user_id= momsService.findUserByPhoneNum(phone);
+        if (user_id == null) {
+            responseDto.setReason("가입 하지 않은 회원입니다.");
+            return responseDto;
+        }
+
+        List<ParentChildrenDto> pcList = momsService.parentChildrenList(parentUserDto.getId()) ;
+        for(ParentChildrenDto pc : pcList){
+            if(pc.getUser_id()== user_id){
+                responseDto.setReason("이미 연동이 되었거나 연동신청이 된 회원입니다.");
+                return responseDto;
+            }
+        }
+        ParentChildrenDto pc = new ParentChildrenDto();
+        pc.setParent_id(parentUserDto.getId());
+        pc.setUser_id(user_id);
+        momsService.applicationParentChild(pc);
+
+
+        responseDto.setReason("자녀 추가 요청 완료");
 
         return responseDto;
     }
