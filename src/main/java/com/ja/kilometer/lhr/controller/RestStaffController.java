@@ -33,7 +33,9 @@ public class RestStaffController {
     @RequestMapping("studyCafeLogin")
     public RestResponseDto studyCafeLogin(StudyCafeAdminDto params, HttpSession session){
         RestResponseDto responseDto = new RestResponseDto();
+        System.out.println("어드민 아이디 비밀번호 : " + params);
         StudyCafeAdminDto studyCafeAdminDto = staffService.getStudyUserInfo(params);
+        System.out.println("어드민 정보 : " + studyCafeAdminDto);
         
         if(studyCafeAdminDto != null){
             session.setAttribute("studyCafeAdminInfo", studyCafeAdminDto);
