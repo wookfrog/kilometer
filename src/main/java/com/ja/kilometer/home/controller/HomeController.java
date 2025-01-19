@@ -35,4 +35,8 @@ public class HomeController {
         return "home/main";
     }
 
+    @RequestMapping("/home/sidebar")
+    public String aaaa(){
+        return "home/common/sidebar";
+    }   
 }
