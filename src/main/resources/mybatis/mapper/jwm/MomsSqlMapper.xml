@@ -46,5 +46,10 @@
         SELECT * FROM `user` u  where id in (SELECT pc.user_id FROM parent_children pc where pc.accept_state = 'y' and pc.parent_id = #{parent_id});
     </select>
     
+    <delete id="deleteChild">
+        DELETE  FROM parent_children WHERE parent_id = #{parent_id} and user_id = #{user_id}
+    </delete>
+
+
     
 </mapper>

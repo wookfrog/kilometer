@@ -20,6 +20,18 @@
                 font-size: 0.6em;
             }
         
+            button {
+                width: 0.4em !important; /* 너비 */
+                height: 0.4em !important; /* 높이 */
+                background-color: #6F14DC; /* 배경색 */
+                border-radius: 50%; /* 원 모양 */
+                border: 1em solid #fff; /* 테두리 */
+            }
+
+            button.active {
+                background-color: #FFD700; /* 활성화된 버튼 색상 */
+                border-color: #FFD700; /* 활성화된 테두리 색상 */
+            }
             
 
 
@@ -44,12 +56,12 @@
             <div class="row mt-2">
                 <div class="col">
                     <span class="fw-bold">원모모</span>
-                    <span class="text-secondary fs-08 fw-bold py-auto"> 내정보관리 <span class="">></span></span>
+                    <a href="./myInfoPage" class="text-secondary fs-08 fw-bold py-auto text-decoration-none"> 내정보 <span class="">></span></a>
                 </div>
             </div>
             
 
-            <div class="row mt-3" th:if="${parentChildrenListInfo == null}">
+            <!-- <div class="row mt-3" th:if="${parentChildrenListInfo == null}">
                 <div class="col">
                     <a href="./appendChild" class="text-decoration-none">
                         <div class="card py-4 mx-2 border-4 rounded-4 " style="border-color: #ebebeb; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
@@ -67,79 +79,83 @@
                     </a>
                     
                 </div>
-            </div>
+            </div> -->
 
-            <div class="row mt-3" th:unless="${parentChildrenListInfo == null}" >
+            <div class="row mt-3"  >
                 <div class="col">
                     <div id="carouselExample" class="carousel slide" >
-                        <div class="carousel-inner pb-2">
-                          <div class="carousel-item active" th:each="childrenList : ${parentChildrenListInfo}" >
-                            <div class="card pt-4 pb-3  fw-bold mx-4 border border-0 rounded-4" style="background-color: #f9f6fd; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
-                                <div class="row">
-                                    <div class="col-6 ms-4">
-                                        <img src="/public/image/home/레오_v3.png " class="img-fluid" style="height: 7em;" alt="">
-                                    </div>
-                                    <div class="col fw-bold ">
-                                        <div class="row">
-                                            <div class="col text-end me-3">
-                                                <button class="btn btn-primary btn-check" id="offcanvas" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasBottom" aria-controls="offcanvasBottom">Toggle bottom offcanvas</button>
-                                                <label for="offcanvas"><i class="bi bi-three-dots-vertical" ></i></label>
+                        <div class="carousel-inner pb-2 box">
 
-                                                <div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvasBottom" aria-labelledby="offcanvasBottomLabel">
-                                                <div class="offcanvas-header">
-                                                    <h5 class="offcanvas-title" id="offcanvasBottomLabel">Offcanvas bottom</h5>
-                                                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-                                                </div>
-                                                <div class="offcanvas-body small">
-                                                    ...
-                                                </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="row mt-5">
-                                            <div class="col text-end me-3">
-                                                <span class="badge   text-white  " style="background-color: #6F14DC;font-size: 0.7em; ">뉴비</span>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col text-end me-3 fs-09 purplecolor fw-bold" th:text="${childrenList.nickname}"  >
-                                                원모
-                                            </div>
-                                        </div>
-                                        
-                                    </div>
-                                </div>
-        
-                            </div>
-                            
-                          </div>
-                          <div class="carousel-item">
-                            <a href="./appendChild" class="text-decoration-none">
-                                <div class="card pt-4 pb-3 py-auto mx-2 border-4 rounded-4 " style="border-color: #ebebeb; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
-                                    <div class="row" >
-                                        <div class="col d-flex justify-content-center align-items-center py-2">
-                                            <div><img src="/public/image/home/bugPlusbtn.jpg" class="img-fluid " style="height: 4em;" alt=""></div>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col d-flex justify-content-center align-items-center pb-2 fw-bold fs-08">
-                                            자녀 추가
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                          </div>
                         </div>
-                        <div class="carousel-indicators" >
-                            <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1" style="background-color: #6F14DC; "></button>
-                            <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="1" aria-label="Slide 2" style="background-color: #6F14DC; "></button>
+                        <div class="carousel-indicators mt-1" style="position: relative; " >
+                            <button type="button" id="slidebtn1" data-bs-target="#carouselExample" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1" style="background-color: gray; "></button>
                         </div>
                     </div>
                 </div>
             </div>
+
+
+
             
+            <div id="template" class="d-none">
+                <div class="carousel-item active  wrapper"   >
+                    <div class="card pt-4 pb-3  fw-bold mx-4 border border-0 rounded-4" style="background-color: #f9f6fd; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
+                        <div class="row">
+                            <div class="col-6 ms-4">
+                                <img src="/public/image/home/레오_v3.png " class="img-fluid" style="height: 7em;" alt="">
+                            </div>
+                            <div class="col fw-bold ">
+                                <div class="row">
+                                    <div class="col text-end me-3">
+                                        <button class="btn btn-primary btn-check" id="offcanvas" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasBottom" aria-controls="offcanvasBottom">Toggle bottom offcanvas</button>
+                                        <label for="offcanvas"><i class="bi bi-three-dots-vertical" ></i></label>
+
+
+                                        <div class="offcanvas offcanvas-bottom rounded-top-4 " tabindex="-1" id="offcanvasBottom" aria-labelledby="offcanvasBottomLabel" style="height: 12%;">
+                                        <div class="offcanvas-body small text-start text-danger fs-08">
+                                            <input type="hidden" class="hiddenUserId">
+                                            <div class="my-2 childInfoDeltebtn" onclick="deletechild()">자녀 정보 삭제</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                                <div class="row mt-5">
+                                    <div class="col text-end me-3">
+                                        <span class="badge   text-white  " style="background-color: #6F14DC;font-size: 0.7em; ">뉴비</span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col text-end me-3 fs-09 purplecolor fw-bold nickname"   >
+                                        원모ahah
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
            
 
+            <div class="carousel-item   d-none defaultcarousel"    >
+                <a href="./appendChild" class="text-decoration-none" >
+                    <div class="card pt-4 pb-3 py-auto mx-2 border-4 rounded-4 " style="border-color: #ebebeb; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
+                        <div class="row" >
+                            <div class="col d-flex justify-content-center align-items-center py-2">
+                                <div><img src="/public/image/home/bugPlusbtn.jpg" class="img-fluid " style="height: 4em;" alt=""></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col d-flex justify-content-center align-items-center  fw-bold fs-08" style="padding-bottom: 0.8em;">
+                                자녀 추가
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <button type="button"  class="slidebtn d-none" data-bs-target="#carouselExample" data-bs-slide-to="1"    style="background-color: gray; "></button>
 
 
 
@@ -178,6 +194,70 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
         <script >
 
+            function childInfo(){
+                
+                fetch(`/api/moms/childInfo`)
+                .then(r => r.json())
+                .then(response => {
+                    const box = document.querySelector(".box");
+                    box.innerHTML="";
+                    const carouselindicators = document.querySelector(".carousel-indicators");
+                    const forlength= response.data.parentChildrenListInfo.length;
+                    
+                    for(var i = 0 ; i < forlength; i++) {
+                        const card = document.querySelector("#template .wrapper").cloneNode(true);
+                        const nickname = card.querySelector(".nickname");
+                        nickname.innerText = response.data.parentChildrenListInfo[i].nickname;
+                        const hiddenUserId = card.querySelector(".hiddenUserId");
+                        hiddenUserId.value = response.data.parentChildrenListInfo[i].id;
+                        box.appendChild(card);
+                        if(i >= 2){
+                            card.classList.remove("active")
+                        }
+                        const slidebtn= document.querySelector(".slidebtn").cloneNode(true);
+                        slidebtn.classList.remove("d-none");
+                        slidebtn.setAttribute('data-bs-slide-to', i+1);
+                        const carouselindicators = document.querySelector(".carousel-indicators");
+                        carouselindicators.appendChild(slidebtn);
+
+
+                    }
+
+                    const defaultcarousel = document.querySelector(".defaultcarousel");
+                    if(forlength == 0){
+                        defaultcarousel.classList.add("active");
+                    }
+
+                    defaultcarousel.classList.remove("d-none");
+                    box.appendChild(defaultcarousel);
+
+
+
+
+                })
+
+            }
+            function deletechild(){
+                const target= event.target;
+                const small= target.closest(".small");
+                const hiddenUserId= small.querySelector(".hiddenUserId").value;
+                fetch(`/api/moms/deletechild?user_id=${hiddenUserId}`)
+                .then(r => r.json())
+                .then(response => {
+                    childInfo();
+
+                })
+
+            }
+
+            
+
+
+
+            window.addEventListener("DOMContentLoaded",()=>{
+                childInfo();
+
+            })
 
 
 

@@ -37,11 +37,12 @@ public class MomsController {
 
     @RequestMapping("mainPage")
     public String mainPage(Model model, HttpSession session){
+
         ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
         int parent_id = parentUserDto.getId();
         model.addAttribute("userInfo",  momsService.userInfoMap(parent_id));
+        System.out.println( momsService.userInfoMap(parent_id));
 
-        System.out.println(momsService.userInfoMap(parent_id));
 
 
         return "jwm/moms/mainPage";
@@ -57,10 +58,7 @@ public class MomsController {
 
     @RequestMapping("loginProcess")
     public String loginProcess(Model model,HttpSession session ,@RequestParam("email") String email , @RequestParam("register_sns") String register_sns){
-        // System.out.println(email);
-        // System.out.println(register_sns);
         ParentUserDto parentUserDto = momsService.findParentUserByEmail(email);
-        // System.out.println(parentUserDto);
         if(parentUserDto == null){
 
             return "jwm/moms/simpleRegistration";
@@ -130,13 +128,7 @@ public class MomsController {
     }
 
     @RequestMapping("childrenSelectPage")
-    public String childrenSelectPage(HttpSession session , Model model){
-
-        ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
-        int parent_id = parentUserDto.getId();
-
-        model.addAttribute("parentChildrenListInfo",  momsService.parentChildrenInfoList(parent_id));
-        System.out.println(momsService.parentChildrenInfoList(parent_id));
+    public String childrenSelectPage(  ){
 
         return "jwm/moms/childrenSelectPage";
     }
@@ -151,6 +143,16 @@ public class MomsController {
     public String logoutProcess(HttpSession session){
         session.invalidate();
         return "redirect:/moms/loginPage";
+    }
+
+
+    @RequestMapping("myInfoPage")
+    public String myInfoPage(HttpSession session , Model model){
+        ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
+        model.addAttribute("parentUserInfo", parentUserDto);
+
+
+        return "jwm/moms/myInfoPage";
     }
 
 

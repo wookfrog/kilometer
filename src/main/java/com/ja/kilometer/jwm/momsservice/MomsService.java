@@ -49,8 +49,12 @@ public class MomsService {
     }
 
     public Map<String,Object> userInfoMap(int parent_id){
-        int user_id = momsSqlMapper.findParentChildrenFirstUserId(parent_id);
+        Integer user_id = momsSqlMapper.findParentChildrenFirstUserId(parent_id);
         Map<String,Object> map = new HashMap<>();
+        if(user_id == null){
+            map.put("userDto", null);
+            return map;
+        }
         map.put("userDto", momsSqlMapper.findUserById(user_id)) ;
         map.put("todayUserInfo", momsSqlMapper.todayUserInfo(parent_id));
         map.put("totalDuration", momsSqlMapper.userTotalDuration(user_id));
@@ -62,7 +66,9 @@ public class MomsService {
         return momsSqlMapper.parentChildrenInfoList(parent_id);
     }
    
-   
+   public void deleteChild(ParentChildrenDto parentChildrenDto){
+        momsSqlMapper.deleteChild(parentChildrenDto);
+   }
     
 
 
