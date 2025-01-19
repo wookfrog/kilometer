@@ -8,9 +8,10 @@
         AND     u.password = #{password}
     </select>
 
-    <select id="studyCarfeAdminAdminFindByIdAndPassword" resultType="com.ja.kilometer.psh.dto.StudyCafeDto">
-        SELCT   *
-        FROM    study_cafe_admin sc 
-        WHERE   sc.
+    <select id="studyCarfeAdminAdminFindByIdAndPassword" resultType="com.ja.kilometer.psh.dto.StudyCafeAdminDto">
+        SELECT   *
+        FROM    study_cafe_admin sca
+        WHERE   sca.account_name = #{account_name}
+        AND     sca.password = #{password}
     </select>
 </mapper>
