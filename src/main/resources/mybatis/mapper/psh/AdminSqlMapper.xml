@@ -1,8 +1,42 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.ja.kilometer.kdy.mapper">
+<mapper namespace="com.ja.kilometer.psh.mapper.AdminSqlMapper">
 
+    <select id="getCafeAndAdminInfo" resultType="map">
+        SELECT 
+            sc.name AS cafe_name,
+            sc.contact AS cafe_contact,
+            sc.city,
+            sc.district,
+            sc.neighborhood,
+            sc.detail_address,
+            sc.main_image,
+            sca.account_name AS admin_account,
+            sca.name AS admin_name,
+            sca.email AS admin_email,
+            sca.phone AS admin_phone,
+            (SELECT GROUP_CONCAT(sci.detail_image SEPARATOR ',') FROM study_cafe_image sci WHERE sci.study_cafe_id = sc.id) AS detail_images
+        FROM study_cafe_admin sca
+        INNER JOIN study_cafe sc ON sca.study_cafe_id = sc.id
+        WHERE sc.id = #{id}
+    </select>
 
+    <update id="updateCafeInfo">
+      UPDATE study_cafe
+      SET name = #{cafeName},
+          contact = #{contact},
+          city = #{city},
+          district = #{district},
+          neighborhood = #{neighborhood},
+          detail_address = #{detailAddress},
+          main_image = #{mainImage}
+      WHERE id = #{id}
+    </update>
+
+    <insert id="insertDetailImage">
+      INSERT INTO study_cafe_image (study_cafe_id, detail_image)
+      VALUES (#{studyCafeId}, #{imagePath})
+    </insert>
 
 </mapper>
