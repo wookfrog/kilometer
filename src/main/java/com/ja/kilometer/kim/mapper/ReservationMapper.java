@@ -5,6 +5,8 @@ import java.util.List;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
+import com.ja.kilometer.kim.dto.AmenitiesDto;
+import com.ja.kilometer.kim.dto.RoomAmenities;
 import com.ja.kilometer.kim.dto.RoomImageDto;
 import com.ja.kilometer.kim.dto.RoomReservationDto;
 import com.ja.kilometer.kim.dto.StudyRoomDto;
@@ -26,5 +28,10 @@ public interface ReservationMapper {
 
     public List<StudyRoomDto> studyRoomList();
 
+    public List<RoomImageDto> findImageByStudyRoomid(int studyroom_id);
+
+    public void createAmenities(RoomAmenities roomAmenities);
+
+    public List<AmenitiesDto> roomAmenities(int studyroom_id);
 
 }

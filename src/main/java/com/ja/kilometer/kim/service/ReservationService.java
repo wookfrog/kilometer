@@ -10,6 +10,8 @@ import org.springframework.stereotype.Service;
 
 import com.ja.kilometer.home.service.HomeService;
 import com.ja.kilometer.kdy.dto.UserDto;
+import com.ja.kilometer.kim.dto.AmenitiesDto;
+import com.ja.kilometer.kim.dto.RoomAmenities;
 import com.ja.kilometer.kim.dto.RoomImageDto;
 import com.ja.kilometer.kim.dto.RoomReservationDto;
 import com.ja.kilometer.kim.dto.StudyRoomDto;
@@ -25,23 +27,20 @@ public class ReservationService {
     private HomeService homeService;
 
 
-    public void insertStudyroom(StudyRoomDto studyRoomDto 
-    , List<RoomImageDto> roomImageDtoList
-    ) {
+    public void insertStudyroom(StudyRoomDto studyRoomDto , List<RoomImageDto> roomImageDtoList, int[] amenitiesIdList) {
         reservationMapper.insertStudyroom(studyRoomDto);
-        System.out.println();
-        System.out.println();
-        System.out.println();
-        System.out.println("=============================");
-        System.out.println("스터디룸 dto " + studyRoomDto);
-        System.out.println("스터디룸 이미지 리스트 " + roomImageDtoList);
-        System.out.println("=============================");
-        System.out.println();
-        System.out.println();
-        System.out.println();
+        int lastStudyRoomPk = studyRoomDto.getId();
+
         for(RoomImageDto roomImageDto : roomImageDtoList){
-            roomImageDto.setStudy_room_id(studyRoomDto.getId());
+            roomImageDto.setStudyroom_id(studyRoomDto.getId());
             reservationMapper.insertRoomImage(roomImageDto);
+        }
+
+        for(int amenitiesid : amenitiesIdList){
+            RoomAmenities roomAmenities = new RoomAmenities();
+            roomAmenities.setRoom_id(lastStudyRoomPk);
+            roomAmenities.setAmenities_id(amenitiesid);
+            reservationMapper.createAmenities(roomAmenities);
         }
     }
 
@@ -54,6 +53,13 @@ public class ReservationService {
         List<Map<String,Object>> list = new ArrayList<>();
 
         StudyRoomDto studyRoomDto = reservationMapper.findByStudyRoomType(roomType);
+        System.out.println();
+        System.out.println();
+        System.out.println();
+        System.out.println(studyRoomDto);
+        System.out.println();
+        System.out.println();
+        System.out.println();
 
         List<RoomReservationDto> reservationList = reservationMapper.findReservationStudyroomList(startDate,endDate,studyRoomDto.getId());
 
@@ -80,6 +86,8 @@ public class ReservationService {
         List<StudyRoomDto> studyRoomList = reservationMapper.studyRoomList();
 
         for(StudyRoomDto studyRoomDto : studyRoomList){
+
+            
             Map<String,Object> map = new HashMap<>();
             map.put("studyRoomDto", studyRoomDto);
 
@@ -88,4 +96,28 @@ public class ReservationService {
 
         return list;
     }
+
+    public Map<String,Object> findByStudyRoomId(int id) {
+
+        StudyRoomDto studyRoomDto = reservationMapper.findByStudyRoomId(id);
+        List<AmenitiesDto> amenitiesDtoList = reservationMapper.roomAmenities(id);
+
+        Map<String,Object> map = new HashMap<>();
+        map.put("studyRoomDto", studyRoomDto);
+        map.put("amenitiesDto", amenitiesDtoList);
+        
+        return map;
+    }
+
+    public List<RoomImageDto> findImageByStudyRoomid(int studyroom_id) {
+
+        System.out.println( reservationMapper.findImageByStudyRoomid(studyroom_id));
+        return  reservationMapper.findImageByStudyRoomid(studyroom_id);
+       
+    }
+
+    // public List<AmenitiesDto> findAmenitiesAll() {
+    //     return reservationMapper.findAmenities();
+    // }
+
 }

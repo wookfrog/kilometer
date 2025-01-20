@@ -36,9 +36,21 @@ public class MomsController {
     }
 
     @RequestMapping("mainPage")
-    public String mainPage(){
+    public String mainPage(Model model, HttpSession session){
+
+        ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
+        int parent_id = parentUserDto.getId();
+        model.addAttribute("userInfo",  momsService.userInfoMap(parent_id));
+        System.out.println( momsService.userInfoMap(parent_id));
+
+
+
         return "jwm/moms/mainPage";
     }
+
+
+
+
     @RequestMapping("naverlogincallback")
     public String naverlogincallback(){
         return "jwm/moms/naverlogincallback";
@@ -46,10 +58,7 @@ public class MomsController {
 
     @RequestMapping("loginProcess")
     public String loginProcess(Model model,HttpSession session ,@RequestParam("email") String email , @RequestParam("register_sns") String register_sns){
-        // System.out.println(email);
-        // System.out.println(register_sns);
         ParentUserDto parentUserDto = momsService.findParentUserByEmail(email);
-        // System.out.println(parentUserDto);
         if(parentUserDto == null){
 
             return "jwm/moms/simpleRegistration";
@@ -95,21 +104,57 @@ public class MomsController {
 
 
     @RequestMapping("reportPage")
-    public String reportPage(){
+    public String reportPage(HttpSession session, Model model){
 
+        ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
+        int parent_id = parentUserDto.getId();
+        model.addAttribute("userInfo",  momsService.userInfoMap(parent_id));
         return "jwm/moms/reportPage";
     }
 
     @RequestMapping("momchancePage")
-    public String momchancePage(){
-
+    public String momchancePage(HttpSession session , Model model){
+        ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
+        int parent_id = parentUserDto.getId();
+        model.addAttribute("userInfo",  momsService.userInfoMap(parent_id));
         return "jwm/moms/momchancePage";
     }
 
     @RequestMapping("appendChild")
     public String appendChild(){
 
+
         return "jwm/moms/appendChild";
     }
+
+    @RequestMapping("childrenSelectPage")
+    public String childrenSelectPage(  ){
+
+        return "jwm/moms/childrenSelectPage";
+    }
+
+    @RequestMapping("setupPage")
+    public String setupPage(){
+
+        return "jwm/moms/setupPage";
+    }
+
+    @RequestMapping("logoutProcess")
+    public String logoutProcess(HttpSession session){
+        session.invalidate();
+        return "redirect:/moms/loginPage";
+    }
+
+
+    @RequestMapping("myInfoPage")
+    public String myInfoPage(HttpSession session , Model model){
+        ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
+        model.addAttribute("parentUserInfo", parentUserDto);
+
+
+        return "jwm/moms/myInfoPage";
+    }
+
+
 
 }

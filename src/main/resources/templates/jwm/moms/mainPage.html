@@ -22,6 +22,9 @@
             .fs-07{
                 font-size: 0.7em;
             }
+            .purplecolor{
+                color: #6F14DC;
+            }
               
         </style>
     </head>
@@ -36,14 +39,15 @@
                 </div>
                 <div class="col-7 text-end  ms-auto pb-1 hstack gap-4">
                     <span class="text-end ms-auto"><img src="/public/image/home/alramgray.jpg" class="img-fluid" style="height: 1.5em;" alt=""></span>
-                    <span class="text-end "><img src="/public/image/home/filter.jpg" class="img-fluid" style="height: 1.7em;" alt=""></span>
+                    <a href="./childrenSelectPage"><span class="text-end "><img src="/public/image/home/filter.jpg" class="img-fluid" style="height: 1.7em;" alt=""></span></a>
                 </div>
                 <div class="col-auto ms-auto text-start">
                     
                 </div>
             </div>    
             
-            <div class="row mt-3">
+
+            <div class="row mt-3" th:if="${userInfo.userDto == null}">
                 <div class="col">
                     <div class="card pt-4 pb-3 fw-bold mx-2 border border-0 rounded-4" style="background-color: #f9f6fd; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
                         <div class="text-center " style="font-size: 0.8em;"><img src="/public/image/home/KakaoTalk_20250115_091009358_03.jpg" class="img-fluid" style="height: 3em; " alt=""></div>
@@ -54,6 +58,41 @@
                                 id="" >자녀 추가</a>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3" th:unless="${userInfo.userDto == null}">
+                <div class="col">
+                    <div class="card pt-4 pb-3 fw-bold mx-2 border border-0 rounded-4" style="background-color: #f9f6fd; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
+                        <div class="row">
+                            <div class="col-6 ms-4">
+                                <img src="/public/image/home/레오_v3.png " class="img-fluid" style="height: 7em;" alt="">
+                            </div>
+                            <div class="col fw-bold">
+                                <div class="row">
+                                    <div class="col text-end me-3">
+                                        <span class="badge   text-white  " style="background-color: #6F14DC;font-size: 0.7em; ">뉴비</span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col text-end me-3 fs-09 purplecolor fw-bold" >
+                                        원모
+                                    </div>
+                                </div>
+                                <div class="row mt-4">
+                                    <div class="col text-end me-3 purplecolor">
+                                        <h4 class="fw-bold">00k 00m</h4>
+                                        
+                                    </div>
+                                </div>
+                                <div class="row " style="margin-top: -0.5em;" >
+                                    <div class="col text-end me-3 purplecolor fs-08">
+                                        기록
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>

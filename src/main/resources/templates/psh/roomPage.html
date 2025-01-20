@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" th:href="@{/public/css/home/home.css}" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <title>스터디룸 관리</title>
     <style>
@@ -25,6 +25,11 @@
         background-color: #f8f9fa;
         padding: 1rem;
       }
+      .card-img-top{
+        width: 300px;
+        height: 300px;
+      }
+
       .modal-dialog-centered {
         display: flex;
         align-items: center;
@@ -122,8 +127,8 @@
                 <button type="button" class="add-room-btn" onclick="registerModal()">+</button>
               </div>
               <div class="d-inline-block ms-3" th:each="list : ${roomList}">
-                <div class="col-md-6 mb-4">
-                  <div class="card m-0" style="width: 18rem" data-bs-toggle="modal" data-bs-target="#room1Modal">
+                <div class="col-md-6 mb-4" >
+                  <div class="card m-0" style="width: 18rem" th:onclick="roomDetail([[${list.studyRoomDto.id}]])">
                     <img th:src="|/images/${list.studyRoomDto.image_link}|" class="card-img-top" alt="스터디룸 이미지" />
                     <div class="card-body" style="background-color: RGB(247, 247, 249)">
                       <h5 class="card-title" th:text="${list.studyRoomDto.study_room_name}">스터디룸 1</h5>
@@ -141,46 +146,6 @@
                   </div>
                 </div>
                 
-                <!-- <div class="col-md-4 mb-4">
-                  <div class="card m-0" style="width: 18rem" data-bs-toggle="modal" data-bs-target="#room2Modal">
-                    <img src="/public/image/home/studyroom2.jpg" class="card-img-top" alt="스터디룸 이미지" />
-                    <div class="card-body" style="background-color: RGB(247, 247, 249)">
-                      <h5 class="card-title">스터디룸 2</h5>
-                      <p class="card-text">6인실</p>
-                      <p class="mb-0"><strong>상태:</strong> <span class="text-danger">사용 중</span></p>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-4 mb-4">
-                  <div class="card m-0" style="width: 18rem" data-bs-toggle="modal" data-bs-target="#room3Modal">
-                    <img src="/public/image/home/studyroom.jpg" class="card-img-top" alt="스터디룸 이미지" />
-                    <div class="card-body" style="background-color: RGB(247, 247, 249)">
-                      <h5 class="card-title">스터디룸 3</h5>
-                      <p class="card-text">6인실</p>
-                      <p class="mb-0"><strong>상태:</strong> <span class="text-warning">점검 중</span></p>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-4 mb-4">
-                  <div class="card m-0" style="width: 18rem" data-bs-toggle="modal" data-bs-target="#room3Modal">
-                    <img src="/public/image/home/studyroom3.jpg" class="card-img-top" alt="스터디룸 이미지" />
-                    <div class="card-body" style="background-color: RGB(247, 247, 249)">
-                      <h5 class="card-title">스터디룸 3</h5>
-                      <p class="card-text">6인실</p>
-                      <p class="mb-0"><strong>상태:</strong> <span class="text-warning">점검 중</span></p>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-4 mb-4">
-                  <div class="card m-0" style="width: 18rem" data-bs-toggle="modal" data-bs-target="#room3Modal">
-                    <img src="/public/image/home/studyroom.jpg" class="card-img-top" alt="스터디룸 이미지" />
-                    <div class="card-body" style="background-color: RGB(247, 247, 249)">
-                      <h5 class="card-title">스터디룸 3</h5>
-                      <p class="card-text">6인실</p>
-                      <p class="mb-0"><strong>상태:</strong> <span class="text-warning">점검 중</span></p>
-                    </div>
-                  </div>
-                </div> -->
               </div>
             </div>
           </div>
@@ -188,25 +153,26 @@
       </div>
     </div>
 
-    <!-- Modal for Room 1 -->
+    <!-- 상세보기 모달 -->
     <div class="modal fade" id="room1Modal" tabindex="-1" aria-labelledby="room1ModalLabel" aria-hidden="true">
       <div class="modal-dialog">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title" id="room1ModalLabel">스터디룸 1 세부정보</h5>
+            <h5 class="modal-title" id="room1ModalLabel">스터디룸 세부정보</h5>
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body">
+            <!--상세정보-->
             <div id="viewMode1">
               <img src="/public/image/home/studyroom.jpg" class="img-fluid mb-3" alt="스터디룸 메인 이미지" />
-              <p><strong>수용 인원:</strong> 6인실</p>
-              <p><strong>상태:</strong> 비어 있음</p>
-              <p><strong>설명:</strong> 이 스터디룸은 최신 시설을 갖추고 있으며, 편안한 학습 환경을 제공합니다.</p>
-              <p><strong>편의시설:</strong> Wi-Fi, 에어컨, 화이트보드</p>
+              <p><strong>수용 인원:</strong> <span id="aaa"></span></p>
+              <p><strong>상태:</strong> <span id="bbb">6인실</span></p>
+              <p><strong>설명:</strong> <span id="ccc">6인실</span></p>
+              <p><strong>편의시설:</strong> <span id="amenities">6인실</span></p>
               <div class="mt-3">
-                <strong>상세 이미지:</strong>
-                <div class="d-flex flex-wrap">
-                  <img src="/public/image/home/studyroom.jpg" class="image-preview me-2" />
+                <strong>상세 이미지</strong>
+                <div class="d-flex flex-wrap" id="imageDetailddd">
+                  <img id="ddd" src="/public/image/home/studyroom.jpg" class="image-preview me-2" />
                   <img src="/public/image/home/studyroom2.jpg" class="image-preview me-2" />
                 </div>
               </div>
@@ -215,47 +181,53 @@
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
               </div>
             </div>
+            <!--수정부분-->
             <form id="editMode1" style="display: none">
               <div class="mb-3">
-                <label for="editRoomName1" class="form-label">스터디룸 이름</label>
-                <input type="text" class="form-control" id="editRoomName1" value="스터디룸 1" required />
+                <label for="editRoomName" class="form-label">스터디룸 이름</label>
+                <input type="text" class="form-control" id="editRoomName" value="스터디룸 1" required />
+              </div>
+              <div class="mb-2">
+                <label for="editRoomCapacity" class="form-label">수용 인원</label>
+                <select class="form-select" id="editRoomCapacity" required>
+                  <option value="1" selected>2-4인실</option>
+                  <option value="2">4-6인실</option>
+                  <option value="3">8인실 이상</option>\
+                  </select>
               </div>
               <div class="mb-3">
-                <label for="editRoomCapacity1" class="form-label">수용 인원</label>
-                <input type="number" class="form-control" id="editRoomCapacity1" value="6" required />
-              </div>
-              <div class="mb-3">
-                <label for="editRoomStatus1" class="form-label">상태</label>
-                <select class="form-select" id="editRoomStatus1" required>
-                  <option value="비어 있음" selected>비어 있음</option>
-                  <option value="사용 중">사용 중</option>
-                  <option value="점검 중">점검 중</option>
+                <label for="editRoomStatus" class="form-label">상태</label>
+                <select class="form-select" id="editRoomStatus" required>
+                  <option value="1" selected>공사중</option>
+                  <option value="2">인테리어중</option>
+                  <option value="3">청소중</option>
+                  <option value="4">사용가능</option>
                 </select>
               </div>
               <div class="mb-3">
-                <label for="editRoomDescription1" class="form-label">설명</label>
-                <textarea class="form-control" id="editRoomDescription1" rows="3" required>이 스터디룸은 최신 시설을 갖추고 있으며, 편안한 학습 환경을 제공합니다.</textarea>
+                <label for="editRoomDescription" class="form-label">설명</label>
+                <textarea class="form-control" id="editRoomDescription" rows="3" required>이 스터디룸은 최신 시설을 갖추고 있으며, 편안한 학습 환경을 제공합니다.</textarea>
               </div>
               <div class="mb-3">
                 <label class="form-label">편의시설</label>
                 <div class="amenity-container">
-                  <div class="amenity-icon" onclick="toggleAmenity(this)">
+                  <div data-value="1" class="amenity-icon" onclick="toggleAmenity(this)">
                     <i class="bi bi-wifi"></i>
-                    <span>Wi-Fi</span>
+                    <span >Wi-Fi</span>
                   </div>
-                  <div class="amenity-icon" onclick="toggleAmenity(this)">
+                  <div data-value="2" class="amenity-icon" onclick="toggleAmenity(this)">
                     <i class="bi bi-snow"></i>
                     <span>에어컨</span>
                   </div>
-                  <div class="amenity-icon" onclick="toggleAmenity(this)">
+                  <div data-value="3" class="amenity-icon" onclick="toggleAmenity(this)">
                     <i class="bi bi-easel"></i>
                     <span>화이트보드</span>
                   </div>
-                  <div class="amenity-icon" onclick="toggleAmenity(this)">
+                  <div data-value="4" class="amenity-icon" onclick="toggleAmenity(this)">
                     <i class="bi bi-projector"></i>
                     <span>빔프로젝터</span>
                   </div>
-                  <div class="amenity-icon" onclick="toggleAmenity(this)">
+                  <div data-value="5" class="amenity-icon" onclick="toggleAmenity(this)">
                     <i class="bi bi-tv"></i>
                     <span>TV</span>
                   </div>
@@ -279,202 +251,13 @@
                 <button type="button" class="btn btn-secondary" onclick="switchToViewMode(1)">취소</button>
               </div>
             </form>
+
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Modal for Room 2 -->
-    <div class="modal fade" id="room2Modal" tabindex="-1" aria-labelledby="room2ModalLabel" aria-hidden="true">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="room2ModalLabel">스터디룸 2 세부정보</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body">
-            <div id="viewMode2">
-              <img src="/public/image/home/studyroom2.jpg" class="img-fluid mb-3" alt="스터디룸 메인 이미지" />
-              <p><strong>수용 인원:</strong> 6인실</p>
-              <p><strong>상태:</strong> 사용 중</p>
-              <p><strong>설명:</strong> 이 스터디룸은 최신 시설을 갖추고 있으며, 편안한 학습 환경을 제공합니다.</p>
-              <p><strong>편의시설:</strong> Wi-Fi, 에어컨, 화이트보드</p>
-              <div class="mt-3">
-                <strong>상세 이미지:</strong>
-                <div class="d-flex flex-wrap">
-                  <img src="/public/image/home/studyroom.jpg" class="image-preview me-2" />
-                  <img src="/public/image/home/studyroom2.jpg" class="image-preview me-2" />
-                </div>
-              </div>
-              <div class="d-flex justify-content-end mt-3">
-                <button type="button" class="btn btn-primary me-2" onclick="switchToEditMode(2)">수정</button>
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
-              </div>
-            </div>
-            <form id="editMode2" style="display: none">
-              <div class="mb-3">
-                <label for="editRoomName2" class="form-label">스터디룸 이름</label>
-                <input type="text" class="form-control" id="editRoomName2" value="스터디룸 2" required />
-              </div>
-              <div class="mb-3">
-                <label for="editRoomCapacity2" class="form-label">수용 인원</label>
-                <input type="number" class="form-control" id="editRoomCapacity2" value="6" required />
-              </div>
-              <div class="mb-3">
-                <label for="editRoomStatus2" class="form-label">상태</label>
-                <select class="form-select" id="editRoomStatus2" required>
-                  <option value="비어 있음">비어 있음</option>
-                  <option value="사용 중" selected>사용 중</option>
-                  <option value="점검 중">점검 중</option>
-                </select>
-              </div>
-              <div class="mb-3">
-                <label for="editRoomDescription2" class="form-label">설명</label>
-                <textarea class="form-control" id="editRoomDescription2" rows="3" required>이 스터디룸은 최신 시설을 갖추고 있으며, 편안한 학습 환경을 제공합니다.</textarea>
-              </div>
-              <div class="mb-3">
-                <label class="form-label">편의시설</label>
-                <div class="amenity-container">
-                  <div class="amenity-icon" onclick="toggleAmenity(this)">
-                    <i class="bi bi-wifi"></i>
-                    <span>Wi-Fi</span>
-                  </div>
-                  <div class="amenity-icon" onclick="toggleAmenity(this)">
-                    <i class="bi bi-snow"></i>
-                    <span>에어컨</span>
-                  </div>
-                  <div class="amenity-icon" onclick="toggleAmenity(this)">
-                    <i class="bi bi-easel"></i>
-                    <span>화이트보드</span>
-                  </div>
-                  <div class="amenity-icon" onclick="toggleAmenity(this)">
-                    <i class="bi bi-projector"></i>
-                    <span>빔프로젝터</span>
-                  </div>
-                  <div class="amenity-icon" onclick="toggleAmenity(this)">
-                    <i class="bi bi-tv"></i>
-                    <span>TV</span>
-                  </div>
-                </div>
-              </div>
-              <div class="mb-3">
-                <label for="editRoomMainImage2" class="form-label">메인 이미지</label>
-                <input type="file" class="form-control" id="editRoomMainImage2" onchange="previewMainImage(event, 'mainImagePreview2')" />
-                <img id="mainImagePreview2" class="image-preview" src="/public/image/home/studyroom2.jpg" />
-              </div>
-              <div class="mb-3">
-                <label for="editRoomDetailImages2" class="form-label">상세 이미지</label>
-                <input type="file" class="form-control" id="editRoomDetailImages2" multiple onchange="previewDetailImages(event, 'detailImagesPreview2')" />
-                <div id="detailImagesPreview2" class="d-flex flex-wrap">
-                  <img src="/public/image/home/studyroom.jpg" class="image-preview me-2" />
-                  <img src="/public/image/home/studyroom2.jpg" class="image-preview me-2" />
-                </div>
-              </div>
-              <div class="d-flex justify-content-end">
-                <button type="submit" class="btn btn-primary me-2">저장</button>
-                <button type="button" class="btn btn-secondary" onclick="switchToViewMode(2)">취소</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Modal for Room 3 -->
-    <div class="modal fade" id="room3Modal" tabindex="-1" aria-labelledby="room3ModalLabel" aria-hidden="true">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="room3ModalLabel">스터디룸 3 세부정보</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body">
-            <div id="viewMode3">
-              <img src="/public/image/home/studyroom.jpg" class="img-fluid mb-3" alt="스터디룸 메인 이미지" />
-              <p><strong>수용 인원:</strong> 6인실</p>
-              <p><strong>상태:</strong> 점검 중</p>
-              <p><strong>설명:</strong> 이 스터디룸은 최신 시설을 갖추고 있으며, 편안한 학습 환경을 제공합니다.</p>
-              <p><strong>편의시설:</strong> Wi-Fi, 에어컨, 화이트보드</p>
-              <div class="mt-3">
-                <strong>상세 이미지:</strong>
-                <div class="d-flex flex-wrap">
-                  <img src="/public/image/home/studyroom.jpg" class="image-preview me-2" />
-                  <img src="/public/image/home/studyroom2.jpg" class="image-preview me-2" />
-                </div>
-              </div>
-              <div class="d-flex justify-content-end mt-3">
-                <button type="button" class="btn btn-primary me-2" onclick="switchToEditMode(3)">수정</button>
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
-              </div>
-            </div>
-            <form id="editMode3" style="display: none">
-              <div class="mb-3">
-                <label for="editRoomName3" class="form-label">스터디룸 이름</label>
-                <input type="text" class="form-control" id="editRoomName3" value="스터디룸 3" required />
-              </div>
-              <div class="mb-3">
-                <label for="editRoomCapacity3" class="form-label">수용 인원</label>
-                <input type="number" class="form-control" id="editRoomCapacity3" value="6" required />
-              </div>
-              <div class="mb-3">
-                <label for="editRoomStatus3" class="form-label">상태</label>
-                <select class="form-select" id="editRoomStatus3" required>
-                  <option value="비어 있음">비어 있음</option>
-                  <option value="사용 중">사용 중</option>
-                  <option value="점검 중" selected>점검 중</option>
-                </select>
-              </div>
-              <div class="mb-3">
-                <label for="editRoomDescription3" class="form-label">설명</label>
-                <textarea class="form-control" id="editRoomDescription3" rows="3" required>이 스터디룸은 최신 시설을 갖추고 있으며, 편안한 학습 환경을 제공합니다.</textarea>
-              </div>
-              <div class="mb-3">
-                <label class="form-label">편의시설</label>
-                <div class="amenity-container">
-                  <div class="amenity-icon" onclick="toggleAmenity(this)">
-                    <i class="bi bi-wifi"></i>
-                    <span>Wi-Fi</span>
-                  </div>
-                  <div class="amenity-icon" onclick="toggleAmenity(this)">
-                    <i class="bi bi-snow"></i>
-                    <span>에어컨</span>
-                  </div>
-                  <div class="amenity-icon" onclick="toggleAmenity(this)">
-                    <i class="bi bi-easel"></i>
-                    <span>화이트보드</span>
-                  </div>
-                  <div class="amenity-icon" onclick="toggleAmenity(this)">
-                    <i class="bi bi-projector"></i>
-                    <span>빔프로젝터</span>
-                  </div>
-                  <div class="amenity-icon" onclick="toggleAmenity(this)">
-                    <i class="bi bi-tv"></i>
-                    <span>TV</span>
-                  </div>
-                </div>
-              </div>
-              <div class="mb-3">
-                <label for="editRoomMainImage3" class="form-label">메인 이미지</label>
-                <input type="file" class="form-control" id="editRoomMainImage3" onchange="previewMainImage(event, 'mainImagePreview3')" />
-                <img id="mainImagePreview3" class="image-preview" src="/public/image/home/studyroom.jpg" />
-              </div>
-              <div class="mb-3">
-                <label for="editRoomDetailImages3" class="form-label">상세 이미지</label>
-                <input type="file" class="form-control" id="editRoomDetailImages3" multiple onchange="previewDetailImages(event, 'detailImagesPreview3')" />
-                <div id="detailImagesPreview3" class="d-flex flex-wrap">
-                  <img src="/public/image/home/studyroom.jpg" class="image-preview me-2" />
-                  <img src="/public/image/home/studyroom2.jpg" class="image-preview me-2" />
-                </div>
-              </div>
-              <div class="d-flex justify-content-end">
-                <button type="submit" class="btn btn-primary me-2">저장</button>
-                <button type="button" class="btn btn-secondary" onclick="switchToViewMode(3)">취소</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>
+    
 
     <!-- Modal for Registering a New Room -->
     <div class="modal fade" id="registerRoomModal" tabindex="-1" aria-labelledby="registerRoomModalLabel" aria-hidden="true">
@@ -518,23 +301,23 @@
               <div class="mb-3">
                 <label class="form-label">편의시설</label>
                 <div class="amenity-container">
-                  <div class="amenity-icon" onclick="toggleAmenity(this)">
+                  <div class="amenity-icon" data-value="1" onclick="toggleAmenity(this)">
                     <i class="bi bi-wifi"></i>
                     <span>Wi-Fi</span>
                   </div>
-                  <div class="amenity-icon" onclick="toggleAmenity(this)">
+                  <div class="amenity-icon" data-value="2" onclick="toggleAmenity(this)">
                     <i class="bi bi-snow"></i>
                     <span>에어컨</span>
                   </div>
-                  <div class="amenity-icon" onclick="toggleAmenity(this)">
+                  <div class="amenity-icon" data-value="3" onclick="toggleAmenity(this)">
                     <i class="bi bi-easel"></i>
                     <span>화이트보드</span>
                   </div>
-                  <div class="amenity-icon" onclick="toggleAmenity(this)">
+                  <div class="amenity-icon" data-value="4" onclick="toggleAmenity(this)">
                     <i class="bi bi-projector"></i>
                     <span>빔프로젝터</span>
                   </div>
-                  <div class="amenity-icon" onclick="toggleAmenity(this)">
+                  <div class="amenity-icon" data-value="5" onclick="toggleAmenity(this)">
                     <i class="bi bi-tv"></i>
                     <span>TV</span>
                   </div>
@@ -563,6 +346,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <script>
      let registerRoomModal = bootstrap.Modal.getOrCreateInstance(document.getElementById('registerRoomModal'));
+     let room1Modal = bootstrap.Modal.getOrCreateInstance(document.getElementById('room1Modal'));
 
       function registerModal() {
         registerRoomModal.show();
@@ -570,6 +354,135 @@
         const successIcon = document.getElementById("successIcon");
         successIcon.style.display = "none"; // 모달을 열 때마다 체크 아이콘 숨기기
       }
+
+      function test() {
+      // 모든 선택된 요소의 data-value 또는 input 값 가져오기
+      const selectedValues = Array.from(
+        document.querySelectorAll('.amenity-container .selected')
+      ).map(el => el.getAttribute('data-value')); // 또는 el.querySelector('input').value
+
+      console.log(selectedValues);
+      return ;
+    }
+
+
+      //1개만 필요할때 innerText로 넣어주기
+      //상세보기 모달
+      function roomDetail(id){
+        fetch(`/api/studyroom/studyRoomData?id=${id}`)
+        .then((r) => r.json())
+        .then((response) => {
+          const editRoomCapacity = document.getElementById("editRoomCapacity");
+          const study_room_name = document.getElementById("editRoomName");
+          const roomstatus = document.getElementById("editRoomStatus");
+          const editRoomDescription = document.getElementById("editRoomDescription");
+
+          console.log(response.data.studyRoomDto.studyRoomDto);
+          if(response.data.studyRoomDto.studyRoomDto.room_type == '1'){
+            document.getElementById("aaa").innerText = "2-4인실"
+            editRoomCapacity.value = "2-4인실";
+          }
+          if(response.data.studyRoomDto.studyRoomDto.room_type == '2'){
+            document.getElementById("aaa").innerText = "4-6인실"
+            editRoomCapacity.value = "4-6인실";
+          }
+          if(response.data.studyRoomDto.studyRoomDto.room_type == '3'){
+            document.getElementById("aaa").innerText = "8인실 이상"
+            editRoomCapacity.value = "8인실 이상";
+          }
+          if(response.data.studyRoomDto.studyRoomDto.room_status == '1'){
+            document.getElementById("bbb").innerText = "공사중"
+            roomstatus.value = "공사중";
+          }
+          if(response.data.studyRoomDto.studyRoomDto.room_status == '2'){
+            document.getElementById("bbb").innerText = "인테리어중"
+            roomstatus.value = "인테리어중";
+          }
+          if(response.data.studyRoomDto.studyRoomDto.room_status == '3'){
+            document.getElementById("bbb").innerText = "청소중"
+            roomstatus.value = "청소중";
+          }
+          if(response.data.studyRoomDto.studyRoomDto.room_status == '4'){
+            document.getElementById("bbb").innerText = "사용가능"
+            roomstatus.value = "사용가능";
+          }
+
+          
+          
+
+          document.getElementById("ccc").innerText = response.data.studyRoomDto.studyRoomDto.room_description;
+
+
+          // 편의시설 정보
+          const list = response.data.studyRoomDto.amenitiesDto;
+          // 편의시설 정보 가공
+          const result = list.map(item => item.option)
+          .filter(option => option)
+          .join(", ");
+          document.getElementById("amenities").innerText = result;
+          console.log(list);
+
+
+          // 2개이상 필요할 때
+          const imageDetailddd = document.getElementById("imageDetailddd")
+          imageDetailddd.innerHTML = '';
+          response.data.ImageDto.forEach((file) => {
+            const img = document.createElement('img');
+            img.src = `/images/${file.location}`;
+            img.classList.add('image-preview');
+            img.style.display = 'block';
+            imageDetailddd.appendChild(img);
+          });
+
+          //여기서 수정 부분 처리
+          study_room_name.value = response.data.studyRoomDto.studyRoomDto.study_room_name;
+          editRoomCapacity.value = response.data.studyRoomDto.studyRoomDto.room_type;
+          editRoomStatus.value = response.data.studyRoomDto.studyRoomDto.room_status;
+          editRoomDescription.value = response.data.studyRoomDto.studyRoomDto.room_description; 
+
+          const roomType = document.getElementById("editRoomCapacity");
+          Array.from(roomType.options).forEach((option) => {
+            if (option.value == response.data.studyRoomDto.studyRoomDto.room_type) {
+              option.selected = true;
+            }
+          });
+
+          const roomStatus = document.getElementById("editRoomStatus");
+          Array.from(roomStatus.options).forEach((option) => {
+            if (option.value == response.data.studyRoomDto.studyRoomDto.room_status) {
+              option.selected = true;
+            }
+          }); 
+
+          console.log(">>>" + response.data.studyRoomDto.amenitiesDto);
+          const amenities = document.querySelectorAll(".amenity-icon[data-value]");
+          amenities.forEach((amenity) => {
+            const data = amenity.getAttribute("data-value");
+            if (response.data.studyRoomDto.amenitiesDto.some((amenityDto) => amenityDto.id == data)) {
+              amenity.classList.add("selected");
+            } else {
+              amenity.classList.remove("selected");
+            }
+
+          });
+
+
+          
+          
+
+          // document.getElementById("ddd").src = `/images/${response.data.ImageDto.location}`;
+          console.log(response.data.ImageDto); 
+
+          room1Modal.show();
+        })
+      }
+
+      function viewMode1(){
+        const viewMode1 = document.getElementById("viewMode1");
+        viewMode1.style.display = "block";
+        
+      }
+      
 
       function regiterRoom() {
         let study_room_name = document.getElementById("study_room_name").value;
@@ -579,7 +492,14 @@
         let roomMainImage = document.getElementById("roomMainImage").files[0]; // 단일 파일
         let roomDetailImages = document.getElementById("roomDetailImages").files; // 다중 파일
 
+        const selectedValues = Array.from(
+        document.querySelectorAll('.amenity-container .selected')
+        ).map(el => el.getAttribute('data-value')); // 또는 el.querySelector('input').value
+
+        console.log(selectedValues);
+        
         const formData = new FormData();
+        formData.append('selectedValues', selectedValues);
         formData.append('study_room_name', study_room_name);
         formData.append('room_type', room_type);
         formData.append('room_status', roomStatus);
@@ -590,7 +510,7 @@
         });
 
         // 폼 데이터 전송
-        fetch('/api/studyroom/studyRoomRegisterProcess', {
+        fetch('/api/studyroom/studyRoomRegisterProcess1', {
           method: "POST",
           body: formData // FormData를 직접 전달
         })
@@ -609,6 +529,8 @@
 
             // 모달 닫기
             registerRoomModal.hide();
+            location.href = "/studyroom/roomPage";
+            
           })
           .catch((error) => {
             console.error(error);
@@ -620,6 +542,7 @@
         document.getElementById(`viewMode${roomId}`).style.display = 'none';
         document.getElementById(`editMode${roomId}`).style.display = 'block';
         document.getElementById(`viewModeFooter${roomId}`).style.display = 'none';
+        
       }
 
       function switchToViewMode(roomId) {
@@ -650,6 +573,7 @@
         icon.classList.toggle('selected');
       }
     </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   </body>
 </html>
  

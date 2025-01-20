@@ -6,9 +6,9 @@ import lombok.Data;
 
 @Data
 // 스터디 카페 관리자
-public class StudyCateAdminDto {
+public class StudyCafeAdminDto {
     private int id;
-    private int study_cafe_id; 
+    private int study_cafe_id;
     private String account_name;
     private String password;
     private String name;

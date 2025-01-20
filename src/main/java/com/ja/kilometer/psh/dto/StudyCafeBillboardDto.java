@@ -12,6 +12,6 @@ public class StudyCafeBillboardDto {
     private int study_cafe_id;
     private int weekly;
     private int yearly;
-    private int rating;
+    private int ranking;
     private Date created_at;
 }

@@ -37,9 +37,9 @@
                 border-right: none !important;
                 outline-style:none !important;
             }
-            input:focus::placeholder{
+            /* input:focus::placeholder{
                 color: transparent;
-            }
+            } */
             button:disabled {
                background: #dee2e6 !important;
             }
@@ -52,16 +52,20 @@
     <body>
 
         <div class="container-fluid">
-            <form class="row" action="./registerProcess" id="registerform">
                 <div class="col">
 
 
                     <div class="row sticky-top mt-3">
                         <div class="col text-start">
+                            
                             <div class="row">
-                                <div class="col text-center ">
-                                    <span class="fw-bold  ">자녀 추가</span>
+                                <div class="col-1  ">
+                                    <span class="text-start "><i onclick="history.back()" class="fw-bold bi bi-chevron-left"></i></span>
                                     
+                                </div>
+                                <div class="col-10 text-center">
+                                    <span class="fw-bold  text-center">자녀 추가</span>
+
                                 </div>
                             </div>
                             
@@ -73,32 +77,57 @@
                         <div class="col">   
                             <div class="row invisible invisiblebox">
                                 <div class="col">
-                                    <span class="text-secondary fs-07" >닉네임</span>
+                                    <span class="text-secondary fs-07" >자녀 휴대폰 번호</span>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col d-grid">
-                                    <input name="nickname" type="text  " id="nickname" class="border border-2 py-2 fw-bold fs-09" placeholder="닉네임"
-                                    onkeyup="confirmnickname()">
+                                    <input name="nickname" type="text" 
+                                    oninput="disabledremove()"
+                                    onfocus="placeholderChange()" id="childphoneNum" maxlength="13"  class="border border-2 py-2 fw-bold " placeholder="자녀 휴대폰 번호"
+                                    >
                                 </div>
                             </div>
-                            <div class="row mt-1">
-                                <div class="col d-grid">
-                                    <span class="" id="confirmText" style="font-size: 0.7em;color: #6F14DC;">한글,영어,숫자 2자~12자까지 입력 가능</span>
-                                </div>
-                            </div>
+                            
                         </div>
                     </div>
         
                     <div class="row mb-3 fixed-bottom nextbar">
                         <div class="col d-grid mx-2">
-                            <button onclick="event.preventDefault(); registerProcess()" type="submit" class="btn fw-bold sticky-bottom py-2" style="background-color: #6F14DC; color: #fff; font-size: 0.9em;"
-                            id="nextbtn" disabled >다음</button>
+                            <button  type="submit" class="btn fw-bold sticky-bottom py-2" 
+                            data-bs-toggle="modal" data-bs-target="#exampleModal"
+                            onclick="modalshow()"
+                            style="background-color: #6F14DC; color: #fff; font-size: 0.9em;"
+                            id="nextbtn" disabled >요청 보내기</button>
                         </div>
                     </div>
 
                 </div>
-            </form>
+            
+              
+              <!-- Modal -->
+              <div class="modal fade " id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered mx-auto" style="width: 90%;">
+                  <div class="modal-content ">
+                    <div class="modal-body mx-3">
+                        <div class="row">
+                            <div class="col text-center fw-bold py-3 mb-3" id="modalcontent">
+                                
+                            </div>
+                        </div>
+                      <div class="row mb-3  nextbar">
+                        <div class="col d-grid ">
+                            <a  type="submit" class="btn fw-bold  py-2"
+                            href="./mainPage" 
+                            style="background-color: #6F14DC; color: #fff; font-size: 0.9em;"
+                             >확인</a>
+                        </div>
+                    </div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
 
             
         </div>
@@ -122,6 +151,10 @@
             const textbox =  target.closest(".textbox");
             const invisiblebox = textbox.querySelector(".invisiblebox");
             invisiblebox.classList.remove("invisible");
+            $(border).attr('placeholder' , '010-****-****');
+            
+
+
         }
 
            function bordercolorremove(){
@@ -134,45 +167,51 @@
                 const textbox =  target.closest(".textbox");
                 const invisiblebox = textbox.querySelector(".invisiblebox");
                 invisiblebox.classList.add("invisible");
+                $(border).attr('placeholder' , '자녀 휴대폰 번호');
             }
               
 
            }
 
-           function confirmnickname(){
-            let nickname =document.getElementById("nickname");
-                console.log(nickname.value.length);
-            const confirmText = document.getElementById("confirmText");
-            const nextbtn =document.getElementById("nextbtn");
-            if(nickname.value.length < 2){
-                confirmText.innerText="한글,영어,숫자 2자~12자까지 입력 가능"
-                nextbtn.disabled = true;
-                return;
-                
-            }
+           
 
-            fetch(`/api/moms/confirmnickname?nickname=${nickname.value}`)
+           function modalshow(){
+            let childphoneNum =document.getElementById("childphoneNum");
+            const phone = childphoneNum.value;
+            const modalcontent = document.getElementById("modalcontent");
+            fetch(`/api/moms/confirmchildUser?phone=${phone}`)
             .then(r => r.json())
-            .then(response => {
-
-                if(response.data.isnickname ){
-                    confirmText.innerText="중복된 닉네임입니다."
-                    nextbtn.disabled = true;
-                }else{
-                    confirmText.innerText="사용 가능한 닉네임입니다."
-                    nextbtn.disabled = false;
-                    
-                }
+            .then(response =>{
+                modalcontent.innerText=response.reason;
             })
-                // isnickname
+
+
            }
 
-           function registerProcess(){
-            let nickname =document.getElementById("nickname");
+           function disabledremove(){
 
-            // const registerform = document.getElementById("registerform");
-            location.href=`/moms/registerProcess?register_sns=${urlparam.get("register_sns")}&email=${urlparam.get("email")}&nickname=${nickname.value}&name=${urlparam.get("name")}&gender=${urlparam.get("gender")}&phone=${urlparam.get("phone")}`;
+            let childphoneNum =document.getElementById("childphoneNum");
             
+            const nextbtn =document.getElementById("nextbtn");
+
+            if (event.inputType === 'deleteContentBackward') {
+                nextbtn.disabled = true;
+                return; // 삭제 중이면 하이픈 추가를 하지 않음
+            }
+
+            if(childphoneNum.value.length == 3 || childphoneNum.value.length == 8  ){
+
+                    childphoneNum.value += '-';
+
+            }
+           
+            if(childphoneNum.value.length == 13){
+                nextbtn.disabled = false;
+                
+            }else{
+                nextbtn.disabled = true;
+            }
+
 
            }
 
@@ -195,7 +234,9 @@
 
 
 
+
             
         </script>
+
     </body>
 </html>
