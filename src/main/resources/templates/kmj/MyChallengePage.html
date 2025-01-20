@@ -2,31 +2,207 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ko">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- 모바일 최적화 -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--모바일 최적화-->
+    <link rel="stylesheet" th:href="@{/public/css/home/home.css}"> <!--공통 css-->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/kmj/css/challenge.css" /> <!--my css-->
 
     <style>
         
     </style>
 
     <script>
-      
+        
+        function toggleTooltip() {
+            const tooltip = document.getElementById('tooltip');
+            if (tooltip.style.display === 'none' || tooltip.style.display === '') {
+                tooltip.style.display = 'block'; // 표시
+            } else {
+                tooltip.style.display = 'none'; // 숨기기
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const navLinks = document.querySelectorAll(".nav-underline .nav-link");
+            const contentArea = document.getElementById("content-area");
+
+            // 템플릿 로드 함수
+            const loadTemplate = (templateId) => {
+                const template = document.getElementById(templateId);
+                if (template && contentArea) {
+                    contentArea.innerHTML = ""; // 기존 콘텐츠 제거
+                    contentArea.appendChild(template.content.cloneNode(true)); // 템플릿 복사 후 삽입
+                }
+            };
+
+            // 내비게이션 클릭 이벤트 설정
+            navLinks.forEach((link) => {
+                link.addEventListener("click", (e) => {
+                    e.preventDefault();
+
+                    // 'active' 클래스 관리
+                    navLinks.forEach((navLink) => navLink.classList.remove("active"));
+                    link.classList.add("active");
+
+                    // 템플릿 ID에 따라 콘텐츠 로드
+                    const content = link.dataset.content;
+                    if (content === "in-progress") {
+                        loadTemplate("in-progress-template");
+                    } else if (content === "completed") {
+                        loadTemplate("completed-template");
+                    }
+                });
+            });
+
+            // 이벤트 위임 방식으로 check-icon 클릭 이벤트 처리
+            document.body.addEventListener("click", (e) => {
+                if (e.target.classList.contains("check-icon")) {
+                    e.target.classList.toggle("clicked");
+                }
+            });
+
+            // 초기 템플릿 로드 (참가중)
+            loadTemplate("in-progress-template");
+        });
+
+
     </script>
 </head>
 
 <body>
-    <div class="container-fluid" style="background-color: #e0dbef;">
+    <div class="container-fluid container-mv">
 
+        <div class="row d-flex align-items-center pt-3">
+            <button class="my-back-btn" type="button">
+                <i class="col-1 text-start bi bi-chevron-left"></i>
+            </button>
+            <span class="col fs-0-8 fw-medium text-center">
+                MY 챌린지
+            </span>
+            <div class="col-1"></div>
+        </div>
 
+        <div 
+            class="row mt-4 mb-3 text-start align-items-center fw-medium" 
+            style="padding-left: 10px;">
+            <div class="col-12 fw-semibold fs-0-9">닉네임님</div> <!-- <div th:text="${nickname} + '님'"></div>-->
+            <div class="col d-flex justify-content-between fw-semibold fs-0-9">
+                <div>
+                    <span>0개 중</span> <!-- <span th:text="${totalCount} + '개 중 '"></span> -->
+                    <span style="color: #6F14DC;">0개</span> <!-- th:text 로 설정 필요-->
+                    <span>성공했어요!</span>
+                </div>
+            </div>
+            <div class="col text-end" style="padding-right: 20px;">
+                <i class="bi bi-question-circle" 
+                    style="font-size: 1.2rem; color:gray; cursor: pointer;" 
+                    onclick="toggleTooltip()">
+                </i>
+            </div>
+            <div id="tooltip" class="tooltip-box" style="display: none;">
+                완료된 챌린지에 대한 결과예요.<br>
+                성공 개수는 달성률이 100%인 챌린지의 개수예요.
+            </div>
+        </div>
+        <div 
+            class="row d-flex align-items-center my-challenge-summary">
+            <img src="/kmj/image/coin.png" alt="" style="width: 2rem; height: 1.3rem; padding: 0px 5px;">
+            <div class="col fs-0-6 fw-medium" style="padding: 2px;">챌린지로 받은 포인트</div>
+            <div class="col text-end fs-1-0 fw-semibold" style="color: #6F14DC;">649 P</div> <!--th:text로 설정 필요-->
+        </div>
+        <div class="row mt-4 nav nav-underline">
+            <div class="col nav-item">
+                <a class="nav-link active" href="#" data-content="in-progress">참가중</a>
+            </div>
+            <div class="col nav-item" style="padding-right: 20px;">
+                <a class="nav-link" href="#" data-content="completed">완료</a>
+            </div>
+        </div>
+        <!-- 참가중인 챌린지가 없을 경우 -->
+        <!-- 일단 숨김 처리 -->
+        <!-- <div class="row py-5 text-center fs-0-9" style="color: gray;">
+            <div class="col-12">
+                참가중인 챌린지가 없어요
+            </div>
+            <div class="col-12">
+                킬리즈와 함게 하는 챌린지에 도전해보세요!
+            </div>
+        </div> -->
 
-
-
+        <!-- 참가중인 챌린지가 있을 경우 -->
+        <template id="in-progress-template">
+            <div class="row mt-4">
+                <div class="col fs-1-0 fw-semibold">
+                    <div>
+                        <span>총</span>
+                        <span style="color: #6F14DC;">11개</span>
+                        <span>의 챌린지에 참가중이에요!</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 챌린지 시작 전 템플릿 조건 image-text / point-btn-->
+            <div class="row mt-3" style="margin-left: 0.188rem;">
+                <div class="col-5 image-container">
+                    <img src="/kmj/image/test1.jpg" class="img" alt="...">
+                    <div class="my-challenge-text fw-semibold">41명 대기중</div>
+                </div>
+                <div class="col" style="padding-left: 18px;">
+                    <button type="button" class="type-btn">
+                        <i class="bi bi-calendar-check-fill" style="padding: 1px;"></i>
+                        총 5시간
+                    </button>
+                    <div class="fw-semibold fs-1-0" style="margin-top: 0.6rem;">토2</div>
+                    <span class="fw-normal fs-0-7" style="color: gray;">2025.01.11(토) - 2025.01.11(토)</span>
+                    <button class="point-btn" style="display: block; margin-top: 0.4rem;">100K</button>
+                </div>
+            </div>
+            <!-- 챌린지 진행중 템플릿 조건 challenge-text / progress-btn 달성률 n% -->
+            <div class="row mt-3" style="margin-left: 0.188rem;">
+                <div class="col-5 image-container">
+                    <img src="/kmj/image/test1.jpg" class="img" alt="...">
+                    <div class="challenge-text fw-semibold">41명 도전중</div>
+                </div>
+                <div class="col" style="padding-left: 18px;">
+                    <button type="button" class="type-btn">
+                        <i class="bi bi-calendar-check-fill" style="padding: 1px;"></i>
+                        총 5시간
+                    </button>
+                    <div class="fw-semibold fs-1-0" style="margin-top: 0.6rem;">토2</div>
+                    <span class="fw-normal fs-0-7" style="color: gray;">2025.01.11(토) - 2025.01.11(토)</span>
+                    <button class="progress-btn" style="display: block; margin-top: 0.4rem;">달성률 5%</button>
+                </div>
+            </div>
+        </template>
+        <!-- 완료 리스트 시작 -->
+        <template id="completed-template">
+            <div class="row mt-4">
+                <div class="col d-flex align-items-center gap-1" style="padding-left: 15px;">
+                    <i class="bi bi-check-circle-fill check-icon"></i>
+                    <span class="fs-0-6 fw-medium" style="color: gray;">내가 만든 챌린지</span>
+                </div>
+            </div>
+            <div class="row mt-3" style="margin-left: 0.188rem;">
+                <div class="col-5 image-container">
+                    <img src="/kmj/image/test1.jpg" class="img" alt="...">
+                    <div class="my-challenge-text fw-semibold">283명</div>
+                </div>
+                <div class="col" style="padding-left: 18px;">
+                    <button type="button" class="type-btn">
+                        <i class="bi bi-calendar-check-fill" style="padding: 1px;"></i>
+                        총 5시간
+                    </button>
+                    <div class="fw-semibold fs-1-0" style="margin-top: 0.6rem;">토2</div>
+                    <span class="fw-normal fs-0-7" style="color: gray;">2025.01.11(토) - 2025.01.11(토)</span>
+                    <button class="finish-btn" style="display: block; margin-top: 0.4rem;">+27P</button>
+                </div>
+            </div>
+        </template>
+        <div id="content-area"></div>
     </div>
 
-    
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
         crossorigin="anonymous">
