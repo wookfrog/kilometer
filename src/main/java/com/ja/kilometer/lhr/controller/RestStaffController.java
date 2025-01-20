@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.ja.kilometer.jwm.dto.RestResponseDto;
 import com.ja.kilometer.kdy.dto.UserDto;
+import com.ja.kilometer.lhr.dto.StaffDto;
 import com.ja.kilometer.lhr.service.StaffService;
 import com.ja.kilometer.psh.dto.StudyCafeAdminDto;
 
@@ -33,14 +34,19 @@ public class RestStaffController {
     @RequestMapping("studyCafeLogin")
     public RestResponseDto studyCafeLogin(StudyCafeAdminDto params, HttpSession session){
         RestResponseDto responseDto = new RestResponseDto();
-        System.out.println("어드민 아이디 비밀번호 : " + params);
         StudyCafeAdminDto studyCafeAdminDto = staffService.getStudyUserInfo(params);
-        System.out.println("어드민 정보 : " + studyCafeAdminDto);
         
         if(studyCafeAdminDto != null){
             session.setAttribute("studyCafeAdminInfo", studyCafeAdminDto);
             responseDto.add("studyCafeAdminDto", studyCafeAdminDto);
         }   
+        
+        return responseDto;
+    }
+    @RequestMapping("login")
+    public RestResponseDto login(StaffDto params, HttpSession session){
+        RestResponseDto responseDto = new RestResponseDto();
+        
         
         return responseDto;
     }
