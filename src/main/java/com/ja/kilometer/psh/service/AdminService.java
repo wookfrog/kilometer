@@ -19,10 +19,14 @@ public class AdminService {
         Map<String, Object> adminInfo = adminSqlMapper.getCafeAndAdminInfo(id);
         if (adminInfo != null && adminInfo.get("detail_images") != null) {
             String detailImages = (String) adminInfo.get("detail_images");
-            List<String> detailImageList = Arrays.asList(detailImages.split(","));
+            List<String> detailImageList = List.of(detailImages.split(","));
             adminInfo.put("detail_image_list", detailImageList);
         }
         return adminInfo;
+    }
+
+    public List<Map<String, Object>> getAllCafes() {
+        return adminSqlMapper.getAllCafes();
     }
 
     public void updateCafeInfo(int id, String cafeName, String contact, String city, String district, String neighborhood, String detailAddress, String mainImage) {
@@ -32,15 +36,8 @@ public class AdminService {
     public void saveDetailImages(int studyCafeId, List<String> detailImagePaths) {
         for (String imagePath : detailImagePaths) {
             if (imagePath != null && !imagePath.isEmpty()) {
-                if (isValidImagePath(imagePath)) {
-                    adminSqlMapper.insertDetailImage(studyCafeId, imagePath);
-                }
+                adminSqlMapper.insertDetailImage(studyCafeId, imagePath);
             }
         }
-    }
-
-    private boolean isValidImagePath(String imagePath) {
-        // Implement your logic to check if the image path is valid
-        return true;
     }
 }

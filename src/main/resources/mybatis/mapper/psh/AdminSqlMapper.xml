@@ -22,6 +22,20 @@
         WHERE sc.id = #{id}
     </select>
 
+    <select id="getAllCafes" resultType="map">
+        SELECT 
+            id,
+            name,
+            contact,
+            city,
+            district,
+            neighborhood,
+            detail_address,
+            main_image
+        FROM study_cafe
+        WHERE is_deleted = 'false'
+    </select>
+
     <update id="updateCafeInfo">
       UPDATE study_cafe
       SET name = #{cafeName},

@@ -66,6 +66,13 @@ public class AdminController {
         return "psh/adminChangeInfoPage";
     }
 
+    @RequestMapping("cafeListPage")
+    public String cafeListPage(Model model) {
+        List<Map<String, Object>> cafeList = adminService.getAllCafes();
+        model.addAttribute("cafeList", cafeList);
+        return "psh/cafeListPage";
+    }
+
     @PostMapping("/admin/updateInfo")
     public String updateInfo(
         @RequestParam("cafeName") String cafeName,

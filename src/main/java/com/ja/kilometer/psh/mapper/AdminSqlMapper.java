@@ -1,5 +1,6 @@
 package com.ja.kilometer.psh.mapper;
 
+import java.util.List;
 import java.util.Map;
 
 import org.apache.ibatis.annotations.Mapper;
@@ -9,6 +10,8 @@ import org.apache.ibatis.annotations.Param;
 public interface AdminSqlMapper {
 
     Map<String, Object> getCafeAndAdminInfo(int id);
+
+    List<Map<String, Object>> getAllCafes();
 
     void updateCafeInfo(@Param("id") int id, 
                         @Param("cafeName") String cafeName, 
