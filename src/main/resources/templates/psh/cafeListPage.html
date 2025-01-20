@@ -31,6 +31,12 @@
         color: #6c63ff;
         font-weight: bold;
       }
+
+      /* 구 목록 스크롤 스타일 */
+      #districtList {
+        max-height: 200px;
+        overflow-y: auto;
+      }
     </style>
   </head>
   <body>
@@ -111,45 +117,8 @@
 
     <!-- 카드 섹션 -->
     <div class="container-fluid centered-mv">
-      <div class="row mt-3 justify-content-center">
-        <div class="col-md-4 mb-3">
-          <a href="/studyroom/1" class="text-decoration-none">
-            <div class="card shadow-sm">
-              <img src="/public/image/home/studyroom.jpg" class="card-img-top" alt="스터디 카페 이미지" />
-              <div class="card-body">
-                <div class="card-title fw-semibold" style="font-size: 1.1em">조용한서재</div>
-                <p style="font-size: 0.9em"><i class="bi bi-star-fill"></i><span class="fw-semibold">&nbsp4.9 </span>(736)</p>
-                <p class="card-text" style="font-size: 0.9em">서울특별시 강남구 삼성로 123, 3층</p>
-              </div>
-            </div>
-          </a>
-        </div>
-        <!-- 두 번째 카드 -->
-        <div class="col-md-4 mb-3">
-          <a href="/studyroom/1" class="text-decoration-none">
-            <div class="card shadow-sm">
-              <img src="/public/image/home/studyroom2.jpg" class="card-img-top" alt="스터디 카페 이미지" />
-              <div class="card-body">
-                <div class="card-title fw-semibold" style="font-size: 1.1em">집중의공간</div>
-                <p style="font-size: 0.9em"><i class="bi bi-star-fill"></i><span class="fw-semibold">&nbsp4.9 </span>(736)</p>
-                <p class="card-text" style="font-size: 0.9em">인천광역시 남동구 구월로 67, 1층</p>
-              </div>
-            </div>
-          </a>
-        </div>
-        <!-- 세 번째 카드 -->
-        <div class="col-md-4 mb-3">
-          <a href="/studyroom/1" class="text-decoration-none">
-            <div class="card shadow-sm">
-              <img src="/public/image/home/studycafe3.jpg" class="card-img-top" alt="스터디 카페 이미지" />
-              <div class="card-body">
-                <div class="card-title fw-semibold" style="font-size: 1.1em">북카페더존</div>
-                <p style="font-size: 0.9em"><i class="bi bi-star-fill"></i><span class="fw-semibold">&nbsp4.9 </span>(736)</p>
-                <p class="card-text" style="font-size: 0.9em">대구광역시 중구 동성로길 21, 4층</p>
-              </div>
-            </div>
-          </a>
-        </div>
+      <div class="row mt-3 justify-content-center" id="cafeListContainer">
+        <!-- 카페 리스트가 여기에 추가됩니다 -->
       </div>
     </div>
 
@@ -164,6 +133,110 @@
       });
 
       const selectedLocationButton = document.getElementById('selectedLocationButton');
+
+      // 시와 구 데이터를 정의합니다.
+      const districts = {
+        서울특별시: ['강남구', '강동구', '강북구', '강서구', '관악구', '광진구', '구로구', '금천구', '노원구', '도봉구', '동대문구', '동작구', '마포구', '서대문구', '서초구', '성동구', '성북구', '송파구', '양천구', '영등포구', '용산구', '은평구', '종로구', '중구', '중랑구'],
+        경기도: [
+          '수원시',
+          '성남시',
+          '의정부시',
+          '안양시',
+          '부천시',
+          '광명시',
+          '평택시',
+          '동두천시',
+          '안산시',
+          '고양시',
+          '과천시',
+          '구리시',
+          '남양주시',
+          '오산시',
+          '시흥시',
+          '군포시',
+          '의왕시',
+          '하남시',
+          '용인시',
+          '파주시',
+          '이천시',
+          '안성시',
+          '김포시',
+          '화성시',
+          '광주시',
+          '양주시',
+          '포천시',
+          '여주시',
+        ],
+        인천광역시: ['중구', '동구', '미추홀구', '연수구', '남동구', '부평구', '계양구', '서구', '강화군', '옹진군'],
+        부산광역시: ['중구', '서구', '동구', '영도구', '부산진구', '동래구', '남구', '북구', '해운대구', '사하구', '금정구', '강서구', '연제구', '수영구', '사상구', '기장군'],
+      };
+
+      // 시 선택 시 구 목록을 업데이트하는 함수
+      function updateDistrictList(city) {
+        const districtList = document.getElementById('districtList');
+        districtList.innerHTML = ''; // 기존 내용을 초기화
+
+        districts[city].forEach((district) => {
+          const listItem = document.createElement('li');
+          listItem.className = 'list-group-item';
+          listItem.textContent = district;
+          listItem.setAttribute('data-value', district);
+          districtList.appendChild(listItem);
+        });
+
+        document.getElementById('step1').classList.add('d-none');
+        document.getElementById('step2').classList.remove('d-none');
+      }
+
+      // 시 선택 이벤트 리스너
+      document.getElementById('step1').addEventListener('click', (event) => {
+        const target = event.target.closest('.list-group-item');
+        if (!target) return;
+        const city = target.getAttribute('data-value');
+        updateDistrictList(city);
+      });
+
+      // 구 선택 이벤트 리스너
+      document.getElementById('districtList').addEventListener('click', (event) => {
+        const target = event.target.closest('.list-group-item');
+        if (!target) return;
+        const district = target.getAttribute('data-value');
+        document.getElementById('selectedLocationButton').textContent = district;
+        document.getElementById('offcanvasLocation').classList.remove('show');
+        document.querySelector('.offcanvas-backdrop').remove();
+        document.body.classList.remove('offcanvas-backdrop');
+      });
+
+      // 카페 리스트를 가져와서 화면에 표시하는 함수
+      function fetchCafeList() {
+        fetch('/api/cafes')
+          .then((response) => response.json())
+          .then((data) => {
+            const cafeListContainer = document.getElementById('cafeListContainer');
+            cafeListContainer.innerHTML = ''; // 기존 내용을 초기화
+
+            data.forEach((cafe) => {
+              const cafeCard = document.createElement('div');
+              cafeCard.className = 'col-md-4 mb-3';
+              cafeCard.innerHTML = `
+                <a href="/cafe/viewCafeInfoPage/${cafe.id}" class="text-decoration-none">
+                  <div class="card shadow-sm">
+                    <img src="/uploads/main/${cafe.main_image}" class="card-img-top" alt="스터디 카페 이미지" />
+                    <div class="card-body">
+                      <div class="card-title fw-semibold" style="font-size: 1.1em">${cafe.name}</div>
+                      <p style="font-size: 0.9em"><i class="bi bi-star-fill"></i><span class="fw-semibold">&nbsp4.9 </span>(736)</p>
+                      <p class="card-text" style="font-size: 0.9em">${cafe.city} ${cafe.district} ${cafe.neighborhood} ${cafe.detail_address}</p>
+                    </div>
+                  </div>
+                </a>
+              `;
+              cafeListContainer.appendChild(cafeCard);
+            });
+          });
+      }
+
+      // 페이지 로드 시 카페 리스트를 가져옴
+      document.addEventListener('DOMContentLoaded', fetchCafeList);
     </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   </body>
