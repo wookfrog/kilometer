@@ -1,6 +1,10 @@
 package com.ja.kilometer.lhr.controller;
 
+import java.util.List;
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -46,9 +50,26 @@ public class RestStaffController {
     @RequestMapping("login")
     public RestResponseDto login(StaffDto params, HttpSession session){
         RestResponseDto responseDto = new RestResponseDto();
-        
-        
+        Map<String,Object> map = staffService.getStaffInfo(params);
+        if(map != null ){
+            session.setAttribute("staffInfo", map);
+            responseDto.add("staffInfo", map);
+            responseDto.setResult("success");
+        }else{
+            responseDto.setResult("fail");
+        }
         return responseDto;
     }
+    
+    @GetMapping("getDashBoard")
+    public RestResponseDto getDashBoard(){
+        RestResponseDto responseDto = new RestResponseDto();
+        List<Map<String,Object>> list = staffService.getStoresByRegio();
+        responseDto.add("usersCount", staffService.getUsersCount());
+        responseDto.add("storesCount", staffService.getStoresCount());
+        responseDto.add("regiolist", list);
+        responseDto.setResult("success");
 
+        return responseDto;
+    }
 }
