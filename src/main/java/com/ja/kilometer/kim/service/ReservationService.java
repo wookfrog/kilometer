@@ -44,6 +44,35 @@ public class ReservationService {
         }
     }
 
+    public void updateStudyroom(StudyRoomDto studyRoomDto , List<RoomImageDto> roomImageDtoList, int[] amenitiesIdList) {
+        
+        System.out.println("테스트1" + studyRoomDto);
+        System.out.println("테스트2" + roomImageDtoList);
+        System.out.println("테스트3" + amenitiesIdList);
+        
+        reservationMapper.updateStudyRoom(studyRoomDto);
+        
+        int lastStudyRoomPk = studyRoomDto.getId();
+    
+        RoomImageDto roomImageArg = new RoomImageDto();
+        roomImageArg.setStudyroom_id(studyRoomDto.getId());
+        reservationMapper.deleteRoomImage(roomImageArg);
+
+        for(RoomImageDto roomImageDto : roomImageDtoList){
+            roomImageDto.setStudyroom_id(studyRoomDto.getId());
+            reservationMapper.insertRoomImage(roomImageDto);
+        }
+
+        RoomAmenities roomAmenities = new RoomAmenities();
+        roomAmenities.setRoom_id(lastStudyRoomPk);
+        reservationMapper.deleteAmenities(roomAmenities);
+
+        for(int amenitiesid : amenitiesIdList){
+            roomAmenities.setAmenities_id(amenitiesid);
+            reservationMapper.createAmenities(roomAmenities);
+        }
+    }
+
     public List<StudyRoomDto> findStudyroomList(int study_cafe_id) {
         return reservationMapper.findStudyroomList(study_cafe_id);
     }
@@ -120,4 +149,7 @@ public class ReservationService {
     //     return reservationMapper.findAmenities();
     // }
 
+    public void updateStudyRoom(StudyRoomDto studyRoomDto) {
+        reservationMapper.updateStudyRoom(studyRoomDto);
+    }
 }
