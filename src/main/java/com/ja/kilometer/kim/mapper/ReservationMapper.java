@@ -18,7 +18,7 @@ public interface ReservationMapper {
 
     public List<StudyRoomDto> findStudyroomList(int study_cafe_id);
 
-    public List<RoomReservationDto> findReservationStudyroomList(@Param("startDate") String startDate, @Param("endDate") String endDate, @Param("studyroom_id") int studyroom_id);
+    public List<RoomReservationDto> findReservationStudyroomList(@Param("startDate") String startDate, @Param("endDate") String endDate, @Param("room_type") String room_type);
 
     public StudyRoomDto findByStudyRoomId(int id);
 
@@ -42,8 +42,7 @@ public interface ReservationMapper {
 
     public void updateStudyRoom(StudyRoomDto studyRoomDto);
 
-    // public void updateImage(RoomImageDto roomImageDto);
-
+    public void deleteStudyRoom(int id);
 
 
 }

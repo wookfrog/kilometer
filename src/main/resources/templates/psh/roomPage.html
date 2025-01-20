@@ -126,8 +126,10 @@
               <div class="button-container my-2 mt-2">
                 <button type="button" class="add-room-btn" onclick="registerModal()">+</button>
               </div>
-              <div class="d-inline-block ms-3" th:each="list : ${roomList}">
-                <div class="col-md-6 mb-4" >
+            </div>
+          </div>
+          <div class="row" >
+            <div class="col-auto px-4" th:each="list : ${roomList}" >
                   <div class="card m-0" style="width: 18rem" th:onclick="roomDetail([[${list.studyRoomDto.id}]])">
                     <img th:src="|/images/${list.studyRoomDto.image_link}|" class="card-img-top" alt="스터디룸 이미지" />
                     <div class="card-body" style="background-color: RGB(247, 247, 249)">
@@ -144,9 +146,8 @@
                       </p>
                     </div>
                   </div>
-                </div>
                 
-              </div>
+                
             </div>
           </div>
         </div>
@@ -179,6 +180,7 @@
                 </div>
               </div>
               <div class="d-flex justify-content-end mt-3">
+                <button id="deleteButton" type="button" class="btn btn-danger me-2" onclick="deleteButton()">삭제</button>
                 <button type="button" class="btn btn-primary me-2" onclick="switchToEditMode(1)">수정</button>
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
               </div>
@@ -256,6 +258,7 @@
                 <button type="button" class="btn btn-secondary" onclick="switchToViewMode(1)">취소</button>
               </div>
             </form>
+            document.
 
           </div>
         </div>
@@ -367,7 +370,6 @@
         document.querySelectorAll('.amenity-container .selected')
       ).map(el => el.getAttribute('data-value')); // 또는 el.querySelector('input').value
 
-      // console.log(selectedValues);
       return ;
     }
 
@@ -458,18 +460,6 @@
           console.log(list);
 
 
-          // // 2개이상 필요할 때
-          // const imageDetailddd = document.getElementById("imageDetailddd")
-          // imageDetailddd.innerHTML = '';
-          // response.data.ImageDto.forEach((file) => {
-          //   const img = document.createElement('img');
-          //   img.src = `/images/${file.location}`;
-          //   img.classList.add('image-preview');
-          //   img.style.display = 'block';
-          //   imageDetailddd.appendChild(img);
-          // });
-
-          
 
           //여기서 수정 부분 처리
           room_id.value = response.data.studyRoomDto.studyRoomDto.id;
@@ -507,14 +497,27 @@
           });
 
 
-          
-          
-
-          // document.getElementById("ddd").src = `/images/${response.data.ImageDto.location}`;
           console.log(response.data.ImageDto); 
+
+          document.getElementById("deleteButton").setAttribute("onclick", `deleteButton(${response.data.studyRoomDto.studyRoomDto.id})`);
 
           room1Modal.show();
         })
+      }
+
+
+      function deleteButton(id){
+        const iscomframe = confirm("정말 삭제하시겠습니까?");
+        if(iscomframe){
+          fetch(`/api/studyroom/studyRoomDeleteProcess?id=${id}`)
+          .then((r) => r.json())
+          .then((response) => {
+            alert("삭제되었습니다.");
+        })
+          room1Modal.hide();
+        }
+        
+
       }
 
       function viewMode1(){

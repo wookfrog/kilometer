@@ -81,22 +81,13 @@ public class ReservationService {
 
         List<Map<String,Object>> list = new ArrayList<>();
 
-        StudyRoomDto studyRoomDto = reservationMapper.findByStudyRoomType(roomType);
-        System.out.println();
-        System.out.println();
-        System.out.println();
-        System.out.println(studyRoomDto);
-        System.out.println();
-        System.out.println();
-        System.out.println();
-
-        List<RoomReservationDto> reservationList = reservationMapper.findReservationStudyroomList(startDate,endDate,studyRoomDto.getId());
+        List<RoomReservationDto> reservationList = reservationMapper.findReservationStudyroomList(startDate,endDate,roomType);
 
         for(RoomReservationDto roomReservationDto : reservationList){
 
             Map<String,Object> map = new HashMap<>();
-
-            UserDto userDto =  homeService.userInfoFindById(roomReservationDto.getStudent_id());
+            UserDto userDto =  homeService.userInfoFindById(roomReservationDto.getUser_id());
+            StudyRoomDto studyRoomDto = reservationMapper.findByStudyRoomId(roomReservationDto.getStudyroom_id());  
             map.put("studyroomDto", studyRoomDto);
             map.put("roomReservationDto", roomReservationDto);
             map.put("userDto", userDto);
@@ -145,11 +136,11 @@ public class ReservationService {
        
     }
 
-    // public List<AmenitiesDto> findAmenitiesAll() {
-    //     return reservationMapper.findAmenities();
-    // }
-
     public void updateStudyRoom(StudyRoomDto studyRoomDto) {
         reservationMapper.updateStudyRoom(studyRoomDto);
+    }
+
+    public void deleteStudyRoom(int id) {
+        reservationMapper.deleteStudyRoom(id);
     }
 }

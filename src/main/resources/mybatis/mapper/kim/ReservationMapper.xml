@@ -23,12 +23,19 @@
     </select>
 
     <select id="findByStudyRoomType" resultType="com.ja.kilometer.kim.dto.StudyRoomDto">
-        SELECT * FROM study_room WHERE room_type = #{room_type} AND study_cafe_id = 1;
+        SELECT * FROM study_room WHERE room_type = #{room_type};
     </select>
 
     <select id="studyRoomList" resultType="com.ja.kilometer.kim.dto.StudyRoomDto">
-        SELECT * FROM study_room  ORDER BY id desc;
+        SELECT * FROM study_room WHERE is_delete = 'false' ORDER BY id desc;
     </select>
+
+    <!--삭제-->
+    <update id="deleteStudyRoom">
+        UPDATE study_room
+        SET is_delete = 'true'
+        WHERE id = #{id};
+    </update>
 
     <!--이미지-->
     <insert id="insertRoomImage">
@@ -63,9 +70,11 @@
     </insert>
 
     <select id="findReservationStudyroomList" resultType="com.ja.kilometer.kim.dto.RoomReservationDto">
-        SELECT * FROM room_reservation
-        WHERE studyroom_id = 1
-        and ;
+        SELECT * FROM study_room st
+        INNER JOIN room_reservation rr
+        on st.id = rr.studyroom_id 
+        WHERE st.room_type = #{room_type}
+        AND ( rr.date BETWEEN #{startDate} AND #{endDate} ) ;
     </select>
 
     <!--부가시설-->
