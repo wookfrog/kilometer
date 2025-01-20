@@ -18,5 +18,11 @@ public class AdminController {
 
         return "psh/roomPage";
     }
+
+    @RequestMapping("adminChangeInfoPage")
+    public String adminChangeInfoPage() {
+
+        return "psh/adminChangeInfoPage";
+    }
     
 }

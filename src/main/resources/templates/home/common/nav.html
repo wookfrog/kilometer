@@ -3,8 +3,16 @@
 <!-- <div th:replace="~{home/common/nav::studyCafeTopbar}"></div>
 <div th:replace="~{home/common/nav::studyCafeSidebar}"></div> -->
 
-
 <div th:fragment="studyCafeTopbar">
+    <div class="row border-bottom">
+        <div class="col-2 my-3">
+            <a href="#">
+                <img class="img-fluid" src="/public/image/home/logo.png" alt="">
+            </a>
+        </div>
+    </div>
+</div>
+<div th:fragment="staffTopbar">
     <div class="row border-bottom">
         <div class="col-2 my-3">
             <a href="#">
@@ -105,6 +113,119 @@
                     <a class="link_none" href="#">계약정보</a>
                 </div>
             </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-2 bg-body-secondary" th:fragment="staffSidebar" style="height: 90.4vh;">
+    <div class="row mt-3 border-bottom pb-3">
+        <div class="col">
+            <div class="row fs-1-2">
+                <div class="col-auto ms-2">
+                    <i class="bi bi-person-vcard"></i>
+                </div>
+                <div class="col p-0">
+                    <a class="link_none fw-bold" href="#">회원관리</a>
+                </div>
+            </div>
+            <div class="row my-2 ms-2">
+                <div class="col fs-0-9">
+                    <a class="link_none" href="#">통합 학생 회원</a>
+                </div>
+            </div>
+            <div class="row mb-2 ms-2">
+                <div class="col fs-0-9">
+                    <a class="link_none" href="#">입출입 내역</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-3 border-bottom pb-3">
+        <div class="col">
+            <div class="row fs-1-2">
+                <div class="col-auto ms-2">
+                    <i class="bi bi-building"></i>
+                </div>
+                <div class="col p-0 fw-bold">
+                    <a class="link_none">스터디룸</a>
+                </div>
+            </div>
+            <div class="row my-2 ms-2">
+                <div class="col fs-0-9">
+                    <a class="link_none" href="/studyroom/listPage">이용내역</a>
+                </div>
+            </div>
+            <div class="row mb-2 ms-2">
+                <div class="col fs-0-9">
+                    <a class="link_none" href="/studyroom/roomPage">스터디룸 정보</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-3 border-bottom pb-3">
+        <div class="col">
+            <div class="row fs-1-2">
+                <div class="col-auto ms-2">
+                    <i class="bi bi-calculator"></i>
+                </div>
+                <div class="col p-0 fw-bold">
+                    <a class="link_none" href="#">매출관리</a>
+                </div>
+            </div>
+            <div class="row my-2 ms-2">
+                <div class="col fs-0-9">
+                    <a class="link_none" href="#">일일매출내역</a>
+                </div>
+            </div>
+            <div class="row mb-2 ms-2">
+                <div class="col fs-0-9">
+                    <a class="link_none" href="#">전체매출내역</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-3 border-bottom pb-3">
+        <div class="col">
+            <div class="row fs-1-2">
+                <div class="col-auto ms-2">
+                    <i class="bi bi-building"></i>
+                </div>
+                <div class="col p-0 fw-bold">
+                    <a class="link_none" href="#">정보관리</a>
+                </div>
+            </div>
+            <div class="row my-2 ms-2">
+                <div class="col fs-0-9">
+                    <a class="link_none" href="#">정보수정</a>
+                </div>
+            </div>
+            <div class="row mb-2 ms-2">
+                <div class="col fs-0-9">
+                    <a class="link_none" href="#">요금제정보</a>
+                </div>
+            </div>
+            <div class="row mb-2 ms-2">
+                <div class="col fs-0-9">
+                    <a class="link_none" href="#">계약정보</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:fragment="userBottomNav" class="row fixed-bottom text-center container-mv user-bottomnav">
+    <div class="col">
+        <div class="row px-3 mt-2 fs-1-5">
+            <div class="col d-inline"><i class="bi bi-house"></i></div>
+            <div class="col d-inline"><i class="bi bi-chat-dots"></i></div>
+            <div class="col d-inline"><i class="bi bi-flag"></i></div>
+            <div class="col d-inline"><i class="bi bi-person"></i></div>
+        </div>
+        <div class="row px-3 mb-3 fs-0-7">
+            <div class="col d-inline">홈</div>
+            <div class="col d-inline">킬리토크</div>
+            <div class="col d-inline">챌린지</div>
+            <div class="col d-inline">마이</div>
         </div>
     </div>
 </div>

@@ -62,6 +62,30 @@ public class RestMomsController {
         return responseDto;
     }
 
+    @RequestMapping("childInfo")
+    public RestResponseDto childInfo(HttpSession session){
+        RestResponseDto responseDto = new RestResponseDto();
+        responseDto.setResult("success");
+        ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
+        int parent_id = parentUserDto.getId();
+        responseDto.add("parentChildrenListInfo",momsService.parentChildrenInfoList(parent_id));
+
+
+        return responseDto;
+    }
+
+    @RequestMapping("deletechild")
+    public RestResponseDto deletechild(HttpSession session, ParentChildrenDto parentChildrenDto){
+        RestResponseDto responseDto = new RestResponseDto();
+        responseDto.setResult("success");
+        ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
+        parentChildrenDto.setParent_id(parentUserDto.getId()); 
+
+        momsService.deleteChild(parentChildrenDto);
+
+        return responseDto;
+    }
+
 
 
 }

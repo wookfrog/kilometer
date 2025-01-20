@@ -60,7 +60,7 @@
                             
                             <div class="row">
                                 <div class="col-1  ">
-                                    <span class="text-start "><i class="fw-bold bi bi-chevron-left"></i></span>
+                                    <span class="text-start "><i onclick="history.back()" class="fw-bold bi bi-chevron-left"></i></span>
                                     
                                 </div>
                                 <div class="col-10 text-center">
@@ -84,7 +84,7 @@
                                 <div class="col d-grid">
                                     <input name="nickname" type="text" 
                                     oninput="disabledremove()"
-                                    onfocus="placeholderChange()" id="childphoneNum" maxlength="13"  class="border border-2 py-2 fw-bold fs-08" placeholder="자녀 휴대폰 번호"
+                                    onfocus="placeholderChange()" id="childphoneNum" maxlength="13"  class="border border-2 py-2 fw-bold " placeholder="자녀 휴대폰 번호"
                                     >
                                 </div>
                             </div>
@@ -195,6 +195,7 @@
             const nextbtn =document.getElementById("nextbtn");
 
             if (event.inputType === 'deleteContentBackward') {
+                nextbtn.disabled = true;
                 return; // 삭제 중이면 하이픈 추가를 하지 않음
             }
 

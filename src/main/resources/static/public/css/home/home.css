@@ -10,7 +10,6 @@
     font-weight: 300 !important;
     margin: 0;
     padding: 0;
-    background-color: rgb(240, 240, 240) !important;
 }
 
 
@@ -69,7 +68,7 @@
 }
 
 .study-h{
-    font-size: 0.7rem !important;
+    font-size: 0.6rem !important;
     color: #F18E17 !important;
     background-color: #E6E6E6;
 }
@@ -95,3 +94,11 @@
     transition: background-color 0.3s, transform 0.3s; /* 애니메이션 */
 }
 
+/* 회원 페이지 하단 네비 */
+.user-bottomnav{
+    box-shadow: 0 -1px 6px rgba(0, 0, 0, 0.1) !important; /* 위쪽 연한 그림자 */ 
+    margin: auto !important;
+    background-color: white !important; 
+    border-top-left-radius: 1rem !important; 
+    border-top-right-radius: 1rem !important;
+}

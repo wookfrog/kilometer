@@ -20,17 +20,12 @@ public class HomeController {
 
     @RequestMapping("/")
     public String home() {
-        return "redirect:/welcome/home";
-    }
-
-    @RequestMapping("/welcome/home")
-    public String welcome() {
-        return "home/welcome";
+        return "redirect:/home/login";
     }
 
     @RequestMapping("/home/login")
     public String loginPage(){
-        return "home/login";
+        return "home/welcome";
     }
     
     @RequestMapping("/home/main")
@@ -40,4 +35,8 @@ public class HomeController {
         return "home/main";
     }
 
+    @RequestMapping("/home/sidebar")
+    public String aaaa(){
+        return "home/common/sidebar";
+    }   
 }
