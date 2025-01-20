@@ -164,7 +164,9 @@
           <div class="modal-body">
             <!--상세정보-->
             <div id="viewMode1">
-              <img src="/public/image/home/studyroom.jpg" class="img-fluid mb-3" alt="스터디룸 메인 이미지" />
+              <div id="mainImage">
+                <img id="mainImageId" src="/public/image/home/studyroom.jpg" class="img-fluid mb-3" alt="스터디룸 메인 이미지" />
+              </div>
               <p><strong>수용 인원:</strong> <span id="aaa"></span></p>
               <p><strong>상태:</strong> <span id="bbb">6인실</span></p>
               <p><strong>설명:</strong> <span id="ccc">6인실</span></p>
@@ -181,9 +183,12 @@
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
               </div>
             </div>
+
             <!--수정부분-->
+
             <form id="editMode1" style="display: none">
               <div class="mb-3">
+                <input type="hidden" id="room_id" />
                 <label for="editRoomName" class="form-label">스터디룸 이름</label>
                 <input type="text" class="form-control" id="editRoomName" value="스터디룸 1" required />
               </div>
@@ -247,7 +252,7 @@
                 </div>
               </div>
               <div class="d-flex justify-content-end">
-                <button type="submit" class="btn btn-primary me-2">저장</button>
+                <button type="button" onclick="update(event)" class="btn btn-primary me-2">저장</button>
                 <button type="button" class="btn btn-secondary" onclick="switchToViewMode(1)">취소</button>
               </div>
             </form>
@@ -273,6 +278,7 @@
           </div>
           <div class="modal-body">
             <!-- Registration form here -->
+             
               <div class="mb-3">
                 <label for="study_room_name" class="form-label">스터디룸 이름</label>
                 <input type="text" class="form-control" id="study_room_name" required />
@@ -361,7 +367,7 @@
         document.querySelectorAll('.amenity-container .selected')
       ).map(el => el.getAttribute('data-value')); // 또는 el.querySelector('input').value
 
-      console.log(selectedValues);
+      // console.log(selectedValues);
       return ;
     }
 
@@ -372,10 +378,39 @@
         fetch(`/api/studyroom/studyRoomData?id=${id}`)
         .then((r) => r.json())
         .then((response) => {
-          const editRoomCapacity = document.getElementById("editRoomCapacity");
-          const study_room_name = document.getElementById("editRoomName");
-          const roomstatus = document.getElementById("editRoomStatus");
-          const editRoomDescription = document.getElementById("editRoomDescription");
+
+          const mainImage = response.data.studyRoomDto.studyRoomDto.image_link; // 메인 이미지 경로 가져오기
+
+            // 메인 이미지 설정
+            const mainImageElement = document.getElementById("mainImageId");
+            if (mainImage) {
+                mainImageElement.src = `/images/${mainImage}`;
+            } else {
+                mainImageElement.src = "/public/image/home/studyroom.jpg"; // 기본 이미지
+
+            }
+
+             // **상세 이미지 처리**
+             const imageDetailddd = document.getElementById("imageDetailddd");
+              console.log("이미지 추가 시작");
+              imageDetailddd.innerHTML = ''; // 기존 이미지 초기화
+              response.data.ImageDto.forEach((file) => {
+              console.log("이미지 경로:", file.location); // 이미지 경로 확인
+              const img = document.createElement('img');
+              img.src = `/images/${file.location}?${new Date().getTime()}`; // 캐시 방지
+              img.classList.add('image-preview', 'me-2'); // 클래스 추가
+              img.style.display = 'block'; // 기본적으로 표시
+              imageDetailddd.appendChild(img);
+              console.log("이미지 추가 완료:", img);
+          });
+
+            
+
+          let editRoomCapacity = document.getElementById("editRoomCapacity");
+          let study_room_name = document.getElementById("editRoomName");
+          let roomstatus = document.getElementById("editRoomStatus");
+          let editRoomDescription = document.getElementById("editRoomDescription");
+          let room_id = document.getElementById("room_id");
 
           console.log(response.data.studyRoomDto.studyRoomDto);
           if(response.data.studyRoomDto.studyRoomDto.room_type == '1'){
@@ -423,22 +458,27 @@
           console.log(list);
 
 
-          // 2개이상 필요할 때
-          const imageDetailddd = document.getElementById("imageDetailddd")
-          imageDetailddd.innerHTML = '';
-          response.data.ImageDto.forEach((file) => {
-            const img = document.createElement('img');
-            img.src = `/images/${file.location}`;
-            img.classList.add('image-preview');
-            img.style.display = 'block';
-            imageDetailddd.appendChild(img);
-          });
+          // // 2개이상 필요할 때
+          // const imageDetailddd = document.getElementById("imageDetailddd")
+          // imageDetailddd.innerHTML = '';
+          // response.data.ImageDto.forEach((file) => {
+          //   const img = document.createElement('img');
+          //   img.src = `/images/${file.location}`;
+          //   img.classList.add('image-preview');
+          //   img.style.display = 'block';
+          //   imageDetailddd.appendChild(img);
+          // });
+
+          
 
           //여기서 수정 부분 처리
+          room_id.value = response.data.studyRoomDto.studyRoomDto.id;
           study_room_name.value = response.data.studyRoomDto.studyRoomDto.study_room_name;
           editRoomCapacity.value = response.data.studyRoomDto.studyRoomDto.room_type;
           editRoomStatus.value = response.data.studyRoomDto.studyRoomDto.room_status;
           editRoomDescription.value = response.data.studyRoomDto.studyRoomDto.room_description; 
+
+          
 
           const roomType = document.getElementById("editRoomCapacity");
           Array.from(roomType.options).forEach((option) => {
@@ -493,7 +533,7 @@
         let roomDetailImages = document.getElementById("roomDetailImages").files; // 다중 파일
 
         const selectedValues = Array.from(
-        document.querySelectorAll('.amenity-container .selected')
+        document.querySelectorAll('#registerRoomModal .amenity-container .selected')
         ).map(el => el.getAttribute('data-value')); // 또는 el.querySelector('input').value
 
         console.log(selectedValues);
@@ -522,10 +562,6 @@
             const successIcon = document.getElementById("successIcon");
             successIcon.style.display = "flex"; // 체크 아이콘 표시
 
-            // 2초 후에 체크 아이콘 숨기기
-            setTimeout(() => {
-              successIcon.style.display = "none"; // 체크 아이콘 숨기기
-            }, 2000);
 
             // 모달 닫기
             registerRoomModal.hide();
@@ -539,6 +575,13 @@
 
 
       function switchToEditMode(roomId) {
+        const element = document.getElementById(`viewModeFooter${roomId}`);
+        if (element) {
+            element.style.display = 'none';  // 요소가 있을 때만 스타일을 변경
+        } else {
+            console.error(`요소 viewModeFooter${roomId}가 존재하지 않습니다.`);
+        }
+
         document.getElementById(`viewMode${roomId}`).style.display = 'none';
         document.getElementById(`editMode${roomId}`).style.display = 'block';
         document.getElementById(`viewModeFooter${roomId}`).style.display = 'none';
@@ -572,6 +615,57 @@
       function toggleAmenity(icon) {
         icon.classList.toggle('selected');
       }
+
+      function update(event) {
+
+        event.preventDefault(); // 기본 동작 방지
+
+        let editRoomCapacity = document.getElementById("editRoomCapacity").value;
+        let study_room_name = document.getElementById("editRoomName").value;
+        let editRoomStatus = document.getElementById("editRoomStatus").value;
+        let room_description = document.getElementById("editRoomDescription").value;
+        let room_id = document.getElementById("room_id").value;
+        let roomMainImage = document.getElementById("editRoomMainImage1").files[0]; // 단일 파일
+        let roomDetailImages = document.getElementById("editRoomDetailImages1").files; // 다중 파일
+
+        const selectedValues2 = Array.from(
+          document.querySelectorAll('#room1Modal .amenity-container .selected')
+        ).map(el => el.getAttribute('data-value')); // 또는 el.querySelector('input').value
+
+        const formData2 = new FormData();
+        formData2.append('selectedValues', selectedValues2);
+        formData2.append('study_room_name', study_room_name);
+        formData2.append('room_status', editRoomStatus);
+        formData2.append('room_description', room_description);
+        formData2.append('id', room_id);
+        formData2.append('room_type', editRoomCapacity);
+        formData2.append('uploadFile', roomMainImage); // 단일 파일 추가
+        Array.from(roomDetailImages).forEach((file) => {
+          formData2.append('uploadFiles', file); // 여러 파일 추가
+        });
+
+        // 폼 데이터 전송
+        fetch('/api/studyroom/studyRoomUpdateProcess1', {
+          method: "POST",
+          body: formData2 // FormData를 직접 전달
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            console.log("data" + data);
+            alert(data);
+            
+            // 모달 닫기
+            room1Modal.hide();
+
+            location.href = "/studyroom/roomPage";
+
+            
+          })
+          .catch((error) => {
+            console.error(error);
+          });
+      }
+
     </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   </body>

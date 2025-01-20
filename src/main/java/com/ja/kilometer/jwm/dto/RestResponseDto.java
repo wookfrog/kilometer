@@ -10,6 +10,7 @@ public class RestResponseDto {
 
     private String result;
     private String reason;
+    private String message;
     private Map<String , Object> data = new HashMap<>();
 
     public void add(String key , Object value){
