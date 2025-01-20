@@ -23,15 +23,19 @@
     </select>
 
     <select id="findByStudyRoomType" resultType="com.ja.kilometer.kim.dto.StudyRoomDto">
-        SELECT * FROM study_room WHERE room_type = #{room_type} AND study_cafe_id = 1;
+        SELECT * FROM study_room WHERE room_type = #{room_type};
     </select>
 
     <select id="studyRoomList" resultType="com.ja.kilometer.kim.dto.StudyRoomDto">
-        SELECT * FROM study_room  ORDER BY id desc;
+        SELECT * FROM study_room WHERE is_delete = 'false' ORDER BY id desc;
     </select>
 
-
-
+    <!--삭제-->
+    <update id="deleteStudyRoom">
+        UPDATE study_room
+        SET is_delete = 'true'
+        WHERE id = #{id};
+    </update>
 
     <!--이미지-->
     <insert id="insertRoomImage">
@@ -39,10 +43,24 @@
         VALUES(#{studyroom_id},#{location},#{original_filename});
     </insert>
 
+    <delete id="deleteRoomImage">
+        DELETE FROM room_image
+        WHERE studyroom_id = #{studyroom_id};
+    </delete>
+
     <select id="findImageByStudyRoomid" resultType="com.ja.kilometer.kim.dto.RoomImageDto">
         SELECT * FROM room_image 
         WHERE studyroom_id = #{studyroom_id};
     </select>
+
+     <!-- <update id="updateImage">
+        UPDATE room_image
+        SET studyroom_id = #{studyroom_id},
+        location = #{location},
+        original_filename = #{original_filename}
+        WHERE id = #{id};
+    </update>
+     -->
 
 
     <!--스터디룸 예약-->
@@ -52,9 +70,11 @@
     </insert>
 
     <select id="findReservationStudyroomList" resultType="com.ja.kilometer.kim.dto.RoomReservationDto">
-        SELECT * FROM room_reservation
-        WHERE studyroom_id = 1
-        and ;
+        SELECT * FROM study_room st
+        INNER JOIN room_reservation rr
+        on st.id = rr.studyroom_id 
+        WHERE st.room_type = #{room_type}
+        AND ( rr.date BETWEEN #{startDate} AND #{endDate} ) ;
     </select>
 
     <!--부가시설-->
@@ -67,10 +87,25 @@
         VALUES(#{amenities_id}, #{room_id});
     </insert>
 
+    <delete id="deleteAmenities">
+        DELETE FROM room_amenities
+        WHERE room_id = #{room_id};
+    </delete>
+
     <!--각 스터디룸의 부가시설-->
     <select id="roomAmenities" resultType="com.ja.kilometer.kim.dto.AmenitiesDto">
        SELECT * FROM amenities WHERE id in(SELECT amenities_id FROM room_amenities WHERE room_id =#{room_id});
     </select>
+
+    <update id="updateStudyRoom">
+        UPDATE study_room
+        SET study_room_name = #{study_room_name},
+        room_type = #{room_type},
+        room_description = #{room_description},
+        room_status = #{room_status}
+        <if test="image_link != null"> ,image_link = #{image_link} </if>
+        WHERE id = #{id};
+    </update>
     
 
 

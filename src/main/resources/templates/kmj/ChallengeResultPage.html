@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--모바일 최적화-->
+    <link rel="stylesheet" th:href="@{/public/css/home/home.css}"> <!--공통 css-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/kmj/css/challenge.css" /> <!--my css-->
+
+    <style>
+
+        .result-info-box{
+            border-radius: 0.5rem;
+            background: rgb(239, 239, 239);
+            font-weight: normal;
+            display: flex; /* 행 내부에서 동일 높이 유지 */
+            align-items: center; /* 세로 가운데 정렬 */
+            justify-content: center; /* 가로 중앙 정렬 */
+            padding: 0.5rem 0.5rem !important; /* 보더와 콘텐츠 간 최소 여백 */
+            width: 90%;
+        }
+
+        .result-point-box{
+            border-radius: 0.5rem;
+            background: rgb(239, 239, 239);
+            font-size: 0.6rem;
+            padding: 0.5rem 0.5rem !important; /* 보더와 콘텐츠 간 최소 여백 */
+            width: 90%;
+            display: flex; /* 행 내부에서 동일 높이 유지 */
+            align-items: center; /* 세로 가운데 정렬 */
+            justify-content: center; /* 가로 중앙 정렬 */
+            color: gray;
+            font-weight: 400;
+        }
+
+    </style>
+
+
+    <script>
+
+    </script>
+</head>
+
+<body>
+    <div class="container-fluid container-mv">
+
+        <div class="row d-flex align-items-center pt-3">
+            <button class="my-back-btn" type="button">
+                <i class="col-1 text-start bi bi-chevron-left"></i>
+            </button>
+            <span class="col fs-0-8 fw-medium text-center">
+                챌린지 결과
+            </span>
+            <div class="col-1"></div>
+        </div>
+        <div class="row mt-3">
+            <div class="col d-flex align-items-center gap-2" style="padding-left: 0.938rem; padding-right: 0.938rem;">
+                <button type="button" class="type-btn">
+                    <i class="bi bi-calendar-check-fill" style="padding: 0.063rem;"></i>
+                    총 5시간
+                </button>
+                <button class="point-btn">nnn명 참가</button>
+                <button class="point-btn">참가비 100K</button>
+            </div>
+        </div>
+        <div class="row mt-2">
+            <div class="col-12 fw-bold fs-0-9" style="height: 1.5rem;">제목제목제목입니다</div>
+            <div class="col-12 fw-normal fs-0-6" style="color: gray; height: 1.75rem;">2025.07.22 (월) - 2025.05.19 (일)</div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="result-info-box">
+                <div class="col-1 icon-column">
+                    <i class="bi bi-p-circle-fill fs-1-0" style="color: #6F14DC;"></i>
+                    <i class="bi bi-clock-fill fs-1-0" style="color: #6F14DC;"></i>
+                </div>
+                <div class="col-7 text-column">
+                    <div>총 누적</div>
+                    <div>평균 공부시간</div>
+                </div>
+                <div class="col-4 text-end-column">
+                    <div>200 P</div>
+                    <div>00h 00m</div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-12 fw-bold fs-0-8" style="height: 2rem;">닉네임닉네임 님의 결과</div>
+            <div class="col-12 fw-normal fs-0-7" style="height: 1.5rem;">달성률</div>
+            <div class="col-12">
+                <div class="progress" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar" style="width: 25%; background-color: #6C25DE; font-size: 0.6rem;">25%</div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-3 justify-content-center">
+            <div class="result-point-box">
+                <div class="col-5 text-start">
+                    <div>상금</div>
+                    <div>참가비</div>
+                    <div>총 상금</div>
+                </div>
+                <div class="col-7 text-end">
+                    <div>137 P</div>
+                    <div>1,000 P</div>
+                    <div style="color: black;">1,137 P</div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-12 fw-bold fs-0-8" style="height: 2rem;">전체 결과</div>
+            <div class="col-5 fw-medium fs-0-6" style="color: gray;">총 상금</div>
+            <div class="col-7 text-end fw-medium fs-0-6" style="color: black;">157,000 P</div>
+        </div>
+        <div class="row my-2" style="border: solid 0.01rem; border-color: lightgray;"></div>
+        <div class="row fs-0-6 fw-medium" style="color: gray;">
+            <div class="col-5 text-start">100% 달성</div>
+            <div class="col-7 text-end" style="color: black;">nnn명</div>
+            <div class="col-5 text-start">100% 미만 달성</div>
+            <div class="col-7 text-end" style="color: black;">nn명</div>
+        </div>
+        <div class="row my-2" style="border: solid 0.01rem; border-color: lightgray;"></div>
+        <div class="row fs-0-6 fw-medium" style="color: gray;">
+            <div class="col-5 text-start">100% 달성</div>
+            <div class="col-7 text-end" style="color: black;">1인당 137 P</div>
+            <div class="col-5 text-start">99~0% 달성</div>
+            <div class="col-7 text-end" style="color: black;">참가비 소멸</div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
+    </script>
+</body>
+
+</html>
