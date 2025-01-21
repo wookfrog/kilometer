@@ -29,5 +29,8 @@ public interface MomsSqlMapper {
     public List<UserDto> parentChildrenInfoList(int parent_id);
 
     public void deleteChild(ParentChildrenDto parentChildrenDto);
+    public void deleteParentUser(int id);
+
+
 
 }

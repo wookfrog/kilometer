@@ -70,6 +70,9 @@ public class MomsService {
         momsSqlMapper.deleteChild(parentChildrenDto);
    }
     
+   public void deleteParentUser(int id){
+        momsSqlMapper.deleteParentUser(id);
+   }
 
 
 

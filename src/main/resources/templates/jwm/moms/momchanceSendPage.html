@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- 모바일 최적화 -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+        <style>
+            body{
+                font-family: Arial, sans-serif;
+            }
+            
+            .btn-secondary {
+                --bs-btn-color: #fff;
+                --bs-btn-bg: #dee2e6;
+                --bs-btn-border-color: #dee2e6;
+                --bs-btn-hover-color: #fff;
+                --bs-btn-hover-bg: #6F14DC;
+                --bs-btn-hover-border-color: #dee2e6;
+                --bs-btn-focus-shadow-rgb: 130, 138, 145;
+                --bs-btn-active-color: #fff;
+                --bs-btn-active-bg: #6F14DC;
+                --bs-btn-active-border-color: #dee2e6;
+                --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+                --bs-btn-disabled-color: #fff;
+                --bs-btn-disabled-bg: #dee2e6;
+                --bs-btn-disabled-border-color: #dee2e6;
+            }
+            .fs-09{
+                font-size: 0.9em;
+            }
+            .fs-08{
+                font-size: 0.8em;
+            }
+            .fs-07{
+                font-size: 0.7em;
+            }
+            .border{
+                border-top: none !important ;
+                border-left: none !important;
+                border-right: none !important;
+                outline-style:none !important;
+            }
+            /* input:focus::placeholder{
+                color: transparent;
+            } */
+            button:disabled {
+               background: #dee2e6 !important;
+            }
+
+            body{
+                background-color: #f7f5fe;
+            }
+
+            .rotating-circle {
+            animation: rotate360 3s ease-in-out infinite;  /* 애니메이션 적용 */
+            border-radius: 50%; /* 완전한 원형으로 만들기 */
+            object-fit: cover;
+            
+            }
+           
+
+            @keyframes rotate360 {
+            0% {
+                transform: rotateY(0deg);
+            }
+            50%{
+                transform: rotateY(180deg);
+            }
+
+            100% {
+                transform: rotateY(360deg);
+            }
+            }
+            /* .custom-slider-container {
+                position: relative;
+                overflow: hidden;
+                white-space: nowrap;
+                height: 10em;
+                } */
+                /* .slider-bar {
+                display: inline-flex;
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+                } */
+                /* .middlebar {
+                position: fixed;
+                top: -2.2vh;
+                left: 50%;
+                transform: translateX(-50%);
+                height: 7em;
+                width: 0.6em;
+                border-radius: 1em;
+                background-color: #6F14DC !important;
+                z-index: 3;
+                opacity: 1;
+                }
+
+                .custom-slider-container {
+    overflow-x: scroll;
+    scroll-behavior: smooth;
+    position: relative;
+}
+
+.slider-bar {
+    display: inline-flex;
+    transition: transform 0.3s ease;
+} */
+
+
+            
+            
+
+            .custom-slider {
+                position: absolute !important;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                opacity: 1;
+                cursor: pointer;
+                z-index: 3;
+               
+            }
+            
+
+
+            .custom-slider-container::-webkit-scrollbar{
+                display: none;
+            } 
+
+            /* .middlebar{
+                position: absolute !important;
+                top: 50;
+                left: 100; */
+                /* transform: translate(10.7em); */
+
+                /* background-color: #6F14DC !important;
+                z-index: 3 !important;   
+                opacity: 1;
+            } */
+
+            
+
+            .middlebar {
+            position: absolute;
+            top: 61.5vh;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #6F14DC !important;
+            opacity: 1;
+            }
+           
+
+
+
+
+
+
+            .next-button {
+            background-color: #6c4de5;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            }
+
+            .next-button:hover {
+            background-color: #5633c6;
+            }
+
+
+        </style>
+    </head>
+    <body>
+
+        <div class="container-fluid" style="max-width: 600px;" >
+                <div class="col">
+
+
+                    <div class="row sticky-top mt-3">
+                        <div class="col text-start">
+                            
+                            <div class="row">
+                                <div class="col-1  ">
+                                    <span class="text-start "><i onclick="history.back()" class="fw-bold bi bi-chevron-left"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                   
+        
+                    <div class="row mt-4 ">
+                        <div class="col mx-auto text-center">   
+                            <img src="/public/image/home/momchancebadge.jpg" class="img-fluid rotating-circle" style="height: 4.5em;" alt="">
+                            
+                        </div>
+                    </div>
+                    <div class="row " >
+                        <div class="col-2 mx-auto">
+                            <div style="box-shadow: 0em 2em 0.6em #a0a1a2; height: 0.3em; "  ><span class="invisible">a</span></div>
+                        </div>
+                    </div>
+
+
+
+                    <div class="row mt-5 pt-4" >
+                        <div class="col text-center fs-09" >
+                            자녀에게
+                        </div>
+                    </div>
+                    <div class="row " >
+                        <div class="col text-center fs-09 " >
+                            추가 포인트로 용돈 주기
+                        </div>
+                    </div>
+                    <div class="row mt-5 hstack fw-bold" style="color: #6F14DC;">
+                        <div class="col-4 mx-auto text-center ">
+                                <span><img src="/public/image/home/momchancebadge.jpg" class="img-fluid " style="height: 2em;" alt=""></span>
+                                <span class="fw-bold fs-3 align-top"  >x</span>
+                                <span id="point-value" class="align-middle fs-3" >6</span>
+                        </div>
+                        
+                    </div>
+
+
+
+                    <div class="row mt-3" >
+                        <div class="col mx-auto" >
+                            <div class="custom-slider-container   d-flex " style=" overflow: scroll; white-space: nowrap;"  >
+                                <!-- <input id="slider" type="range" class="custom-slider" min="2" max="10" value="6" list="" > -->
+
+                                <div  class="slider-bar "  id="slider-bar"  style=" overflow-x: visible;z-index: 3; padding-left: 10.7em;padding-right: 10.7em;"  draggable="true" >
+                                    <!-- 작은거 8개 큰거 9개 -->
+                                    <div class="vr mb-3 me-3 ms-auto" style="height: 7em;width: 0.5em; border-radius: 1em;background-color: #a0a1a2;" ></div>
+
+                                    <div class="vr my-5  me-3" style="height: 3em;width: 0.5em; border-radius: 1em; background-color: #a0a1a2;"></div>
+                                    <div class="vr  my-5 me-3" style="height: 3em;width: 0.5em; border-radius: 1em; background-color: #a0a1a2;"></div>
+
+                                    <div class="vr mb-3 me-3 " style="height: 7em;width: 0.5em; border-radius: 1em;background-color: #a0a1a2;"></div>
+
+                                    <div class="vr my-5 me-3" style="height: 3em;width: 0.5em; border-radius: 1em; background-color: #a0a1a2;"></div>
+                                    <div class="vr  my-5 me-3" style="height: 3em;width: 0.5em; border-radius: 1em; background-color: #a0a1a2;"></div>
+
+                                    <div class="vr mb-3 me-3" style="height: 7em;width: 0.5em; border-radius: 1em;background-color: #a0a1a2;"></div>
+
+                                    <div class="vr my-5 me-3" style="height: 3em;width: 0.5em; border-radius: 1em; background-color: #a0a1a2;"></div>
+                                    <div class="vr  my-5  me-3" style="height: 3em;width: 0.5em; border-radius: 1em; background-color: #a0a1a2;"></div>
+
+                                    <div class="vr mb-3 me-3" style="height: 7em;width: 0.5em; border-radius: 1em;background-color: #a0a1a2;"></div>
+
+                                    <div class="vr my-5 me-3" style="height: 3em;width: 0.5em; border-radius: 1em; background-color: #a0a1a2;"></div>
+                                    <div class="vr  my-5 me-3" style="height: 3em;width: 0.5em; border-radius: 1em; background-color: #a0a1a2;"></div>
+
+                                    <div class="vr mb-3 me-3 " style="height: 7em;width: 0.5em; border-radius: 1em;background-color: #a0a1a2;"></div>
+
+                                    <div class="vr my-5 me-3" style="height: 3em;width: 0.5em; border-radius: 1em; background-color: #a0a1a2;"></div>
+                                    <div class="vr  my-5 me-3" style="height: 3em;width: 0.5em; border-radius: 1em; background-color: #a0a1a2;"></div>
+
+                                    <div class="vr mb-3 me-3" style="height: 7em;width: 0.5em; border-radius: 1em;background-color: #a0a1a2;"></div>
+                                    <div class="vr my-5 me-3" style="height: 3em;width: 0.5em; border-radius: 1em; background-color: #a0a1a2;"></div>
+
+                                    <div class="vr  my-5 me-3" style="height: 3em;width: 0.5em; border-radius: 1em; background-color: #a0a1a2;"></div>
+                                    <div class="vr mb-3 me-3" style="height: 7em;width: 0.5em; border-radius: 1em;background-color: #a0a1a2;"></div>
+                                    <div class="vr my-5 me-3" style="height: 3em;width: 0.5em; border-radius: 1em; background-color: #a0a1a2;"></div>
+                                    <div class="vr  my-5 me-3" style="height: 3em;width: 0.5em; border-radius: 1em; background-color: #a0a1a2;"></div>
+                                    <div class="vr mb-3 me-3" style="height: 7em;width: 0.5em; border-radius: 1em;background-color: #a0a1a2;"></div>
+                                    <div class="vr my-5 me-3" style="height: 3em;width: 0.5em; border-radius: 1em; background-color: #a0a1a2;"></div>
+                                    <div class="vr  my-5 me-3" style="height: 3em;width: 0.5em; border-radius: 1em; background-color: #a0a1a2;"></div>
+                                    <div class="vr mb-3 me-auto" style="height: 7em;width: 0.5em; border-radius: 1em;background-color: #a0a1a2;"></div>
+                                </div>       
+
+                                <div class="middlebar  vr my-3 mx-auto " 
+                                style="position: absolute !important; height: 7em;width: 0.6em;border-radius: 1em;
+                                 background-color: #6F14DC !important;
+                                 "></div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+
+
+                    
+
+        
+                    <div class="row mb-3 fixed-bottom nextbar">
+                        <div class="col">
+                            <div class="row mb-3">
+                                <div class="col text-center fs-08  text-secondary" >
+                                    << 좌우로 밀어보세요 >>
+                                </div>
+
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col d-grid mx-2">
+                                    <button  type="submit" class="btn fw-bold sticky-bottom py-2" 
+                                    style="background-color: #6F14DC; color: #fff; font-size: 0.9em;"
+                                    id="nextbtn"  >다음</button>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            
+              
+              
+
+            
+        </div>
+
+
+
+        <script type="text/javascript" src="https://static.nid.naver.com/js/naverLogin_implicit-1.0.3.js" charset="utf-8"></script>
+        <script type="text/javascript" src="http://code.jquery.com/jquery-1.11.3.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+        
+        <script>
+//             const sliderBar = document.getElementById('slider-bar');
+// const middleBar = document.querySelector('.middlebar');
+// const container = document.querySelector('.custom-slider-container');
+
+// let isDragging = false;
+// let startX, scrollLeft;
+
+// container.addEventListener('mousedown', (e) => {
+//     isDragging = true;
+//     startX = e.clientX - container.offsetLeft;
+//     scrollLeft = container.scrollLeft;
+// });
+
+// document.addEventListener('mousemove', (e) => {
+//     if (!isDragging) return;
+    
+//     const x = e.clientX - container.offsetLeft;
+//     const walk = (x - startX) * 2;
+//     container.scrollLeft = scrollLeft - walk;
+// });
+
+// document.addEventListener('mouseup', () => {
+//     isDragging = false;
+// });
+
+            
+
+
+            // document.addEventListener('DOMContentLoaded', () => {
+            // const slider = document.getElementById('slider');
+            // const pointValue = document.getElementById('point-value');
+
+            // // 슬라이더 값이 변경될 때마다 업데이트
+            // slider.addEventListener('input', (event) => {
+            //     pointValue.textContent = event.target.value;
+            //     // slider.value= ;
+            // });
+
+           
+
+            // });
+            function drop(){
+                console.log(1)
+            }
+
+            window.addEventListener("DOMContentLoaded",()=>{
+                const sliderContainer = document.querySelector(".custom-slider-container");
+                const scrollAmount = sliderContainer.scrollWidth / 2 - sliderContainer.clientWidth / 2;
+                // const scrollAmount = sliderContainer.scrollWidth / 2.76 - sliderContainer.clientWidth / 3;
+                sliderContainer.scrollTo({
+                    left: scrollAmount,
+                    behavior: "instant"
+                });
+            })
+
+            // function adjustMiddlebarPosition() {
+            //     const middlebar = document.querySelector('.middlebar');
+            //     const viewportHeight = window.innerHeight;
+            //     middlebar.style.top = `${viewportHeight /10.8}vh`;
+            //     }
+
+            // window.addEventListener('load', adjustMiddlebarPosition);
+            // window.addEventListener('resize', adjustMiddlebarPosition);
+
+
+        </script>
+
+    </body>
+</html>

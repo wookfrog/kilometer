@@ -24,7 +24,7 @@ public class StaffController {
 
     @RequestMapping("main")
     public String main(Model model) {
-
+        
         return "lhr/staffMainPage";
     }
     

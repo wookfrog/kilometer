@@ -50,6 +50,9 @@
         DELETE  FROM parent_children WHERE parent_id = #{parent_id} and user_id = #{user_id}
     </delete>
 
+    <delete id="deleteParentUser">
+        DELETE FROM parent_user  where id = #{id} 
+    </delete>
 
     
 </mapper>
