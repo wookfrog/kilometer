@@ -72,9 +72,14 @@
     <select id="findReservationStudyroomList" resultType="com.ja.kilometer.kim.dto.RoomReservationDto">
         SELECT * FROM study_room st
         INNER JOIN room_reservation rr
-        on st.id = rr.studyroom_id 
-        WHERE st.room_type = #{room_type}
+        on st.id = rr.studyroom_id
+        WHERE 1=1 
+        <if test='room_type != "0"'>
+            AND st.room_type = #{room_type}
+        </if>
+        <if test="startDate != '' and endDate != ''">
         AND ( rr.date BETWEEN #{startDate} AND #{endDate} ) ;
+        </if>
     </select>
 
     <!--부가시설-->

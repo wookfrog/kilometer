@@ -34,7 +34,7 @@
                                 <div class="col-3">
                                     <label for="room_Type" class="form-label">유형</label>
                                     <select id="room_Type" class="form-select" name="room_Type">
-                                        <option selected>선택...</option>
+                                        <option value="0" selected>선택...</option>
                                         <option value="1">2-4인실</option>
                                         <option value="2">4-6인실</option>
                                         <option value="3">8인실 이상</option>
@@ -92,7 +92,7 @@
                               <div class="col text-start ms-4">
                                 <span class="userName">학생이름</span>
                               </div>
-                              <div class="col text-start ms-5">
+                              <div class="col text-start ms-4">
                                 <span class="roomType">호실 유형</span>
                               </div>
                               <div class="col text-start ms-2">
@@ -149,9 +149,9 @@
             }) 
             .then((r) => r.json())
             .then((response) => {
+                // 초기화
                 const listBox = document.getElementById("reservationList");
-                console.log(response);
-                // listBox.innerHTML="";
+                listBox.innerHTML = "";
                 
                 for(listData of response.data.list){
 
@@ -179,7 +179,15 @@
                 //commentDate.innerText = `${date.getFullYear()}.${date.getMonth()+1}.${date.getDate()}`;
                 userName.innerText = listData.userDto.name;
                 roomType.innerText = listData.studyroomDto.room_type;
-                
+                if(listData.studyroomDto.room_type == 1){
+                    roomType.innerText = "2-4인실";
+                }else if(listData.studyroomDto.room_type == 2){
+                    roomType.innerText = "4-6인실";
+                }else if(listData.studyroomDto.room_type == 3){
+                    roomType.innerText = "8인실 이상";
+                }else{listData.studyroomDto.room_type == 0
+                    roomType.innerText = "선택안함";
+                }
                 
                 // if(commentData.commentDto.user_id == sessionId){
                 //     const commentButton =  commentWrapper.querySelector(".commentButton")
