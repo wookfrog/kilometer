@@ -17,8 +17,8 @@ public class ChallengeDto {
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private Date end_date;
     private String challenge_type;
-    private Float daily_target_hours;
-    private Float total_target_hours;
+    private int daily_target_hours;
+    private int total_target_hours;
     private int entry_points;
     private String challenge_status;
     private int total_points;
