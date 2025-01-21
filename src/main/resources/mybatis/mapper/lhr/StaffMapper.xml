@@ -14,4 +14,35 @@
         WHERE   sca.account_name = #{account_name}
         AND     sca.password = #{password}
     </select>
+
+    <!-- 본사 관리자 로그인 확인 -->
+    <select id="staffFindByIdAndPassword" resultType="map">
+        SELECT  s.account_name,
+                s.name,
+                s.department
+        FROM    staff s
+        WHERE   s.account_name = #{account_name}
+        AND     s.password = #{password}
+    </select>
+    
+    <!-- 누적 회원 수 -->
+    <select id="getUsersCount" resultType="int">
+        SELECT  COUNT(*)
+        FROM    user
+    </select>
+
+    <!-- 전체 점포 수 -->
+    <select id="getStoresCount" resultType="int">
+        SELECT  COUNT(*)
+        FROM    study_cafe
+    </select>
+
+    <!-- 지역별 점포 수  -->
+    <select id="getStoresByRegio" resultType="map">
+        SELECT   sc.city,
+                 COUNT(*) as count 
+        FROM 	 study_cafe sc 
+        GROUP BY sc.city
+        ORDER BY sc.city 
+    </select>
 </mapper>

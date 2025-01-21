@@ -6,6 +6,9 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
         <style>
+             body{
+                font-family: Arial, sans-serif;
+            }
             
             .fs-09{
                 font-size: 0.9em;
@@ -19,8 +22,15 @@
             .purplecolor{
                 color: #6F14DC;
             }
-            
+            .parent {
+            display: flex;
+            justify-content: center; /* 수평 가운데 정렬 */
+            align-items: center;    /* 수직 가운데 정렬 */
+            }
 
+            .badge{
+                --bs-badge-font-weight: 400;
+            }
 
 
         </style>
@@ -30,11 +40,11 @@
         <div class="container-fluid">
             <div class="row  pt-4 pb-2" style="background-color:#d3d3d3;">
                 <div class="col-5 ">
-                    <h6 class="fw-bold pt-1" >리포트</h6>
+                    <h6 class="fw-bold pt-1 mb-auto fs-5" >리포트</h6>
                 </div>
                 <div class="col-7 text-end  ms-auto pb-1 hstack gap-4">
                     <span class="text-end ms-auto"><img src="/public/image/home/alramgray.jpg" class="img-fluid" style="height: 1.5em;" alt=""></span>
-                    <span class="text-end "><img src="/public/image/home/filter.jpg" class="img-fluid" style="height: 1.7em;" alt=""></span>
+                    <a href="./childrenSelectPage"><span class="text-end "><img src="/public/image/home/filter.jpg" class="img-fluid" style="height: 1.7em;" alt=""></span></a>
                 </div>
                 <div class="col-auto ms-auto text-start">
                     
@@ -43,12 +53,12 @@
             
             <div class="row mt-3" th:if="${userInfo.userDto == null}">
                 <div class="col">
-                    <div class="card pt-4 pb-3 fw-bold mx-2 border border-0 rounded-4" style="background-color: #f9f6fd; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
-                        <div class="text-center " style="font-size: 0.8em;"><img src="/public/image/home/KakaoTalk_20250115_091009358_03.jpg" class="img-fluid" style="height: 3em; " alt=""></div>
-                        <div class="text-center mt-2 mb-4 " style="font-size: 0.8em;  ">자녀의 회원가입 정보가 없습니다.</div>
+                    <div class="card pt-4 pb-3  mx-2 border border-0 rounded-4" style="background-color: #f9f6fd; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
+                        <div class="text-center " style="font-size: 0.9em;"><img src="/public/image/home/KakaoTalk_20250115_091009358_03.jpg" class="img-fluid" style="height: 3em; " alt=""></div>
+                        <div class="text-center mt-2 mb-4 " style="font-size: 0.9em;  ">자녀의 회원가입 정보가 없습니다.</div>
                         <div class="row">
                             <div class="col d-grid mx-3 py-1">
-                                <a  href="./appendChild" type="submit" class="btn fw-bold border py-2  rounded-4" style="background-color: #6F14DC; color: #fff; font-size: 0.8em;"
+                                <a  href="./appendChild" type="submit" class="btn fw-bold border py-2  rounded-4" style="background-color: #6F14DC; color: #fff; font-size: 0.9em;"
                                 id="" >자녀 추가</a>
                             </div>
                         </div>
@@ -56,40 +66,57 @@
                 </div>
             </div>
             <div class="row mt-3" th:unless="${userInfo.userDto == null}">
-                <div class="col">
-                    <div class="card pt-4 pb-3 fw-bold mx-2 border border-0 rounded-4" style="background-color: #f9f6fd; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
-                        <div class="row">
-                            <div class="col-6 ms-4">
-                                <img src="/public/image/home/레오_v3.png " class="img-fluid" style="height: 7em;" alt="">
-                            </div>
-                            <div class="col fw-bold">
-                                <div class="row">
-                                    <div class="col text-end me-3">
-                                        <span class="badge   text-white  " style="background-color: #6F14DC;font-size: 0.7em; ">뉴비</span>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col text-end me-3 fs-09 purplecolor fw-bold" >
-                                        원모
-                                    </div>
-                                </div>
-                                <div class="row mt-4">
-                                    <div class="col text-end me-3 purplecolor">
-                                        <h4 class="fw-bold">00k 00m</h4>
-                                        
-                                    </div>
-                                </div>
-                                <div class="row " style="margin-top: -0.5em;" >
-                                    <div class="col text-end me-3 purplecolor fs-08">
-                                        기록
-                                    </div>
-                                </div>
-                            </div>
+                <div class="col ">
+                    <div class="row ">
+                        <div class="col fs-09 fw-bold">
+                            공부시간
                         </div>
-
+                    </div>
+                    <div class="row parent mt-4">
+                        <div class="col-2 text-center ">
+                            <i class="bi bi-chevron-left"></i>
+                        </div>
+                        <div class="col-3 text-end fs-09">
+                            2025.01.13 
+                        </div>
+                        <div class="col-1 text-end fs-09">
+                            <i class="bi bi-dash"></i>
+                        </div>
+                        <div class="col-3 text-start fs-09">
+                            2025.01.19
+                        </div>
+                        <div class="col-2 text-center">
+                            <i class="bi bi-chevron-right"></i>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col fs-09 fw-bold">
+                        </div>
                     </div>
                 </div>
             </div>
+            <div class="row mt-2">
+                <div class="col">
+
+                    <canvas id="myChart" ></canvas>
+                </div>
+            </div>
+
+
+            <div class="row">
+                <div class="col">
+                    <div class="row">
+                        <div class="col-8 mx-auto border rounded-5  " style="background-color: #e9ecef;">
+                            <span class="badge text-body ">1주차</span>
+                            <span class="badge text-body mx-auto">1개월</span>
+                            <span class="badge text-body text-end ms-auto">1년</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+              
+             
+              
 
 
             <div class="row fixed-bottom py-2" style="background-color: #6F14DC;">
@@ -109,16 +136,79 @@
 
 
 
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
         <script type="text/javascript" src="https://static.nid.naver.com/js/naverLogin_implicit-1.0.3.js" charset="utf-8"></script>
         <script type="text/javascript" src="http://code.jquery.com/jquery-1.11.3.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-        <script >
+        <script>
 
 
+            const ctx = document.getElementById('myChart');
+          
+            new Chart(ctx, {
+              type: 'bar',
+              data: {
+                labels: ['01.13','01.14','01.15','01.16','01.17','01.18','01.19'],
+                datasets: [{
+                    label: '',
+                    data: [12, 19, 3, 5, 2, 3],
+                    borderWidth:1,
+                    barThickness: 12,
+                    borderColor: '#fff',
+                    backgroundColor: '#fdd92d',
+                }]
+              },
+              options: {
+                borderRadius:5,
+                borderWidth:1,
+                plugins: {
+                    legend: {
+                    display: false, // 범례 완전히 숨기기
+                    
+                    }
+                },
+                
 
 
+                scales: {
+                    x: {
+                        ticks:{
+                            font:{
+                                size:10
+                            }
+                        },
+                        grid: {
+                            display: false // x축 그리드 선 제거 (필요한 경우)
+                        },
+                    
+                    },
 
-            
-        </script>
+                y: {
+                    min: 0,
+                    max: 24,
+                    ticks: {
+                        font: {
+                            size: 9 // X축 폰트 크기 변경
+                        },
+                        callback: function(value, index, values) {
+                        const timePoints = [0, 3, 7, 10, 14, 17, 21, 24];
+                        return timePoints.includes(value) ? value : value;
+                        },
+
+                        stepSize: 1
+                    },
+                    font: {
+                        size: 1
+                    }
+                },
+                
+                    
+                
+                    }
+                }
+            });
+
+
+          </script>
     </body>
 </html>

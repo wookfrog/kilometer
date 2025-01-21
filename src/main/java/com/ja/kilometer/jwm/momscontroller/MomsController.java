@@ -41,7 +41,6 @@ public class MomsController {
         ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
         int parent_id = parentUserDto.getId();
         model.addAttribute("userInfo",  momsService.userInfoMap(parent_id));
-        System.out.println( momsService.userInfoMap(parent_id));
 
 
 
@@ -155,6 +154,21 @@ public class MomsController {
         return "jwm/moms/myInfoPage";
     }
 
+    @RequestMapping("momchanceSendPage")
+    public String momchanceSendPage(){
+
+
+        return "jwm/moms/momchanceSendPage";
+    }
+
+    @RequestMapping("deleteParentUser")
+    public String deleteParentUser(HttpSession session){
+        ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
+        momsService.deleteParentUser( parentUserDto.getId());
+        return "redirect:/moms/loginPage";
+    }
+
+    
 
 
 }
