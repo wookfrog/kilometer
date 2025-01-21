@@ -1,11 +1,15 @@
 package com.ja.kilometer.kdy.controller;
 
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.ja.kilometer.kdy.service.UserService;
+import com.ja.kilometer.psh.service.AdminService;
 
 import jakarta.servlet.http.HttpSession;
 
@@ -15,6 +19,9 @@ public class UserController {
 
   @Autowired
   private UserService userService;
+
+  @Autowired
+  private AdminService adminService;
   
   @RequestMapping("registerPage")
   public String userRegisterPage(HttpSession session, Model model){
@@ -38,7 +45,14 @@ public class UserController {
   // 스터디 카페 리스트 페이지
   @RequestMapping("cafeListPage")
   public String cafeListPage() {
-
       return "psh/cafeListPage";
+  }
+
+  // 스터디 카페 상세 페이지
+  @RequestMapping("viewCafeDetailPage/{id}")
+  public String viewCafeDetailPage(@PathVariable("id") int id, Model model) {
+      Map<String, Object> cafeInfo = adminService.getCafeAndAdminInfo(id);
+      model.addAttribute("cafeInfo", cafeInfo);
+      return "psh/viewCafeDetailPage";
   }
 }
