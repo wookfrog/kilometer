@@ -60,12 +60,12 @@
               </div>
               <div class="row my-3 mx-3">
                 <div class="col border rounded-3 shadow-sm me-2">
-                  <div class="row text-center pt-2">
+                  <div class="row text-center py-2">
                     <div class="col">지역별 점포 수</div>
                   </div>
                   <div class="row">
                     <div class="col">
-                      <canvas id="myChart" style="height: 25rem; width: 8rem;"></canvas>
+                      <canvas id="myChart" style="height: 15rem; width: 5rem;"></canvas>
                     </div>
                   </div>
                 </div>
@@ -103,7 +103,7 @@
           const data = [];
 
           list.forEach(element => {
-            labels.push(element.city);
+            labels.push(element.city.substring(0,2));
             data.push(element.count);
           });
 
@@ -116,13 +116,19 @@
               datasets: [{
                 label : '점포 수',
                 data: data,
-                borderWidth: 1
+                borderWidth: 0.5,
+                barThickness: 20
               }]
             },
-            options: {
+            options: {  
               responsive: true, // 반응형으로 설정
     maintainAspectRatio: false, // 필요에 따라 true로 변경
               scales: {
+                x:{
+                  ticks:{
+                    fontSize : 8
+                  }
+                },
                 y: {
                   beginAtZero: true
                 }
