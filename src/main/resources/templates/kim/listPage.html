@@ -54,7 +54,7 @@
                         <h5 class="text-muted fw-bold mt-3">검색내역</h5>
 
                     </div>
-                    <div class="row border-bottom mt-4 fw-bold">
+                    <div class="row border-bottom mt-4 fw-bold ms-1">
                         <div class="col  ms-2">
                             이름
                         </div>
@@ -89,10 +89,10 @@
                           </div> -->
                           
                           <div class="row border-bottom">
-                              <div class="col text-start ms-2">
+                              <div class="col text-start ms-4">
                                 <span class="userName">학생이름</span>
                               </div>
-                              <div class="col text-start ms-2">
+                              <div class="col text-start ms-5">
                                 <span class="roomType">호실 유형</span>
                               </div>
                               <div class="col text-start ms-2">
@@ -150,18 +150,33 @@
             .then((r) => r.json())
             .then((response) => {
                 const listBox = document.getElementById("reservationList");
+                console.log(response);
                 // listBox.innerHTML="";
                 
                 for(listData of response.data.list){
 
                 // document.getElementById("templete").getElementByClassName("commentWrapper"); == const document.querySelector("#templete commentWrapper");
+                // document.getElementById("templete").classList.remove("d-none");
 
                 const reservationWrapper =  document.querySelector("#templete .reservationListWrapper").cloneNode(true); //리턴은 딱 한개만 해줌 , 배열이 아니라.
                 const userName =  reservationWrapper.querySelector(".userName");
                 const roomType = reservationWrapper.querySelector(".roomType");
-                const check_in_time = listData.roomReservationDto.check_in_time;
-                const check_out_time = listData.roomReservationDto.check_out_time;
-                // commentDate.innerText = `${date.getFullYear()}.${date.getMonth()+1}.${date.getDate()}`;
+                const check_in_time = reservationWrapper.querySelector(".check_in_time");
+                const check_out_time = reservationWrapper.querySelector(".check_out_time");
+
+                 // **시간만 추출**
+                const checkInDate = new Date(listData.roomReservationDto.check_in_time);
+                const checkOutDate = new Date(listData.roomReservationDto.check_out_time);
+
+                // Format to HH:mm:ss
+                const formattedCheckInTime = checkInDate.toTimeString().split(' ')[0];
+                const formattedCheckOutTime = checkOutDate.toTimeString().split(' ')[0];
+
+                check_in_time.innerText = formattedCheckInTime;
+                check_out_time.innerText = formattedCheckOutTime;
+                // check_in_time.innerText = listData.roomReservationDto.check_in_time;
+                // check_out_time.innerText = listData.roomReservationDto.check_in_time;
+                //commentDate.innerText = `${date.getFullYear()}.${date.getMonth()+1}.${date.getDate()}`;
                 userName.innerText = listData.userDto.name;
                 roomType.innerText = listData.studyroomDto.room_type;
                 
@@ -179,7 +194,7 @@
                 listBox.appendChild(reservationWrapper);
 
                 }
-                console.log(response);
+                // console.log(response);
             });
         }
 

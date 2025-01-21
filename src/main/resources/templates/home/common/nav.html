@@ -3,11 +3,19 @@
 <!-- <div th:replace="~{home/common/nav::studyCafeTopbar}"></div>
 <div th:replace="~{home/common/nav::studyCafeSidebar}"></div> -->
 
-
 <div th:fragment="studyCafeTopbar">
     <div class="row border-bottom">
         <div class="col-2 my-3">
             <a href="#">
+                <img class="img-fluid" src="/public/image/home/logo.png" alt="">
+            </a>
+        </div>
+    </div>
+</div>
+<div th:fragment="staffTopbar">
+    <div class="row border-bottom">
+        <div class="col-2 my-3">
+            <a href="/staff/main">
                 <img class="img-fluid" src="/public/image/home/logo.png" alt="">
             </a>
         </div>
@@ -105,6 +113,184 @@
                     <a class="link_none" href="#">계약정보</a>
                 </div>
             </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-2 bg-body-secondary" th:fragment="staffSidebar" style="height: 90.4vh;">
+    <div class="row mt-3 border-bottom pb-3">
+        <div class="col">
+            <div class="row fs-1-2">
+                <div class="col-auto ms-2">
+                    <i class="bi bi-person-vcard"></i>
+                </div>
+                <div class="col p-0">
+                    <a class="link_none fw-bold" href="#">지점관리</a>
+                </div>
+            </div>
+            <div class="row my-2 ms-2">
+                <div class="col fs-0-9">
+                    <a class="link_none" href="#">지점 정보</a>
+                </div>
+            </div>
+            <div class="row mb-2 ms-2">
+                <div class="col fs-0-9">
+                    <a class="link_none" href="#">지점별 출석 현황</a>
+                    <!-- 지점별 운영 시간 및 예약 가능 시간 설정
+                    지점별 문제 보고 및 처리 현황 관리   -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-3 border-bottom pb-3">
+        <div class="col">
+            <div class="row fs-1-2">
+                <div class="col-auto ms-2">
+                    <i class="bi bi-building"></i>
+                </div>
+                <div class="col p-0 fw-bold">
+                    <a class="link_none">회원관리</a>
+                </div>
+            </div>
+            <div class="row my-2 ms-2">
+                <div class="col fs-0-9">
+                    <a class="link_none" href="/studyroom/listPage">전체 회원 목록 조회</a>
+                </div>
+            </div>
+            <div class="row mb-2 ms-2">
+                <div class="col fs-0-9">
+                    <a class="link_none" href="/studyroom/roomPage">스터디룸 정보</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-3 border-bottom pb-3">
+        <div class="col">
+            <div class="row fs-1-2">
+                <div class="col-auto ms-2">
+                    <i class="bi bi-calculator"></i>
+                </div>
+                <div class="col p-0 fw-bold">
+                    <a class="link_none" href="#">출석관리</a>
+                </div>
+            </div>
+            <div class="row my-2 ms-2">
+                <div class="col fs-0-9">
+                    <a class="link_none" href="#">지점별 출석률 조회</a>
+                </div>
+            </div>
+            <div class="row mb-2 ms-2">
+                <div class="col fs-0-9">
+                    <a class="link_none" href="#">월간/주간 출석 리포트</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-3 border-bottom pb-3">
+        <div class="col">
+            <div class="row fs-1-2">
+                <div class="col-auto ms-2">
+                    <i class="bi bi-building"></i>
+                </div>
+                <div class="col p-0 fw-bold">
+                    <a class="link_none" href="#">예약 관리</a>
+                </div>
+            </div>
+            <div class="row my-2 ms-2">
+                <div class="col fs-0-9">
+                    <a class="link_none" href="#">지점별 예약</a>
+                </div>
+            </div>
+            <div class="row mb-2 ms-2">
+                <div class="col fs-0-9">
+                    <a class="link_none" href="#">예약 통계 리포트</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-3 border-bottom pb-3">
+        <div class="col">
+            <div class="row fs-1-2">
+                <div class="col-auto ms-2">
+                    <i class="bi bi-building"></i>
+                </div>
+                <div class="col p-0 fw-bold">
+                    <a class="link_none" href="#">기프티콘</a>
+                </div>
+            </div>
+            <div class="row my-2 ms-2">
+                <div class="col fs-0-9">
+                    <a class="link_none" href="#">기프티콘 등록</a>
+                </div>
+            </div>
+            <div class="row mb-2 ms-2">
+                <div class="col fs-0-9">
+                    <a class="link_none" href="#">기프티콘 목록</a>
+                </div>
+            </div>
+            <div class="row mb-2 ms-2">
+                <div class="col fs-0-9">
+                    <a class="link_none" href="#">기프티콘 구매 통계</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:fragment="userBottomNav" class="row fixed-bottom text-center container-mv user-bottomnav">
+    <div class="col">
+        <div class="row px-3 mt-2">
+            <div class="col">
+                <a class="link_none" href="/home/main">
+                    <div class="row fs-1-5">
+                        <div class="col">
+                            <i class="bi bi-house"></i>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col">홈</div>
+                    </div>
+                </a>
+            </div>
+            <div class="col">
+                <a href="/home/main">
+                    <div class="row fs-1-5">
+                        <div class="col">
+                            <i class="bi bi-chat-dots"></i>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col">킬로토크</div>
+                    </div>
+                </a>
+            </div>
+            <div class="col">
+                    <a href="/home/main">
+                    <div class="row fs-1-5">
+                        <div class="col">
+                            <i class="bi bi-flag"></i>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col">챌린지</div>
+                    </div>
+                </a>
+                </div>
+            <div class="col">
+                <a href="/home/main">
+                <div class="row fs-1-5">
+                        <div class="col">
+                            <i class="bi bi-person"></i>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col">마이</div>
+                    </div>
+                </div>
+                </a>
+            </div>
+        </div>
+        <div class="row px-3 mb-3 fs-0-7">
         </div>
     </div>
 </div>

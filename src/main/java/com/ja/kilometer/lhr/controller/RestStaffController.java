@@ -1,11 +1,16 @@
 package com.ja.kilometer.lhr.controller;
 
+import java.util.List;
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.ja.kilometer.jwm.dto.RestResponseDto;
 import com.ja.kilometer.kdy.dto.UserDto;
+import com.ja.kilometer.lhr.dto.StaffDto;
 import com.ja.kilometer.lhr.service.StaffService;
 import com.ja.kilometer.psh.dto.StudyCafeAdminDto;
 
@@ -33,9 +38,7 @@ public class RestStaffController {
     @RequestMapping("studyCafeLogin")
     public RestResponseDto studyCafeLogin(StudyCafeAdminDto params, HttpSession session){
         RestResponseDto responseDto = new RestResponseDto();
-        System.out.println("어드민 아이디 비밀번호 : " + params);
         StudyCafeAdminDto studyCafeAdminDto = staffService.getStudyUserInfo(params);
-        System.out.println("어드민 정보 : " + studyCafeAdminDto);
         
         if(studyCafeAdminDto != null){
             session.setAttribute("studyCafeAdminInfo", studyCafeAdminDto);
@@ -44,5 +47,29 @@ public class RestStaffController {
         
         return responseDto;
     }
+    @RequestMapping("login")
+    public RestResponseDto login(StaffDto params, HttpSession session){
+        RestResponseDto responseDto = new RestResponseDto();
+        Map<String,Object> map = staffService.getStaffInfo(params);
+        if(map != null ){
+            session.setAttribute("staffInfo", map);
+            responseDto.add("staffInfo", map);
+            responseDto.setResult("success");
+        }else{
+            responseDto.setResult("fail");
+        }
+        return responseDto;
+    }
+    
+    @GetMapping("getDashBoard")
+    public RestResponseDto getDashBoard(){
+        RestResponseDto responseDto = new RestResponseDto();
+        List<Map<String,Object>> list = staffService.getStoresByRegio();
+        responseDto.add("usersCount", staffService.getUsersCount());
+        responseDto.add("storesCount", staffService.getStoresCount());
+        responseDto.add("regiolist", list);
+        responseDto.setResult("success");
 
+        return responseDto;
+    }
 }

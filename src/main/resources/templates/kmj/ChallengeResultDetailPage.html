@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--모바일 최적화-->
+    <link rel="stylesheet" th:href="@{/public/css/home/home.css}"> <!--공통 css-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/kmj/css/challenge.css" /> <!--my css-->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script> <!-- ApexCharts js 차트 라이브러리-->
+
+    <style>
+
+        body, html{
+            overflow-x: hidden;
+        }
+
+        .player-view{
+            background: white;
+            box-shadow: 0rem 0.1rem 0.375rem rgba(0, 0, 0, 0.2);
+            color: gray;
+        }
+
+        .give-up-btn{
+            position: absolute;
+            top: 0.9rem; /* 이미지 상단에서 0.625rem 내려옴 */
+            right: 0.625rem; /* 이미지 왼쪽에서 0.625rem 오른쪽으로 */
+            background: rgba(223, 223, 223, 0.84); /* 버튼 배경 없앰 */
+            border-radius: 0.5rem;
+            height: 1.5rem;
+            width: 2.8rem;
+            border: none;
+            color: red;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .overlay{
+            position: absolute; 
+            bottom: 3.125rem; 
+            left: 0.625rem;
+        }
+
+        .player-view,
+        .progress-achieve-view,
+        .progress-fail-view{
+            border: none;
+            border-radius: 0.625rem;
+            width: 95%;
+            height: 2.5rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: flex; /* Flexbox로 정렬 */
+            justify-content: space-between; /* 왼쪽과 오른쪽 요소를 양쪽 끝으로 정렬 */
+            align-items: center; /* 세로 가운데 정렬 */
+            padding: 0 1rem; /* 버튼 내부 좌우 여백 */
+            text-align: left; /* 텍스트는 왼쪽 정렬 */
+        }
+
+        .progress-achieve-view{
+            background: #D0FFDA;
+            color: #249666;
+        }
+
+        .progress-fail-view{
+            background: #FEF7B2;
+            border-radius: 0.625rem;
+            color: #F2BB38;
+        }
+
+        .progress-circle {
+            position: relative;
+            width: 150px; /* 전체 원형의 크기 */
+            height: 150px;
+            border-radius: 50%; /* 둥근 원형으로 설정 */
+            background: conic-gradient(
+                #6f42c1 0% 75%, /* 진행된 부분 (0% ~ 75%) */
+                #e9ecef 75% 100% /* 남은 부분 (75% ~ 100%) */
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .progress-text {
+            position: absolute;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #6f42c1;
+        }
+
+        .total-hours-box{
+            background: #fff;
+            border-radius: 0.8rem;
+            box-shadow: 0rem 0.25rem 0.5rem rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            margin: 10px; /* 상하 간격 및 중앙 정렬 */
+            max-width: 85%; /* 박스 최대 너비 */
+            text-align: center; /* 내부 텍스트 중앙 정렬 */
+        }
+
+        .result-btn{
+            background: #6C25DE;
+            border-radius: 0.5rem;
+            border: none;
+            max-width: 85%;
+            height: 2.5rem;
+            font-size: 0.9rem;
+            color: white;
+            font-weight: 400;
+        }
+
+    </style>
+
+
+    <script>
+        
+        document.addEventListener("DOMContentLoaded", function () {
+            var options = {
+                series: [70.2], // 진행률 설정
+                chart: {
+                    type: 'radialBar', // 차트 유형: 원형 진행률 바
+                    offsetY: -10, // 차트 수직 위치
+                    sparkline: { enabled: true } // 외곽선 숨김
+                },
+                plotOptions: {
+                    radialBar: {
+                        hollow: {
+                            size: '70%' // 진행률 굵기 설정 (값이 작을수록 두껍게)
+                        },
+                        startAngle: -90, // 12시 방향에서 시작
+                        endAngle: 90, // 6시 방향에서 끝
+                        track: {
+                            background: "#e7e7e7", // 배경 색상
+                            strokeWidth: '70%' // 배경 굵기 설정
+                        },
+                        dataLabels: {
+                            name: {
+                                show: false //레이블명 비활성화
+                            },
+                            value: {
+                                show: false // 진행률 숨기기
+                            }
+                        }
+                    }
+                },
+                fill: {
+                    colors: ['#6C25DE'] // 단일 색상
+                }
+            };
+
+            // ApexCharts 초기화 및 렌더링
+            var chart = new ApexCharts(document.querySelector("#chart"), options);
+            chart.render();
+        });
+
+
+
+    </script>
+</head>
+    
+    <body>
+        <div class="container-fluid container-mv">
+
+            <div class="row" style="position: relative;">
+                <div class="col">
+                    <button class="detail-back-btn" type="button">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <button class="give-up-btn" type="button">포기</button>
+                </div>
+                <img src="/kmj/image/test1.jpg" style="padding: 0%; width: 100%; height: 18.75rem;">
+                <div class="col overlay">
+                    <button type="button" class="detail-type-btn">
+                        <i class="bi bi-calendar-check-fill" style="padding: 0.063rem;"></i>
+                        총 5시간
+                    </button>
+                    <button class="detail-point-btn">참가비 100K</button>
+                    <div class="row mt-3" style="padding-left: 0.313; padding-right: 0.313;">
+                        <div class="col-12 fw-bold fs-1-0" style="height: 1.75rem; color: white;">글 제목임다</div>
+                        <div class="col-12 fw-normal fs-0-7" style="color: white; height: 1.75rem;">2025.07.22 (월) - 2025.05.19 (일)</div>
+                    </div>
+                </div>
+                <div class="col info-overlay">
+                    <div class="row py-3 info-box align-items-center">
+                        <div class="col-1 icon-column">
+                            <i class="bi bi-p-circle-fill fs-1-0" style="color: #6F14DC;"></i>
+                            <i class="bi bi-clock-fill fs-1-0" style="color: #6F14DC;"></i>
+                        </div>
+                        <div class="col-7 text-column">
+                            <div>총 누적</div>
+                            <div>평균 공부시간</div>
+                        </div>
+                        <div class="col-4 text-end-column">
+                            <div>200 P</div>
+                            <div>00h 00m</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-5"></div>
+            <div class="row mt-3">
+                <div class="col d-flex flex-column align-items-center">
+                    <button class="player-view">
+                        <span>참가자 nn명</span>
+                        <i class="bi bi-chevron-down" style="color: gray;"></i>
+                    </button>
+                    <button class="progress-achieve-view mt-3">
+                        <span>예상 100% </span>
+                        <span>66명</span>
+                        <span class="col-6 text-end">1,000 P</span>
+                    </button>
+                    <button class="progress-fail-view mt-3">
+                        <span>예상 100% 미만</span>
+                        <span>3명</span>
+                        <span class="col-6 text-end">300 P</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 총 공부시간 템플릿 total_target_hours -->
+            <div class="row mt-3 d-flex justify-content-center">
+                <div class="col total-hours-box">
+                    <div class="col text-center fs-0-8 fw-bold">달성률 70.2%</div>
+                    <div id="chart"></div>
+                    <div class="col fs-1-2 fw-bold" style="color: #6C25DE;">21h 12m</div>
+                    <div class="col text-center fs-0-6 fw-bold">총 30시간</div>
+                </div>
+            </div>
+            
+            <!-- 하루 공부시간 템플릿 daily_target_hours -->
+            <!-- <div class="row mt-3 d-flex justify-content-center">
+                <div class="col daily-hours-box">
+                    <div class="col text-center fs-0-8 fw-bold">달성률 80%</div>
+                    <div></div>
+                </div>
+            </div> -->
+
+
+            <div class="row mt-2 d-flex justify-content-center">
+                <button class="result-btn">결과</button>
+            </div>
+        </div>
+
+
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+            crossorigin="anonymous">
+        </script>
+    </body>
+</html>
