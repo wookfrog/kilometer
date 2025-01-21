@@ -77,11 +77,11 @@ public class ReservationService {
         return reservationMapper.findStudyroomList(study_cafe_id);
     }
 
-    public List<Map<String,Object>> findReservationStudyroomList(String startDate, String endDate, String roomType) {
+    public List<Map<String,Object>> findReservationStudyroomList(String startDate, String endDate, String roomType,int study_cafe_id) {
 
         List<Map<String,Object>> list = new ArrayList<>();
 
-        List<RoomReservationDto> reservationList = reservationMapper.findReservationStudyroomList(startDate,endDate,roomType);
+        List<RoomReservationDto> reservationList = reservationMapper.findReservationStudyroomList(startDate,endDate,roomType,study_cafe_id);
 
         for(RoomReservationDto roomReservationDto : reservationList){
 
@@ -99,22 +99,21 @@ public class ReservationService {
         return list;
     }
 
-    public List<Map<String,Object>> studyRoomList(){
+    public List<StudyRoomDto> studyRoomList(int cafeId){
         
-        List<Map<String,Object>> list = new ArrayList<>();
 
-        List<StudyRoomDto> studyRoomList = reservationMapper.studyRoomList();
+        List<StudyRoomDto> studyRoomList = reservationMapper.studyRoomList(cafeId);
+        
 
-        for(StudyRoomDto studyRoomDto : studyRoomList){
+        // for(StudyRoomDto studyRoomDto : studyRoomList){
 
-            
-            Map<String,Object> map = new HashMap<>();
-            map.put("studyRoomDto", studyRoomDto);
+        //     Map<String,Object> map = new HashMap<>();
+        //     map.put("studyRoomDto", studyRoomDto);
 
-            list.add(map);
-        }
+        //     list.add(map);
+        // }
 
-        return list;
+        return studyRoomList;
     }
 
     public Map<String,Object> findByStudyRoomId(int id) {

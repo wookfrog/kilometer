@@ -52,6 +52,37 @@
         flex-wrap: wrap;
         gap: 10px;
       }
+
+      /* 탭 스타일 */
+      .nav-tabs {
+        border-bottom: 2px solid #dee2e6;
+      }
+
+      .nav-tabs .nav-link {
+        border: none;
+        border-bottom: 2px solid transparent;
+        color: #555;
+        font-weight: 600;
+        padding: 10px 20px;
+        transition: all 0.3s ease;
+        width: 100%;
+        text-align: center;
+      }
+
+      .nav-tabs .nav-link:hover {
+        border-bottom: 2px solid #6c63ff;
+        color: #6c63ff;
+      }
+
+      .nav-tabs .nav-link.active {
+        border-bottom: 2px solid #6c63ff;
+        color: #6c63ff;
+      }
+
+      .tab-content {
+        border-top: none;
+        border-radius: 0 0 8px 8px;
+      }
     </style>
   </head>
   <body>
@@ -70,7 +101,6 @@
     <div class="container-fluid centered-mv p-0">
       <div class="row justify-content-center">
         <div class="col-md-8 mb-3">
-          <!-- <img th:src="@{'/uploads/main/' + ${cafeInfo.get('main_image')}}" alt="스터디 카페 이미지" class="image-preview" /> -->
           <div id="carouselExampleCaptions" class="carousel slide">
             <div class="carousel-inner">
               <div class="carousel-item active">
@@ -125,7 +155,46 @@
         </div>
         <div class="row">
           <div class="col">
-            <span style="font-size: 0.9em" th:text="'연락처: ' + ${cafeInfo.get('cafe_contact')}"></span>
+            <i class="bi bi-telephone-fill" style="font-size: 0.9em"></i>
+            <span style="font-size: 0.9em" th:text="${cafeInfo.get('cafe_contact')}"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 가로 탭 -->
+      <div class="container-fluid centered-mv mt-4 border-top border-5">
+        <ul class="nav nav-tabs justify-content-between mt-4" id="myTab" role="tablist">
+          <li class="nav-item col p-0" role="presentation">
+            <button class="nav-link" id="pricing-tab" data-bs-toggle="tab" data-bs-target="#pricing" type="button" role="tab" aria-controls="pricing" aria-selected="false" tabindex="-1">요금제</button>
+          </li>
+          <li class="nav-item col p-0" role="presentation">
+            <button class="nav-link active" id="info-tab" data-bs-toggle="tab" data-bs-target="#info" type="button" role="tab" aria-controls="info" aria-selected="true">정보</button>
+          </li>
+          <li class="nav-item col p-0" role="presentation">
+            <button class="nav-link" id="studyroom-tab" data-bs-toggle="tab" data-bs-target="#studyroom" type="button" role="tab" aria-controls="studyroom" aria-selected="false" tabindex="-1">스터디룸</button>
+          </li>
+        </ul>
+        <div class="tab-content" id="myTabContent">
+          <div class="tab-pane fade show active" id="info" role="tabpanel" aria-labelledby="info-tab">
+            <!-- 정보 내용 -->
+            <div class="p-3">
+              <h5>정보</h5>
+              <p>정보 내용</p>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pricing" role="tabpanel" aria-labelledby="pricing-tab">
+            <!-- 요금제 내용 -->
+            <div class="p-3">
+              <h5>요금제</h5>
+              <p>요금제 내용</p>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="studyroom" role="tabpanel" aria-labelledby="studyroom-tab">
+            <!-- 스터디룸 내용 -->
+            <div class="p-3">
+              <h5>스터디룸</h5>
+              <p>스터디룸 내용</p>
+            </div>
           </div>
         </div>
       </div>

@@ -5,7 +5,11 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import com.ja.kilometer.kim.dto.StudyRoomDto;
 import com.ja.kilometer.kim.service.ReservationService;
+import com.ja.kilometer.psh.dto.StudyCafeAdminDto;
+
+import jakarta.servlet.http.HttpSession;
 
 @Controller
 @RequestMapping("studyroom")
@@ -30,9 +34,12 @@ public class ReservatationController {
     }
 
     @RequestMapping("roomPage")
-    public String roomPage(Model model) {
+    public String roomPage(Model model, HttpSession session) {
 
-        model.addAttribute("roomList", reservationService.studyRoomList());
+        StudyCafeAdminDto studyCafeAdminDto = (StudyCafeAdminDto) session.getAttribute("studyCafeAdminInfo");
+        int cafeId = studyCafeAdminDto.getStudy_cafe_id();
+
+        model.addAttribute("roomList", reservationService.studyRoomList(cafeId));
         // model.addAttribute("amenitiesList", reservationService.findAmenitiesAll());
         
 
