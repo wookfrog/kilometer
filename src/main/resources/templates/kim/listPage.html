@@ -62,6 +62,9 @@
                             호실 유형
                         </div>
                         <div class="col  ms-2">
+                            날짜
+                        </div>
+                        <div class="col  ms-2">
                             입실시간
                         </div>
                         <div class="col  ms-2">
@@ -94,6 +97,9 @@
                               </div>
                               <div class="col text-start ms-4">
                                 <span class="roomType">호실 유형</span>
+                              </div>
+                              <div class="col text-start ms-4">
+                                <span class="date">날짜</span>
                               </div>
                               <div class="col text-start ms-2">
                                 <span class="check_in_time">입실시간</span>
@@ -161,8 +167,10 @@
                 const reservationWrapper =  document.querySelector("#templete .reservationListWrapper").cloneNode(true); //리턴은 딱 한개만 해줌 , 배열이 아니라.
                 const userName =  reservationWrapper.querySelector(".userName");
                 const roomType = reservationWrapper.querySelector(".roomType");
+                const date = reservationWrapper.querySelector(".date");
                 const check_in_time = reservationWrapper.querySelector(".check_in_time");
                 const check_out_time = reservationWrapper.querySelector(".check_out_time");
+                
 
                  // **시간만 추출**
                 const checkInDate = new Date(listData.roomReservationDto.check_in_time);
@@ -171,6 +179,9 @@
                 // Format to HH:mm:ss
                 const formattedCheckInTime = checkInDate.toTimeString().split(' ')[0];
                 const formattedCheckOutTime = checkOutDate.toTimeString().split(' ')[0];
+
+                const newDate = new Date(listData.roomReservationDto.date);
+                date.innerText = newDate.toISOString().slice(0, 10).replace('T', ' ');
 
                 check_in_time.innerText = formattedCheckInTime;
                 check_out_time.innerText = formattedCheckOutTime;

@@ -19,6 +19,9 @@ import com.ja.kilometer.jwm.dto.RestResponseDto;
 import com.ja.kilometer.kim.dto.RoomImageDto;
 import com.ja.kilometer.kim.dto.StudyRoomDto;
 import com.ja.kilometer.kim.service.ReservationService;
+import com.ja.kilometer.psh.dto.StudyCafeAdminDto;
+
+import jakarta.servlet.http.HttpSession;
 
 @RestController
 @RequestMapping("api/studyroom")
@@ -32,7 +35,8 @@ public class RestReservationController {
         StudyRoomDto studyroomDto,
         @RequestParam(value =  "uploadFile", required = false ) MultipartFile roomMainImage,
         @RequestParam(value =  "uploadFiles", required = false) MultipartFile[] roomDetailImages,
-        @RequestParam("selectedValues") int []selectedValues
+        @RequestParam("selectedValues") int []selectedValues,
+        HttpSession session
     ) {
 
          System.out.println("부가시설 정보" + selectedValues[0]);
@@ -110,7 +114,10 @@ public class RestReservationController {
            roomImageDto.setLocation(todayPath + fileName);
            roomImageDtoList.add(roomImageDto);
        }
-       
+       StudyCafeAdminDto studyCafeAdminDto = (StudyCafeAdminDto) session.getAttribute("studyCafeAdminInfo");
+
+       studyroomDto.setStudy_cafe_id(studyCafeAdminDto.getStudy_cafe_id());
+
        reservationService.insertStudyroom(studyroomDto, roomImageDtoList, selectedValues);
 
        return responseDto;
@@ -118,20 +125,13 @@ public class RestReservationController {
     }
 
     @RequestMapping("getlist")
-    public RestResponseDto getlist(@RequestParam("startDate")String startDate, @RequestParam("endDate") String endDate, @RequestParam("roomType")String roomType){
+    public RestResponseDto getlist(@RequestParam(value = "startDate", required = false)String startDate, @RequestParam(value = "endDate", required = false) String endDate, @RequestParam(value = "roomType", required = false)String roomType, HttpSession session){
+        StudyCafeAdminDto studyCafeAdminDto = (StudyCafeAdminDto) session.getAttribute("studyCafeAdminInfo");
+        
         RestResponseDto restResponseDto = new RestResponseDto();
         restResponseDto.setResult("success");
-        restResponseDto.add("list", reservationService.findReservationStudyroomList(startDate, endDate, roomType));
-        System.out.println(reservationService.findReservationStudyroomList(startDate, endDate, roomType));
-        return restResponseDto;
-    }
-
-    @RequestMapping("getCommentList")
-    public RestResponseDto getTotalCartCount(@RequestParam("startDate")String startDate, @RequestParam("endDate") String endDate, @RequestParam("roomType")String roomType){
-        RestResponseDto restResponseDto = new RestResponseDto();
-        restResponseDto.setResult("success");
-        restResponseDto.add("list", reservationService.findReservationStudyroomList(startDate, endDate, roomType));
-        System.out.println(reservationService.findReservationStudyroomList(startDate, endDate, roomType));
+        restResponseDto.add("list", reservationService.findReservationStudyroomList(startDate, endDate, roomType, studyCafeAdminDto.getStudy_cafe_id()));
+        System.out.println(reservationService.findReservationStudyroomList(startDate, endDate, roomType, studyCafeAdminDto.getStudy_cafe_id()));
         return restResponseDto;
     }
 
@@ -152,7 +152,8 @@ public class RestReservationController {
         StudyRoomDto studyroomDto,
         @RequestParam(value = "uploadFile", required = false) MultipartFile roomMainImage,
         @RequestParam(value = "uploadFiles", required = false) MultipartFile[] roomDetailImages,
-        @RequestParam(value = "selectedValues", required = false ) int []selectedValues
+        @RequestParam(value = "selectedValues", required = false ) int []selectedValues,
+        HttpSession session
     ) {
 
         RestResponseDto responseDto = new RestResponseDto();
@@ -231,9 +232,12 @@ public class RestReservationController {
            roomImageDto.setLocation(todayPath + fileName);
            roomImageDtoList.add(roomImageDto);
        }
+
+       StudyCafeAdminDto studyCafeAdminDto = (StudyCafeAdminDto) session.getAttribute("studyCafeAdminInfo");
+        int cafeId = studyCafeAdminDto.getStudy_cafe_id();
+        studyroomDto.setStudy_cafe_id(cafeId);
        
        reservationService.updateStudyroom(studyroomDto, roomImageDtoList, selectedValues);
-       System.out.println(">>>>>>" + studyroomDto);
 
 
        return responseDto;
@@ -241,7 +245,7 @@ public class RestReservationController {
     }
 
     @RequestMapping("studyRoomDeleteProcess")
-    public RestResponseDto studyRoomDeleteProcess(@RequestParam("id")int id){
+    public RestResponseDto studyRoomDeleteProcess(@RequestParam("id")int id , HttpSession session){
         RestResponseDto responseDto = new RestResponseDto();
         reservationService.deleteStudyRoom(id);
         responseDto.setResult("success");
