@@ -46,7 +46,7 @@
                 </div>
                 <div class="col-7 text-end  ms-auto pb-1 hstack gap-4">
                     <span class="text-end ms-auto"><img src="/public/image/home/alram.jpg" class="img-fluid" style="height: 1.5em;" alt=""></span>
-                    <span class="text-end "><a href="./mainPage"><img src="/public/image/home/closebtn.jpg" class="img-fluid" style="height: 1.4em;" alt=""></a></span>
+                    <span class="text-end "><img src="/public/image/home/closebtn.jpg" class="img-fluid" style="height: 1.4em;" alt="" onclick="history.back()"></span>
                 </div>
                 <div class="col-auto ms-auto text-start">
                     
@@ -203,6 +203,17 @@
                     box.innerHTML="";
                     const carouselindicators = document.querySelector(".carousel-indicators");
                     const forlength= response.data.parentChildrenListInfo.length;
+                    const defaultcarousel = document.querySelector(".defaultcarousel").cloneNode(true);
+                    if(forlength == 0){
+                        defaultcarousel.classList.add("active");
+                        defaultcarousel.classList.remove("d-none");
+                        box.appendChild(defaultcarousel);
+                        const slidebtn = document.querySelectorAll(".slidebtn");
+                        for(e of slidebtn){
+                            e.remove();
+                        }
+                        return;
+                    }
                     
                     for(var i = 0 ; i < forlength; i++) {
                         const card = document.querySelector("#template .wrapper").cloneNode(true);
@@ -223,10 +234,6 @@
 
                     }
 
-                    const defaultcarousel = document.querySelector(".defaultcarousel");
-                    if(forlength == 0){
-                        defaultcarousel.classList.add("active");
-                    }
 
                     defaultcarousel.classList.remove("d-none");
                     box.appendChild(defaultcarousel);
