@@ -47,11 +47,17 @@ public class ChallengeService {
     challengeSqlMapper.insertChallengePlayer(challengeDto.getId(), challengeDto.getUser_id());
   }
 
-  public List<Map<String, Object>> getChallengeList(int challenge_id) {
+  public List<Map<String, Object>> getChallengeList(int challenge_id, String challenge_type) {
     List<Map<String, Object>> result = new ArrayList<>();
 
-    List<ChallengeDto> challengeDtoList = challengeSqlMapper.selectChallenges();
-    
+    // 전체 챌린지 목록을 조회
+    List<ChallengeDto> challengeDtoList;
+    if (challenge_type == null || challenge_type.trim().isEmpty()) {
+      challengeDtoList = challengeSqlMapper.selectChallenges(null); // 전체 목록 가져오기
+    } else {
+      challengeDtoList = challengeSqlMapper.selectChallenges(challenge_type); // 특정 타입 가져오기
+    }
+
     // 모든 챌린지의 참가자 수 한 번에 가져오기
     List<Map<String, Object>> participantCountsRaw = challengeSqlMapper.getAllParticipantCounts();
     Map<Integer, Integer> participantCounts = new HashMap<>();

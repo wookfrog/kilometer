@@ -6,7 +6,9 @@ import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.kdy.dto.UserPointDto;
@@ -25,13 +27,22 @@ public class ChallengeController {
     private ChallengeService challengeService;
 
     @RequestMapping("mainPage")
-    public String mainPage(HttpSession session, Model model) {
+    public String mainPage(HttpSession session, Model model, 
+                            @RequestParam(value = "challenge_type", required = false) String challenge_type,
+                       @RequestHeader(value = "X-Requested-With", required = false) String requestedWith) {
+
         UserDto userInfo = (UserDto) session.getAttribute("userInfo");
         model.addAttribute("userInfo", userInfo);
 
         // 챌린지 목록 가져오기
-        List<Map<String, Object>> challengeList = challengeService.getChallengeList(0);
+        List<Map<String, Object>> challengeList = challengeService.getChallengeList(0, challenge_type);
         model.addAttribute("challengeList", challengeList);
+
+        // AJAX 요청인 경우 HTML 조각 반환
+        // 리스트 부분만 반환하는 템플릿
+        if ("XMLHttpRequest".equals(requestedWith)) {
+            return "kmj/ChallengeMainPage :: challengeListFragment";
+        }
 
         return "kmj/ChallengeMainPage";
     }

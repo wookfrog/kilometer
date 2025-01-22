@@ -108,5 +108,4 @@ public class RestChallengeController {
     challengeService.insertChallenge(challengeDto, challengeImageDto);
     return response;
   }
-
 }

@@ -19,7 +19,7 @@ public interface ChallengeSqlMapper {
 
   public void insertChallengePlayer(@Param("challenge_id") int challenge_id, @Param("user_id") int user_id);
 
-  public List<ChallengeDto> selectChallenges();
+  public List<ChallengeDto> selectChallenges(String challenge_type);
 
   public UserDto findByUserId(int id);
 

@@ -36,8 +36,13 @@
     FROM challenge c 
     LEFT JOIN challenge_image ci ON c.id = ci.challenge_id 
     LEFT JOIN challenge_player cp ON c.id = cp.challenge_id 
+    <where>
+      <if test="challenge_type != null">
+        c.challenge_type = #{challenge_type}
+      </if>
+    </where>
     GROUP BY c.id, ci.challenge_image_url
-    ORDER BY c.start_date DESC
+    ORDER BY c.id DESC
   </select>
 
   <!-- 글 작성자 정보 이용 -->
