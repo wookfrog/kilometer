@@ -8,10 +8,10 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import com.ja.kilometer.kim.dto.StudyRoomDto;
+import com.ja.kilometer.kdy.dto.UserDto;
+import com.ja.kilometer.kim.dto.RoomReservationDto;
 import com.ja.kilometer.kim.service.ReservationService;
 import com.ja.kilometer.psh.dto.StudyCafeAdminDto;
-import com.ja.kilometer.psh.dto.StudyCafeDto;
 import com.ja.kilometer.psh.service.AdminService;
 
 import jakarta.servlet.http.HttpSession;
@@ -55,8 +55,9 @@ public class ReservatationController {
     }
 
     @RequestMapping("studyRoomTest")
-    public String studyRoomTest(@RequestParam("id")int id, Model model){
+    public String studyRoomTest(@RequestParam("id")int id, Model model, HttpSession session){
         
+        UserDto userDto = (UserDto) session.getAttribute("userInfo");
         
         Map<String, Object> cafeInfo = adminService.getCafeAndAdminInfo(id);
 
@@ -66,6 +67,14 @@ public class ReservatationController {
 
 
         return "kim/studyRoomTest";
+    }
+
+    @RequestMapping("registerRoomProcess")
+    public String registerRoomProcess(RoomReservationDto roomReservationDto){
+
+        reservationService.insertRoomReservationDto(roomReservationDto);
+
+        return "redirect:/studyroom/studyRoomTest?id=1";
     }
 
     
