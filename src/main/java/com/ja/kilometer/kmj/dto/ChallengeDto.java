@@ -12,6 +12,7 @@ public class ChallengeDto {
     private int id;
     private int user_id;
     private String challenge_title;
+    private String challenge_content;
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private Date start_date;
     @DateTimeFormat(pattern = "yyyy-MM-dd")

@@ -20,6 +20,7 @@ import com.ja.kilometer.kim.dto.RoomImageDto;
 import com.ja.kilometer.kim.dto.StudyRoomDto;
 import com.ja.kilometer.kim.service.ReservationService;
 import com.ja.kilometer.psh.dto.StudyCafeAdminDto;
+import com.ja.kilometer.util.AppUtil;
 
 import jakarta.servlet.http.HttpSession;
 
@@ -42,43 +43,8 @@ public class RestReservationController {
          System.out.println("부가시설 정보" + selectedValues[0]);
         RestResponseDto responseDto = new RestResponseDto();
 
-        String rootPath = "C:/kilometerImage/";
-
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy/MM/dd/");
-           String todayPath = sdf.format(new Date());
            
-           File todayFolderForCreate = new File(rootPath + todayPath);
-           
-           //이 파일이 존재하지않으면 폴더를 다 만들어라 라는 코드
-           if(!todayFolderForCreate.exists()){
-               boolean dirsCreated = todayFolderForCreate.mkdirs();
-               
-               if(dirsCreated){
-                   System.out.println("폴더가 생성되었습니다.");
-               }else{
-                   System.out.println("폴더 생성 실패");
-               }
-           }
-           String originalFileName = roomMainImage.getOriginalFilename();
-           
-           String uuid = UUID.randomUUID().toString(); // 객체를 문자열로 표현하는 메서드
-           long currentTime = System.currentTimeMillis();
-           
-           String fileName = uuid + "_" + currentTime;
-           
-           //확장자명 추출
-           String ext = originalFileName.substring(originalFileName.lastIndexOf("."));
-           fileName += ext;
-           
-           try{
-               //업로드된 파일을 지정된 경로(rootPath + todayPath + fileName)에 저장
-               roomMainImage.transferTo(new File(rootPath + todayPath + fileName));
-           }catch(Exception e){
-               e.printStackTrace();
-           }
-           
-           
-           studyroomDto.setImage_link(todayPath + fileName);
+        studyroomDto.setImage_link(AppUtil.saveImage(roomMainImage));
 
 
        List<RoomImageDto> roomImageDtoList = new ArrayList<>();
@@ -89,29 +55,9 @@ public class RestReservationController {
                continue;
            }
            
-           //파일명 충돌 회피 - 랜덤 + 시간 조합
-           originalFileName = uploadFile.getOriginalFilename();
-           
-           uuid = UUID.randomUUID().toString(); // 객체를 문자열로 표현하는 메서드
-           currentTime = System.currentTimeMillis();
-           
-           fileName = uuid + "_" + currentTime;
-           
-           //확장자명 추출
-           ext = originalFileName.substring(originalFileName.lastIndexOf("."));
-           fileName += ext;
-           
-           try{
-               //업로드된 파일을 지정된 경로(rootPath + todayPath + fileName)에 저장
-               uploadFile.transferTo(new File(rootPath + todayPath + fileName));
-           }catch(Exception e){
-               e.printStackTrace();
-           }
-           
            // DB작업용 Dto 생성
            RoomImageDto roomImageDto = new RoomImageDto();
-           roomImageDto.setOriginal_filename(originalFileName);
-           roomImageDto.setLocation(todayPath + fileName);
+           roomImageDto.setLocation(AppUtil.saveImage(uploadFile));
            roomImageDtoList.add(roomImageDto);
        }
        StudyCafeAdminDto studyCafeAdminDto = (StudyCafeAdminDto) session.getAttribute("studyCafeAdminInfo");
@@ -158,45 +104,7 @@ public class RestReservationController {
 
         RestResponseDto responseDto = new RestResponseDto();
 
-        String rootPath = "C:/kilometerImage/";
-
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy/MM/dd/");
-        String todayPath = sdf.format(new Date());
-           
-        File todayFolderForCreate = new File(rootPath + todayPath);
-           
-        //이 파일이 존재하지않으면 폴더를 다 만들어라 라는 코드
-        if(!todayFolderForCreate.exists()){
-            boolean dirsCreated = todayFolderForCreate.mkdirs();
-            
-            if(dirsCreated){
-                System.out.println("폴더가 생성되었습니다.");
-            }else{
-                System.out.println("폴더 생성 실패");
-            }
-        }
-        String originalFileName = roomMainImage.getOriginalFilename();
-        
-        String uuid = UUID.randomUUID().toString(); // 객체를 문자열로 표현하는 메서드
-        long currentTime = System.currentTimeMillis();
-        
-        String fileName = uuid + "_" + currentTime;
-        
-        //확장자명 추출
-        String ext = originalFileName.substring(originalFileName.lastIndexOf("."));
-        fileName += ext;
-        
-        try{
-            //업로드된 파일을 지정된 경로(rootPath + todayPath + fileName)에 저장
-            roomMainImage.transferTo(new File(rootPath + todayPath + fileName));
-        }catch(Exception e){
-            e.printStackTrace();
-        }
-        
-        // DB작업용 Dto 생성
-        
-        // productDto2.setOriginal_filename(originalFileName);
-        studyroomDto.setImage_link(todayPath + fileName);
+        studyroomDto.setImage_link(AppUtil.saveImage(roomMainImage));
 
 
        List<RoomImageDto> roomImageDtoList = new ArrayList<>();
@@ -207,29 +115,10 @@ public class RestReservationController {
                continue;
            }
            
-           //파일명 충돌 회피 - 랜덤 + 시간 조합
-           originalFileName = uploadFile.getOriginalFilename();
-           
-           uuid = UUID.randomUUID().toString(); // 객체를 문자열로 표현하는 메서드
-           currentTime = System.currentTimeMillis();
-           
-           fileName = uuid + "_" + currentTime;
-           
-           //확장자명 추출
-           ext = originalFileName.substring(originalFileName.lastIndexOf("."));
-           fileName += ext;
-           
-           try{
-               //업로드된 파일을 지정된 경로(rootPath + todayPath + fileName)에 저장
-               uploadFile.transferTo(new File(rootPath + todayPath + fileName));
-           }catch(Exception e){
-               e.printStackTrace();
-           }
            
            // DB작업용 Dto 생성
            RoomImageDto roomImageDto = new RoomImageDto();
-           roomImageDto.setOriginal_filename(originalFileName);
-           roomImageDto.setLocation(todayPath + fileName);
+           roomImageDto.setLocation(AppUtil.saveImage(uploadFile));
            roomImageDtoList.add(roomImageDto);
        }
 

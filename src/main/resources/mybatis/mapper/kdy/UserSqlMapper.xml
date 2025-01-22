@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.ja.kilometer.kdy.UserSqlMapper">
+<mapper namespace="com.ja.kilometer.kdy.mapper.UserSqlMapper">
 
+  <select id="findUserPointByUserId" resultType="com.ja.kilometer.kdy.dto.UserPointDto">
+    SELECT *
+    FROM user_point up
+    WHERE user_id = #{user_id}
+  </select>
 
 
 </mapper>

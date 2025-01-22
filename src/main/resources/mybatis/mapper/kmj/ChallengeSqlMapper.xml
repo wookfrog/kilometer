@@ -3,6 +3,28 @@
 
 <mapper namespace="com.ja.kilometer.kmj.mapper.ChallengeSqlMapper">
 
+  <!-- 챌린지 등록 -->
+  <insert id="insertChallenge" useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO challenge (
+        user_id,challenge_title,challenge_content, start_date, end_date, challenge_type, daily_target_hours, total_target_hours, entry_points, total_points
+    ) VALUES (
+      #{user_id}, #{challenge_title}, #{challenge_content}, #{start_date}, #{end_date}, #{challenge_type},
+      CASE WHEN #{challenge_type} = 'daily' THEN #{daily_target_hours} ELSE NULL END,
+      CASE WHEN #{challenge_type} = 'total' THEN #{total_target_hours} ELSE NULL END,
+      #{entry_points}, #{entry_points}
+    );
+  </insert>
 
+  <!-- 이미지 등록 -->
+  <insert id="insertChallengeImage">
+    INSERT INTO challenge_image (challenge_id, challenge_image_url) 
+    VALUES (#{challenge_id}, #{challenge_image_url})
+  </insert>
+
+  <!-- 개설자 자동 참가 -->
+  <insert id="insertChallengePlayer">
+    INSERT INTO challenge_player(challenge_id, user_id)
+    VALUES (#{challenge_id}, #{user_id})
+  </insert>
 
 </mapper>
