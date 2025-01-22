@@ -8,11 +8,510 @@
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="/kmj/css/challenge.css" /> <!--my css-->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.10.0/js/bootstrap-datepicker.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.10.0/locales/bootstrap-datepicker.ko.min.js"></script>
 
     <style>
+
+        .date-modal-container{
+            display: none; /* 기본적으로 숨김 */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5); /* 반투명 배경 */
+            z-index: 1000; /* 최상위 레이어 */
+            justify-content: flex-end;
+            align-items: flex-end;
+        }
+
+        .date-picke-modal{
+            width: 100%; /* 모달이 화면 너비를 채우도록 설정 */
+            max-width: 500px;
+            background: white;
+            border-radius: 20px 20px 0 0; /* 상단만 둥글게 */
+            padding: 20px;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        /* 입력 필드 통합 스타일 */
+        .date-input-combined {
+            position: relative; /* 부모 컨테이너의 기준을 설정 */
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc; /* 공통 테두리 */
+            border-radius: 5px;
+            overflow: hidden; /* 내부 요소가 벗어나지 않도록 처리 */
+            background: #f9f9f9;
+            /* box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1); */
+        }
+
+        /* 개별 입력 필드 */
+        .date-input-combined input[type="date"] {
+            border: none; /* 개별 테두리 제거 */
+            padding: 10px;
+            font-size: 0.7rem;
+            flex: 1; /* 입력 필드 크기를 동일하게 */
+            text-align: center;
+        }
+
+        .date-input-separator {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #666;
+            background-color: #fff;
+        }
+
+        .date-confirm-btn{
+            display: block; /* 한 줄 차지 */
+            width: 100%; /* 버튼의 너비 */
+            height: 45px;
+            margin: 10px auto 0 auto; /* 위 10px, 아래 없음 */
+            background-color: rgb(214, 214, 214); /* 기본 배경색 */
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out; /* 부드러운 전환 */
+            text-align: center; /* 텍스트 중앙 정렬 */
+        }
+
+        .date-confirm-btn:hover {
+            background-color: #6C25DE; /* 호버 상태 */
+        }
+
+        .period-input {
+            display: block; /* 한 줄 차지 */
+            width: 100%; /* 너비: 부모 컨테이너 기준 */
+            max-width: 100%; /* 최대 너비 제한 */
+            margin: 0.3rem auto; /* 수평 중앙 정렬, 위아래 여백 10px */
+            padding: 0rem 1rem 0.3rem 0.5rem; /* 내부 여백 */
+            font-size: 0.8rem; /* 텍스트 크기 */
+            font-weight: 500;
+            color: #333; /* 텍스트 색상 */
+            border: none; /* 기본 테두리 제거 */
+            border-bottom: 0.01rem solid #ccc; /* 아래쪽 테두리만 */
+            border-radius: 5px; /* 둥근 모서리 */
+            cursor: pointer; /* 클릭 가능한 포인터 */
+        }
+
+        .challenge-type-btn{
+            display: flex; /* 플렉스 레이아웃 */
+            align-items: center; /* 세로 가운데 정렬 */
+            justify-content: space-between; /* 콘텐츠 왼쪽 정렬 */
+            background: none;
+            border: 0.01rem solid #ccc;
+            border-radius: 0.7rem;
+            width: 100%;
+            height: 3rem;
+            padding: 2rem 1rem; /* 양쪽 패딩 */
+            margin: 0.7rem 0;
+            gap: 10px; /* 아이콘과 텍스트 간격 */
+        }
+
+        /* 버튼 활성화 상태 */
+        .challenge-type-btn.active {
+            background-color: #f9f5ffa9; /* 배경 색상 */
+            color: rgb(0, 0, 0); /* 텍스트 색상 */
+            border-color: #6C25DE; /* 테두리 색상 */
+        }
+
+        /* 기본 상태의 아이콘 색상 */
+        .challenge-type-btn .bi-check-circle-fill {
+            color: gray; /* 기본 색상 */
+        }
+
+        /* 활성화 상태 아이콘 스타일 */
+        .challenge-type-btn.active .bi-check-circle-fill {
+            color: #6C25DE; /* 활성화 상태 색상 */
+        }
+
+        /* 아이콘 스타일 */
+        .challenge-type-group .challenge-type-btn .icon {
+            flex-shrink: 0; /* 아이콘 크기 고정 */
+            font-size: 1.5rem; /* 아이콘 크기 */
+        }
+
+        .input-container {
+            position: relative; /* 자식 요소의 위치 기준 설정 */
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        /* "매일" 텍스트 스타일 */
+        .input-container .input-label {
+            position: absolute; /* 텍스트를 입력 필드 위에 배치 */
+            left: 10px; /* 입력 필드 안쪽 왼쪽 여백 */
+            top: 50%; /* 수직 중앙 정렬 */
+            transform: translateY(-50%); /* 수직 중앙 보정 */
+            font-size: 0.7rem; /* 텍스트 크기 */
+            font-weight: 500;
+            color: #6C25DE; /* 텍스트 색상 */
+            pointer-events: none; /* 클릭 방지 */
+        }
+
+        /* 입력 필드 스타일 */
+        .input-container .form-control {
+            width: 100%; /* 입력 필드 너비 */
+            padding-left: 50px; /* "매일" 텍스트 공간 확보 */
+            font-size: 0.7rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            height: 2.5rem; /* 입력 필드 높이 */
+            text-align: right; /* 텍스트 오른쪽 정렬 */
+        }
+
+        /* 활성화된 입력 필드 스타일 */
+        .input-container .form-control.active-input {
+            border: 1px solid #6C25DE; /* 활성화 시 테두리 색상 변경 */
+        }
+
+        .point-input{
+            display: block; /* 한 줄 차지 */
+            width: 100%; /* 너비: 부모 컨테이너 기준 */
+            max-width: 100%; /* 최대 너비 제한 */
+            margin: 0.3rem auto; /* 수평 중앙 정렬, 위아래 여백 10px */
+            padding: 0rem 1rem 0.3rem 0.5rem; /* 내부 여백 */
+            font-size: 0.8rem; /* 텍스트 크기 */
+            font-weight: bold;
+            color: #333; /* 텍스트 색상 */
+            border: none; /* 기본 테두리 제거 */
+            border-bottom: 0.01rem solid #ccc; /* 아래쪽 테두리만 */
+            border-radius: 5px; /* 둥근 모서리 */
+            cursor: pointer; /* 클릭 가능한 포인터 */
+        }
+
+        .point-container{
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .point-input {
+            width: 100%; /* 입력창 너비 */
+            padding-top: 0.3rem;
+            padding-right: 30px; /* 오른쪽 여백: "P"를 위한 공간 */
+            font-size: 0.9rem;
+            border: none; /* 기본 테두리 제거 */
+            border-bottom: 0.01rem solid #ccc; /* 아래쪽 테두리만 */
+            border-radius: 5px;
+            height: 2.5rem; /* 입력창 높이 */
+            text-align: right; /* 숫자 오른쪽 정렬 */
+            font-weight: 400;
+        }
+
+        /* "P" 텍스트 스타일 */
+        .unit-label {
+            position: absolute;
+            right: 10px; /* 입력창 오른쪽 간격 */
+            top: 50%; /* 수직 중앙 정렬 */
+            transform: translateY(-50%); /* 수직 중앙 정렬 보정 */
+            font-size: 1rem;
+            font-weight: bold;
+            pointer-events: none; /* 클릭 방지 */
+        }
+
+        .point-info {
+            font-size: 0.6rem;
+            color: gray;
+            text-align: right; /* 오른쪽 정렬 */
+            margin-top: 5px;
+            font-weight: 400;
+        }
+
+        .point-info .highlight {
+            color: #6C25DE; /* 강조할 색상 */
+        }
+
+        .input-title-container{
+            display: flex;
+            flex-direction: column; /* 요소들을 세로로 배치 */
+            margin-bottom: 10px;
+        }
+
+        .char-counter-container {
+            display: flex; /* 같은 줄에 배치 */
+            justify-content: space-between; /* 양쪽 정렬 */
+            align-items: center; /* 세로 중앙 정렬 */
+            margin-top: 5px; /* 입력창과의 간격 */
+            font-size: 0.6rem;
+            color: gray;
+            font-weight: 400;
+        }
+
+        .char-counter {
+            color: gray; /* 문자 카운터 색상 */
+            text-align: right;
+        }
+
+        .char-info{
+            color: #6C25DE;
+            font-size: 0.6rem;
+            font-weight: 400;
+            margin-right: auto; /* 오른쪽으로 밀기 */
+        }
+
+        textarea {
+            border: none; /* 테두리 제거 */
+            background-color: #f9f9f9; /* 원하는 배경색 */
+            border-radius: 5px; /* 둥근 모서리 */
+            padding: 10px; /* 내부 여백 */
+            font-size: 0.9rem; /* 글자 크기 */
+            resize: none; /* 크기 조절 핸들 제거 */
+            outline: none; /* 포커스 시 생기는 외곽선 제거 */
+            color: #333; /* 텍스트 색상 */
+            width: 100%; /* 전체 너비 */
+            height: 100px; /* 높이 조정 */
+            font-size: 0.8rem;
+        }
+
+        .challenge-open-btn{
+            background: #6C25DE;
+            border: none;
+            color: #fff;
+            border-radius: 0.7rem;
+            width: 100%;
+            height: 3rem;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+
+
     </style>
 
     <script>
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 포인트 정보
+            const pointInfoElement = document.querySelector('.point-info');
+            const availablePointsElements = document.querySelectorAll('.available-points');
+
+            if (pointInfoElement && availablePointsElements.length > 0) {
+                // 서버에서 렌더링된 data-available-points 값을 가져옴
+                const availablePoints = pointInfoElement.getAttribute('data-available-points');
+
+                // 유효한 값인지 확인
+                const pointsToDisplay = availablePoints !== null && !isNaN(availablePoints)
+                    ? availablePoints
+                    : 0;
+
+                // 관련 span 요소 업데이트
+                availablePointsElements.forEach(el => {
+                    el.textContent = pointsToDisplay;
+                });
+            }
+            // 챌린지 제목 글자수 카운터
+            const inputField = document.getElementById('challenge_title');
+            const charCounter = document.getElementById('charCounter');
+
+            // 입력값 변경 시 이벤트 처리
+            inputField.addEventListener('input', () => {
+                const currentLength = inputField.value.length;
+                const maxLength = inputField.getAttribute('maxlength');
+                // 글자수 업데이트
+                charCounter.textContent = `${currentLength}/${maxLength}`;
+            });
+
+            // 이미지 등록
+            document.getElementById('challenge_image_url').addEventListener('change', (event) => {
+                const file = event.target.files[0]; // 파일 가져오기
+                if (file) {
+                    const reader = new FileReader(); // FileReader 객체 생성
+                    reader.onload = () => {
+                        const preview = document.getElementById('challenge_image_url_preview'); // 미리보기 태그 선택
+                        preview.src = reader.result; // 파일 데이터를 이미지 src로 설정
+                        preview.style.display = 'block'; // 이미지 표시
+                    };
+                    reader.readAsDataURL(file); // 파일 읽기 시작
+                }
+            });
+
+            // 날짜 선택 모달
+            window.openDatePicker = function () {
+                const today = new Date();
+                const tomorrow = new Date(today);
+                tomorrow.setDate(today.getDate() + 1);
+
+                const startDateInput = document.getElementById('start_date');
+                startDateInput.min = tomorrow.toISOString().split('T')[0];
+                startDateInput.value = tomorrow.toISOString().split('T')[0];
+
+                const endDateInput = document.getElementById('end_date');
+                endDateInput.min = startDateInput.value;
+                endDateInput.value = '';
+
+                document.getElementById('dateModalContainer').style.display = 'flex'; // 모달 열기
+            };
+
+            // 날짜 확인 및 동기화
+            window.confirmPeriod = function () {
+                const startDate = document.getElementById('start_date').value;
+                const endDate = document.getElementById('end_date').value;
+
+                if (!startDate || !endDate) {
+                    alert('시작일과 종료일을 모두 선택해주세요.');
+                    return;
+                }
+
+                if (new Date(startDate) > new Date(endDate)) {
+                    alert('종료일은 시작일 이후여야 합니다.');
+                    return;
+                }
+
+                // 종료일에 시간 23:59:59 추가
+                const endDateTime = new Date(`${endDate}T23:59:59`);
+
+                // 로컬 시간 문자열로 변환
+                const formattedEndDateTime = `${endDateTime.getFullYear()}-${String(endDateTime.getMonth() + 1).padStart(2, '0')}-${String(endDateTime.getDate()).padStart(2, '0')} ${String(endDateTime.getHours()).padStart(2, '0')}:${String(endDateTime.getMinutes()).padStart(2, '0')}:${String(endDateTime.getSeconds()).padStart(2, '0')}`;
+
+                // 기간 입력 필드 업데이트
+                const periodInput = document.getElementById('period');
+                periodInput.value = `${startDate} ~ ${endDate}`;
+                
+
+                // 숨겨진 필드에 값 동기화
+                document.getElementById('start_date_hidden').value = startDate;
+                document.getElementById('end_date_hidden').value = formattedEndDateTime;
+                document.getElementById('dateModalContainer').style.display = 'none'; // 모달 닫기
+            };
+
+            // 챌린지 타입 초기화
+            let currentInputContainer = null;
+            // 챌린지 타입 선택
+            window.selectChallengeType = function (type, buttonElement) {
+                // 모든 버튼에서 active 클래스 제거
+                const buttons = document.querySelectorAll('.challenge-type-btn');
+                buttons.forEach((btn) => btn.classList.remove('active'));
+
+                // 클릭된 버튼에 active 클래스 추가
+                buttonElement.classList.add('active');
+                
+                selectedChallengeType = type; // 선택된 타입 저장
+                document.getElementById('challenge_type').value = type;
+
+                // 기존 필드 초기화
+                if (currentInputContainer) {
+                    currentInputContainer.remove();
+                    currentInputContainer = null;
+                }
+
+                // 동적으로 입력 필드 생성
+                const inputContainer = document.createElement('div');
+                inputContainer.className = 'challenge-input-container';
+                inputContainer.style.marginTop = '10px';
+
+                // "매일" 또는 "총" 텍스트와 입력 필드 생성
+                const innerContainer = document.createElement('div');
+                innerContainer.className = 'input-container';
+
+                // 타입에 따라 input 내부 고정 텍스트 설정
+                const label = document.createElement('span');
+                label.className = 'input-label';
+                label.textContent = type === 'daily' ? '매일' : '총'; 
+
+                // 타입별 시간 입력
+                const inputField = document.createElement('input');
+                inputField.type = 'number';
+                inputField.className = 'form-control active-input';
+                inputField.id = type === 'daily' ? 'daily_target_hours' : 'total_target_hours';
+                inputField.name = type === 'daily' ? 'daily_target_hours' : 'total_target_hours';
+                inputField.placeholder = '시간';
+
+                // 최소 및 최대 값 설정
+                if (type === 'daily') {
+                    inputField.min = 1; // 최소 1시간
+                    inputField.max = 24; // 최대 24시간
+                } else {
+                    inputField.min = 1; // 최소 1시간
+                    inputField.max = 360; // 최대 360시간
+                }
+
+                // 입력 필드 아래에 표시할 텍스트 생성
+                const infoText = document.createElement('div');
+                infoText.className = 'info-text';
+                infoText.style.textAlign = 'right'; // 오른쪽 정렬
+                infoText.style.fontSize = '0.6rem';
+                infoText.style.color = '#6C25DE';
+                infoText.style.fontWeight = '400';
+                infoText.textContent = type === 'daily'
+                    ? '최대 24시간까지'
+                    : '최대 360시간까지'; // 타입에 따라 텍스트 설정
+
+                // 구성 요소 추가
+                innerContainer.appendChild(label);
+                innerContainer.appendChild(inputField);
+                inputContainer.appendChild(innerContainer);
+                inputContainer.appendChild(infoText); // 추가 텍스트 추가
+
+                // 선택한 버튼 바로 아래에 입력 필드 추가
+                buttonElement.parentNode.insertBefore(inputContainer, buttonElement.nextSibling);
+
+                // 현재 표시된 입력 필드 상태 업데이트
+                currentInputContainer = inputContainer;
+            }
+
+            document.getElementById('start_date').addEventListener('change', () => {
+                const startDate = document.getElementById('start_date').value;
+                const endDateInput = document.getElementById('end_date');
+                endDateInput.min = startDate;
+                if (new Date(startDate) > new Date(endDateInput.value)) {
+                    endDateInput.value = '';
+                }
+            });
+
+            // 폼 제출
+            function submitForm() {
+                const period = document.getElementById('period').value;
+                const challengeType = document.getElementById('challenge_type').value;
+                const dailyTargetHours = document.getElementById('daily_target_hours')?.value || null;
+                const totalTargetHours = document.getElementById('total_target_hours')?.value || null;
+                const entryPoints = document.getElementById('entry_points').value;
+                const challengeTitle = document.getElementById('challenge_title').value;
+                const challengeContent = document.getElementById('challenge_content').value;
+                const challengeImage = document.getElementById('challenge_image_url').files[0];
+                
+                let targetHours = null;
+                if (challengeType === 'daily') {
+                    targetHours = document.getElementById('daily_target_hours')?.value;
+                } else if (challengeType === 'total') {
+                    targetHours = document.getElementById('total_target_hours')?.value;
+                }
+
+                if (dailyTargetHours && (dailyTargetHours < 1 || dailyTargetHours > 24)) {
+                    return alert('매일 목표 시간은 최소 1시간, 최대 24시간입니다.');
+                }
+
+                if (totalTargetHours && (totalTargetHours < 1 || totalTargetHours > 360)) {
+                    return alert('총 목표 시간은 최소 1시간, 최대 360시간입니다.');
+                }
+
+                if (entryPoints < 100 || entryPoints > 1000) {
+                    return alert('참가비는 최소 100P, 최대 1000P이어야 합니다.');
+                }
+
+                if (!period) return alert('기간을 선택해주세요.');
+                if (!challengeType) return alert('챌린지 타입을 선택해주세요.');
+                if (!entryPoints) return alert('참가비를 입력해주세요.');
+                if (!challengeTitle) return alert('챌린지 이름을 입력해주세요.');
+                if (!challengeContent) return alert('챌린지 설명을 입력해주세요.');
+                if (!challengeImage) return alert('대표 이미지를 업로드해주세요.');
+
+                // 폼 제출
+                document.querySelector('form').submit();
+            }
+
+            document.querySelector('.challenge-open-btn').addEventListener('click', submitForm);
+        });
+        
+
     </script>
 </head>
     
@@ -28,13 +527,101 @@
                 </span>
                 <div class="col-1"></div>
             </div>
-
-            <div class="row">
-                <div class="col-12 fw-medium fs-1-0">시작일과 종료일을 선택해주세요</div>
-                <div class="col-12 fw-medium fs-0-7">특별한 챌린지를 만들어 도전해보세요!</div>
+            
+            <div class="row mt-4 mb-3">
+                <div class="col-12 fw-medium fs-1-2" style="height: 2rem;">시작일과 종료일을 선택해주세요</div>
+                <div class="col-12 fw-medium fs-0-8" style="color: gray;">특별한 챌린지를 만들어 도전해보세요!</div>
             </div>
-            <div class=""></div>
+            <div class="row">
+                <form action="/api/challenge/create" method="post" enctype="multipart/form-data">
+                    <label class="col-12 fw-medium fs-0-7" style="color: gray;">기간</label>
+                    <input 
+                        id="period" 
+                        name="period" 
+                        type="text" 
+                        class="period-input" 
+                        readonly 
+                        onclick="openDatePicker()" 
+                        placeholder="기간 선택" 
+                    />
+                    <!-- 숨겨진 필드 -->
+                    <input type="hidden" id="start_date_hidden" name="start_date" />
+                    <input type="hidden" id="end_date_hidden" name="end_date" />
 
+                    <label class="col-12 mt-4 fw-medium fs-0-7" style="color: gray;">챌린지 타입</label>
+                    <div class="challenge-type-group">
+                        <button type="button" class="challenge-type-btn" data-type="daily" onclick="selectChallengeType('daily', this)">
+                            <i class="bi bi-calendar-fill" style="color: #6C25DE;"></i>
+                            <div style="flex: 1;">
+                                <div class="fs-0-8 text-start">하루 공부시간</div>
+                                <div class="fs-0-6 text-start">매일매일 공부할 시간을 정해요.</div>
+                            </div>
+                            <i class="bi bi-check-circle-fill"></i>
+                        </button>
+                        <button type="button" class="challenge-type-btn" data-type="total" onclick="selectChallengeType('total', this)">
+                            <i class="bi bi-calendar-fill" style="color: #6C25DE;"></i>
+                            <div style="flex: 1;">
+                                <div class="fs-0-8 text-start">총 공부시간</div>
+                                <div class="fs-0-6 text-start">도전 기간 동안 공부할 시간을 정해요.</div>
+                            </div>
+                            <i class="bi bi-check-circle-fill"></i>
+                        </button>
+                    </div>
+                    <input type="hidden" id="challenge_type" name="challenge_type" />
+
+                    <label class="col-12 mt-2 fw-medium fs-0-7" style="color: gray;">챌린지 참가비</label>
+                    <div class="point-container">
+                        <input 
+                            type="number" 
+                            id="entry_points" 
+                            name="entry_points" 
+                            min="100"
+                            max="1000"
+                            class="point-input">
+                        <span class="unit-label">P</span>
+                    </div>
+                    <div class="point-info" th:attr="data-available-points=${userPoint != null ? userPoint.current_point : 0}">
+                        보유: <span class="available-points" th:text="${userPoint != null ? userPoint.current_point : 0}">0</span> P
+                        <span class="highlight">
+                            (사용 가능: <span class="available-points" th:text="${userPoint != null ? userPoint.current_point : 0}">0</span> P)
+                        </span>
+                    </div>
+                    <label class="col-12 mt-2 fw-medium fs-0-7" style="color: gray;">챌린지 이름</label>
+                    <div class="input-title-container">
+                        <input type="text" class="point-input" name="challenge_title" id="challenge_title" maxlength="10">
+                        <div class="char-counter-container">
+                            <span class="char-info">10자 이내로 작성할 수 있어요</span>
+                            <div id="charCounter">0/10</div>
+                        </div>
+                    </div>
+                    <label class="col-12 mt-2 mb-2 fw-medium fs-0-7" style="color: gray;">챌린지 설명</label>
+                    <textarea name="challenge_content" id="challenge_content"></textarea>
+                    <label class="col-12 mt-2 mb-2 fw-medium fs-0-7" style="color: gray;">챌린지 대표 사진</label>
+                    <div style="display: flex; justify-content: center; align-items: center; width: 100%; height: auto;">
+                        <img 
+                            id="challenge_image_url_preview" 
+                            src="#" 
+                            alt="대표 사진 미리보기" 
+                            style="width: 100%; max-width: 300px; display: none; object-fit: contain;" />
+                    </div>
+                    <!-- 파일 업로드 -->
+                    <input type="file" id="challenge_image_url" name="challenge_image_url" class="form-control mt-2" multiple accept="image/*"/>
+                    <button type="button" class="challenge-open-btn" onclick="submitForm()">개설하기</button>
+                </form>
+            </div>
+            <!-- 날짜 선택 모달 -->
+            <div id="dateModalContainer" class="date-modal-container">
+                <div id="datePickerModal" class="date-picke-modal">
+                    <div class="col-12 text-start fw-normal fs-0-7" style="color: gray; height: 1.5rem;">기간</div>
+                    <div class="date-input-combined">
+                        <input type="date" id="start_date" name="start_date" />
+                        <span class="date-input-separator">-</span>
+                        <input type="date" id="end_date" name="end_date" />
+                    </div>
+                    <button class="date-confirm-btn" onclick="confirmPeriod()">적용</button>
+                    <button onclick="closeDatePicker()">취소</button>
+                </div>
+            </div>
         </div>
 
 
