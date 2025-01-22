@@ -130,19 +130,19 @@
           </div>
           <div class="row" >
             <div class="col-auto px-4" th:each="list : ${roomList}" >
-                  <div class="card m-0" style="width: 18rem" th:onclick="roomDetail([[${list.studyRoomDto.id}]])">
-                    <img th:src="|/images/${list.studyRoomDto.image_link}|" class="card-img-top" alt="스터디룸 이미지" />
+                  <div class="card m-0" style="width: 18rem" th:onclick="roomDetail([[${list.id}]])">
+                    <img th:src="|/images/${list.image_link}|" class="card-img-top" alt="스터디룸 이미지" />
                     <div class="card-body" style="background-color: RGB(247, 247, 249)">
-                      <h5 class="card-title" th:text="${list.studyRoomDto.study_room_name}">스터디룸 1</h5>
-                      <p class="card-text" th:if="${list.studyRoomDto.room_type == '1'}">2-4인실</p>
-                      <p class="card-text" th:if="${list.studyRoomDto.room_type == '2'}">4-6인실</p>
-                      <p class="card-text" th:if="${list.studyRoomDto.room_type == '3'}">8인실 이상</p>
+                      <h5 class="card-title" th:text="${list.study_room_name}">스터디룸 1</h5>
+                      <p class="card-text" th:if="${list.room_type == '1'}">2-4인실</p>
+                      <p class="card-text" th:if="${list.room_type == '2'}">4-6인실</p>
+                      <p class="card-text" th:if="${list.room_type == '3'}">8인실 이상</p>
                       <p class="mb-0">
                         <strong>상태:</strong> 
-                        <span class="text-success" th:if="${list.studyRoomDto.room_status == '1'}">공사중</span>
-                        <span class="text-success" th:if="${list.studyRoomDto.room_status == '2'}">인테리어중</span>
-                        <span class="text-success" th:if="${list.studyRoomDto.room_status == '3'}">청소중</span>
-                        <span class="text-success" th:if="${list.studyRoomDto.room_status == '4'}">사용가능</span>
+                        <span class="text-success" th:if="${list.room_status == '1'}">공사중</span>
+                        <span class="text-success" th:if="${list.room_status == '2'}">인테리어중</span>
+                        <span class="text-success" th:if="${list.room_status == '3'}">청소중</span>
+                        <span class="text-success" th:if="${list.room_status == '4'}">사용가능</span>
                       </p>
                     </div>
                   </div>
@@ -258,7 +258,6 @@
                 <button type="button" class="btn btn-secondary" onclick="switchToViewMode(1)">취소</button>
               </div>
             </form>
-            document.
 
           </div>
         </div>

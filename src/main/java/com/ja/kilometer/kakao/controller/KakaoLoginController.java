@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import com.ja.kilometer.home.service.HomeService;
 import com.ja.kilometer.jwm.dto.ParentUserDto;
 import com.ja.kilometer.kakao.dto.KakaoUserInfoResponseDto;
-import com.ja.kilometer.kakao.service.KakaoService;
+import com.ja.kilometer.kakao.service.KakaoLoginService;
 import com.ja.kilometer.kdy.dto.UserDto;
 
 import jakarta.servlet.http.HttpServletResponse;
@@ -29,7 +29,7 @@ public class KakaoLoginController {
     private String redirect_uri;
     
     @Autowired
-    private KakaoService kakaoService;
+    private KakaoLoginService kakaoService;
     @Autowired
     private HomeService homeService;
 

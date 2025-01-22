@@ -59,7 +59,7 @@
               <i class="bi bi-search text-secondary"></i>
             </span>
             <!-- 검색 입력창 -->
-            <input type="text" class="form-control border-0 custom-placeholder" placeholder="지점명 입력" style="background-color: #f8f4f4" />
+            <input type="text" class="form-control border-0 custom-placeholder" id="searchInput" placeholder="지점명 입력" style="background-color: #f8f4f4" oninput="filterCafes()" />
           </div>
         </div>
       </div>
@@ -219,7 +219,7 @@
               const cafeCard = document.createElement('div');
               cafeCard.className = 'col-md-4 mb-3';
               cafeCard.innerHTML = `
-                <a href="/cafe/viewCafeInfoPage/${cafe.id}" class="text-decoration-none">
+                <a href="/cafe/viewCafeDetailPage/${cafe.id}" class="text-decoration-none">
                   <div class="card shadow-sm">
                     <img src="/uploads/main/${cafe.main_image}" class="card-img-top" alt="스터디 카페 이미지" />
                     <div class="card-body">
@@ -233,6 +233,21 @@
               cafeListContainer.appendChild(cafeCard);
             });
           });
+      }
+
+      // 검색 입력값에 따라 카페 리스트를 필터링하는 함수
+      function filterCafes() {
+        const searchInput = document.getElementById('searchInput').value.toLowerCase();
+        const cafeCards = document.querySelectorAll('#cafeListContainer .col-md-4');
+
+        cafeCards.forEach((card) => {
+          const cafeName = card.querySelector('.card-title').textContent.toLowerCase();
+          if (cafeName.includes(searchInput)) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
       }
 
       // 페이지 로드 시 카페 리스트를 가져옴

@@ -10,6 +10,9 @@
                 <img class="img-fluid" src="/public/image/home/logo.png" alt="">
             </a>
         </div>
+        <div class="col-auto ms-auto align-self-center me-3">
+            <a href="/home/studyCafeAdminLogout">로그아웃</a>
+        </div>
     </div>
 </div>
 <div th:fragment="staffTopbar">
@@ -253,7 +256,7 @@
                 </a>
             </div>
             <div class="col">
-                <a href="/home/main">
+                <a class="link_none" href="/home/main">
                     <div class="row fs-1-5">
                         <div class="col">
                             <i class="bi bi-chat-dots"></i>
@@ -265,7 +268,7 @@
                 </a>
             </div>
             <div class="col">
-                    <a href="/home/main">
+                <a class="link_none" href="/challenge/mainPage">
                     <div class="row fs-1-5">
                         <div class="col">
                             <i class="bi bi-flag"></i>
@@ -275,10 +278,10 @@
                         <div class="col">챌린지</div>
                     </div>
                 </a>
-                </div>
+            </div>
             <div class="col">
-                <a href="/home/main">
-                <div class="row fs-1-5">
+                <a class="link_none" href="/home/main">
+                    <div class="row fs-1-5">
                         <div class="col">
                             <i class="bi bi-person"></i>
                         </div>
@@ -286,7 +289,6 @@
                     <div class="row">
                         <div class="col">마이</div>
                     </div>
-                </div>
                 </a>
             </div>
         </div>

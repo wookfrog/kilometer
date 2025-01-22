@@ -27,7 +27,7 @@
     </select>
 
     <select id="studyRoomList" resultType="com.ja.kilometer.kim.dto.StudyRoomDto">
-        SELECT * FROM study_room WHERE is_delete = 'false' ORDER BY id desc;
+        SELECT * FROM study_room WHERE is_delete = 'false' AND study_cafe_id = #{cafeId} ORDER BY id desc;
     </select>
 
     <!--삭제-->
@@ -70,11 +70,19 @@
     </insert>
 
     <select id="findReservationStudyroomList" resultType="com.ja.kilometer.kim.dto.RoomReservationDto">
-        SELECT * FROM study_room st
-        INNER JOIN room_reservation rr
-        on st.id = rr.studyroom_id 
-        WHERE st.room_type = #{room_type}
-        AND ( rr.date BETWEEN #{startDate} AND #{endDate} ) ;
+        SELECT * FROM room_reservation rr
+        WHERE 1=1
+        AND studyroom_id in(
+            SELECT id FROM study_room
+            WHERE study_cafe_id = #{study_cafe_id} 
+            <if test='room_type != "0"'>
+            AND room_type = #{room_type}
+            </if>
+            )
+        <if test="startDate != '' and endDate != ''">
+        AND ( rr.date BETWEEN #{startDate} AND #{endDate} )
+        </if>
+        ORDER BY rr.date DESC
     </select>
 
     <!--부가시설-->

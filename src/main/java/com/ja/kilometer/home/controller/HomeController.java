@@ -35,8 +35,27 @@ public class HomeController {
         return "home/main";
     }
 
-    @RequestMapping("/home/sidebar")
-    public String aaaa(){
-        return "home/common/sidebar";
-    }   
+    @RequestMapping("/home/studyCafeAdminLogout")
+    public String studyCafeAdminLogout(HttpSession session){
+        session.invalidate();
+        return "psh/loginPage";
+    }  
+
+    @RequestMapping("/kakao/kakaopay/fail")
+    public String payFail(){
+        return "kakao/kakaoPayFail";
+    }
+
+    @RequestMapping("/kakao/kakaopay/cancle")
+    public String payCancel(){
+        return "kakao/kakaoPayCancel";
+    }
+
+    // @RequestMapping("/home/sidebar")
+    // public String aaaa(){
+    //     return "home/common/sidebar";
+    // }
+    
+    
+
 }

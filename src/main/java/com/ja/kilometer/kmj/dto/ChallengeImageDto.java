@@ -9,6 +9,6 @@ public class ChallengeImageDto {
 
     private int id;
     private int challenge_id;
-    private int challenge_image_url;
+    private String challenge_image_url;
     private Date uploaded_at;
 }

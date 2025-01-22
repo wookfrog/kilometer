@@ -34,7 +34,7 @@
                                 <div class="col-3">
                                     <label for="room_Type" class="form-label">유형</label>
                                     <select id="room_Type" class="form-select" name="room_Type">
-                                        <option selected>선택...</option>
+                                        <option value="0" selected>선택...</option>
                                         <option value="1">2-4인실</option>
                                         <option value="2">4-6인실</option>
                                         <option value="3">8인실 이상</option>
@@ -60,6 +60,9 @@
                         </div>
                         <div class="col  ms-2">
                             호실 유형
+                        </div>
+                        <div class="col  ms-2">
+                            날짜
                         </div>
                         <div class="col  ms-2">
                             입실시간
@@ -92,8 +95,11 @@
                               <div class="col text-start ms-4">
                                 <span class="userName">학생이름</span>
                               </div>
-                              <div class="col text-start ms-5">
+                              <div class="col text-start ms-4">
                                 <span class="roomType">호실 유형</span>
+                              </div>
+                              <div class="col text-start ms-4">
+                                <span class="date">날짜</span>
                               </div>
                               <div class="col text-start ms-2">
                                 <span class="check_in_time">입실시간</span>
@@ -149,9 +155,9 @@
             }) 
             .then((r) => r.json())
             .then((response) => {
+                // 초기화
                 const listBox = document.getElementById("reservationList");
-                console.log(response);
-                // listBox.innerHTML="";
+                listBox.innerHTML = "";
                 
                 for(listData of response.data.list){
 
@@ -161,8 +167,10 @@
                 const reservationWrapper =  document.querySelector("#templete .reservationListWrapper").cloneNode(true); //리턴은 딱 한개만 해줌 , 배열이 아니라.
                 const userName =  reservationWrapper.querySelector(".userName");
                 const roomType = reservationWrapper.querySelector(".roomType");
+                const date = reservationWrapper.querySelector(".date");
                 const check_in_time = reservationWrapper.querySelector(".check_in_time");
                 const check_out_time = reservationWrapper.querySelector(".check_out_time");
+                
 
                  // **시간만 추출**
                 const checkInDate = new Date(listData.roomReservationDto.check_in_time);
@@ -172,6 +180,9 @@
                 const formattedCheckInTime = checkInDate.toTimeString().split(' ')[0];
                 const formattedCheckOutTime = checkOutDate.toTimeString().split(' ')[0];
 
+                const newDate = new Date(listData.roomReservationDto.date);
+                date.innerText = newDate.toISOString().slice(0, 10).replace('T', ' ');
+
                 check_in_time.innerText = formattedCheckInTime;
                 check_out_time.innerText = formattedCheckOutTime;
                 // check_in_time.innerText = listData.roomReservationDto.check_in_time;
@@ -179,7 +190,15 @@
                 //commentDate.innerText = `${date.getFullYear()}.${date.getMonth()+1}.${date.getDate()}`;
                 userName.innerText = listData.userDto.name;
                 roomType.innerText = listData.studyroomDto.room_type;
-                
+                if(listData.studyroomDto.room_type == 1){
+                    roomType.innerText = "2-4인실";
+                }else if(listData.studyroomDto.room_type == 2){
+                    roomType.innerText = "4-6인실";
+                }else if(listData.studyroomDto.room_type == 3){
+                    roomType.innerText = "8인실 이상";
+                }else{listData.studyroomDto.room_type == 0
+                    roomType.innerText = "선택안함";
+                }
                 
                 // if(commentData.commentDto.user_id == sessionId){
                 //     const commentButton =  commentWrapper.querySelector(".commentButton")
