@@ -86,6 +86,26 @@ public class RestMomsController {
         return responseDto;
     }
 
+    @RequestMapping("resendMomchance")
+    public RestResponseDto resendMomchance( @RequestParam("id") int id){
+        RestResponseDto responseDto = new RestResponseDto();
+        responseDto.setResult("success");
+
+        momsService.updateMomChanceReadStateN(id);
+        return responseDto;
+    }
+
+    @RequestMapping("weekAttendanceLog")
+    public RestResponseDto weekAttendanceLog(@RequestParam("weeknum") String param){
+        RestResponseDto responseDto = new RestResponseDto();
+        responseDto.setResult("success");
+        System.out.println(param);
+        responseDto.add("weekAttendanceLog", momsService.AttendanceLog(param));
+
+
+
+        return responseDto;
+    }
 
 
 }

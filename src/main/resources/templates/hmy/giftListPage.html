@@ -39,15 +39,12 @@
   </head>
   <body>
     <div class="container-fluid">
-      <div class="row" style="margin-top: 7em">
-        <!-- 사이드바 -->
-        <div class="col-2 menu-bar text-center">
-          <h4>사이드바</h4>
-        </div>
+      <div th:replace="~{home/common/nav::staffTopbar}"></div>
+      <div class="row">
+          <div th:replace="~{home/common/nav::staffSidebar}"></div>
+          <div class="col p-0">
 
-        <!-- 기프티콘 리스트 -->
-        <div class="col-10">
-          <div class="row">
+          <div class="row my-3 mx-3">
             <div class="col-md-3">
               <span class="fs-3 fw-bold">기프티콘 관리 페이지</span>
             </div>
@@ -108,64 +105,20 @@
             <div class="col">가격</div>
             <div class="col">판매상태</div>
           </div>
-          <div class="row border-bottom mb-3"></div>
-          <div class="row text-center d-flex align-items-center">
-            <div class="col">
-              <img src="/public/image/home/cake_1.jpg" style="width: 3em; height: 3em; margin-top: 0em;" class="img-fluid" alt="상품 이미지" />
+          <div class="row border-bottom mb-2"></div>
+          <div class="row text-center d-flex align-items-center border-bottom mb-2" th:each="gift : ${list}">
+            <div class="col mb-2">
+              <img src="/public/image/home/cake_1.jpg" style="width: 3em; height: 3em;" class="img-fluid" alt="상품 이미지" />
             </div>
             <div class="col-3">
-              <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#editGiftModal">플라워 과일맛 설기케익 3호</button>
+              <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#editGiftModal" th:text=${gift.giftProductDto.name}></button>
             </div>
-            <div class="col">빚은</div>
-            <div class="col">음식점</div>
-            <div class="col">560</div>
-            <div class="col">43,000P</div>
-            <div class="col">판매중</div>
+            <div class="col" th:text="${gift.giftProductDto.brand}"></div>
+            <div class="col" th:text="${gift.giftCategoryDto.category_name}"></div>
+            <div class="col" th:text="${gift.giftProductDto.quantity}"></div>
+            <div class="col" th:text="${gift.formattedPrice} + P"></div>
+            <div class="col" th:text="${gift.giftProductDto.status}"></div>
           </div>
-          <div class="row border-bottom mt-3 mb-3"></div>
-          <div class="row text-center d-flex align-items-center">
-            <div class="col">
-              <img src="/public/image/home/cake_1.jpg" style="width: 3em; height: 3em; margin-top: 0em;" class="img-fluid" alt="상품 이미지" />
-            </div>
-            <div class="col-3">
-              <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#editGiftModal">플라워 과일맛 설기케익 3호</button>
-            </div>            
-            <div class="col">빚은</div>
-            <div class="col">음식점</div>
-            <div class="col">560</div>
-            <div class="col">43,000P</div>
-            <div class="col">판매중지</div>
-          </div>
-          <div class="row border-bottom mt-3 mb-3"></div>
-          <div class="row text-center d-flex align-items-center">
-            <div class="col">
-              <img src="/public/image/home/cake_1.jpg" style="width: 3em; height: 3em; margin-top: 0em;" class="img-fluid" alt="상품 이미지" />
-            </div>
-            <div class="col-3">
-              <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#editGiftModal">플라워 과일맛 설기케익 3호</button>
-            </div>            
-            <div class="col">빚은</div>
-            <div class="col">음식점</div>
-            <div class="col">0</div>
-            <div class="col">43,000P</div>
-            <div class="col">품절</div>
-          </div>
-          <div class="row border-bottom mt-3 mb-3"></div>
-          <div class="row text-center d-flex align-items-center">
-            <div class="col">
-              <img src="/public/image/home/cake_1.jpg" style="width: 3em; height: 3em; margin-top: 0em;" class="img-fluid" alt="상품 이미지" />
-            </div>
-            <div class="col-3">
-              <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#editGiftModal">플라워 과일맛 설기케익 3호</button>
-            </div>            
-            <div class="col">빚은</div>
-            <div class="col">음식점</div>
-            <div class="col">560</div>
-            <div class="col">43,000P</div>
-            <div class="col">판매중</div>
-          </div>
-          <div class="row border-bottom mt-3 mb-3"></div>
-
 
           <!-- 페이지네이션 -->
           <nav aria-label="Page navigation example">
@@ -195,7 +148,7 @@
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body">
-            <div class="mb-3">
+            <div class="mb-1">
               <label for="name" class="form-label" id="category_id">카테고리</label>
               <select class="form-select" id="category_id" name="category_id" aria-label="Default select example">
                 <option value="">카테고리를 선택</option>
@@ -206,34 +159,33 @@
                 <option value="5">문화</option>
               </select>
             </div>
-            <div class="mb-3">
+            <div class="mb-1">
               <label for="name" class="form-label">상품 이름</label>
               <input type="text" class="form-control" id="name" name="name" required />
             </div>
-            <div class="mb-3">
+            <div class="mb-1">
               <label for="brand" class="form-label">브랜드</label>
               <input type="text" class="form-control" id="brand" name="brand" required />
             </div>
-            <div class="mb-3">
+            <div class="mb-1">
               <label for="content" class="form-label">내용</label>
-              <textarea class="form-control" id="content" name="content" rows="4" required></textarea>
+              <textarea class="form-control" id="content" name="content" rows="2" required></textarea>
             </div>
-            <div class="mb-3">
+            <div class="mb-1">
               <label for="title_image2" class="form-label">상품 이미지</label>
               <input type="file" class="form-control" id="title_image2" name="title_image2" accept="image/*"required />
             </div>
-            <div class="mb-3">
+            <div class="mb-1">
               <label for="quantity" class="form-label">수량</label>
               <input type="number" class="form-control" id="quantity" name="quantity" required />
             </div>
-            <div class="mb-3">
+            <div class="mb-1">
               <label for="price" class="form-label">가격</label>
               <input type="number" class="form-control" id="price" name="price" required />
             </div>
             <input type="hidden" id="staff_id" name="staff_id" value="3">
           </div>
           <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
             <button type="submit" class="btn btn-primary">등록</button>
           </div>
         </form>
@@ -252,32 +204,56 @@
           <div class="modal-body">
             <!-- Registration form here -->
             <form>
-              <div class="mb-3">
+              <div class="mb-1">
+                <label for="name" class="form-label" id="category_id">카테고리</label>
+                <select class="form-select" id="category_id" name="category_id" aria-label="Default select example">
+                  <option value="">카테고리를 선택</option>
+                  <option value="1">카페</option>
+                  <option value="2">편의점</option>
+                  <option value="3">음식점</option>
+                  <option value="4">쇼핑</option>
+                  <option value="5">문화</option>
+                </select>
+              </div>
+              <div class="mb-1">
                 <label for="name" class="form-label">상품 이름</label>
-                <input type="text" class="form-control" id="name" required />
+                <input type="text" class="form-control" id="name" name="name" required />
               </div>
-              <div class="mb-3">
+              <div class="mb-1">
                 <label for="brand" class="form-label">브랜드</label>
-                <input type="text" class="form-control" id="brand" required />
+                <input type="text" class="form-control" id="brand" name="brand" required />
               </div>
-              <div class="mb-3">
+              <div class="mb-1">
                 <label for="content" class="form-label">내용</label>
-                <input type="text" class="form-control" id="content" required />
+                <textarea class="form-control" id="content" name="content" rows="2" required></textarea>
               </div>
-              <div class="mb-3">
-                <label for="title_image" class="form-label">상품 이미지</label>
-                <input type="file" class="form-control" id="title_image" required />
+              <div class="mb-1">
+                <label for="title_image2" class="form-label">상품 이미지</label>
+                <input type="file" class="form-control" id="title_image2" name="title_image2" accept="image/*"required />
               </div>
-              <div class="mb-3">
+              <div class="mb-1">
                 <label for="quantity" class="form-label">수량</label>
-                <input type="number" class="form-control" id="quantity" required />
+                <input type="number" class="form-control" id="quantity" name="quantity" required />
               </div>
-              <div class="mb-3">
+              <div class="mb-1">
                 <label for="price" class="form-label">가격</label>
-                <input type="number" class="form-control" id="price" required />
+                <input type="number" class="form-control" id="price" name="price" required />
               </div>
-              <button type="submit" class="btn btn-primary">수정</button>
-              <button type="submit" class="btn btn-danger">삭제</button>
+              <div class="mb-1">
+                <label for="name" class="form-label" id="status">판매상태</label>
+                <select class="form-select" id="status" name="status" aria-label="Default select example">
+                  <option value="">판매상태 선택</option>
+                  <option value="1">판매중</option>
+                  <option value="2">판매중지</option>
+                  <option value="3">품절</option>
+                </select>
+              </div>
+              <input type="hidden" id="staff_id" name="staff_id" value="3">
+            
+              <div class="modal-footer">
+                <button type="button" class="btn btn-primary">수정</button>
+                <button type="submit" class="btn btn-danger">삭제</button>
+              </div>
             </form>
           </div>
         </div>

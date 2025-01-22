@@ -1,6 +1,7 @@
 package com.ja.kilometer.jwm.momsmapper;
 
 import java.util.List;
+import java.util.Map;
 
 import org.apache.ibatis.annotations.Mapper;
 
@@ -22,9 +23,12 @@ public interface MomsSqlMapper {
 
     public void applicationParentChild(ParentChildrenDto pc);
 
+    //자식리스트중 첫번째 자식
     public Integer findParentChildrenFirstUserId(int parent_id);
 
+
     public UserDto findUserById(int id);
+
     public AttendanceLogDto todayUserInfo(int user_id);
     public Double userTotalDuration(int user_id);
     public List<UserDto> parentChildrenInfoList(int parent_id);
@@ -35,6 +39,13 @@ public interface MomsSqlMapper {
 
     public void insertMomChance(MomChanceDto momChanceDto);
     public Integer findParentChildrenIdByParentIdAndUserId(ParentChildrenDto parentChildrenDto);
+
+    public MomChanceDto notReceivedMomChance(int parent_children_id);
+    public void deleteMomChance(int id);
+    public void updateMomChanceReadStateN(int id);
+
+
+    public List<Map<String,Object>> weekAttendanceLog(String date);
 
 
 }
