@@ -84,79 +84,40 @@
                         </div>
                     </div>
                     <!-- 리스트 시작 -->
-                    <div class="row mt-4" style="margin-left: 3px;">
+                    <div class="row mt-4" style="margin-left: 3px;" th:each="challenge : ${challengeList}">
                         <div class="col-5 image-container">
-                            <img src="/kmj/image/test1.jpg" class="img" alt="...">
-                            <div class="image-text fw-semibold">41명 대기중</div>
+                            <img th:src="${challenge.challengeImageDto.challenge_image_url}" class="img" alt="챌린지 이미지">
+                            <div class="image-text fw-semibold">
+                                <span th:text="${challenge.participantCount}"></span>명 대기중
+                            </div>
                         </div>
                         <div class="col" style="padding-left: 18px;">
                             <button type="button" class="type-btn">
                                 <i class="bi bi-calendar-check-fill" style="padding: 1px;"></i>
-                                총 5시간
+                                <span th:text="${challenge.challengeDto.challenge_type == 'daily' ? '매일 ' : '총 '}"></span>
+                                <span th:text="${challenge.challengeDto.daily_target_hours != null 
+                                                ? challenge.challengeDto.daily_target_hours : challenge.challengeDto.total_target_hours}">
+                                </span>시간
                             </button>
-                            <div class="fw-semibold fs-0-7" style="margin-top: 0.6rem;">토2</div>
-                            <span class="fw-normal fs-0-6" style="color: gray;">2025.01.11(토) - 2025.01.11(토)</span>
-                            <button class="point-btn" style="display: block; margin-top: 0.9rem;">100 P</button>
-                        </div>
-                    </div>
-                    <div class="row mt-4" style="margin-left: 0.1rem;">
-                        <div class="col-5 image-container">
-                            <img src="/kmj/image/test2.jpg" class="img" alt="...">
-                            <div class="image-text fw-semibold">130명 대기중</div>
-                        </div>
-                        <div class="col" style="padding-left: 18px;">
-                            <button type="button" class="type-btn">
-                                <i class="bi bi-calendar-check-fill"></i>
-                                매일 6시간
+                            <div 
+                                class="fw-semibold fs-0-7" 
+                                style="margin-top: 0.6rem;"
+                                th:text="${challenge.challengeDto.challenge_title}">
+                            </div>
+                        <span 
+                            class="fw-normal fs-0-6" 
+                            style="color: gray;"
+                            th:text="${#dates.format(challenge.challengeDto.start_date, 'yyyy.MM.dd(E)')} 
+                                    + ' - ' + 
+                                    ${#dates.format(challenge.challengeDto.end_date, 'yyyy.MM.dd(E)')}">
+                        </span>
+
+
+                            <button 
+                                class="point-btn" 
+                                style="display: block; margin-top: 0.9rem;"
+                                th:text="${challenge.challengeDto.entry_points + ' P'}">
                             </button>
-                            <div class="fw-semibold fs-0-7" style="margin-top: 0.6rem;">매일 같이 공부해요</div>
-                            <span class="fw-normal fs-0-6" style="color: gray;">2025.01.11(토) - 2025.01.18(토)</span>
-                            <button class="point-btn" style="display: block; margin-top: 0.9rem;">100K</button>
-                        </div>
-                    </div>
-                    <div class="row mt-4" style="margin-left: 0.1rem;">
-                        <div class="col-5 image-container">
-                            <img src="/kmj/image/test1.jpg" class="img" alt="...">
-                            <div class="image-text fw-semibold">41명 대기중</div>
-                        </div>
-                        <div class="col" style="padding-left: 18px;">
-                            <button type="button" class="type-btn">
-                                <i class="bi bi-calendar-check-fill"></i>
-                                총 24시간
-                            </button>
-                            <div class="fw-semibold fs-0-7" style="margin-top: 0.6rem;">토2</div>
-                            <span class="fw-normal fs-0-6" style="color: gray;">2025.01.11(토) - 2025.01.11(토)</span>
-                            <button class="point-btn" style="display: block; margin-top: 0.9rem;">100K</button>
-                        </div>
-                    </div>
-                    <div class="row mt-4" style="margin-left: 0.1rem;">
-                        <div class="col-5 image-container">
-                            <img src="/kmj/image/test2.jpg" class="img" alt="...">
-                            <div class="image-text fw-semibold">37명 대기중</div>
-                        </div>
-                        <div class="col" style="padding-left: 18px;">
-                            <button type="button" class="type-btn">
-                                <i class="bi bi-calendar-check-fill"></i>
-                                매일 12시간
-                            </button>
-                            <div class="fw-semibold fs-0-7" style="margin-top: 0.6rem;">매일 같이 공부해요</div>
-                            <span class="fw-normal fs-0-6" style="color: gray;">2025.01.11(토) - 2025.01.18(토)</span>
-                            <button class="point-btn" style="display: block; margin-top: 0.9rem;">100K</button>
-                        </div>
-                    </div>
-                    <div class="row mt-4" style="margin-left: 0.1rem;">
-                        <div class="col-5 image-container">
-                            <img src="/kmj/image/test2.jpg" class="img" alt="...">
-                            <div class="image-text fw-semibold">37명 대기중</div>
-                        </div>
-                        <div class="col" style="padding-left: 18px;">
-                            <button type="button" class="type-btn">
-                                <i class="bi bi-calendar-check-fill"></i>
-                                매일 12시간
-                            </button>
-                            <div class="fw-semibold fs-0-7" style="margin-top: 0.6rem;">매일 같이 공부해요</div>
-                            <span class="fw-normal fs-0-6" style="color: gray;">2025.01.11(토) - 2025.01.18(토)</span>
-                            <button class="point-btn" style="display: block; margin-top: 0.9rem;">100K</button>
                         </div>
                     </div>
                     <!-- 리스트 마지막 공백 -->

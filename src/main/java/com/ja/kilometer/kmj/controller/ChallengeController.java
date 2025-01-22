@@ -1,5 +1,8 @@
 package com.ja.kilometer.kmj.controller;
 
+import java.util.List;
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -8,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.kdy.dto.UserPointDto;
 import com.ja.kilometer.kdy.service.UserService;
+import com.ja.kilometer.kmj.service.ChallengeService;
 
 import jakarta.servlet.http.HttpSession;
 
@@ -17,10 +21,17 @@ public class ChallengeController {
     @Autowired
     private UserService userService;
 
+    @Autowired
+    private ChallengeService challengeService;
+
     @RequestMapping("mainPage")
     public String mainPage(HttpSession session, Model model) {
         UserDto userInfo = (UserDto) session.getAttribute("userInfo");
         model.addAttribute("userInfo", userInfo);
+
+        // 챌린지 목록 가져오기
+        List<Map<String, Object>> challengeList = challengeService.getChallengeList(0);
+        model.addAttribute("challengeList", challengeList);
 
         return "kmj/ChallengeMainPage";
     }

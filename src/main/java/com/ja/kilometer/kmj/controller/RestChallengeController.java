@@ -98,7 +98,7 @@ public class RestChallengeController {
     }
 
     // 업로드된 이미지 경로 설정
-    String imageUrl = todayPath + fileName;
+    String imageUrl = "/images/" + todayPath + fileName;
 
     ChallengeImageDto challengeImageDto = new ChallengeImageDto();
     challengeImageDto.setChallenge_id(challengeDto.getId());
