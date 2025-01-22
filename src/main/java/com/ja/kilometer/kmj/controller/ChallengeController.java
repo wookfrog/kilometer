@@ -54,17 +54,13 @@ public class ChallengeController {
     public String registerPage(HttpSession session, Model model) {
         UserDto userInfo = (UserDto) session.getAttribute("userInfo");
 
-        System.out.println("userInfo.getId(): " + userInfo.getId());
-
         if (userInfo != null) {
-            UserPointDto userPointDto = userService.getUserPoint(userInfo.getId());
-            if (userPointDto == null) {
-                System.out.println("userPointDto가 null입니다!!!!!!");
-            } else {
-                model.addAttribute("userPoint", userPointDto);
-            }
+        UserPointDto userPointDto = userService.getUserPoint(userInfo.getId());
+        if (userPointDto != null) {
+            model.addAttribute("userPoint", userPointDto);
         }
+    }
 
-        return "kmj/ChallengeRegisterPage";
+    return "kmj/ChallengeRegisterPage";
     }
 }

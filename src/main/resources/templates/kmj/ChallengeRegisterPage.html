@@ -290,6 +290,12 @@
     <script>
 
         document.addEventListener('DOMContentLoaded', () => {
+            // 뒤로가기 버튼 클릭 이벤트 처리
+            const backButton = document.querySelector('.my-back-btn');
+            backButton.addEventListener('click', () => {
+                window.location.href = '/challenge/mainPage'; // mainPage로 이동
+            });
+
             // 포인트 정보
             const pointInfoElement = document.querySelector('.point-info');
             const availablePointsElements = document.querySelectorAll('.available-points');
@@ -308,6 +314,22 @@
                     el.textContent = pointsToDisplay;
                 });
             }
+
+            // entry_points 입력 제한
+            const entryPointsInput = document.getElementById('entry_points');
+            const availablePoints = pointInfoElement
+                ? parseInt(pointInfoElement.getAttribute('data-available-points'), 10)
+                : 0;
+
+            entryPointsInput.addEventListener('input', () => {
+                const enteredValue = parseInt(entryPointsInput.value, 10);
+
+                if (enteredValue > availablePoints) {
+                    alert(`참가비는 보유 포인트(${availablePoints}P)를 초과할 수 없습니다.`);
+                    entryPointsInput.value = availablePoints; // 최대값으로 수정
+                }
+            });
+
             // 챌린지 제목 글자수 카운터
             const inputField = document.getElementById('challenge_title');
             const charCounter = document.getElementById('charCounter');
@@ -350,6 +372,13 @@
 
                 document.getElementById('dateModalContainer').style.display = 'flex'; // 모달 열기
             };
+            
+            window.closeDatePicker = function () {
+                const dateModalContainer = document.getElementById('dateModalContainer');
+                if (dateModalContainer) {
+                    dateModalContainer.style.display = 'none'; // 모달 숨기기기
+                }
+            }
 
             // 날짜 확인 및 동기화
             window.confirmPeriod = function () {
@@ -468,7 +497,13 @@
             });
 
             // 폼 제출
-            function submitForm() {
+            function submitForm(event) {
+                event.preventDefault(); // 기본 동작 방지
+
+                const form = document.getElementById('challengeForm');
+                const formData = new FormData(form);
+
+                // 유효성 검사
                 const period = document.getElementById('period').value;
                 const challengeType = document.getElementById('challenge_type').value;
                 const dailyTargetHours = document.getElementById('daily_target_hours')?.value || null;
@@ -478,25 +513,6 @@
                 const challengeContent = document.getElementById('challenge_content').value;
                 const challengeImage = document.getElementById('challenge_image_url').files[0];
                 
-                let targetHours = null;
-                if (challengeType === 'daily') {
-                    targetHours = document.getElementById('daily_target_hours')?.value;
-                } else if (challengeType === 'total') {
-                    targetHours = document.getElementById('total_target_hours')?.value;
-                }
-
-                if (dailyTargetHours && (dailyTargetHours < 1 || dailyTargetHours > 24)) {
-                    return alert('매일 목표 시간은 최소 1시간, 최대 24시간입니다.');
-                }
-
-                if (totalTargetHours && (totalTargetHours < 1 || totalTargetHours > 360)) {
-                    return alert('총 목표 시간은 최소 1시간, 최대 360시간입니다.');
-                }
-
-                if (entryPoints < 100 || entryPoints > 1000) {
-                    return alert('참가비는 최소 100P, 최대 1000P이어야 합니다.');
-                }
-
                 if (!period) return alert('기간을 선택해주세요.');
                 if (!challengeType) return alert('챌린지 타입을 선택해주세요.');
                 if (!entryPoints) return alert('참가비를 입력해주세요.');
@@ -504,8 +520,19 @@
                 if (!challengeContent) return alert('챌린지 설명을 입력해주세요.');
                 if (!challengeImage) return alert('대표 이미지를 업로드해주세요.');
 
-                // 폼 제출
-                document.querySelector('form').submit();
+                // 서버에 데이터 전송
+                fetch('/api/challenge/create', {
+                    method: 'POST',
+                    body: formData,
+                })
+                .then(response => {
+                    if (response.ok) {
+                        // 성공 시 mainPage로 이동
+                        window.location.href = '/challenge/mainPage';
+                    }
+                })
+
+                return false; // 기본 폼 제출 방지
             }
 
             document.querySelector('.challenge-open-btn').addEventListener('click', submitForm);
@@ -519,7 +546,7 @@
         <div class="container-fluid container-mv">
 
             <div class="row d-flex align-items-center pt-3">
-                <button class="my-back-btn" type="button">
+                <button class="my-back-btn" type="button" onclick="goBackToMainPage()">
                     <i class="col-1 text-start bi bi-chevron-left"></i>
                 </button>
                 <span class="col fs-0-8 fw-medium text-center">
@@ -533,7 +560,7 @@
                 <div class="col-12 fw-medium fs-0-8" style="color: gray;">특별한 챌린지를 만들어 도전해보세요!</div>
             </div>
             <div class="row">
-                <form action="/api/challenge/create" method="post" enctype="multipart/form-data">
+                <form id="challengeForm" method="post" enctype="multipart/form-data" onsubmit="return submitForm(event);">
                     <label class="col-12 fw-medium fs-0-7" style="color: gray;">기간</label>
                     <input 
                         id="period" 
@@ -606,7 +633,7 @@
                     </div>
                     <!-- 파일 업로드 -->
                     <input type="file" id="challenge_image_url" name="challenge_image_url" class="form-control mt-2" multiple accept="image/*"/>
-                    <button type="button" class="challenge-open-btn" onclick="submitForm()">개설하기</button>
+                    <button type="submit" class="challenge-open-btn">개설하기</button>
                 </form>
             </div>
             <!-- 날짜 선택 모달 -->

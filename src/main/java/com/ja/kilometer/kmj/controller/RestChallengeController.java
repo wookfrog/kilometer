@@ -45,15 +45,18 @@ public class RestChallengeController {
 
   // 챌린지 등록
   @PostMapping("/create")
-  public String createChallenge(
+  public RestResponseDto createChallenge(
       @ModelAttribute ChallengeDto challengeDto,
       @RequestParam("challenge_image_url") MultipartFile imageFile,
       HttpSession session) {
 
+    RestResponseDto response = new RestResponseDto();
     RestResponseDto sessionResponse = getUserIdFromSession(session);
 
     if ("fail".equals(sessionResponse.getResult())) {
-      return sessionResponse.getReason(); // 로그인 필요 메시지 반환
+      response.setResult("fail");
+      response.setReason(sessionResponse.getReason()); // 로그인 필요 메시지 반환
+      return response;
     }
 
     // 세션에서 가져온 사용자 ID 설정
@@ -61,7 +64,9 @@ public class RestChallengeController {
     challengeDto.setUser_id(userId);
 
     if (imageFile.isEmpty()) {
-      return "이미지를 업로드해야 합니다.";
+      response.setResult("fail");
+      response.setReason("이미지를 업로드해야 합니다.");
+      return response;
     }
 
     // 이미지 저장 경로 설정
@@ -71,11 +76,10 @@ public class RestChallengeController {
     File uploadFolder = new File(rootPath + todayPath);
 
     // 폴더 생성
-    if (!uploadFolder.exists()) {
-      boolean dirsCreated = uploadFolder.mkdirs();
-      if (!dirsCreated) {
-        return "폴더 생성에 실패했습니다.";
-      }
+    if (!uploadFolder.exists() && !uploadFolder.mkdirs()) {
+      response.setResult("fail");
+      response.setReason("폴더 생성에 실패했습니다.");
+      return response;
     }
 
     // 고유 파일명 생성
@@ -88,7 +92,9 @@ public class RestChallengeController {
       imageFile.transferTo(new File(uploadFolder, fileName));
     } catch (Exception e) {
       e.printStackTrace();
-      return "이미지 업로드에 실패했습니다.";
+      response.setResult("fail");
+      response.setReason("이미지 업로드에 실패했습니다.");
+      return response;
     }
 
     // 업로드된 이미지 경로 설정
@@ -99,15 +105,8 @@ public class RestChallengeController {
     challengeImageDto.setChallenge_image_url(imageUrl);
 
     // 챌린지 생성
-
-    try {
-      challengeService.insertChallenge(challengeDto, challengeImageDto);
-      return "챌린지가 성공적으로 생성되었습니다.";
-
-    } catch (Exception e) {
-      e.printStackTrace();
-      return "챌린지 생성 중 오류가 발생했습니다.";
-    }
+    challengeService.insertChallenge(challengeDto, challengeImageDto);
+    return response;
   }
 
 }
