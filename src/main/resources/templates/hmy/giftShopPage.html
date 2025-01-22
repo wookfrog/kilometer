@@ -21,16 +21,10 @@
         <!-- <div class="row" style="position: fixed; z-index: 10;">
         </div> -->
         <div class="row position-fixed bg-white" style="width: 100%; max-width: 600px; z-index: 1;">
-            <div class="col-3 py-2 p-0 ms-2"><img class="img-fluid" src="/public/image/home/logo.png" alt=""></div>
-            <div class="col fs-1-3 text-end align-self-center">
-                <i class="bi bi-geo-alt"></i>
-                <i class="bi bi-bell ms-3"></i>
-            </div>
-            <br>
             <div class="row">
                 <div class="col text-center fw-bold">포인트몰</div>
             </div>
-            <br>
+            
             <div class="row">
                 <div class="col">
                     <ul class="nav nav-underline d-flex justify-content-center">
@@ -139,10 +133,9 @@
             </div>
         </div>
         
-        <div th:replace="~{home/common/nav::userBottomNav}"></div>
     </div>
 
-    <div class="offcanvas offcanvas-bottom" tabindex="-1" id="detailGift" aria-labelledby="offcanvasBottomLabel" style="height: 85vh;">
+    <div class="offcanvas offcanvas-bottom rounded-top-4" tabindex="-1" id="detailGift" aria-labelledby="offcanvasBottomLabel" style="height: 85vh; margin: auto; max-width: 600px;">
         <div class="offcanvas-header">
           <h5 class="offcanvas-title" id="offcanvasBottomLabel">플라워 과일맛 설기케익 3호</h5>
           <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
@@ -161,7 +154,7 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col d-grid fixed-bottom">
+                    <div class="col d-grid fixed-bottom" style="max-width: 600px; margin: auto;">
                         <button class="btn btn-primary">구매하기</button>
                     </div>
                 </div>
