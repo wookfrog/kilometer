@@ -139,22 +139,7 @@
             </div>
         </div>
         
-        <div class="row shadow-lg fixed-bottom text-center" style="max-width: 600px; margin: auto; background-color: white; border-top-left-radius: 1rem !important; border-top-right-radius: 1rem !important;">
-            <div class="col">
-                <div class="row px-3 mt-2 fs-1-5">
-                    <div class="col d-inline"><i class="bi bi-house"></i></div>
-                    <div class="col d-inline"><i class="bi bi-chat-dots"></i></div>
-                    <div class="col d-inline"><i class="bi bi-flag"></i></div>
-                    <div class="col d-inline"><i class="bi bi-person"></i></div>
-                </div>
-                <div class="row px-3 mb-3 fs-0-7">
-                    <div class="col d-inline">홈</div>
-                    <div class="col d-inline">킬리토크</div>
-                    <div class="col d-inline">챌린지</div>
-                    <div class="col d-inline">마이</div>
-                </div>
-            </div>
-        </div>
+        <div th:replace="~{home/common/nav::userBottomNav}"></div>
     </div>
 
     <div class="offcanvas offcanvas-bottom" tabindex="-1" id="detailGift" aria-labelledby="offcanvasBottomLabel" style="height: 85vh;">
