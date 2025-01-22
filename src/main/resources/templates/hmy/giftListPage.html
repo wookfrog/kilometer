@@ -189,44 +189,57 @@
     <!-- Modal for Registering a New GiftProduct -->
     <div class="modal fade" id="registerGiftModal" tabindex="-1" aria-labelledby="registerGiftModalLabel" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
+        <form action="./registerProductProcess" method="POST" enctype="multipart/form-data" class="modal-content">
           <div class="modal-header">
             <h5 class="modal-title" id="registerGiftModalLabel">기프티콘 등록</h5>
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body">
-            <!-- Registration form here -->
-            <form>
-              <div class="mb-3">
-                <label for="name" class="form-label">상품 이름</label>
-                <input type="text" class="form-control" id="name" required />
-              </div>
-              <div class="mb-3">
-                <label for="brand" class="form-label">브랜드</label>
-                <input type="text" class="form-control" id="brand" required />
-              </div>
-              <div class="mb-3">
-                <label for="content" class="form-label">내용</label>
-                <input type="text" class="form-control" id="content" required />
-              </div>
-              <div class="mb-3">
-                <label for="title_image" class="form-label">상품 이미지</label>
-                <input type="file" class="form-control" id="title_image" required />
-              </div>
-              <div class="mb-3">
-                <label for="quantity" class="form-label">수량</label>
-                <input type="number" class="form-control" id="quantity" required />
-              </div>
-              <div class="mb-3">
-                <label for="price" class="form-label">가격</label>
-                <input type="number" class="form-control" id="price" required />
-              </div>
-              <button type="submit" class="btn btn-primary">등록</button>
-            </form>
+            <div class="mb-3">
+              <label for="name" class="form-label" id="category_id">카테고리</label>
+              <select class="form-select" id="category_id" name="category_id" aria-label="Default select example">
+                <option value="">카테고리를 선택</option>
+                <option value="1">카페</option>
+                <option value="2">편의점</option>
+                <option value="3">음식점</option>
+                <option value="4">쇼핑</option>
+                <option value="5">문화</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="name" class="form-label">상품 이름</label>
+              <input type="text" class="form-control" id="name" name="name" required />
+            </div>
+            <div class="mb-3">
+              <label for="brand" class="form-label">브랜드</label>
+              <input type="text" class="form-control" id="brand" name="brand" required />
+            </div>
+            <div class="mb-3">
+              <label for="content" class="form-label">내용</label>
+              <textarea class="form-control" id="content" name="content" rows="4" required></textarea>
+            </div>
+            <div class="mb-3">
+              <label for="title_image2" class="form-label">상품 이미지</label>
+              <input type="file" class="form-control" id="title_image2" name="title_image2" accept="image/*"required />
+            </div>
+            <div class="mb-3">
+              <label for="quantity" class="form-label">수량</label>
+              <input type="number" class="form-control" id="quantity" name="quantity" required />
+            </div>
+            <div class="mb-3">
+              <label for="price" class="form-label">가격</label>
+              <input type="number" class="form-control" id="price" name="price" required />
+            </div>
+            <input type="hidden" id="staff_id" name="staff_id" value="3">
           </div>
-        </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
+            <button type="submit" class="btn btn-primary">등록</button>
+          </div>
+        </form>
       </div>
     </div>
+    
 
     <!-- Modal for edit a GiftProduct -->
     <div class="modal fade" id="editGiftModal" tabindex="-1" aria-labelledby="editGiftModalLabel" aria-hidden="true">
