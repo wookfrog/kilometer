@@ -18,7 +18,19 @@ public class AppUtil {
      * @return String
      */
     public static String saveImage(MultipartFile file) {
-    String rootPath = "C:/kilometerImage/";
+
+    String os = System.getProperty("os.name").toLowerCase();
+    
+    // os 에 따라 경로 변경
+    String rootPath;
+    if(os.contains("win")){
+        rootPath = "C:/kilometerImage/";
+    }else if(os.contains("mac")){
+        rootPath = "/Users/test/kilometerImage/";
+    }else{
+        rootPath = "/kilometerImage/";
+    }
+
     SimpleDateFormat sdf = new SimpleDateFormat("yyyy/MM/dd/");
     String todayPath = sdf.format(new Date());
 
