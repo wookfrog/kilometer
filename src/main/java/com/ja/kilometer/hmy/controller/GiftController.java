@@ -39,8 +39,6 @@ public class GiftController {
         // 서비스 호출
         giftService.registerGiftProduct(params);
 
-        redirectAttributes.addFlashAttribute("message", "등록이 완료되었습니다.");
-
         // 등록 후 리다이렉트
         return "redirect:/gift/giftListPage";
     }
