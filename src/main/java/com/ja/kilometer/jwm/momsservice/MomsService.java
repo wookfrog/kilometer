@@ -7,6 +7,7 @@ import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.ja.kilometer.jwm.dto.MomChanceDto;
 import com.ja.kilometer.jwm.dto.ParentChildrenDto;
 import com.ja.kilometer.jwm.dto.ParentUserDto;
 import com.ja.kilometer.jwm.momsmapper.MomsSqlMapper;
@@ -72,6 +73,15 @@ public class MomsService {
     
    public void deleteParentUser(int id){
         momsSqlMapper.deleteParentUser(id);
+   }
+   public void insertMomChance(int parent_id, int user_id , MomChanceDto momChanceDto){
+        ParentChildrenDto parentChildrenDto = new ParentChildrenDto();
+        parentChildrenDto.setParent_id(parent_id);
+        parentChildrenDto.setUser_id(user_id);
+        int parentChildrenId= momsSqlMapper.findParentChildrenIdByParentIdAndUserId(parentChildrenDto);
+        momChanceDto.setParent_children_id(parentChildrenId);
+
+        momsSqlMapper.insertMomChance(momChanceDto);
    }
 
 

@@ -54,5 +54,13 @@
         DELETE FROM parent_user  where id = #{id} 
     </delete>
 
+    <insert id="insertMomChance">
+        INSERT into mom_chance (parent_children_id , booster ,period )
+        values( #{parent_children_id},  #{booster} , #{period})
+    </insert>
+    <select id="findParentChildrenIdByParentIdAndUserId" resultType="int">
+        SELECT id FROM parent_children where parent_id = #{parent_id} and user_id = #{user_id}
+    </select>
+
     
 </mapper>
