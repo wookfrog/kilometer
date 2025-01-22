@@ -51,6 +51,10 @@ public class HomeController {
         return "kakao/kakaoPayCancel";
     }
 
+    @RequestMapping("/user/myPage")
+    public String myPage(){
+        return"kdy/myPage";
+    }
     // @RequestMapping("/home/sidebar")
     // public String aaaa(){
     //     return "home/common/sidebar";

@@ -13,10 +13,8 @@ import com.ja.kilometer.jwm.dto.RestResponseDto;
 import com.ja.kilometer.kakao.dto.KakaoApproveResponseDto;
 import com.ja.kilometer.kakao.dto.KakaoResponseDto;
 import com.ja.kilometer.kakao.dto.KakaopayRequestDto;
-import com.ja.kilometer.kakao.service.KakaoLoginService;
 import com.ja.kilometer.kakao.service.KakaoPayService;
 
-import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletResponse;
 
 @RestController
