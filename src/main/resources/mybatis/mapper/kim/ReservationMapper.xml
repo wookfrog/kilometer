@@ -30,6 +30,11 @@
         SELECT * FROM study_room WHERE is_delete = 'false' AND study_cafe_id = #{cafeId} ORDER BY id desc;
     </select>
 
+    <!--스터디룸 별 등록 순 뽑기-->
+    <select id="studyRoomUserList" resultType="com.ja.kilometer.kim.dto.StudyRoomDto">
+       SELECT * FROM study_room WHERE study_cafe_id = #{study_cafe_id};
+    </select>
+
     <!--삭제-->
     <update id="deleteStudyRoom">
         UPDATE study_room

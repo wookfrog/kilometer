@@ -1,13 +1,18 @@
 package com.ja.kilometer.kim.controller;
 
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.ja.kilometer.kim.dto.StudyRoomDto;
 import com.ja.kilometer.kim.service.ReservationService;
 import com.ja.kilometer.psh.dto.StudyCafeAdminDto;
+import com.ja.kilometer.psh.dto.StudyCafeDto;
+import com.ja.kilometer.psh.service.AdminService;
 
 import jakarta.servlet.http.HttpSession;
 
@@ -17,6 +22,9 @@ public class ReservatationController {
 
     @Autowired
     private ReservationService reservationService;
+
+    @Autowired
+    private AdminService adminService;
 
     @RequestMapping("selectPage")
     public String selectPage(){
@@ -44,6 +52,20 @@ public class ReservatationController {
         
 
         return "psh/roomPage";
+    }
+
+    @RequestMapping("studyRoomTest")
+    public String studyRoomTest(@RequestParam("id")int id, Model model){
+        
+        
+        Map<String, Object> cafeInfo = adminService.getCafeAndAdminInfo(id);
+
+        model.addAttribute("roomList", reservationService.studyRoomUserList(id));
+
+        model.addAttribute("cafeInfo", cafeInfo);
+
+
+        return "kim/studyRoomTest";
     }
 
     
