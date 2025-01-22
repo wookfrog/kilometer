@@ -16,6 +16,7 @@ import com.ja.kilometer.kim.dto.RoomImageDto;
 import com.ja.kilometer.kim.dto.RoomReservationDto;
 import com.ja.kilometer.kim.dto.StudyRoomDto;
 import com.ja.kilometer.kim.mapper.ReservationMapper;
+import com.ja.kilometer.psh.dto.StudyCafeDto;
 
 @Service
 public class ReservationService {
@@ -115,6 +116,23 @@ public class ReservationService {
 
         return studyRoomList;
     }
+
+    //유저용 스터디룸 리스트
+
+    public List<StudyRoomDto> studyRoomUserList(int study_cafe_id){
+        
+        List<StudyRoomDto> studyRoomList = reservationMapper.studyRoomUserList(study_cafe_id);
+
+        for(StudyRoomDto studyRoomDto : studyRoomList){
+
+            StudyCafeDto studyCafeDto = new StudyCafeDto();
+            studyRoomDto.setStudy_cafe_id(studyCafeDto.getId());
+
+        }
+        
+        return studyRoomList;
+    }
+
 
     public Map<String,Object> findByStudyRoomId(int id) {
 
