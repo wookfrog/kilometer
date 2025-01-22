@@ -32,6 +32,10 @@ public class GiftService {
             Map<String, Object> map = new HashMap<>();
             map.put("giftProductDto", giftProductDto);
             map.put("giftCategoryDto", giftCategoryDto);
+
+            String formattedPrice = String.format("%,d", giftProductDto.getPrice());
+            map.put("formattedPrice", formattedPrice);
+            
             result.add(map);
         }
 
