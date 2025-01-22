@@ -24,5 +24,19 @@
             #{price}
         )
     </insert>
+
+    <select id="giftProductList">
+        SELECT * FROM gift_product gp
+        ORDER BY gp.id DESC;
+    </select>
+
+    <select id="findCategoryId">
+        SELECT * FROM gift_category gc
+        WHERE gc.id = #{id}
+    </select>
+
+    
+
+    
     
 </mapper>
