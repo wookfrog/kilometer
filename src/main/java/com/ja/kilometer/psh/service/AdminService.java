@@ -22,6 +22,7 @@ public class AdminService {
             List<String> detailImageList = List.of(detailImages.split(","));
             adminInfo.put("detail_image_list", detailImageList);
         }
+        System.err.println("adminInfo: " + adminInfo);
         return adminInfo;
     }
 

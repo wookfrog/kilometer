@@ -6,6 +6,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.ja.kilometer.jwm.dto.MomChanceDto;
 import com.ja.kilometer.jwm.dto.ParentUserDto;
 import com.ja.kilometer.jwm.momsservice.MomsService;
 
@@ -155,7 +156,12 @@ public class MomsController {
     }
 
     @RequestMapping("momchanceSendPage")
-    public String momchanceSendPage(){
+    public String momchanceSendPage(HttpSession session , Model model){
+        ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
+        int parent_id = parentUserDto.getId();
+        model.addAttribute("userInfo",  momsService.userInfoMap(parent_id));
+
+
 
 
         return "jwm/moms/momchanceSendPage";
@@ -166,6 +172,15 @@ public class MomsController {
         ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
         momsService.deleteParentUser( parentUserDto.getId());
         return "redirect:/moms/loginPage";
+    }
+
+    @RequestMapping("momchanceSendProcess")
+    public String momchanceSendProcess(HttpSession session , @RequestParam("user_id") int user_id , MomChanceDto momchance){
+        ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
+
+        momsService.insertMomChance(parentUserDto.getId(), user_id, momchance);
+        
+        return "jwm/moms/momchanceSendCompletePage";
     }
 
     

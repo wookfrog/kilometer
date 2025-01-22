@@ -88,12 +88,11 @@
   <body>
     <div class="container-fluid centered-mv">
       <!-- 헤더 -->
-      <div class="row d-flex align-items-center">
-        <div class="col-1 py-2 p-0 ms-2">
-          <a href="/user/cafeListPage"><i class="bi bi-arrow-left" style="font-size: 1.2em; color: black"></i></a>
+      <div class="row d-flex align-items-center" style="position: relative">
+        <!-- 뒤로가기 아이콘 -->
+        <div class="col-1 py-2 p-0 ms-2" style="position: absolute; top: 10px; left: 10px; z-index: 10">
+          <a href="/user/cafeListPage"><i class="bi bi-arrow-left" style="font-size: 1.5em; color: white"></i></a>
         </div>
-        <div class="col py-3 text-center fw-semibold">스터디 카페 상세 정보</div>
-        <div class="col-1"></div>
       </div>
     </div>
 
@@ -126,11 +125,9 @@
               </div>
             </div>
             <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
-              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
               <span class="visually-hidden">Previous</span>
             </button>
             <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
-              <span class="carousel-control-next-icon" aria-hidden="true"></span>
               <span class="visually-hidden">Next</span>
             </button>
           </div>
@@ -139,7 +136,7 @@
 
       <div class="container-fluid centered-mv">
         <div class="row">
-          <div class="col mt-2">
+          <div class="col mt-1">
             <div class="fw-semibold" th:text="${cafeInfo.get('cafe_name')}" style="font-size: 1.2em"></div>
           </div>
         </div>
@@ -155,7 +152,8 @@
         </div>
         <div class="row">
           <div class="col">
-            <span style="font-size: 0.9em" th:text="'연락처: ' + ${cafeInfo.get('cafe_contact')}"></span>
+            <i class="bi bi-telephone-fill" style="font-size: 0.9em"></i>
+            <span style="font-size: 0.9em" th:text="${cafeInfo.get('cafe_contact')}"></span>
           </div>
         </div>
       </div>
@@ -193,6 +191,7 @@
             <div class="p-3">
               <h5>스터디룸</h5>
               <p>스터디룸 내용</p>
+              <a type="button" th:href="@{/studyroom/studyRoomTest(id=${cafeInfo.get('id')})}">스터디룸 예약용</a> 
             </div>
           </div>
         </div>

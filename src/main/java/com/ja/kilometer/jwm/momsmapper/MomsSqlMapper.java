@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.apache.ibatis.annotations.Mapper;
 
+import com.ja.kilometer.jwm.dto.MomChanceDto;
 import com.ja.kilometer.jwm.dto.ParentChildrenDto;
 import com.ja.kilometer.jwm.dto.ParentUserDto;
 import com.ja.kilometer.kdy.dto.AttendanceLogDto;
@@ -31,6 +32,9 @@ public interface MomsSqlMapper {
     public void deleteChild(ParentChildrenDto parentChildrenDto);
     public void deleteParentUser(int id);
 
+
+    public void insertMomChance(MomChanceDto momChanceDto);
+    public Integer findParentChildrenIdByParentIdAndUserId(ParentChildrenDto parentChildrenDto);
 
 
 }
