@@ -52,15 +52,16 @@
     
         <!-- Card Content -->
         <div class="row mt-5">
-            <div class="col mt-4">
+            <div class="col">
                 <!-- Use Bootstrap row-cols-2 for 2 columns layout -->
                 <div class="row mt-5">
                     <!-- Card -->
                     <div class="col-6 mb-2" th:each="gift : ${list}">
-                        <a class="card align-items-center text-decoration-none" data-bs-toggle="offcanvas" data-bs-target="#detailGift" aria-controls="offcanvasBottom">
+                        <a class="card align-items-center text-decoration-none" data-bs-toggle="offcanvas" data-bs-target="#detailGift" aria-controls="offcanvasBottom"
+                            th:attr="data-id=${gift.giftProductDto.id},data-sendPrice=${gift.giftProductDto.price}, data-name=${gift.giftProductDto.name}, data-image=${gift.giftProductDto.title_image}, data-brand=${gift.giftProductDto.brand}, data-category=${gift.giftCategoryDto.category_name}, data-quantity=${gift.giftProductDto.quantity}, data-price=${gift.formattedPrice}, data-status=${gift.giftProductDto.status}, data-content=${gift.giftProductDto.content}">
                             <img th:src="${gift.giftProductDto.title_image}" style="aspect-ratio: 9/8;" class="card-img img-fluid" alt="...">
                             <div class="card-body text-center">
-                                <span class="text-muted" th:text="${gift.giftProductDto.brand}" style="font-size: 0.8em;"></span>
+                                <span class="text-muted" th:text="${gift.giftProductDto.brand}" style="font-size: 0.7em;"></span>
                                 <br>
                                 <span class="" th:text="${gift.giftProductDto.name}" style="font-size: 0.7em;"></span>
                                 <p class="card-text fw-bold" th:text="${gift.formattedPrice} + P" style="font-size: 0.8em;"></p>
@@ -72,35 +73,40 @@
         </div>
     </div>
     
-
+    <!-- 상품 상세 오프캔버스 -->
     <div class="offcanvas offcanvas-bottom rounded-top-4" tabindex="-1" id="detailGift" aria-labelledby="offcanvasBottomLabel" style="height: 85vh; margin: auto; max-width: 600px;">
         <div class="offcanvas-header">
-          <h5 class="offcanvas-title" id="offcanvasBottomLabel">플라워 과일맛 설기케익 3호</h5>
+          <h5 class="offcanvas-title" id="offcanvasBottomLabel"></h5>
           <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
         </div>
         <div class="row offcanvas-body">
             <div class="col">
                 <div class="row">
                     <div class="col d-flex justify-content-center">
-                        <img src="/public/image/home/cake_1.jpg" style="width: 8em; height: 8em;" class="img-fluid" alt="상품 이미지" />
+                        <img id="offcanvasTitleIamge" style="width: 8em; height: 8em;" class="img-fluid" alt="상품 이미지" />
                     </div>
                 </div>
+                <div class="row">
+                    <div class="col" id="offcanvasBrand" style="font-size: 0.7em;"></div>
+                </div>
+                <div class="row">
+                    <div class="col fw-bold" id="offcanvasName" style="font-size: 0.9em;"></div>
+                </div>
+                
                 <div class="row border-bottom mt-3 mb-3"></div>
                 <div class="row">
-                    <div class="col">
+                    <div class="col" id="offcanvasContent">
                         상품 내용
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col d-grid fixed-bottom" style="max-width: 600px; margin: auto;">
-                        <button class="btn btn-primary">구매하기</button>
+                    <div class="col d-grid fixed-bottom mb-3" style="max-width: 600px; margin: auto;">
+                        <button class="btn btn-primary" id="offcanvasOrder"></button>
                     </div>
                 </div>
             </div>
-            
         </div>
     </div>
-
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <script>
@@ -120,6 +126,40 @@
             image.style.bottom = newOffset + 'px';
             image.style.right = 'calc(50% - ' + (newSize / 2) + '%)';
         });
+
+        // 오프캔버스에 데이터 동적 주입
+        document.querySelectorAll('.card').forEach(function(card) {
+            card.addEventListener('click', function(event) {
+                const button = event.currentTarget; // 클릭된 카드 엘리먼트
+                
+                // 데이터 추출
+                const id = button.getAttribute('data-id');
+                const name = button.getAttribute('data-name');
+                const image = button.getAttribute('data-image');
+                const brand = button.getAttribute('data-brand');
+                const category = button.getAttribute('data-category');
+                const quantity = button.getAttribute('data-quantity');
+                const price = button.getAttribute('data-price');
+                const sendPrice = button.getAttribute('data-sendPrice');
+                const status = button.getAttribute('data-status');
+                const content = button.getAttribute('data-content');
+                
+                // 오프캔버스에 데이터 설정
+                document.getElementById('offcanvasName').textContent = name; // 제목에 상품 이름 설정
+                document.getElementById('offcanvasTitleIamge').src = image; // 상품 이미지 설정
+                document.getElementById('offcanvasBrand').textContent = brand; // 브랜드 설정
+                document.getElementById('offcanvasContent').textContent = content;
+                document.getElementById('offcanvasOrder').textContent = price + 'P 구매';
+
+                // 추가 데이터 설정 (예: 구매하기 버튼 클릭 시 id, 가격 등 사용 가능)
+                const purchaseButton = document.querySelector('#detailGift .btn-primary');
+                purchaseButton.onclick = function() {
+                    console.log(`상품 ID: ${id}, 상품 가격: ${sendPrice}`);
+                    // 구매 로직 추가 가능 (예: AJAX 요청)
+                };
+            });
+        });
+
     </script>
 </body>
 </html>

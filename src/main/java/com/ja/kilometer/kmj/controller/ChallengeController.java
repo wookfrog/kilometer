@@ -1,6 +1,5 @@
 package com.ja.kilometer.kmj.controller;
 
-import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,16 +26,18 @@ public class ChallengeController {
     private ChallengeService challengeService;
 
     @RequestMapping("mainPage")
-    public String mainPage(HttpSession session, Model model, 
-                            @RequestParam(value = "challenge_type", required = false) String challenge_type,
-                       @RequestHeader(value = "X-Requested-With", required = false) String requestedWith) {
+    public String mainPage(HttpSession session, Model model,
+            @RequestParam(required = false) String challenge_type,
+            @RequestHeader(value = "X-Requested-With", required = false) String requestedWith) {
 
         UserDto userInfo = (UserDto) session.getAttribute("userInfo");
         model.addAttribute("userInfo", userInfo);
 
-        // 챌린지 목록 가져오기
-        List<Map<String, Object>> challengeList = challengeService.getChallengeList(0, challenge_type);
-        model.addAttribute("challengeList", challengeList);
+        // 챌린지 데이터와 게시글 수 가져오기
+        Map<String, Object> data = challengeService.getChallengeList(0, challenge_type);
+
+        model.addAttribute("challengeList", data.get("challengeList"));
+        model.addAttribute("challengeCount", data.get("challengeCount"));
 
         // AJAX 요청인 경우 HTML 조각 반환
         // 리스트 부분만 반환하는 템플릿

@@ -41,4 +41,13 @@ public class GiftService {
 
         return result;
     }
+
+    public void deleteGiftProduct(int id){
+        giftSqlMapper.deleteGiftProduct(id);
+    }
+
+    public void updateGiftProduct(GiftProductDto giftProductDto, int id){
+        giftProductDto.setId(id);
+        giftSqlMapper.updateGiftProduct(giftProductDto);
+    }
 }

@@ -11,6 +11,6 @@ public class GiftOrdersDto {
 	private int category_id;
 	private int student_id;
 	private int barcode_id;
-	private GiftOrdersStatus status;
+	private String status;
 	private Date created_at;
 }
