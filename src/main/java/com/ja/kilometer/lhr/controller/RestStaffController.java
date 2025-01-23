@@ -6,6 +6,7 @@ import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.ja.kilometer.jwm.dto.RestResponseDto;
@@ -57,6 +58,21 @@ public class RestStaffController {
             responseDto.setResult("success");
         }else{
             responseDto.setResult("fail");
+        }
+        return responseDto;
+    }
+
+    @RequestMapping("nicknameCheck")
+    public RestResponseDto nicknameCheck(@RequestParam("nickname")String nickname){
+        RestResponseDto responseDto = new RestResponseDto();
+        boolean isNickname = staffService.isNickname(nickname);
+        if(isNickname == true){
+            responseDto.setResult("success");
+            responseDto.setReason("사용할 수 있는 닉네임이에요.");
+        }else{
+            responseDto.setResult("fail");
+            responseDto.setReason("사용할 수 없는 닉네임이에요.");
+
         }
         return responseDto;
     }

@@ -23,4 +23,6 @@ public interface StaffMapper {
     int getStoresCount();
     // 지점별 점포 수
     List<Map<String,Object>> getStoresByRegio();
+    // 닉네임 중복 유무
+    int isNickname(String nickname);
 }

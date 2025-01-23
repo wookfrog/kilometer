@@ -1,18 +1,28 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.ja.kilometer.lhr.mapper.StaffMapper">
+    <!-- 유저 로그인 체크 -->
     <select id="userFindByIdAndPassword" resultType="com.ja.kilometer.kdy.dto.UserDto">
         SELECT  *
         FROM    user u
         WHERE   u.account_name = #{id}
         AND     u.password = #{password}
     </select>
-
+    <!-- 스터디 카페 관리자 로그인 체크 -->
     <select id="studyCarfeAdminAdminFindByIdAndPassword" resultType="com.ja.kilometer.psh.dto.StudyCafeAdminDto">
         SELECT   *
         FROM    study_cafe_admin sca
         WHERE   sca.account_name = #{account_name}
         AND     sca.password = #{password}
+    </select>
+
+    <!-- 유저 닉네임 중복 체크 -->
+    <select id="isNickname" resultType="int">
+        SELECT EXISTS (
+            SELECT  1
+            FROM    user u
+            WHERE   u.nickname like CONCAT('%',#{nickname},'%')
+        ) AS is_duplicate;
     </select>
 
     <!-- 본사 관리자 로그인 확인 -->

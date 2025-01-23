@@ -68,5 +68,15 @@ public class StaffService {
         return staffMapper.getStoresByRegio();
     }
 
+    /**
+     * 닉네임 중복 확인
+     * @param nickname
+     * @return boolean
+     */
+    public boolean isNickname(String nickname){
+        return staffMapper.isNickname(nickname) == 0 ? true : false;
+
+    }
+
     
 }

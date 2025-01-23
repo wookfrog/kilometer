@@ -118,39 +118,43 @@
 </head>
 <body>
     <div class="container-fluid container-mv shadow-sm"> 
-        <div class="row fixed-top mx-auto py-2 bg-white container-mv" style="background-color: #F9F6FD !important;">
+        <div class="row fixed-top mx-auto py-3 bg-white container-mv" style="background-color: #F9F6FD !important;">
             <div class="col-3  p-0 ms-2"><img class="img-fluid" src="/public/image/home/logo.png" alt=""></div>
             <div class="col fs-1-2 text-end align-self-center">
                 <i class="bi bi-geo-alt"></i>
                 <i class="bi bi-bell ms-3"></i>
             </div>
         </div>
-        <div class="row bg-maint-img position-relative" style="height: 35vh;">
-            <img id="scroll-image" class="img-fluid position-absolute bottom-0 end-0 me-3 mb-4" src="/public/image/home/레오_v3.png" style="width: 37%; height: auto;" alt="">
+        <div class="row py-4 bg-maint-img"></div>
+        <div class="row py-2 bg-maint-img"></div>
+        <div class="row bg-maint-img position-relative">
             <div class="col align-self-end mb-4">
                 <div class="row">
-                    <div class="col fs-0-7">
+                    <div class="col ms-2 fs-0-7">
                         위도 : <span id="latitude"></span><br>
                         경도 : <span id="longitude"></span><br>
                         정확도 : <span id="accuracy"></span><br>
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col ms-2 mb-2">
+                    <div class="col ms-2 mb-1">
                         <span class="py-1 px-2 text-white text-center bg-secondary rounded-3 fs-0-7" style="background-color: #804FDE !important;">뉴비</span>
                     </div>
                 </div>
-                <div class="row mb-3">
+                <div class="row mb-2">
                     <div class="col ms-2">
                         <span class="text-white text-804FDE fw-bold fs-0-9" >별명입니다.</span>
                     </div>
                 </div>
-                <div class="row">
+                <div class="row mb-2">
                     <div class="col ms-2 text-804FDE fw-bold">
                         <span class="text-white text-804FDE fw-bold fs-1-3">00h 00m</span><span class="ms-2">기록</span> 
                         <i class="bi bi-arrow-right fw-bold bg-body-secondary px-1 rounded-5 ms-2"></i>
                     </div>
                 </div>
+            </div>
+            <div class="col-5 align-self-end ms-auto text-end mb-4">
+                <img class="img-fluid" src="/public/image/home/레오_v3.png" style="height: auto;" alt="">
             </div>
         </div>
         <div class="row px-3 border-0 rounded-4 " style="margin-top: -15px; background-color: white; position: sticky !important; top: 800px; " >
@@ -224,7 +228,7 @@
                                 </div>
                                 <div class="row mt-2">
                                     <div class="col p-0 border rounded-4 shadow-sm">
-                                        <div id="reportCarousel" class="carousel slide position-relative" data-bs-ride="carousel" data-bs-touch="true">
+                                        <div id="reportCarousel" class="carousel slide position-relative" data-bs-touch="true">
                                             <div class="carousel-indicators position-absolute ">
                                                 <button  type="button" data-bs-target="#reportCarousel" data-bs-slide-to="0" class="active " aria-current="true" aria-label="Slide 1"></button>
                                                 <button  type="button" data-bs-target="#reportCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
@@ -334,11 +338,11 @@
                                               </div>
                                             </div>
                                             <button class="custom-carousel-btn carousel-control-prev" type="button" data-bs-target="#reportCarousel" data-bs-slide="prev">
-                                              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                              <span class="carousel-control-prev-icon" aria-hidden="false"></span>
                                               <span class="visually-hidden">Previous</span>
                                             </button>
                                             <button class="custom-carousel-btn  carousel-control-next" type="button" data-bs-target="#reportCarousel" data-bs-slide="next">
-                                              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                              <span class="carousel-control-next-icon" aria-hidden="false"></span>
                                               <span class="visually-hidden">Next</span>
                                             </button>
                                           </div>
@@ -540,6 +544,13 @@
         window.addEventListener('DOMContentLoaded',()=>{
             getLocation();
         })
+
+        document.addEventListener("DOMContentLoaded", function () {
+            var carouselElement = document.querySelector("#reportCarousel");
+            var carousel = new bootstrap.Carousel(carouselElement, {
+                touch: true
+            });
+        });
 
         document.addEventListener('DOMContentLoaded', function () {
             // 1. Popover 인스턴스 생성 또는 가져오기
