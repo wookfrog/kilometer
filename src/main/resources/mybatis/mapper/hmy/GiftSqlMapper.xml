@@ -35,6 +35,11 @@
         WHERE gc.id = #{id}
     </select>
 
+    <delete id="deleteGiftProduct">
+        DELETE FROM gift_product
+        WHERE id = #{id}
+    </delete>
+
     
 
     
