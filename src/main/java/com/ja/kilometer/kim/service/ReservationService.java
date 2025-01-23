@@ -14,6 +14,7 @@ import com.ja.kilometer.kim.dto.AmenitiesDto;
 import com.ja.kilometer.kim.dto.RoomAmenities;
 import com.ja.kilometer.kim.dto.RoomImageDto;
 import com.ja.kilometer.kim.dto.RoomReservationDto;
+import com.ja.kilometer.kim.dto.RoomReservationTimeDto;
 import com.ja.kilometer.kim.dto.StudyRoomDto;
 import com.ja.kilometer.kim.mapper.ReservationMapper;
 import com.ja.kilometer.psh.dto.StudyCafeDto;
@@ -161,7 +162,27 @@ public class ReservationService {
         reservationMapper.deleteStudyRoom(id);
     }
 
-    public void insertRoomReservationDto(RoomReservationDto roomReservationDto){
+    public void insertRoomReservationDto(RoomReservationDto roomReservationDto, String[] result){
+
+        RoomReservationTimeDto roomReservationTimeDto = new RoomReservationTimeDto();
+
+        
         reservationMapper.insertRoomReservation(roomReservationDto);
+        
+        int lastRoomReservationPk = roomReservationDto.getId();
+        
+        roomReservationTimeDto.setReservation_id(lastRoomReservationPk);
+
+        System.out.println();
+
+        for(String roomReservationTime : result){
+            
+            roomReservationTimeDto.setReservation_time(roomReservationTime);
+            
+            reservationMapper.insertReservationTime(roomReservationTimeDto);
+        }
+        
+
+
     }
 }

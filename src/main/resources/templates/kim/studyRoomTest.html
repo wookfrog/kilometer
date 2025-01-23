@@ -261,17 +261,16 @@
                  </div>
                   <div class="row px-2 " th:each="list : ${roomList}">
                     <div class="col border-top">
-                        <div class="row mt-2">
+                        <div class="row mt-3">
                             <div class="col">
-                                <h6 th:text="${list.study_room_name}"></h6>
+                                <h6 class="mb-1" th:text="${list.study_room_name}"></h6>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-8" style="font-size: small;">
-                                <p th:if="${list.room_type == '1'}">2-4인실</p>
-                                <p th:if="${list.room_type == '2'}">4-6인실</p>
-                                <p th:if="${list.room_type == '3'}">8인실 이상</p>
-                                    <!-- <strong>상태:</strong>  -->
+                                <p class="mb-1" th:if="${list.room_type == '1'}">2-4인실</p>
+                                <p class="mb-1" th:if="${list.room_type == '2'}">4-6인실</p>
+                                <p class="mb-1" th:if="${list.room_type == '3'}">8인실 이상</p>
                                 <span class="text-success fw-bold" th:if="${list.room_status == '1'}">공사중</span>
                                 <span class="text-success fw-bold" th:if="${list.room_status == '2'}">인테리어중</span>
                                 <span class="text-success fw-bold" th:if="${list.room_status == '3'}">청소중</span>
@@ -283,8 +282,8 @@
                         </div>
                         <div class="row ">
                             <div class="col d-grid my-3">
-                                <button class="btn btn-secondary fw-bold fs-6" id="openButton" th:onclick="openButton([[${list.id}]])" style="background-color: #e9ecef; color: #212529; border-color: #dee2e6;" type="button">예약하기</button>
-                                    
+                                <button th:if="${session.userInfo != null}" class="btn btn-secondary fw-bold fs-6" id="openButton" th:onclick="openButton([[${list.id}]])" style="background-color: #e9ecef; color: #212529; border-color: #dee2e6;" type="button">예약하기</button>
+                                <p th:if="${session.userInfo == null}" class="fw-bold">로그인 후 예약 가능합니다.</p>
                                     <!-- Reservation Form -->
                               </div>  
                          </div>
@@ -363,7 +362,7 @@
               <form class="reservation-form mt-4 ms-1 me-1">
                   <div class="mb-3">
                   <label for="selectedDate" class="form-label">선택된 날짜</label>
-                  <input type="text" class="form-control" id="selectedDate" name="date" placeholder="날짜를 선택해주세요."  readonly>
+                  <input type="text" class="form-control" id="selectedDate" placeholder="날짜를 선택해주세요."  readonly>
                   </div>
                   <div class="mb-3">
                     <label for="timeSlot" class="form-label">시간 선택 <br>
@@ -385,10 +384,9 @@
                       <button type="button" class="btn-test time-slot-btn" data-time="21:00">21:00</button>
                       <button type="button" class="btn-test time-slot-btn" data-time="22:00">22:00</button>
                     </div>
-                    <input type="hidden" id="selectedTime" name="selectedTime" />
                   </div>
-                  <input type="hidden" name="studyroom_id" id="room_id" />
                   <!-- <input type="hidden" name="user_id" th:value="${session.userInfo.id}" /> -->
+                  <input type="hidden" id="selectedTime" name="selectedTime" />
                   <input type="hidden" id="checkInTime" name="checkInTime" />
                   <input type="hidden" id="checkOutTime" name="checkOutTime" />
                   <button type="button" class="btn bg-primary w-100 text-white" data-bs-toggle="modal" data-bs-target="#staticBackdrop">예약하기</button>
@@ -406,14 +404,20 @@
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-              <p>선택된 날짜: <span id="modalSelectedDate"></span></p>
-              <p>선택된 시간: <span id="modalSelectedTime"></span>시</p>
-              <span class="fw-bold" style="color: red;">* 선택하신 날짜와 시간으로 확정하시겠습니까?</span>
-              
-            </div>
-            <div class="modal-footer">
-              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">취소</button>
-              <button type="button" class="btn btn-primary">확정</button>
+              <form th:action="@{/studyroom/registerRoomProcess}" method="post"> 
+                <p>선택된 날짜: <span id="modalSelectedDate" name="date"></span></p>
+                <p>선택된 시간: <span id="modalSelectedTime" name="selectedTime"></span>시</p>
+                <span class="fw-bold" style="color: red;">* 선택하신 날짜와 시간으로 확정하시겠습니까?</span>
+                <div class="row pt-2">
+                  <div class="col-auto ms-auto">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">취소</button>
+                    <button type="submit" class="btn btn-primary">확정</button>
+                    <input type="hidden" name="studyroom_id" id="room_id" />
+                    <input type="hidden" id="mTime" name="selectedTime" />
+                    <input type="hidden" id="mDate" name="date" />
+                  </div>
+                </div>
+              </form>  
             </div>
           </div>
         </div>
@@ -449,6 +453,13 @@
         reservationButton.addEventListener("click", () => {
           const selectedDate = selectedDateInput.value || "날짜를 선택해주세요.";
           const selectedTime = selectedTimeInput.value || "시간을 선택해주세요.";
+          const mDate = document.getElementById("mDate");
+          const mTime = document.getElementById("mTime");
+          mDate.value = selectedDate;
+          mTime.value = selectedTime;
+          console.log(mDate.value);
+          console.log(mTime.value);
+
           modalSelectedDate.textContent = selectedDate;
           modalSelectedTime.textContent = selectedTime;
         });

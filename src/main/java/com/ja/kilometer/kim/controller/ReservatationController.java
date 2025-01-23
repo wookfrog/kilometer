@@ -70,12 +70,20 @@ public class ReservatationController {
     }
 
     @RequestMapping("registerRoomProcess")
-    public String registerRoomProcess(RoomReservationDto roomReservationDto){
+    public String registerRoomProcess(RoomReservationDto roomReservationDto, HttpSession session,@RequestParam("selectedTime") String selecteTime){
 
-        reservationService.insertRoomReservationDto(roomReservationDto);
+        UserDto userDto = (UserDto) session.getAttribute("userInfo");
+
+        roomReservationDto.setUser_id(userDto.getId());
+        
+        String [] result = selecteTime.split(",");
+        
+        reservationService.insertRoomReservationDto(roomReservationDto, result);
 
         return "redirect:/studyroom/studyRoomTest?id=1";
     }
+
+    
 
     
 }

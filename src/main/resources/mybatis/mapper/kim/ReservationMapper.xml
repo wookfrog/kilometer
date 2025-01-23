@@ -77,6 +77,18 @@
         VALUES(#{studyroom_id},#{user_id},'사용전',#{date});
     </insert>
 
+    <!--스터디룸 예약시간-->
+    <insert id="insertReservationTime">
+        INSERT INTO room_reservation_time(reservation_id,reservation_time)
+        VALUES(#{reservation_id},#{reservation_time});
+    </insert>
+
+    <!-- <select>
+        SELECT * FROM room_reservation_time
+    </select> -->
+
+
+    <!--스터디룸 리스트 정보-->
     <select id="findReservationStudyroomList" resultType="com.ja.kilometer.kim.dto.RoomReservationDto">
         SELECT * FROM room_reservation rr
         WHERE 1=1
