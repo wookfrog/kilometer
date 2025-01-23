@@ -1,13 +1,19 @@
 package com.ja.kilometer.kmj.controller;
 
+import java.util.List;
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.kdy.dto.UserPointDto;
 import com.ja.kilometer.kdy.service.UserService;
+import com.ja.kilometer.kmj.service.ChallengeService;
 
 import jakarta.servlet.http.HttpSession;
 
@@ -17,10 +23,26 @@ public class ChallengeController {
     @Autowired
     private UserService userService;
 
+    @Autowired
+    private ChallengeService challengeService;
+
     @RequestMapping("mainPage")
-    public String mainPage(HttpSession session, Model model) {
+    public String mainPage(HttpSession session, Model model, 
+                            @RequestParam(value = "challenge_type", required = false) String challenge_type,
+                       @RequestHeader(value = "X-Requested-With", required = false) String requestedWith) {
+
         UserDto userInfo = (UserDto) session.getAttribute("userInfo");
         model.addAttribute("userInfo", userInfo);
+
+        // 챌린지 목록 가져오기
+        List<Map<String, Object>> challengeList = challengeService.getChallengeList(0, challenge_type);
+        model.addAttribute("challengeList", challengeList);
+
+        // AJAX 요청인 경우 HTML 조각 반환
+        // 리스트 부분만 반환하는 템플릿
+        if ("XMLHttpRequest".equals(requestedWith)) {
+            return "kmj/ChallengeMainPage :: challengeListFragment";
+        }
 
         return "kmj/ChallengeMainPage";
     }
@@ -54,17 +76,13 @@ public class ChallengeController {
     public String registerPage(HttpSession session, Model model) {
         UserDto userInfo = (UserDto) session.getAttribute("userInfo");
 
-        System.out.println("userInfo.getId(): " + userInfo.getId());
-
         if (userInfo != null) {
-            UserPointDto userPointDto = userService.getUserPoint(userInfo.getId());
-            if (userPointDto == null) {
-                System.out.println("userPointDto가 null입니다!!!!!!");
-            } else {
-                model.addAttribute("userPoint", userPointDto);
-            }
+        UserPointDto userPointDto = userService.getUserPoint(userInfo.getId());
+        if (userPointDto != null) {
+            model.addAttribute("userPoint", userPointDto);
         }
+    }
 
-        return "kmj/ChallengeRegisterPage";
+    return "kmj/ChallengeRegisterPage";
     }
 }
