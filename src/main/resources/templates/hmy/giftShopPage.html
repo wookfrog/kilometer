@@ -19,7 +19,7 @@
 <body>
     <div class="container-fluid container-mv">
         <!-- Fixed Header -->
-        <div class="row position-fixed bg-white" style="width: 100%; max-width: 600px; z-index: 1;">
+        <div class="row fixed-top bg-white border-bottom mx-auto" style="max-width: 600px; z-index: 1;">
             <div class="row">
                 <div class="col text-center fw-bold">포인트몰</div>
             </div>
@@ -48,7 +48,6 @@
                     </ul>
                 </div>
             </div>
-            <div class="row border-bottom"></div>
         </div>
     
         <!-- Card Content -->
@@ -57,13 +56,13 @@
                 <!-- Use Bootstrap row-cols-2 for 2 columns layout -->
                 <div class="row mt-5">
                     <!-- Card -->
-                    <div class="col" th:each="gift : ${list}">
+                    <div class="col-6 mb-2" th:each="gift : ${list}">
                         <a class="card align-items-center text-decoration-none" data-bs-toggle="offcanvas" data-bs-target="#detailGift" aria-controls="offcanvasBottom">
-                            <img th:src="${gift.giftProductDto.title_image}" style="width: 5em;" class="card-img img-fluid mt-2" alt="...">
+                            <img th:src="${gift.giftProductDto.title_image}" style="aspect-ratio: 9/8;" class="card-img img-fluid" alt="...">
                             <div class="card-body text-center">
                                 <span class="text-muted" th:text="${gift.giftProductDto.brand}" style="font-size: 0.8em;"></span>
                                 <br>
-                                <span class="" th:text="${gift.giftProductDto.name}" style="font-size: 0.8em;"></span>
+                                <span class="" th:text="${gift.giftProductDto.name}" style="font-size: 0.7em;"></span>
                                 <p class="card-text fw-bold" th:text="${gift.formattedPrice} + P" style="font-size: 0.8em;"></p>
                             </div>
                         </a>
