@@ -108,7 +108,7 @@
           <div class="row border-bottom mb-2"></div>
           <div class="row text-center d-flex align-items-center border-bottom mb-2" th:each="gift : ${list}">
             <div class="col mb-2">
-              <img src="/public/image/home/cake_1.jpg" style="width: 3em; height: 3em;" class="img-fluid" alt="상품 이미지" />
+              <img th:src="${gift.giftProductDto.title_image}" style="width: 3em; height: 3em;" class="img-fluid" alt="상품 이미지" />
             </div>
             <div class="col-3">
               <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#editGiftModal" th:text=${gift.giftProductDto.name}></button>

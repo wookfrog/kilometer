@@ -17,14 +17,13 @@
     </style>
 </head>
 <body>
-    <div class="container-fluid container-mv"> 
-        <!-- <div class="row" style="position: fixed; z-index: 10;">
-        </div> -->
+    <div class="container-fluid container-mv">
+        <!-- Fixed Header -->
         <div class="row position-fixed bg-white" style="width: 100%; max-width: 600px; z-index: 1;">
             <div class="row">
                 <div class="col text-center fw-bold">포인트몰</div>
             </div>
-            
+    
             <div class="row">
                 <div class="col">
                     <ul class="nav nav-underline d-flex justify-content-center">
@@ -46,94 +45,34 @@
                         <li class="nav-item">
                             <a class="nav-link" href="#">문화</a>
                         </li>
-                        </ul>
+                    </ul>
                 </div>
             </div>
             <div class="row border-bottom"></div>
         </div>
-        <div class="row">
-            <div class="col">
+    
+        <!-- Card Content -->
+        <div class="row mt-5">
+            <div class="col mt-4">
+                <!-- Use Bootstrap row-cols-2 for 2 columns layout -->
                 <div class="row mt-5">
-                    <div class="col mt-4">
-                        <div class="row mt-5 g-2">
-                            <div class="col my-1 ms-1">
-                                <a class="card align-items-center text-decoration-none" style="width: 10rem;" data-bs-toggle="offcanvas" data-bs-target="#detailGift" aria-controls="offcanvasBottom">
-                                    <img src="/public/image/home/cake_1.jpg" style="width: 5em;" class="card-img img-fluid mt-2" alt="...">
-                                    <div class="card-body">
-                                        <span class="text-muted" style="font-size: 0.8em;">빚은</span>
-                                        <br>
-                                        <span class="" style="font-size: 0.8em;">플라워 과일맛 설기케익 3호</span>
-                                        <p class="card-text fw-bold" style="font-size: 0.8em;">43,000 P</p>
-                                    </div>
-                                </a>
+                    <!-- Card -->
+                    <div class="col" th:each="gift : ${list}">
+                        <a class="card align-items-center text-decoration-none" data-bs-toggle="offcanvas" data-bs-target="#detailGift" aria-controls="offcanvasBottom">
+                            <img th:src="${gift.giftProductDto.title_image}" style="width: 5em;" class="card-img img-fluid mt-2" alt="...">
+                            <div class="card-body text-center">
+                                <span class="text-muted" th:text="${gift.giftProductDto.brand}" style="font-size: 0.8em;"></span>
+                                <br>
+                                <span class="" th:text="${gift.giftProductDto.name}" style="font-size: 0.8em;"></span>
+                                <p class="card-text fw-bold" th:text="${gift.formattedPrice} + P" style="font-size: 0.8em;"></p>
                             </div>
-                            <div class="col my-1">
-                                <a class="card align-items-center text-decoration-none" style="width: 10rem;" data-bs-toggle="offcanvas" data-bs-target="#detailGift" aria-controls="offcanvasBottom">
-                                    <img src="/public/image/home/cake_1.jpg" style="width: 5em;" class="card-img img-fluid mt-2" alt="...">
-                                    <div class="card-body">
-                                        <span class="text-muted" style="font-size: 0.8em;">빚은</span>
-                                        <br>
-                                        <span class="" style="font-size: 0.8em;">플라워 과일맛 설기케익 3호</span>
-                                        <p class="card-text fw-bold" style="font-size: 0.8em;">43,000 P</p>
-                                    </div>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="row mt-2 g-2">
-                            <div class="col my-1 ms-1">
-                                <a class="card align-items-center text-decoration-none" style="width: 10rem;" data-bs-toggle="offcanvas" data-bs-target="#detailGift" aria-controls="offcanvasBottom">
-                                    <img src="/public/image/home/cake_1.jpg" style="width: 5em;" class="card-img img-fluid mt-2" alt="...">
-                                    <div class="card-body">
-                                        <span class="text-muted" style="font-size: 0.8em;">빚은</span>
-                                        <br>
-                                        <span class="" style="font-size: 0.8em;">플라워 과일맛 설기케익 3호</span>
-                                        <p class="card-text fw-bold" style="font-size: 0.8em;">43,000 P</p>
-                                    </div>
-                                </a>
-                            </div>
-                            <div class="col my-1">
-                                <a class="card align-items-center text-decoration-none" style="width: 10rem;" data-bs-toggle="offcanvas" data-bs-target="#detailGift" aria-controls="offcanvasBottom">
-                                    <img src="/public/image/home/cake_1.jpg" style="width: 5em;" class="card-img img-fluid mt-2" alt="...">
-                                    <div class="card-body">
-                                        <span class="text-muted" style="font-size: 0.8em;">빚은</span>
-                                        <br>
-                                        <span class="" style="font-size: 0.8em;">플라워 과일맛 설기케익 3호</span>
-                                        <p class="card-text fw-bold" style="font-size: 0.8em;">43,000 P</p>
-                                    </div>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="row mt-2 g-2">
-                            <div class="col my-1 ms-1">
-                                <a class="card align-items-center text-decoration-none" style="width: 10rem;" data-bs-toggle="offcanvas" data-bs-target="#detailGift" aria-controls="offcanvasBottom">
-                                    <img src="/public/image/home/cake_1.jpg" style="width: 5em;" class="card-img img-fluid mt-2" alt="...">
-                                    <div class="card-body">
-                                        <span class="text-muted" style="font-size: 0.8em;">빚은</span>
-                                        <br>
-                                        <span class="" style="font-size: 0.8em;">플라워 과일맛 설기케익 3호</span>
-                                        <p class="card-text fw-bold" style="font-size: 0.8em;">43,000 P</p>
-                                    </div>
-                                </a>
-                            </div>
-                            <div class="col my-1">
-                                <a class="card align-items-center text-decoration-none" style="width: 10rem;" data-bs-toggle="offcanvas" data-bs-target="#detailGift" aria-controls="offcanvasBottom">
-                                    <img src="/public/image/home/cake_1.jpg" style="width: 5em;" class="card-img img-fluid mt-2" alt="...">
-                                    <div class="card-body">
-                                        <span class="text-muted" style="font-size: 0.8em;">빚은</span>
-                                        <br>
-                                        <span class="" style="font-size: 0.8em;">플라워 과일맛 설기케익 3호</span>
-                                        <p class="card-text fw-bold" style="font-size: 0.8em;">43,000 P</p>
-                                    </div>
-                                </a>
-                            </div>
-                        </div>
+                        </a>
                     </div>
                 </div>
-                
             </div>
         </div>
-        
     </div>
+    
 
     <div class="offcanvas offcanvas-bottom rounded-top-4" tabindex="-1" id="detailGift" aria-labelledby="offcanvasBottomLabel" style="height: 85vh; margin: auto; max-width: 600px;">
         <div class="offcanvas-header">
