@@ -6,7 +6,6 @@ const currentPath = window.location.pathname;
 
 // URL에 따라 활성화 클래스 추가 (초기화)
 navItems.forEach(item => {
-    console.log("item URL 경로 >>>> " + item);
     if (item.getAttribute('href') === currentPath) {
         item.classList.add('active');
         item.classList.add('fw-bold');
@@ -16,7 +15,6 @@ navItems.forEach(item => {
     }
 });
 
-console.log("현재 URL 경로 >>>> " + currentPath);
 
 // 클릭 이벤트 추가 (사용자가 클릭 시 활성화 상태 변경)
 navItems.forEach(item => {
