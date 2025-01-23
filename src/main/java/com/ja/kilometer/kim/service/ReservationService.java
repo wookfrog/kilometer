@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -181,8 +182,29 @@ public class ReservationService {
             
             reservationMapper.insertReservationTime(roomReservationTimeDto);
         }
-        
-
 
     }
+
+    // public List<RoomReservationTimeDto> alreadyReservation(RoomReservationTimeDto roomReservationTimeDto){
+        
+    //     List<RoomReservationTimeDto> alreadytoReservation = reservationMapper.alreadyReservation(roomReservationTimeDto);
+
+    //     return alreadytoReservation;
+    // }
+
+    public List<RoomReservationTimeDto> getReservedTimes(RoomReservationDto roomReservationDto) {
+    // 예약된 시간 데이터 가져오기
+    System.out.println("roomReservationDto >>> " + roomReservationDto);
+    List<RoomReservationTimeDto> alreadyToReservation = reservationMapper.alreadyReservation(roomReservationDto);
+    System.out.println("reservedTimes >>>> " + alreadyToReservation);
+    System.out.println("studyroom_id >>>> " + roomReservationDto.getStudyroom_id());
+    System.out.println("date >>>> " + roomReservationDto.getDate());
+    // 예약된 시간만 추출
+    // List<String> reservedTimes = alreadyToReservation.stream()
+    //     .map(RoomReservationTimeDto::getReservation_time) // RoomReservationTimeDto의 시간 필드 추출
+    //     .collect(Collectors.toList());
+    //     System.out.println("reservedTimes >>>>> " + reservedTimes);
+    
+    return alreadyToReservation;
+}
 }

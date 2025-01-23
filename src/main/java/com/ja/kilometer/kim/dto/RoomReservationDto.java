@@ -5,8 +5,10 @@ import java.util.Date;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import lombok.Data;
+import lombok.experimental.Accessors;
 
 @Data
+@Accessors(fluent = false, chain = true)  // JavaBean 규칙에 맞는 메서드 생성
 public class RoomReservationDto {
 
     private int id;

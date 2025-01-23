@@ -52,5 +52,7 @@ public interface ReservationMapper {
 
     public void insertReservationTime(RoomReservationTimeDto roomReservationTimeDto);
 
+    public List<RoomReservationTimeDto> alreadyReservation(RoomReservationDto roomReservationDto);
+
 
 }
