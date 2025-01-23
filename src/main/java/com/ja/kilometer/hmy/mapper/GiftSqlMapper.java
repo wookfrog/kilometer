@@ -13,4 +13,5 @@ public interface GiftSqlMapper {
     public List<GiftProductDto> giftProductList();
     public GiftCategoryDto findCategoryId(int id);
     public void deleteGiftProduct(int id);
+    public void updateGiftProduct(GiftProductDto giftProductDto);
 }

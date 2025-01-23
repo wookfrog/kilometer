@@ -115,7 +115,7 @@
                 <div class="col-3">
                     <!-- 상품명을 누르면 모달 실행 -->
                     <button type="button" class="btn btn-link text-dark text-decoration-none" data-bs-toggle="modal" data-bs-target="#viewGiftModal" 
-                        th:attr="data-id=${gift.giftProductDto.id}, data-name=${gift.giftProductDto.name}, data-image=${gift.giftProductDto.title_image}, data-brand=${gift.giftProductDto.brand}, data-category=${gift.giftCategoryDto.category_name}, data-quantity=${gift.giftProductDto.quantity}, data-price=${gift.formattedPrice}, data-status=${gift.giftProductDto.status}"
+                        th:attr="data-id=${gift.giftProductDto.id},data-sendPrice=${gift.giftProductDto.price}, data-name=${gift.giftProductDto.name}, data-image=${gift.giftProductDto.title_image}, data-brand=${gift.giftProductDto.brand}, data-category=${gift.giftCategoryDto.category_name}, data-quantity=${gift.giftProductDto.quantity}, data-price=${gift.formattedPrice}, data-status=${gift.giftProductDto.status}"
                         th:text="${gift.giftProductDto.name}"></button>
                 </div>
                 <div class="col" th:text="${gift.giftProductDto.brand}"></div>
@@ -189,6 +189,10 @@
               <label for="price" class="form-label">가격</label>
               <input type="number" class="form-control" id="price" name="price" required />
             </div>
+            <div class="mb-1">
+              <label for="expiry" class="form-label">유효기간</label>
+              <input type="number" class="form-control" id="expiry" name="expiry" required />
+            </div>
             <input type="hidden" id="staff_id" name="staff_id" value="3">
           </div>
           <div class="modal-footer">
@@ -237,27 +241,28 @@
                   <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
               </div>
               <div class="modal-body">
-                  <form id="editGiftForm">
+                  <form id="editGiftForm" action="/gift/updateGiftProduct" method="post">
                       <div class="mb-3">
                           <label for="editGiftName" class="form-label">상품명</label>
-                          <input type="text" class="form-control" id="editGiftName" />
+                          <input type="text" class="form-control" id="editGiftName" name="name" />
                       </div>
                       <div class="mb-3">
                           <label for="editGiftQuantity" class="form-label">수량</label>
-                          <input type="number" class="form-control" id="editGiftQuantity" />
+                          <input type="number" class="form-control" id="editGiftQuantity" name="quantity" />
                       </div>
                       <div class="mb-3">
-                          <label for="editGiftPrice" class="form-label">가격</label>
-                          <input type="text" class="form-control" id="editGiftPrice" />
+                          <label for="editGiftSendPrice" class="form-label">가격</label>
+                          <input class="form-control" type="text" value="" id="editGiftSendPrice" name="price">
                       </div>
                       <div class="mb-3">
                         <label for="editGiftStatus" class="form-label">판매상태</label>
-                        <select class="form-select" id="editGiftStatus" name="status" aria-label="Default select example">
-                          <option value="1">판매중</option>
-                          <option value="2">판매중지</option>
-                          <option value="3">품절</option>
+                        <select class="form-select" id="editGiftStatus" name="status">
+                          <option value="판매중">판매중</option>
+                          <option value="판매중지">판매중지</option>
+                          <option value="품절">품절</option>
                         </select>
-                    </div>
+                      </div>
+                      <input type="hidden" value="" id="editGiftId" name="id">
                       <button type="submit" class="btn btn-primary">수정 완료</button>
                   </form>
               </div>
@@ -278,6 +283,8 @@
           const category = button.getAttribute('data-category');
           const quantity = button.getAttribute('data-quantity');
           const price = button.getAttribute('data-price');
+          const sendPrice = button.getAttribute('data-sendPrice');
+
           const status = button.getAttribute('data-status');
 
           // 모달에 데이터 설정
@@ -296,16 +303,15 @@
               editModal.classList.remove('d-none');
               const bsEditModal = new bootstrap.Modal(editModal);
               bsEditModal.show();
-
+              
               // 수정 모달 데이터 채우기
               document.getElementById('editGiftName').value = name;
+              console.log(document.getElementById('editGiftName').value);
               document.getElementById('editGiftQuantity').value = quantity;
-              document.getElementById('editGiftPrice').value = price;
-              // 판매 상태 선택
-              const editGiftStatus = document.getElementById('editGiftStatus');
-              [...editGiftStatus.options].forEach(option => {
-                  option.selected = option.value === status.toString(); // 숫자를 문자열로 변환해 비교
-              });
+              console.log(document.getElementById('editGiftQuantity').value);
+              document.getElementById('editGiftSendPrice').value = sendPrice;
+              document.getElementById('editGiftId').value = id;
+              document.getElementById('editGiftStatus').value = status;
           };
 
           // 삭제 버튼 클릭 시 삭제 처리

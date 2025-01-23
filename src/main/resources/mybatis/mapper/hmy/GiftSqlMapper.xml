@@ -40,7 +40,15 @@
         WHERE id = #{id}
     </delete>
 
-    
+    <update id="updateGiftProduct">
+        UPDATE gift_product 
+        SET 
+            name = #{name},
+            quantity  = #{quantity},
+            price = #{price},
+            status = #{status}
+        WHERE id = #{id}
+    </update>
 
     
     
