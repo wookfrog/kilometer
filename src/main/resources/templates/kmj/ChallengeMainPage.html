@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="/kmj/css/challenge.css" /> <!--my css-->
 
     <script>
+
         function change_btn(event, challengeType = '') {
             // 버튼 활성화 상태 변경
             const buttons = document.querySelectorAll(".total-btn, .sum-count-btn, .daily-count-btn");
@@ -34,6 +35,18 @@
                 container.innerHTML = html; // 서버에서 반환된 HTML 삽입
             })
             .catch(error => console.error('Error fetching challenges:', error));
+        }
+
+        function updateChallengeCount() {
+            fetch('./mainPage')
+                .then(response => response.json())
+                .then(data => {
+                    const challengeCountElement = document.querySelector('.challenge-count');
+                    challengeCountElement.textContent = `${data.challengeCount}개의 챌린지`;
+                })
+                .catch(error => {
+                    console.error('Error fetching challenge count:', error);
+                });
         }
 
 
@@ -97,7 +110,14 @@
                     <div class="row my-4" style="border: solid 0.01rem; border-color: lightgray;"></div>
 
                     <div class="row align-items-center">
-                        <div class="col-9 fs-0-6 fw-medium" style="color: gray; padding-left: 15px;">31개의 챌린지</div>
+                        <div 
+                            class="col-9 fs-0-6 fw-medium" 
+                            style="color: gray; padding-left: 15px;">
+                            <span 
+                                class="challenge-count" 
+                                th:text="${challengeCount} + '개의 챌린지'">
+                            </span>
+                        </div>
                         <div class="col-3 fs-0-6 fw-medium d-flex align-items-center justify-content-end" style="color: gray;">
                             <span>인기순</span>
                             <i class="bi bi-arrow-down-up fs-0-7" style="margin-left: 0.3rem; margin-right: 8px;"></i>
