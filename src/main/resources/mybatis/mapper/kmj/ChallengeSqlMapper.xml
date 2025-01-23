@@ -3,6 +3,71 @@
 
 <mapper namespace="com.ja.kilometer.kmj.mapper.ChallengeSqlMapper">
 
+  <!-- 챌린지 등록 -->
+  <insert id="insertChallenge" useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO challenge (
+        user_id,challenge_title,challenge_content, start_date, end_date, challenge_type, daily_target_hours, total_target_hours, entry_points, total_points
+    ) VALUES (
+      #{user_id}, #{challenge_title}, #{challenge_content}, #{start_date}, #{end_date}, #{challenge_type},
+      CASE WHEN #{challenge_type} = 'daily' THEN #{daily_target_hours} ELSE NULL END,
+      CASE WHEN #{challenge_type} = 'total' THEN #{total_target_hours} ELSE NULL END,
+      #{entry_points}, #{entry_points}
+    );
+  </insert>
 
+  <!-- 이미지 등록 -->
+  <insert id="insertChallengeImage">
+    INSERT INTO challenge_image (challenge_id, challenge_image_url) 
+    VALUES (#{challenge_id}, #{challenge_image_url})
+  </insert>
+
+  <!-- 개설자 자동 참가 -->
+  <insert id="insertChallengePlayer">
+    INSERT INTO challenge_player(challenge_id, user_id)
+    VALUES (#{challenge_id}, #{user_id})
+  </insert>
+
+  <!-- 리스트 조회 -->
+  <select id="selectChallenges" resultType="com.ja.kilometer.kmj.dto.ChallengeDto">
+    SELECT 
+      c.*, 
+      ci.challenge_image_url, 
+      COUNT(cp.user_id) AS participant_count 
+    FROM challenge c 
+    LEFT JOIN challenge_image ci ON c.id = ci.challenge_id 
+    LEFT JOIN challenge_player cp ON c.id = cp.challenge_id 
+    <where>
+      <if test="challenge_type != null">
+        c.challenge_type = #{challenge_type}
+      </if>
+    </where>
+    GROUP BY c.id, ci.challenge_image_url
+    ORDER BY c.id DESC
+  </select>
+
+  <!-- 글 작성자 정보 이용 -->
+  <select id="findByUserId" resultType="com.ja.kilometer.kdy.dto.UserDto">
+    SELECT * 
+    FROM `user` u 
+    WHERE u.id = #{id};
+  </select>
+
+  <!-- 이미지 글번호 뽑아내기 -->
+  <select id="imageByChallengeId" resultType="com.ja.kilometer.kmj.dto.ChallengeImageDto">
+    SELECT * FROM challenge_image ci 
+    WHERE challenge_id = #{challenge_id}
+  </select>
+
+  <!-- 참가자 매칭 -->
+  <select id="challengeByPlayer" resultType="com.ja.kilometer.kmj.dto.ChallengePlayerDto">
+    SELECT * FROM challenge_player cp 
+    WHERE cp.challenge_id = {challenge_id}
+  </select>
+
+  <select id="getAllParticipantCounts" resultType="map">
+    SELECT challenge_id, COUNT(*) AS participant_count
+    FROM challenge_player
+    GROUP BY challenge_id
+  </select>
 
 </mapper>

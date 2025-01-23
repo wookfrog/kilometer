@@ -47,5 +47,7 @@ public interface ReservationMapper {
     //스터디룸 유저 페이지 리스트
     public List<StudyRoomDto> studyRoomUserList(int study_cafe_id);
 
+    public void insertRoomReservation(RoomReservationDto roomReservationDto);
+
 
 }

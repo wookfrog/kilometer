@@ -22,6 +22,12 @@
     height: 100vh;
 }
 
+.nav-item{
+    color: #ccc !important;
+}
+.nav-item.active{
+    color : #804FDE !important;
+}
 
 .fs-30 {
     font-size: 3rem;

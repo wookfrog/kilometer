@@ -116,7 +116,17 @@ public class MomsController {
     public String momchancePage(HttpSession session , Model model){
         ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
         int parent_id = parentUserDto.getId();
+        MomChanceDto momChanceDto = momsService.notReceivedMomChance(parent_id);
+
+        if(momChanceDto != null){
+            model.addAttribute("momchance", momChanceDto);
+        }
+
         model.addAttribute("userInfo",  momsService.userInfoMap(parent_id));
+
+
+
+
         return "jwm/moms/momchancePage";
     }
 
@@ -175,14 +185,24 @@ public class MomsController {
     }
 
     @RequestMapping("momchanceSendProcess")
-    public String momchanceSendProcess(HttpSession session , @RequestParam("user_id") int user_id , MomChanceDto momchance){
+    public String momchanceSendProcess(Model model,HttpSession session , @RequestParam("user_id") int user_id , MomChanceDto momchance){
         ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
-
         momsService.insertMomChance(parentUserDto.getId(), user_id, momchance);
-        
+        int parent_id = parentUserDto.getId();
+        model.addAttribute("userInfo",  momsService.userInfoMap(parent_id));
+        System.out.println(momchance);
+        System.out.println(momsService.userInfoMap(parent_id));
+        model.addAttribute("momchance", momchance);
         return "jwm/moms/momchanceSendCompletePage";
     }
 
+
+    @RequestMapping("deleteSendMomChance")
+    public String deleteSendMomChance(@RequestParam("id") int id){
+
+        momsService.deleteMomChance(id);
+        return "redirect:/moms/momchancePage";
+    }
     
 
 

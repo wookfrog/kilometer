@@ -84,6 +84,29 @@ public class MomsService {
         momsSqlMapper.insertMomChance(momChanceDto);
    }
 
+   public MomChanceDto notReceivedMomChance(int parent_id){
+        int firstUserId = momsSqlMapper.findParentChildrenFirstUserId(parent_id);
+        ParentChildrenDto parentChildrenDto = new ParentChildrenDto();
+        parentChildrenDto.setParent_id(parent_id);
+        parentChildrenDto.setUser_id(firstUserId);
+        int parent_children_id = momsSqlMapper.findParentChildrenIdByParentIdAndUserId(parentChildrenDto);
+
+        return momsSqlMapper.notReceivedMomChance(parent_children_id);
+   }
+
+
+
+   public void deleteMomChance(int id){
+        momsSqlMapper.deleteMomChance(id);
+   }
+   public void updateMomChanceReadStateN(int id){
+        momsSqlMapper.updateMomChanceReadStateN(id);
+   }
+
+   public List<Map<String,Object>> AttendanceLog(String weeknum){
+        return momsSqlMapper.weekAttendanceLog(weeknum);
+   }
+
 
 
 

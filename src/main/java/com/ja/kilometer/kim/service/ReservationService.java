@@ -160,4 +160,8 @@ public class ReservationService {
     public void deleteStudyRoom(int id) {
         reservationMapper.deleteStudyRoom(id);
     }
+
+    public void insertRoomReservationDto(RoomReservationDto roomReservationDto){
+        reservationMapper.insertRoomReservation(roomReservationDto);
+    }
 }

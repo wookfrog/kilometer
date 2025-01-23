@@ -62,5 +62,44 @@
         SELECT id FROM parent_children where parent_id = #{parent_id} and user_id = #{user_id}
     </select>
 
+
+    <select id="notReceivedMomChance" resultType="com.ja.kilometer.jwm.dto.MomChanceDto">
+
+        SELECT * FROM mom_chance mc where parent_children_id =#{parent_children_id} and acceptance_date IS NULL
+    </select>
+
+    <delete id="deleteMomChance">
+        DELETE from mom_chance where id = #{id}
+    </delete>
+
+    <update id="updateMomChanceReadStateN">
+        update mom_chance  set read_state = 'n' where id =#{id}
+    </update>
+
+
+    <!--주차 입퇴실 정보  -->
+    <select id="weekAttendanceLog" resultType="map">
+            WITH RECURSIVE date_range AS (
+            SELECT DATE(DATE_SUB(#{date}, INTERVAL (DAYOFWEEK(#{date}) - 2 + 7) % 7 DAY)) AS date
+            UNION ALL
+            SELECT DATE_ADD(date, INTERVAL 1 DAY)
+            FROM date_range
+            WHERE date &lt; DATE_ADD(DATE(DATE_SUB(#{date}, INTERVAL (DAYOFWEEK(#{date}) - 2 + 7) % 7 DAY)), INTERVAL 6 DAY)
+        )
+        SELECT 
+            dr.date,
+            DAYNAME(dr.date) AS day_of_week,
+            COALESCE(ual.id, 'No record') AS record_id,
+            COALESCE(TIME(ual.duration), '00:00:00') AS duration,
+            COALESCE(TIME(ual.entry_time), '00:00:00') AS entry_time,
+            COALESCE(TIME(ual.exit_time), '00:00:00') AS exit_time
+        FROM date_range dr
+        LEFT JOIN user_attendance_log ual ON DATE(ual.date) = dr.date
+        ORDER BY dr.date;
+    </select>
+
+
+
+
     
 </mapper>

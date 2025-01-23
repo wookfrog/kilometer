@@ -70,8 +70,11 @@
 
     <!--스터디룸 예약-->
     <insert id="insertRoomReservation">
-        INSERT INTO room_reservation(studyroom_id,student_id,status,date,check_in_time,check_out_time)
-        VALUES(#{studyroom_id},#{student_id},#{status},#{date},#{check_in_time},#{check_out_time});
+        <selectKey keyProperty="id" resultType="int" order="AFTER">
+            SELECT max(id) from room_reservation;
+        </selectKey>
+        INSERT INTO room_reservation(studyroom_id,user_id,status,date)
+        VALUES(#{studyroom_id},#{user_id},'사용전',#{date});
     </insert>
 
     <select id="findReservationStudyroomList" resultType="com.ja.kilometer.kim.dto.RoomReservationDto">
@@ -119,6 +122,8 @@
         <if test="image_link != null"> ,image_link = #{image_link} </if>
         WHERE id = #{id};
     </update>
+
+
     
 
 
