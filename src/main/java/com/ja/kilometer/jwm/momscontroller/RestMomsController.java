@@ -120,5 +120,14 @@ public class RestMomsController {
         return responseDto;
     }
 
+    @RequestMapping("yearAttendanceLog")
+    public RestResponseDto yearAttendanceLog(@RequestParam("year") String year){
+        RestResponseDto responseDto = new RestResponseDto();
+        responseDto.setResult("success");
+        responseDto.add("yearAttendanceLog", momsService.yearAttendanceLog(year));
+        
+        return responseDto;
+    }
+
 
 }

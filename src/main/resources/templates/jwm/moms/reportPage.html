@@ -58,7 +58,7 @@
                 
             </div>  
             
-            <div class="row mt-3" th:if="${userInfo.userDto == null}" style="margin-top: 20vh;">
+            <div class="row mt-3" th:if="${userInfo.userDto == null}" style="margin-top: 20vh; " >
                 <div class="col">
                     <div class="card pt-4 pb-3  mx-2 border border-0 rounded-4" style="background-color: #f9f6fd; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
                         <div class="text-center " style="font-size: 0.9em;"><img src="/public/image/home/KakaoTalk_20250115_091009358_03.jpg" class="img-fluid" style="height: 3em; " alt=""></div>
@@ -72,217 +72,443 @@
                     </div>
                 </div>
             </div>
-            <div class="row mt-3" th:unless="${userInfo.userDto == null}" style="padding-top: 10vh;">
-                <div class="col ">
-                    <div class="row ">
-                        <div class="col fs-09 fw-bold">
+
+
+
+            <div class="row " th:unless="${userInfo.userDto == null}" style="padding-top: 10vh;">
+                <div class="col">
+
+                    <div class="row mt-3" >
+                        <div class="col ">
+                            <div class="row ">
+                                <div class="col fs-09 fw-bold">
+                                    공부시간
+                                </div>
+                            </div>
+                            <div class="row  mt-4">
+                                <div class="col ">
+        
+                                    <div class="row parent d-none " id="yearTemplate">
+                                        <div class="col-4 text-end">
+                                            <i onclick="getYearInfo('oneYearAgo')" class="bi bi-chevron-left"></i>
+                                        </div>
+        
+                                        <div class="col-3 text-center fs-09" id="yearLabel">
+                                            2025
+                                        </div>
+        
+                                        <div class="col-4 text-start">
+                                            <i onclick="getYearInfo('oneYearLater')" class="bi bi-chevron-right"></i>
+                                        </div>
+                                    </div>
+        
+                                    <div class="row parent d-none " id="monthTemplate">
+        
+                                        <div class="col-4 text-end">
+                                            <i onclick="getMonthInfo('oneMonthAgo')" class="bi bi-chevron-left"></i>
+                                        </div>
+        
+                                        <div class="col-4 text-center fs-09" id="monthLabel">
+                                            2025.01
+                                        </div>
+        
+                                        <div class="col-4 text-start">
+                                            <i onclick="getMonthInfo('oneMonthLater')" class="bi bi-chevron-right"></i>
+                                        </div>
+                                    </div>
+        
+                                    <div class="row parent " id="weekTemplate">
+                                        <div class="col-2 text-end ">
+                                            <i onclick="getWeekInfo('sevenDayAgo')" class="bi bi-chevron-left "></i>
+                                        </div>
+                                        <div class="col-3 text-end fs-09 ms-1 " id="weekFirstDate">
+                                        </div>
+                                        <div class="col-1 text-end fs-09">
+                                            <i class="bi bi-dash"></i>
+                                        </div>
+                                        <div class="col-3 text-start fs-09" id="weekLastDate">
+                                        </div>
+                                        <div class="col-2 ms-1 text-start">
+                                            <i onclick="getWeekInfo('sevenDayLater')" class="bi bi-chevron-right"></i>
+                                        </div>
+                                    </div>
+        
+        
+                                </div>
+                                
+                                
+                            </div>
+                            <div class="row">
+                                <div class="col fs-09 fw-bold">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col">
+                            <canvas id="studyTimeChart" class=""></canvas>
+                            <!-- <canvas id="monthStudyTimeChart" class="d-none"></canvas>
+                            <canvas id="yearStudyTimeChart" class="d-none"></canvas> -->
+                        </div>
+                    </div>
+        
+                    
+        
+        
+                    <div class="row mt-3">
+                        <div class="col">
+                            <div class="row bord mx-5 border rounded-5  " style="background-color: #e9ecef;">
+                                <div class="col-4  text-start " style="align-items: center;">
+                                    <span class="badge text-bg-light rounded-pill studytimebadge" onclick="getWeekInfo('week')" >1주일</span>
+                                </div>
+                                <div class="col-4 text-center " style="align-items: center;">
+                                    <span class=" badge text-body rounded-pill studytimebadge" onclick="getMonthInfo('month')">1개월</span>
+                                    
+                                </div>
+                                <div class="col-4 text-end  lastbg " style="align-items: stretch;">
+                                    <span class="badge text-body rounded-pill studytimebadge" onclick="getYearInfo('year')">1년</span>
+        
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+        
+        
+                    <div class="row text-secondary mt-4"  >
+                        <div class="col-6 text-end " style="font-size: 0.7rem;">
+                            
+                            하루 평균 공부시간
+                        </div>
+                        <div class="col-1"></div>
+                        <div class="col-5 text-start" style="font-size: 0.7rem;">
                             공부시간
                         </div>
                     </div>
-                    <div class="row  mt-4">
-                        <div class="col ">
-
-                            <div class="row parent d-none " id="yearTemplate">
-                                <div class="col-4 text-end">
-                                    <i onclick="getYearInfo('oneYearAgo')" class="bi bi-chevron-left"></i>
-                                </div>
-
-                                <div class="col-3 text-center fs-09" id="yearLabel">
-                                    2025
-                                </div>
-
-                                <div class="col-4 text-start">
-                                    <i onclick="getYearInfo('oneYearLater')" class="bi bi-chevron-right"></i>
-                                </div>
-                            </div>
-
-                            <div class="row parent d-none " id="monthTemplate">
-
-                                <div class="col-4 text-end">
-                                    <i onclick="getMonthInfo('oneMonthAgo')" class="bi bi-chevron-left"></i>
-                                </div>
-
-                                <div class="col-4 text-center fs-09" id="monthLabel">
-                                    2025.01
-                                </div>
-
-                                <div class="col-4 text-start">
-                                    <i onclick="getMonthInfo('oneMonthLater')" class="bi bi-chevron-right"></i>
-                                </div>
-                            </div>
-
-                            <div class="row parent " id="weekTemplate">
-                                <div class="col-2 text-end ">
-                                    <i onclick="getWeekInfo('sevenDayAgo')" class="bi bi-chevron-left "></i>
-                                </div>
-                                <div class="col-3 text-end fs-09 ms-1 " id="weekFirstDate">
-                                </div>
-                                <div class="col-1 text-end fs-09">
-                                    <i class="bi bi-dash"></i>
-                                </div>
-                                <div class="col-3 text-start fs-09" id="weekLastDate">
-                                </div>
-                                <div class="col-2 ms-1 text-start">
-                                    <i onclick="getWeekInfo('sevenDayLater')" class="bi bi-chevron-right"></i>
-                                </div>
-                            </div>
-
-
-                        </div>
-                        
-                        
-                    </div>
+        
                     <div class="row">
-                        <div class="col fs-09 fw-bold">
+                        <div class="col-3"></div>
+                        <div class="col-3 fw-bold" style="font-size: 0.9rem;color: #6F14DC;">
+                            00h 00m
                         </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col">
-                    <canvas id="studyTimeChart" class=""></canvas>
-                    <!-- <canvas id="monthStudyTimeChart" class="d-none"></canvas>
-                    <canvas id="yearStudyTimeChart" class="d-none"></canvas> -->
-                </div>
-            </div>
-
-            
-
-
-            <div class="row mt-3">
-                <div class="col">
-                    <div class="row bord mx-5 border rounded-5  " style="background-color: #e9ecef;">
-                        <div class="col-4  text-start " style="align-items: center;">
-                            <span class="badge text-bg-light rounded-pill " onclick="getWeekInfo('week')" >1주일</span>
-                        </div>
-                        <div class="col-4 text-center " style="align-items: center;">
-                            <span class=" badge text-body rounded-pill" onclick="getMonthInfo('month')">1개월</span>
-                            
-                        </div>
-                        <div class="col-4 text-end  lastbg " style="align-items: stretch;">
-                            <span class="badge text-body rounded-pill" onclick="getYearInfo('year')">1년</span>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-
-            <div class="row text-secondary mt-4"  >
-                <div class="col-6 text-end " style="font-size: 0.7rem;">
-                    
-                    하루 평균 공부시간
-                </div>
-                <div class="col-1"></div>
-                <div class="col-5 text-start" style="font-size: 0.7rem;">
-                    공부시간
-                </div>
-            </div>
-
-            <div class="row">
-                <div class="col-3"></div>
-                <div class="col-3 fw-bold" style="font-size: 0.9rem;color: #6F14DC;">
-                    00h 00m
-                </div>
-                <div class="col-4 text-center fw-bold" style="font-size: 0.9rem;">
-                    00h 00m
-                </div>
-            </div>
-
-            <div class="row border rounded-3 border-0 py-3 mx-2 mt-2" style="background-color: #e9ecef87;">
-                <div class="col">
-                    <div class="row py-2">
-                        <div class="col " style="font-size: 0.7rem;">
-                            <span style="font-weight: 500;">총 공부시간</span> <span  class="text-secondary"><span class="invisible">""</span>2025.01.21 가입</span> 
-                        </div>
-                    </div>
-
-                    <div class="row pb-1">
-                        <div class="col  fw-bold" style="font-size: 1.1rem;">
+                        <div class="col-4 text-center fw-bold" style="font-size: 0.9rem;">
                             00h 00m
                         </div>
                     </div>
-                </div>
-            </div>
-            <div class="row border border-5 mt-4 " style="border-color: #e9ecef !important;">
-                <div class="col">
+        
+                    <div class="row border rounded-3 border-0 py-3 mx-2 mt-2" style="background-color: #e9ecef87;">
+                        <div class="col">
+                            <div class="row py-2">
+                                <div class="col " style="font-size: 0.7rem;">
+                                    <span style="font-weight: 500;">총 공부시간</span> <span  class="text-secondary"><span class="invisible">""</span>2025.01.21 가입</span> 
+                                </div>
+                            </div>
+        
+                            <div class="row pb-1">
+                                <div class="col  fw-bold" style="font-size: 1.1rem;">
+                                    00h 00m
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row border border-5 mt-4 " style="border-color: #e9ecef !important;">
+                        <div class="col">
+        
+                        </div>
+                    </div>
+        
+        
+        
+                    
+                    
+        
+                    <div class="row mt-3">
+                        <div class="col">
+                            <div class="row ">
+                                <div class="col fs-09 fw-bold">
+                                    평균 입실
+                                </div>
+                            </div>
+                            <div class="row  mt-4">
+                                <div class="col ">
+        
+                                    <div class="row parent d-none " id="yearTemplate2">
+                                        <div class="col-4 text-end">
+                                            <i onclick="getYearInfo2('oneYearAgo')" class="bi bi-chevron-left"></i>
+                                        </div>
+        
+                                        <div class="col-3 text-center fs-09" id="yearLabel2">
+                                            2025
+                                        </div>
+        
+                                        <div class="col-4 text-start">
+                                            <i onclick="getYearInfo2('oneYearLater')" class="bi bi-chevron-right"></i>
+                                        </div>
+                                    </div>
+        
+                                    <div class="row parent d-none " id="monthTemplate2">
+        
+                                        <div class="col-4 text-end">
+                                            <i onclick="getMonthInfo2('oneMonthAgo')" class="bi bi-chevron-left"></i>
+                                        </div>
+        
+                                        <div class="col-4 text-center fs-09" id="monthLabel2">
+                                            2025.01
+                                        </div>
+        
+                                        <div class="col-4 text-start">
+                                            <i onclick="getMonthInfo2('oneMonthLater')" class="bi bi-chevron-right"></i>
+                                        </div>
+                                    </div>
+        
+                                    <div class="row parent " id="weekTemplate2">
+                                        <div class="col-2 text-end ">
+                                            <i onclick="getWeekInfo2('sevenDayAgo')" class="bi bi-chevron-left "></i>
+                                        </div>
+                                        <div class="col-3 text-end fs-09 ms-1 " id="weekFirstDate2">
+                                        </div>
+                                        <div class="col-1 text-end fs-09">
+                                            <i class="bi bi-dash"></i>
+                                        </div>
+                                        <div class="col-3 text-start fs-09" id="weekLastDate2">
+                                        </div>
+                                        <div class="col-2 ms-1 text-start">
+                                            <i onclick="getWeekInfo2('sevenDayLater')" class="bi bi-chevron-right"></i>
+                                        </div>
+                                    </div>
+        
+        
+                                </div>
+                                
+                                
+                            </div>
+                            <div class="row">
+                                <div class="col fs-09 fw-bold">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                            <div class="row mt-2">
+                                <div class="col">
+                                    <canvas id="avgEntryTimeChart" class=""></canvas>
+                                    <!-- <canvas id="monthStudyTimeChart" class="d-none"></canvas>
+                                    <canvas id="yearStudyTimeChart" class="d-none"></canvas> -->
+                                </div>
+                            </div>
+                
+                            
+                
+                
+                            <div class="row mt-3">
+                                <div class="col">
+                                    <div class="row bord mx-5 border rounded-5  " style="background-color: #e9ecef;">
+                                        <div class="col-4  text-start " style="align-items: center;">
+                                            <span class="badge text-bg-light rounded-pill avgEntryTimeBadge" onclick="getWeekInfo2('week')" >1주일</span>
+                                        </div>
+                                        <div class="col-4 text-center " style="align-items: center;">
+                                            <span class=" badge text-body rounded-pill avgEntryTimeBadge" onclick="getMonthInfo2('month')">1개월</span>
+                                            
+                                        </div>
+                                        <div class="col-4 text-end  lastbg " style="align-items: stretch;">
+                                            <span class="badge text-body rounded-pill avgEntryTimeBadge" onclick="getYearInfo2('year')">1년</span>
+                
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                
+                
+                            <div class="row text-secondary mt-4"  >
+                                <div class="col-6 text-end " style="font-size: 0.7rem;">
+                                    
+                                    하루 평균 공부시간
+                                </div>
+                                <div class="col-1"></div>
+                                <div class="col-5 text-start" style="font-size: 0.7rem;">
+                                    공부시간
+                                </div>
+                            </div>
+                
+                            <div class="row">
+                                <div class="col-3"></div>
+                                <div class="col-3 fw-bold" style="font-size: 0.9rem;color: #6F14DC;">
+                                    00h 00m
+                                </div>
+                                <div class="col-4 text-center fw-bold" style="font-size: 0.9rem;">
+                                    00h 00m
+                                </div>
+                            </div>
+                
+                            <div class="row border rounded-3 border-0 py-3 mx-2 mt-2" style="background-color: #e9ecef87;">
+                                <div class="col">
+                                    <div class="row py-2">
+                                        <div class="col " style="font-size: 0.7rem;">
+                                            <span style="font-weight: 500;">총 공부시간</span> <span  class="text-secondary"><span class="invisible">""</span>2025.01.21 가입</span> 
+                                        </div>
+                                    </div>
+                
+                                    <div class="row pb-1">
+                                        <div class="col  fw-bold" style="font-size: 1.1rem;">
+                                            00h 00m
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row border border-5 mt-4 " style="border-color: #e9ecef !important;">
+                                <div class="col">
+                
+                                </div>
+                            </div>
+
+
+
+
+
+                    <div class="row mt-3" >
+                        <div class="col">
+                            <div class="row ">
+                                <div class="col fs-09 fw-bold">
+                                    평균 퇴실
+                                </div>
+                            </div>
+                            <div class="row  mt-4">
+                                <div class="col ">
+        
+                                    <div class="row parent d-none " id="yearTemplate3">
+                                        <div class="col-4 text-end">
+                                            <i onclick="getYearInfo3('oneYearAgo')" class="bi bi-chevron-left"></i>
+                                        </div>
+        
+                                        <div class="col-3 text-center fs-09" id="yearLabel3">
+                                            2025
+                                        </div>
+        
+                                        <div class="col-4 text-start">
+                                            <i onclick="getYearInfo3('oneYearLater')" class="bi bi-chevron-right"></i>
+                                        </div>
+                                    </div>
+        
+                                    <div class="row parent d-none " id="monthTemplate3">
+        
+                                        <div class="col-4 text-end">
+                                            <i onclick="getMonthInfo3('oneMonthAgo')" class="bi bi-chevron-left"></i>
+                                        </div>
+        
+                                        <div class="col-4 text-center fs-09" id="monthLabel3">
+                                            2025.01
+                                        </div>
+        
+                                        <div class="col-4 text-start">
+                                            <i onclick="getMonthInfo3('oneMonthLater')" class="bi bi-chevron-right"></i>
+                                        </div>
+                                    </div>
+        
+                                    <div class="row parent " id="weekTemplate3">
+                                        <div class="col-2 text-end ">
+                                            <i onclick="getWeekInfo3('sevenDayAgo')" class="bi bi-chevron-left "></i>
+                                        </div>
+                                        <div class="col-3 text-end fs-09 ms-1 " id="weekFirstDate3">
+                                        </div>
+                                        <div class="col-1 text-end fs-09">
+                                            <i class="bi bi-dash"></i>
+                                        </div>
+                                        <div class="col-3 text-start fs-09" id="weekLastDate3">
+                                        </div>
+                                        <div class="col-2 ms-1 text-start">
+                                            <i onclick="getWeekInfo3('sevenDayLater')" class="bi bi-chevron-right"></i>
+                                        </div>
+                                    </div>
+        
+        
+                                </div>
+                                
+                                
+                            </div>
+                            <div class="row">
+                                <div class="col fs-09 fw-bold">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                            <div class="row mt-2">
+                                <div class="col">
+                                    <canvas id="avgExitTimeChart" class=""></canvas>
+                                    <!-- <canvas id="monthStudyTimeChart" class="d-none"></canvas>
+                                    <canvas id="yearStudyTimeChart" class="d-none"></canvas> -->
+                                </div>
+                            </div>
+                
+                            
+                
+                
+                            <div class="row mt-3">
+                                <div class="col">
+                                    <div class="row bord mx-5 border rounded-5  " style="background-color: #e9ecef;">
+                                        <div class="col-4  text-start " style="align-items: center;">
+                                            <span class="badge text-bg-light rounded-pill avgExitTimeBadge" onclick="getWeekInfo3('week')" >1주일</span>
+                                        </div>
+                                        <div class="col-4 text-center " style="align-items: center;">
+                                            <span class=" badge text-body rounded-pill avgExitTimeBadge" onclick="getMonthInfo3('month')">1개월</span>
+                                            
+                                        </div>
+                                        <div class="col-4 text-end  lastbg " style="align-items: stretch;">
+                                            <span class="badge text-body rounded-pill avgExitTimeBadge" onclick="getYearInfo3('year')">1년</span>
+                
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                
+                
+                            <div class="row text-secondary mt-4"  >
+                                <div class="col-6 text-end " style="font-size: 0.7rem;">
+                                    
+                                    하루 평균 공부시간
+                                </div>
+                                <div class="col-1"></div>
+                                <div class="col-5 text-start" style="font-size: 0.7rem;">
+                                    공부시간
+                                </div>
+                            </div>
+                
+                            <div class="row">
+                                <div class="col-3"></div>
+                                <div class="col-3 fw-bold" style="font-size: 0.9rem;color: #6F14DC;">
+                                    00h 00m
+                                </div>
+                                <div class="col-4 text-center fw-bold" style="font-size: 0.9rem;">
+                                    00h 00m
+                                </div>
+                            </div>
+                
+                            <div class="row border rounded-3 border-0 py-3 mx-2 mt-2" style="background-color: #e9ecef87; margin-bottom: 12vh;">
+                                <div class="col">
+                                    <div class="row py-2">
+                                        <div class="col " style="font-size: 0.7rem;">
+                                            <span style="font-weight: 500;">총 공부시간</span> <span  class="text-secondary"><span class="invisible">""</span>2025.01.21 가입</span> 
+                                        </div>
+                                    </div>
+                
+                                    <div class="row pb-1">
+                                        <div class="col  fw-bold" style="font-size: 1.1rem;">
+                                            00h 00m
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
 
                 </div>
             </div>
-
-
 
             
-            
-
-            <div class="row mt-3">
-                <div class="col">
-                    <div class="row ">
-                        <div class="col fs-09 fw-bold">
-                            평균 입실
-                        </div>
-                    </div>
-                    <div class="row parent mt-4">
-                        <div class="col-2 text-center ">
-                            <i class="bi bi-chevron-left"></i>
-                        </div>
-                        <div class="col-3 text-end fs-09">
-                            2025.01.13 
-                        </div>
-                        <div class="col-1 text-end fs-09">
-                            <i class="bi bi-dash"></i>
-                        </div>
-                        <div class="col-3 text-start fs-09">
-                            2025.01.19
-                        </div>
-                        <div class="col-2 text-center">
-                            <i class="bi bi-chevron-right"></i>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col fs-09 fw-bold">
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-
-            <div class="row mt-3">
-                <div class="col">
-                    <canvas id="myChart2" ></canvas>
-                </div>
-            </div>
 
 
 
-
-
-
-
-
-
-
-
-
-              
-             
-            <pre>
-
-
-
-
-
-
-
-
-
-
-
-            </pre>
-
-
-
-            <div class="row fixed-bottom py-2" style="background-color: #6F14DC;" >
+            <div class="row fixed-bottom py-2 " style="background-color: #6F14DC;" >
                 <div class="col text-center fw-bold pt-2" >
                     <a aria-disabled="true" class="text-decoration-none fs-09" style="color: #fff;" >리포트</a>
                 </div>
@@ -304,16 +530,39 @@
         <script type="text/javascript" src="http://code.jquery.com/jquery-1.11.3.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
         <script>
-
+            
             const studyTimeChart = document.getElementById('studyTimeChart');
             
+            const avgEntryTimeChart = document.getElementById('avgEntryTimeChart');
+
+            const avgExitTimeChart = document.getElementById('avgExitTimeChart');
 
             
             
 
-            document.querySelectorAll('.badge').forEach(function(badge) {
+            document.querySelectorAll('.studytimebadge').forEach(function(badge) {
                 badge.addEventListener('click', function() {
-                    document.querySelectorAll('.badge').forEach(function(badge) {
+                    document.querySelectorAll('.studytimebadge').forEach(function(badge) {
+                        badge.classList.remove('text-bg-light');
+                        badge.classList.add('text-body');
+
+                    });
+                    badge.classList.add('text-bg-light');
+                });
+            });
+            document.querySelectorAll('.avgEntryTimeBadge').forEach(function(badge) {
+                badge.addEventListener('click', function() {
+                    document.querySelectorAll('.avgEntryTimeBadge').forEach(function(badge) {
+                        badge.classList.remove('text-bg-light');
+                        badge.classList.add('text-body');
+
+                    });
+                    badge.classList.add('text-bg-light');
+                });
+            });
+            document.querySelectorAll('.avgExitTimeBadge').forEach(function(badge) {
+                badge.addEventListener('click', function() {
+                    document.querySelectorAll('.avgExitTimeBadge').forEach(function(badge) {
                         badge.classList.remove('text-bg-light');
                         badge.classList.add('text-body');
 
@@ -326,24 +575,21 @@
 
 
 
-            const ctx2 = document.getElementById('myChart2');
 
-            new Chart(ctx2, {
-              type: 'bar',
+            const chart3 = new Chart(avgExitTimeChart, {
+              type: 'line',
               data: {
-                labels: ['01.13','01.14','01.15','01.16','01.17','01.18','01.19'],
+                labels: [],
                 datasets: [{
-                    label: '',
-                    data: [12, 19, 3, 5, 2, 3],
-                    borderWidth:1,
-                    barThickness: 12,
-                    borderColor: '#fff',
+                    label: [],
+                    data: [],
+                    borderWidth:2,
+                    pointRadius: 0,
+                    borderColor: 'rgba(255,230 ,0, 1)',
                     backgroundColor: '#fdd92d',
                 }]
               },
               options: {
-                borderRadius:5,
-                borderWidth:1,
                 plugins: {
                     legend: {
                     display: false, // 범례 완전히 숨기기
@@ -373,13 +619,74 @@
                         font: {
                             size: 9 // X축 폰트 크기 변경
                         },
-                        
 
                         stepSize: 4
                     },
                     font: {
                         size: 1
+                    },
+                    grid: {
+                            display: false // x축 그리드 선 제거 (필요한 경우)
+                        },
+                },
+                
+                    
+                
                     }
+                }
+            });
+            const chart2 = new Chart(avgEntryTimeChart, {
+              type: 'line',
+              data: {
+                labels: [],
+                datasets: [{
+                    label: [],
+                    data: [],
+                    borderWidth:2,
+                    pointRadius: 0,
+                    borderColor: 'rgba(255,230 ,0, 1)',
+                    backgroundColor: '#fdd92d',
+                }]
+              },
+              options: {
+                plugins: {
+                    legend: {
+                    display: false, // 범례 완전히 숨기기
+                    
+                    }
+                },
+                
+
+
+                scales: {
+                    x: {
+                        ticks:{
+                            font:{
+                                size:10
+                            }
+                        },
+                        grid: {
+                            display: false // x축 그리드 선 제거 (필요한 경우)
+                        },
+                    
+                    },
+
+                y: {
+                    min: 0,
+                    max: 24,
+                    ticks: {
+                        font: {
+                            size: 9 // X축 폰트 크기 변경
+                        },
+
+                        stepSize: 4
+                    },
+                    font: {
+                        size: 1
+                    },
+                    grid: {
+                            display: false // x축 그리드 선 제거 (필요한 경우)
+                        },
                 },
                 
                     
@@ -455,146 +762,6 @@
                         });
 
             
-
-                   
-            
-
-            
-
-
-            
-            // function getStudyTime(param){
-                
-            //     let sevendayago = 7;
-            //     let todayString='';
-
-            //     // 외부 함수 호출 및 내부 함수 선택
-                // const incrementFn = outerFunction("increment");
-                // const decrementFn = outerFunction("decrement");
-                // const showFn = outerFunction("show");
-
-            //     console.log(incrementFn()); 
-            //     incrementFn(); 
-            //     decrementFn(); 
-            //     console.log(showFn());   
-
-                
-               
-            //    // 현재 날짜 가져오기
-            //     const getFormattedDate = (date) => {
-            //         const year = date.getFullYear();
-            //         const month = ('0' + (date.getMonth() + 1)).slice(-2);
-            //         const day = ('0' + date.getDate()).slice(-2);
-            //         return `${year}-${month}-${day}`;
-            //     };
-                
-            //     // 오늘 날짜
-            //     // const todayString = getFormattedDate();
-                
-            //     // let weeknum =todayString ;
-            //     // console.log("오늘 날짜:", todayString);
-
-
-
-            //     let previouseWeekNum = 7;   
-
-            //     function preWeek(){
-
-            //     }
-
-            //     // 버튼 클릭 이벤트 핸들러
-            //     // const getSevenWeeksAgo = () => {
-            //     //     const sevenWeeksAgo = new Date(today);
-            //     //     sevenWeeksAgo.setDate(today.getDate() - previouseWeekNum); 
-            //     //     const sevenWeeksAgoString = getFormattedDate(sevenWeeksAgo);
-            //     //     weeknum = sevenWeeksAgoString;
-            //     //     console.log("1주 전 날짜:", sevenWeeksAgoString);
-            //     // };
-
-
-               
-               
-
-
-
-            //     if(param == 'week'){
-            //         document.getElementById('weekTemplate').classList.remove('d-none');
-            //         document.getElementById('monthTemplate').classList.add('d-none');
-            //         document.getElementById('yearTemplate').classList.add('d-none');
-            //         weekStudyTimeChart.classList.remove('d-none');
-            //         monthStudyTimeChart.classList.add('d-none');
-            //         yearStudyTimeChart.classList.add('d-none');
-                    
-            //         chart = weekStudyTimeChart;
-
-            //     }else if(param == 'sevenago'){
-            //         getSevenWeeksAgo();
-            //         document.getElementById('weekTemplate').classList.remove('d-none');
-            //         document.getElementById('monthTemplate').classList.add('d-none');
-            //         document.getElementById('yearTemplate').classList.add('d-none');
-            //         weekStudyTimeChart.classList.remove('d-none');
-            //         monthStudyTimeChart.classList.add('d-none');
-            //         yearStudyTimeChart.classList.add('d-none');
-            //         todayString = getFormattedDate(decrementFn());
-                    
-            //         chart = weekStudyTimeChart;
-
-
-
-            //     }else if(param =='month' ){
-            //         document.getElementById('weekTemplate').classList.add('d-none');
-            //         document.getElementById('monthTemplate').classList.remove('d-none');
-            //         document.getElementById('yearTemplate').classList.add('d-none');
-            //         weekStudyTimeChart.classList.add('d-none');
-            //         monthStudyTimeChart.classList.remove('d-none');
-            //         yearStudyTimeChart.classList.add('d-none');
-                    
-            //         chart = monthStudyTimeChart;
-
-            //     }else if(param == 'year'){
-            //         document.getElementById('weekTemplate').classList.add('d-none');
-            //         document.getElementById('monthTemplate').classList.add('d-none');
-            //         document.getElementById('yearTemplate').classList.remove('d-none');
-            //         weekStudyTimeChart.classList.add('d-none');
-            //         monthStudyTimeChart.classList.add('d-none');
-            //         yearStudyTimeChart.classList.remove('d-none');
-                    
-            //         chart = yearStudyTimeChart;
-            //     }
-
-            //     fetch(`/api/moms/weekAttendanceLog?weeknum=${todayString}`)
-            //     .then(r => r.json())
-            //     .then(response =>{
-            //         let label = [];
-            //         let data = [];
-
-                   
-            //         for(e of response.data.weekAttendanceLog) {
-            //             // console.log(e.date);
-            //             const formattedDate = e.date.slice(5).replace('-', '.');
-            //             label.push(formattedDate);// 날짜 형식 변환 (예: 2024/12/30)
-
-            //             data.push(e.duration);
-
-            //             console.log(e.duration);
-
-
-            //             document.getElementById("weekFirstDate").innerText = response.data.weekAttendanceLog[0].date.slice(0).replaceAll('-', '.');
-            //             document.getElementById("weekLastDate").innerText = response.data.weekAttendanceLog[6].date.slice(0).replaceAll('-', '.');
-            //         //    console.log(e.date);
-                
-            //         }
-
-
-                   
-
-
-            //     })
-
-
-                
-
-            // }
 
             let today = new Date();
             let weekchart;
@@ -772,7 +939,156 @@
                     document.getElementById('yearLabel').innerText = `${solYear}`;
                 }
 
-                fetch(`/api/moms/monthAttendanceLog?year=${year}&month=${month}`)
+                fetch(`/api/moms/yearAttendanceLog?year=${solYear}`)
+                .then(r => r.json())
+                .then(response =>{
+                    
+                    
+
+                    for(let i = 0; i < response.data.yearAttendanceLog.length; i++){
+                        let e = response.data.yearAttendanceLog[i];
+                        // console.log(e.avg_entrytime_hourMin);
+                        // e.avg_entrytime.substring(0,5);
+                        // console.log(e.avg_entrytime);
+
+                        // const [hour , min] = e.avg_entrytime_hourMin.split(':').map(Number);
+                        // const hourmintotalminute = (hour * 60 + min)/60;
+
+                        const [entryHour , entryMin] = e.avg_entrytime_hourMin.split(':').map(Number);
+                        const entryHourMinTotal = (entryHour * 60 + entryMin)/60;
+
+                        const [leaveHour , leaveMin] = e.avg_exittime_hourMin.split(':').map(Number);
+                        const leaveHourMinTotal = (leaveHour * 60 + leaveMin)/60;
+
+                        const avgDuration = leaveHourMinTotal - entryHourMinTotal;
+                        console.log(avgDuration);
+
+                        data.push(avgDuration);
+                        
+                        labels.push([i+1]);
+                        
+
+
+                    }
+
+                    chart.data.labels = labels;
+                    chart.data.datasets.forEach((datasets)=>{
+                        datasets.data = data;
+                    });
+                    chart.update();
+                    
+                })
+
+            }
+
+            let today2 = new Date();
+            let weekchart2;
+            
+            function getWeekInfo2 (param){
+                let labels =[];
+                let data = [];
+                
+                
+                // 현재 날짜 가져오기
+                const getFormattedDate = (date) => {
+                    const year = date.getFullYear();
+                    const month = ('0' + (date.getMonth() + 1)).slice(-2);
+                    const day = ('0' + date.getDate()).slice(-2);
+                    return `${year}-${month}-${day}`;
+                };
+
+                if(param == 'week'){
+                    document.getElementById('weekTemplate2').classList.remove('d-none');
+                    document.getElementById('monthTemplate2').classList.add('d-none');
+                    document.getElementById('yearTemplate2').classList.add('d-none');
+                    chart2.options.scales.y.max=24;
+                    chart2.options.scales.y.stepSize=4;
+                    
+                }
+                if(param == 'sevenDayAgo'){
+
+                    today2 = new Date(today2.setDate(today2.getDate() - 7));
+                }
+                if(param == 'sevenDayLater'){
+                    today2.setDate(today2.getDate() + 7);
+                }
+
+
+                
+                fetch(`/api/moms/weekAttendanceLog?weeknum=${getFormattedDate(today2)}`)
+                .then(r => r.json())
+                .then(response =>{
+                    
+                    for(e of response.data.weekAttendanceLog) {
+                        const formattedDate = e.date.slice(5).replace('-', '.');
+                        labels.push(formattedDate);// 날짜 형식 변환 (예: 2024/12/30)
+
+                        const [entryHour , entryMin] = e.entrytime_hourMin.split(':').map(Number);
+                        const entryHourMinTotal = (entryHour * 60 + entryMin)/60;
+                        data.push(entryHourMinTotal);
+
+                        document.getElementById("weekFirstDate2").innerText = response.data.weekAttendanceLog[0].date.slice(0).replaceAll('-', '.');
+                        document.getElementById("weekLastDate2").innerText = response.data.weekAttendanceLog[6].date.slice(0).replaceAll('-', '.');
+                        //    console.log(e.date);
+                        
+                    }
+
+                    chart2.data.labels = labels;
+                    chart2.data.datasets.forEach((datasets)=>{
+                        datasets.data = data;
+                    });
+                    chart2.update();
+                    
+                })
+
+            }
+
+
+            let year2 = today.getFullYear();
+            let month2 = today.getMonth() + 1;
+            function getMonthInfo2(param){
+                let labels =[];
+                let data = [];
+                let monthchart;
+                // 현재 날짜 가져오기
+                // function formatTime(timeString) {
+                //     const [hours, minutes,second] = timeString.split(':').map(Number);
+                //     return `${hours}h ${minutes}m ${second}s`;
+                // }
+                
+
+                if(param =='month' ){
+                    document.getElementById('weekTemplate2').classList.add('d-none');
+                    document.getElementById('monthTemplate2').classList.remove('d-none');
+                    document.getElementById('yearTemplate2').classList.add('d-none');
+                    document.getElementById('monthLabel2').innerText = `${year2}.${month2}`;
+                    chart2.options.scales.y.max=168;
+                    chart2.options.scales.y.stepSize=28;
+                }
+                if(param == 'oneMonthAgo'){
+                    if(month2 == 1){
+                        year2--;
+                        month2 = 12;
+                    }else{
+                        month2--;
+                    }
+                    document.getElementById('monthLabel2').innerText = `${year2}.${month2}`;
+
+
+                }
+                if(param == 'oneMonthLater'){
+                    if(month2 == 12){
+                        year2++;
+                        month2 = 1;
+                    }else{
+                        month2++;
+                    }
+                    document.getElementById('monthLabel2').innerText = `${year2}.${month2}`;
+                }
+
+
+
+                fetch(`/api/moms/monthAttendanceLog?year=${year2}&month=${month2}`)
                 .then(r => r.json())
                 .then(response =>{
                     
@@ -790,13 +1106,11 @@
                         const [entryHour , entryMin] = e.avg_entrytime_hourMin.split(':').map(Number);
                         const entryHourMinTotal = (entryHour * 60 + entryMin)/60;
 
-                        const [leaveHour , leaveMin] = e.avg_exittime_hourMin.split(':').map(Number);
-                        const leaveHourMinTotal = (leaveHour * 60 + leaveMin)/60;
+                        
 
-                        const avgDuration = leaveHourMinTotal - entryHourMinTotal;
                         // console.log(avgDuration);
 
-                        data.push(avgDuration);
+                        data.push(entryHourMinTotal);
                         
                         labels.push([i+1]+"주차");
                         
@@ -805,17 +1119,276 @@
                     }
 
 
-                    chart.data.labels = labels;
-                    chart.data.datasets.forEach((datasets)=>{
+                    chart2.data.labels = labels;
+                    chart2.data.datasets.forEach((datasets)=>{
                         datasets.data = data;
                     });
-                    chart.update();
+                    chart2.update();
                     
                 })
 
+            }
+
+            let solYear2 =today.getFullYear();;
+            function getYearInfo2(param){
+                let labels =[];
+                let data = [];
+                
+
+                if(param =='year' ){
+                    document.getElementById('weekTemplate2').classList.add('d-none');
+                    document.getElementById('monthTemplate2').classList.add('d-none');
+                    document.getElementById('yearTemplate2').classList.remove('d-none');
+                    document.getElementById('yearLabel2').innerText = `${solYear2}`;
+                    chart2.options.scales.y.max=744;
+                    chart2.options.scales.y.stepSize=124;
+                }
+                if(param == 'oneYearAgo'){
+                    solYear2--;
+                    document.getElementById('yearLabel2').innerText = `${solYear2}`;
+                }
+                if(param == 'oneYearLater'){
+                    solYear2++;
+                    
+                    document.getElementById('yearLabel2').innerText = `${solYear2}`;
+                }
+
+                fetch(`/api/moms/yearAttendanceLog?year=${solYear2}`)
+                .then(r => r.json())
+                .then(response =>{
+                    
+                    
+
+                    for(let i = 0; i < response.data.yearAttendanceLog.length; i++){
+                        let e = response.data.yearAttendanceLog[i];
+                        // console.log(e.avg_entrytime_hourMin);
+                        // e.avg_entrytime.substring(0,5);
+                        // console.log(e.avg_entrytime);
+
+                        // const [hour , min] = e.avg_entrytime_hourMin.split(':').map(Number);
+                        // const hourmintotalminute = (hour * 60 + min)/60;
+
+                        const [entryHour , entryMin] = e.avg_entrytime_hourMin.split(':').map(Number);
+                        const entryHourMinTotal = (entryHour * 60 + entryMin)/60;
+
+                        data.push(entryHourMinTotal);
+                        
+                        labels.push([i+1]);
+                        
+
+
+                    }
+
+                    chart2.data.labels = labels;
+                    chart2.data.datasets.forEach((datasets)=>{
+                        datasets.data = data;
+                    });
+                    chart2.update();
+                    
+                })
+
+            }
 
 
 
+            let today3 = new Date();
+            let weekchart3;
+            
+            function getWeekInfo3 (param){
+                let labels =[];
+                let data = [];
+                
+                
+                // 현재 날짜 가져오기
+                const getFormattedDate = (date) => {
+                    const year = date.getFullYear();
+                    const month = ('0' + (date.getMonth() + 1)).slice(-2);
+                    const day = ('0' + date.getDate()).slice(-2);
+                    return `${year}-${month}-${day}`;
+                };
+
+                if(param == 'week'){
+                    document.getElementById('weekTemplate3').classList.remove('d-none');
+                    document.getElementById('monthTemplate3').classList.add('d-none');
+                    document.getElementById('yearTemplate3').classList.add('d-none');
+                    chart.options.scales.y.max=24;
+                    chart.options.scales.y.stepSize=4;
+                    
+                }
+                if(param == 'sevenDayAgo'){
+
+                    today3 = new Date(today3.setDate(today3.getDate() - 7));
+                }
+                if(param == 'sevenDayLater'){
+                    today3.setDate(today3.getDate() + 7);
+                }
+
+
+                
+                fetch(`/api/moms/weekAttendanceLog?weeknum=${getFormattedDate(today3)}`)
+                .then(r => r.json())
+                .then(response =>{
+                    
+                    for(e of response.data.weekAttendanceLog) {
+                        const formattedDate = e.date.slice(5).replace('-', '.');
+                        labels.push(formattedDate);// 날짜 형식 변환 (예: 2024/12/30)
+
+                        const [exitHour , exitMin] = e.exittime_hourMin.split(':').map(Number);
+                        const exitHourMinTotal = (exitHour * 60 + exitMin)/60;
+                        data.push(exitHourMinTotal);
+
+                        document.getElementById("weekFirstDate3").innerText = response.data.weekAttendanceLog[0].date.slice(0).replaceAll('-', '.');
+                        document.getElementById("weekLastDate3").innerText = response.data.weekAttendanceLog[6].date.slice(0).replaceAll('-', '.');
+                        //    console.log(e.date);
+                        
+                    }
+
+                    chart3.data.labels = labels;
+                    chart3.data.datasets.forEach((datasets)=>{
+                        datasets.data = data;
+                    });
+                    chart3.update();
+                    
+                })
+
+            }
+
+
+            let year3 = today.getFullYear();
+            let month3 = today.getMonth() + 1;
+            function getMonthInfo3(param){
+                let labels =[];
+                let data = [];
+                let monthchart;
+                // 현재 날짜 가져오기
+                // function formatTime(timeString) {
+                //     const [hours, minutes,second] = timeString.split(':').map(Number);
+                //     return `${hours}h ${minutes}m ${second}s`;
+                // }
+                
+
+                if(param =='month' ){
+                    document.getElementById('weekTemplate3').classList.add('d-none');
+                    document.getElementById('monthTemplate3').classList.remove('d-none');
+                    document.getElementById('yearTemplate3').classList.add('d-none');
+                    document.getElementById('monthLabel3').innerText = `${year3}.${month3}`;
+                    chart3.options.scales.y.max=168;
+                    chart3.options.scales.y.stepSize=28;
+                }
+                if(param == 'oneMonthAgo'){
+                    if(month3 == 1){
+                        year3--;
+                        month3 = 12;
+                    }else{
+                        month3--;
+                    }
+                    document.getElementById('monthLabel3').innerText = `${year3}.${month3}`;
+
+
+                }
+                if(param == 'oneMonthLater'){
+                    if(month3 == 12){
+                        year3++;
+                        month3 = 1;
+                    }else{
+                        month3++;
+                    }
+                    document.getElementById('monthLabel3').innerText = `${year3}.${month3}`;
+                }
+
+
+
+                fetch(`/api/moms/monthAttendanceLog?year=${year3}&month=${month3}`)
+                .then(r => r.json())
+                .then(response =>{
+                    
+                    
+
+                    for(let i = 0; i < response.data.monthAttendanceLog.length; i++){
+                        let e = response.data.monthAttendanceLog[i];
+                        
+
+                        const [leaveHour , leaveMin] = e.avg_exittime_hourMin.split(':').map(Number);
+                        const leaveHourMinTotal = (leaveHour * 60 + leaveMin)/60;
+
+
+                        data.push(leaveHourMinTotal);
+                        
+                        labels.push([i+1]+"주차");
+                        
+
+
+                    }
+
+
+                    chart3.data.labels = labels;
+                    chart3.data.datasets.forEach((datasets)=>{
+                        datasets.data = data;
+                    });
+                    chart3.update();
+                    
+                })
+
+            }
+
+
+            let solYear3 =today.getFullYear();;
+            function getYearInfo3(param){
+                let labels =[];
+                let data = [];
+                
+
+                if(param =='year' ){
+                    document.getElementById('weekTemplate3').classList.add('d-none');
+                    document.getElementById('monthTemplate3').classList.add('d-none');
+                    document.getElementById('yearTemplate3').classList.remove('d-none');
+                    document.getElementById('yearLabel3').innerText = `${solYear3}`;
+                    chart3.options.scales.y.max=744;
+                    chart3.options.scales.y.stepSize=124;
+                }
+                if(param == 'oneYearAgo'){
+                    solYear3--;
+                    document.getElementById('yearLabel3').innerText = `${solYear3}`;
+                }
+                if(param == 'oneYearLater'){
+                    solYear3++;
+                    
+                    document.getElementById('yearLabel3').innerText = `${solYear3}`;
+                }
+
+                fetch(`/api/moms/yearAttendanceLog?year=${solYear3}`)
+                .then(r => r.json())
+                .then(response =>{
+                    
+                    
+
+                    for(let i = 0; i < response.data.yearAttendanceLog.length; i++){
+                        let e = response.data.yearAttendanceLog[i];
+                        // console.log(e.avg_entrytime_hourMin);
+                        // e.avg_entrytime.substring(0,5);
+                        // console.log(e.avg_entrytime);
+
+                        // const [hour , min] = e.avg_entrytime_hourMin.split(':').map(Number);
+                        // const hourmintotalminute = (hour * 60 + min)/60;
+
+                        const [exitHour , leaveMin] = e.avg_exittime_hourMin.split(':').map(Number);
+                        const exitHourMinTotal = (exitHour * 60 + leaveMin)/60;
+
+                        data.push(exitHourMinTotal);
+                        
+                        labels.push([i+1]);
+                        
+
+
+                    }
+
+                    chart3.data.labels = labels;
+                    chart3.data.datasets.forEach((datasets)=>{
+                        datasets.data = data;
+                    });
+                    chart3.update();
+                    
+                })
 
             }
 
@@ -830,18 +1403,12 @@
             
 
 
-
-
             window.addEventListener('DOMContentLoaded', () => {
                 getWeekInfo('week');
-                
+                getWeekInfo2('week');
+                getWeekInfo3('week');
                 
             });
-
-
-
-
-
 
           </script>
     </body>

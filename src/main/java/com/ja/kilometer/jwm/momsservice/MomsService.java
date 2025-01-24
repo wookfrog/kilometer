@@ -158,6 +158,32 @@ public class MomsService {
    }
 
 
+   public List<Map<String,Object>> yearAttendanceLog(String year){
+        List<Map<String,Object>> list  = new ArrayList<>();
+
+        for (Map<String, Object> map : momsSqlMapper.yearAttendanceLog(year)) {
+            if (map.get("avg_entrytime") == null) {
+                map.put("avg_entrytime_hourMin", "00:00");
+            }else{
+                String entryHourMinuite =(String) map.get("avg_entrytime");
+                map.put("avg_entrytime_hourMin", entryHourMinuite.substring(0, 5));
+                
+            }
+            
+            if(map.get("avg_exittime") == null){
+                map.put("avg_exittime_hourMin", "00:00");
+            }else{
+
+                String exitHourMinuite =(String) map.get("avg_exittime");
+                map.put("avg_exittime_hourMin", exitHourMinuite.substring(0, 5));
+            }
+            list.add(map);
+
+        }
+
+        return list;
+   }
+
 
 
 

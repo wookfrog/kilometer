@@ -50,5 +50,7 @@ public interface MomsSqlMapper {
 
     public  List<Map<String,Object>> monthAttendanceLog(@Param("year") String year , @Param("month") String month);
 
+    public List<Map<String,Object>> yearAttendanceLog(@Param("year") String year);
+
 
 }
