@@ -43,7 +43,7 @@
                 </div>
                 <div class="col-auto"></div>
                 <div class="col-6 text-end   pb-1 hstack gap-4">
-                    <span class="text-end ms-auto"><img src="/public/image/home/alramgray.jpg" class="img-fluid" style="height: 1.5em;" alt=""></span>
+                    <span class="text-end ms-auto"><a href="./alramPage"><img src="/public/image/home/alramgray.jpg" class="img-fluid" style="height: 1.5em;" alt=""></a></span>
                     <a href="./childrenSelectPage"><span class="text-end "><img src="/public/image/home/filter.jpg" class="img-fluid" style="height: 1.7em;" alt=""></span></a>
                 </div>
                 
@@ -109,7 +109,8 @@
                     <div class="card pt-1 pb-3  mx-2 border-4 rounded-4" style="border-color: #ebebeb; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
                         <div class="row ">
                             <div class="col text-start ms-2 ">
-                                <span class="badge text-body rounded-pill invisible" style="background-color: #ebebeb;">미입실</span>
+                                <span th:if="${userInfo.userDto == null}" class="badge text-body rounded-pill invisible" style="background-color: #ebebeb;">미입실</span>
+                                <span th:unless="${userInfo.userDto == null}" class="badge text-secondary rounded-pill " style="background-color: #ebebeb;">미입실</span>
                             </div>
                         </div>
                         <div class="row">

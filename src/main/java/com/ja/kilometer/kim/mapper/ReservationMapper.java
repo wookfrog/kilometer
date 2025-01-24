@@ -1,6 +1,7 @@
 package com.ja.kilometer.kim.mapper;
 
 import java.util.List;
+import java.util.Map;
 
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
@@ -51,6 +52,10 @@ public interface ReservationMapper {
     public void insertRoomReservation(RoomReservationDto roomReservationDto);
 
     public void insertReservationTime(RoomReservationTimeDto roomReservationTimeDto);
+
+    public List<RoomReservationTimeDto> alreadyReservation(RoomReservationDto roomReservationDto);
+
+    public List<Map<String,Object>> countTime (@Param("startDate") String startDate, @Param("studyroomId") int studyroomId , @Param("endDate") String endDate);
 
 
 }
