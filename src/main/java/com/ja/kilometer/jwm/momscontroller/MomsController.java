@@ -189,9 +189,8 @@ public class MomsController {
         ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
         momsService.insertMomChance(parentUserDto.getId(), user_id, momchance);
         int parent_id = parentUserDto.getId();
+
         model.addAttribute("userInfo",  momsService.userInfoMap(parent_id));
-        System.out.println(momchance);
-        System.out.println(momsService.userInfoMap(parent_id));
         model.addAttribute("momchance", momchance);
         return "jwm/moms/momchanceSendCompletePage";
     }
@@ -204,6 +203,16 @@ public class MomsController {
         return "redirect:/moms/momchancePage";
     }
     
+
+
+    @RequestMapping("alramPage")
+    public String alramPage(HttpSession session , Model model){
+        ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
+        model.addAttribute("alramInfoList",  momsService.findAlramByParentId(parentUserDto.getId()) );
+        
+
+        return "jwm/moms/alramPage";
+    }
 
 
 }
