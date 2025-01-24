@@ -16,6 +16,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.ja.kilometer.kdy.dto.UserDto;
+import com.ja.kilometer.kim.service.ReservationService;
 import com.ja.kilometer.psh.dto.StudyCafeAdminDto;
 import com.ja.kilometer.psh.dto.StudyCafeProductDto;
 import com.ja.kilometer.psh.service.AdminService;
@@ -28,6 +30,8 @@ public class AdminController {
 
     @Autowired
     private AdminService adminService;
+    @Autowired
+    private ReservationService reservationService;
 
     @RequestMapping("loginPage")
     public String loginPage() {
@@ -64,8 +68,16 @@ public class AdminController {
     }
 
     @RequestMapping("viewCafeDetailPage/{id}")
-    public String viewCafeDetailPage(@PathVariable("id") int id, Model model) {
+    public String viewCafeDetailPage(@PathVariable("id") int id, Model model, HttpSession session) {
         Map<String, Object> cafeInfo = adminService.getCafeAndAdminInfo(id);
+        UserDto userDto = (UserDto) session.getAttribute("userInfo");
+        
+
+        // model.addAttribute("roomReservationTimeDto", reservationService.alreadyReservation(roomReservationTimeDto));
+
+
+        model.addAttribute("roomList", reservationService.studyRoomUserList(id));
+        model.addAttribute("cafeInfo", cafeInfo);
         model.addAttribute("cafeInfo", cafeInfo);
         return "psh/viewCafeDetailPage";
     }
