@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -207,4 +208,10 @@ public class ReservationService {
     
     return alreadyToReservation;
 }
+
+    public List<Map<String,Object>> countTime(String startDate, int studyroomId , String endDate){
+
+        return reservationMapper.countTime(startDate, studyroomId, endDate);
+        
+    }
 }
