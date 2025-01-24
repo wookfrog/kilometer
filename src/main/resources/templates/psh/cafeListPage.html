@@ -209,7 +209,7 @@
 
       // 카페 리스트를 가져와서 화면에 표시하는 함수
       function fetchCafeList() {
-        fetch('/api/cafes')
+        fetch('/api/admin/getAllCafes')
           .then((response) => response.json())
           .then((data) => {
             const cafeListContainer = document.getElementById('cafeListContainer');
