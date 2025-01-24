@@ -15,5 +15,7 @@ public class GiftProductDto {
 	private String title_image;
 	private int quantity;
 	private int price;
+	private String status; 
+	private int expiry;
 	private Date created_at;
 }

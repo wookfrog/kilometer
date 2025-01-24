@@ -4,7 +4,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
+import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -14,8 +16,10 @@ import com.ja.kilometer.kim.dto.AmenitiesDto;
 import com.ja.kilometer.kim.dto.RoomAmenities;
 import com.ja.kilometer.kim.dto.RoomImageDto;
 import com.ja.kilometer.kim.dto.RoomReservationDto;
+import com.ja.kilometer.kim.dto.RoomReservationTimeDto;
 import com.ja.kilometer.kim.dto.StudyRoomDto;
 import com.ja.kilometer.kim.mapper.ReservationMapper;
+import com.ja.kilometer.psh.dto.StudyCafeDto;
 
 @Service
 public class ReservationService {
@@ -116,6 +120,23 @@ public class ReservationService {
         return studyRoomList;
     }
 
+    //유저용 스터디룸 리스트
+
+    public List<StudyRoomDto> studyRoomUserList(int study_cafe_id){
+        
+        List<StudyRoomDto> studyRoomList = reservationMapper.studyRoomUserList(study_cafe_id);
+
+        for(StudyRoomDto studyRoomDto : studyRoomList){
+
+            StudyCafeDto studyCafeDto = new StudyCafeDto();
+            studyRoomDto.setStudy_cafe_id(studyCafeDto.getId());
+
+        }
+        
+        return studyRoomList;
+    }
+
+
     public Map<String,Object> findByStudyRoomId(int id) {
 
         StudyRoomDto studyRoomDto = reservationMapper.findByStudyRoomId(id);
@@ -141,5 +162,56 @@ public class ReservationService {
 
     public void deleteStudyRoom(int id) {
         reservationMapper.deleteStudyRoom(id);
+    }
+
+    public void insertRoomReservationDto(RoomReservationDto roomReservationDto, String[] result){
+
+        RoomReservationTimeDto roomReservationTimeDto = new RoomReservationTimeDto();
+
+        
+        reservationMapper.insertRoomReservation(roomReservationDto);
+        
+        int lastRoomReservationPk = roomReservationDto.getId();
+        
+        roomReservationTimeDto.setReservation_id(lastRoomReservationPk);
+
+        System.out.println();
+
+        for(String roomReservationTime : result){
+            
+            roomReservationTimeDto.setReservation_time(roomReservationTime);
+            
+            reservationMapper.insertReservationTime(roomReservationTimeDto);
+        }
+
+    }
+
+    // public List<RoomReservationTimeDto> alreadyReservation(RoomReservationTimeDto roomReservationTimeDto){
+        
+    //     List<RoomReservationTimeDto> alreadytoReservation = reservationMapper.alreadyReservation(roomReservationTimeDto);
+
+    //     return alreadytoReservation;
+    // }
+
+    public List<RoomReservationTimeDto> getReservedTimes(RoomReservationDto roomReservationDto) {
+    // 예약된 시간 데이터 가져오기
+    System.out.println("roomReservationDto >>> " + roomReservationDto);
+    List<RoomReservationTimeDto> alreadyToReservation = reservationMapper.alreadyReservation(roomReservationDto);
+    System.out.println("reservedTimes >>>> " + alreadyToReservation);
+    System.out.println("studyroom_id >>>> " + roomReservationDto.getStudyroom_id());
+    System.out.println("date >>>> " + roomReservationDto.getDate());
+    // 예약된 시간만 추출
+    // List<String> reservedTimes = alreadyToReservation.stream()
+    //     .map(RoomReservationTimeDto::getReservation_time) // RoomReservationTimeDto의 시간 필드 추출
+    //     .collect(Collectors.toList());
+    //     System.out.println("reservedTimes >>>>> " + reservedTimes);
+    
+    return alreadyToReservation;
+}
+
+    public List<Map<String,Object>> countTime(String startDate, int studyroomId , String endDate){
+
+        return reservationMapper.countTime(startDate, studyroomId, endDate);
+        
     }
 }

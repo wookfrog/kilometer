@@ -1,11 +1,15 @@
 package com.ja.kilometer.jwm.momsmapper;
 
 import java.util.List;
+import java.util.Map;
 
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
+import com.ja.kilometer.jwm.dto.MomChanceDto;
 import com.ja.kilometer.jwm.dto.ParentChildrenDto;
 import com.ja.kilometer.jwm.dto.ParentUserDto;
+import com.ja.kilometer.jwm.dto.parentAlramDto;
 import com.ja.kilometer.kdy.dto.AttendanceLogDto;
 import com.ja.kilometer.kdy.dto.UserDto;
 
@@ -21,9 +25,12 @@ public interface MomsSqlMapper {
 
     public void applicationParentChild(ParentChildrenDto pc);
 
+    //자식리스트중 첫번째 자식
     public Integer findParentChildrenFirstUserId(int parent_id);
 
+
     public UserDto findUserById(int id);
+
     public AttendanceLogDto todayUserInfo(int user_id);
     public Double userTotalDuration(int user_id);
     public List<UserDto> parentChildrenInfoList(int parent_id);
@@ -32,5 +39,22 @@ public interface MomsSqlMapper {
     public void deleteParentUser(int id);
 
 
+    public void insertMomChance(MomChanceDto momChanceDto);
+    public Integer findParentChildrenIdByParentIdAndUserId(ParentChildrenDto parentChildrenDto);
+
+    public MomChanceDto notReceivedMomChance(int parent_children_id);
+    public void deleteMomChance(int id);
+    public void updateMomChanceReadStateN(int id);
+
+
+    public List<Map<String,Object>> weekAttendanceLog(String date);
+
+    public  List<Map<String,Object>> monthAttendanceLog(@Param("year") String year , @Param("month") String month);
+
+    public List<Map<String,Object>> yearAttendanceLog(@Param("year") String year);
+
+    public List<parentAlramDto> findAlramByParentId(int parent_user_id);
+
+    public void insertParentAlram(parentAlramDto parentAlramDto);
 
 }

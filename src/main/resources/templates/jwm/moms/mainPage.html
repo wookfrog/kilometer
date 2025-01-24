@@ -37,21 +37,20 @@
         <div class="container-fluid ">
 
 
-            <div class="row  pt-4 pb-2" style="background-color:#d3d3d3;">
+            <div class="row  pt-4 pb-2 fixed-top" style="background-color:#d3d3d3;">
                 <div class="col-5 ">
-                    <img src="/public/image/home/logo_white_moms.png" class="img-fluid" style="height: 70%;width: 100%;" alt="">
+                    <img src="/public/image/home/logo_white_moms.png" class="img-fluid ms-2" style="height: 100%;width: 100%;" alt="">
                 </div>
-                <div class="col-7 text-end  ms-auto pb-1 hstack gap-4">
-                    <span class="text-end ms-auto"><img src="/public/image/home/alramgray.jpg" class="img-fluid" style="height: 1.5em;" alt=""></span>
+                <div class="col-auto"></div>
+                <div class="col-6 text-end   pb-1 hstack gap-4">
+                    <span class="text-end ms-auto"><a href="./alramPage"><img src="/public/image/home/alramgray.jpg" class="img-fluid" style="height: 1.5em;" alt=""></a></span>
                     <a href="./childrenSelectPage"><span class="text-end "><img src="/public/image/home/filter.jpg" class="img-fluid" style="height: 1.7em;" alt=""></span></a>
                 </div>
-                <div class="col-auto ms-auto text-start">
-                    
-                </div>
+                
             </div>    
             
 
-            <div class="row mt-3" th:if="${userInfo.userDto == null}">
+            <div class="row mt-3" th:if="${userInfo.userDto == null}" style="padding-top: 10vh;">
                 <div class="col">
                     <div class="card pt-4 pb-3  mx-2 border border-0 rounded-4" style="background-color: #f9f6fd; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
                         <div class="text-center " style="font-size: 0.9em;"><img src="/public/image/home/KakaoTalk_20250115_091009358_03.jpg" class="img-fluid" style="height: 3em; " alt=""></div>
@@ -68,7 +67,7 @@
 
 
 
-            <div class="row mt-3" th:unless="${userInfo.userDto == null}">
+            <div class="row mt-3" th:unless="${userInfo.userDto == null}" style="padding-top: 10vh;">
                 <div class="col">
                     <div class="card pt-4 pb-3  mx-2 border border-0 rounded-4" style="background-color: #f9f6fd; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
                         <div class="row">
@@ -110,7 +109,8 @@
                     <div class="card pt-1 pb-3  mx-2 border-4 rounded-4" style="border-color: #ebebeb; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
                         <div class="row ">
                             <div class="col text-start ms-2 ">
-                                <span class="badge text-body rounded-pill invisible" style="background-color: #ebebeb;">미입실</span>
+                                <span th:if="${userInfo.userDto == null}" class="badge text-body rounded-pill invisible" style="background-color: #ebebeb;">미입실</span>
+                                <span th:unless="${userInfo.userDto == null}" class="badge text-secondary rounded-pill " style="background-color: #ebebeb;">미입실</span>
                             </div>
                         </div>
                         <div class="row">

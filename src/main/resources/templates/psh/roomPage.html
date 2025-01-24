@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" th:href="@{/public/css/home/home.css}" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <title>스터디룸 관리</title>
+    <style>
+      .card {
+        margin: 0.5rem;
+        border: none;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+      .card:hover {
+        cursor: pointer;
+        transform: scale(1.05);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      }
+      .card-body {
+        background-color: #f8f9fa;
+        padding: 1rem;
+      }
+      .card-img-top{
+        width: 300px;
+        height: 300px;
+      }
+
+      .modal-dialog-centered {
+        display: flex;
+        align-items: center;
+        min-height: calc(100% - 1rem);
+      }
+      .modal-dialog-centered .modal-content {
+        margin: auto;
+      }
+      .modal-content {
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+      .modal-header {
+        background-color: #007bff;
+        color: #fff;
+        border-bottom: none;
+      }
+      .modal-footer {
+        border-top: none;
+      }
+      .btn-close {
+        color: #fff;
+      }
+      .menu-bar {
+        height: 100vh;
+        background-color: #f8f9fa;
+        padding: 1rem;
+      }
+      .button-container {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: -3rem;
+        margin-right: 1rem;
+      }
+      .image-preview {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        margin-top: 10px;
+        display: none;
+        border-radius: 5px;
+        border: 1px solid #ddd;
+      }
+      .add-room-btn {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background-color: #007bff;
+        color: #fff;
+        font-size: 24px;
+        border: none;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transition: background-color 0.3s, transform 0.3s;
+      }
+      .add-room-btn:hover {
+        background-color: #0056b3;
+        transform: scale(1.1);
+      }
+      .amenity-icon {
+        font-size: 24px;
+        margin: 10px; /* Ensure equal spacing */
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .amenity-icon.selected {
+        color: #007bff;
+      }
+      .amenity-icon span {
+        font-size: 12px;
+        margin-top: 5px;
+      }
+      .amenity-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between; /* Ensure equal spacing */
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div th:replace="~{home/common/nav::studyCafeTopbar}"></div>
+      <div class="row">
+        <div th:replace="~{home/common/nav::studyCafeSidebar}"></div>
+        <div class="col">
+          <div class="row">
+            <!-- 스터디룸 카드 -->
+            <div class="col-10">
+              <div class="button-container my-2 mt-2">
+                <button type="button" class="add-room-btn" onclick="registerModal()">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="row" >
+            <div class="col-auto px-4" th:each="list : ${roomList}" >
+                  <div class="card m-0" style="width: 18rem" th:onclick="roomDetail([[${list.id}]])">
+                    <img th:src="|/images/${list.image_link}|" class="card-img-top" alt="스터디룸 이미지" />
+                    <div class="card-body" style="background-color: RGB(247, 247, 249)">
+                      <h5 class="card-title" th:text="${list.study_room_name}">스터디룸 1</h5>
+                      <p class="card-text" th:if="${list.room_type == '1'}">2-4인실</p>
+                      <p class="card-text" th:if="${list.room_type == '2'}">4-6인실</p>
+                      <p class="card-text" th:if="${list.room_type == '3'}">8인실 이상</p>
+                      <p class="mb-0">
+                        <strong>상태:</strong> 
+                        <span class="text-success" th:if="${list.room_status == '1'}">공사중</span>
+                        <span class="text-success" th:if="${list.room_status == '2'}">인테리어중</span>
+                        <span class="text-success" th:if="${list.room_status == '3'}">청소중</span>
+                        <span class="text-success" th:if="${list.room_status == '4'}">사용가능</span>
+                      </p>
+                    </div>
+                  </div>
+                
+                
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 상세보기 모달 -->
+    <div class="modal fade" id="room1Modal" tabindex="-1" aria-labelledby="room1ModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="room1ModalLabel">스터디룸 세부정보</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <!--상세정보-->
+            <div id="viewMode1">
+              <div id="mainImage">
+                <img id="mainImageId" src="/public/image/home/studyroom.jpg" class="img-fluid mb-3" alt="스터디룸 메인 이미지" />
+              </div>
+              <p><strong>수용 인원:</strong> <span id="aaa"></span></p>
+              <p><strong>상태:</strong> <span id="bbb">6인실</span></p>
+              <p><strong>설명:</strong> <span id="ccc">6인실</span></p>
+              <p><strong>편의시설:</strong> <span id="amenities">6인실</span></p>
+              <div class="mt-3">
+                <strong>상세 이미지</strong>
+                <div class="d-flex flex-wrap" id="imageDetailddd">
+                  <img id="ddd" src="/public/image/home/studyroom.jpg" class="image-preview me-2" />
+                  <img src="/public/image/home/studyroom2.jpg" class="image-preview me-2" />
+                </div>
+              </div>
+              <div class="d-flex justify-content-end mt-3">
+                <button id="deleteButton" type="button" class="btn btn-danger me-2" onclick="deleteButton()">삭제</button>
+                <button type="button" class="btn btn-primary me-2" onclick="switchToEditMode(1)">수정</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
+              </div>
+            </div>
+
+            <!--수정부분-->
+
+            <form id="editMode1" style="display: none">
+              <div class="mb-3">
+                <input type="hidden" id="room_id" />
+                <label for="editRoomName" class="form-label">스터디룸 이름</label>
+                <input type="text" class="form-control" id="editRoomName" value="스터디룸 1" required />
+              </div>
+              <div class="mb-2">
+                <label for="editRoomCapacity" class="form-label">수용 인원</label>
+                <select class="form-select" id="editRoomCapacity" required>
+                  <option value="1" selected>2-4인실</option>
+                  <option value="2">4-6인실</option>
+                  <option value="3">8인실 이상</option>\
+                  </select>
+              </div>
+              <div class="mb-3">
+                <label for="editRoomStatus" class="form-label">상태</label>
+                <select class="form-select" id="editRoomStatus" required>
+                  <option value="1" selected>공사중</option>
+                  <option value="2">인테리어중</option>
+                  <option value="3">청소중</option>
+                  <option value="4">사용가능</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="editRoomDescription" class="form-label">설명</label>
+                <textarea class="form-control" id="editRoomDescription" rows="3" required>이 스터디룸은 최신 시설을 갖추고 있으며, 편안한 학습 환경을 제공합니다.</textarea>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">편의시설</label>
+                <div class="amenity-container">
+                  <div data-value="1" class="amenity-icon" onclick="toggleAmenity(this)">
+                    <i class="bi bi-wifi"></i>
+                    <span >Wi-Fi</span>
+                  </div>
+                  <div data-value="2" class="amenity-icon" onclick="toggleAmenity(this)">
+                    <i class="bi bi-snow"></i>
+                    <span>에어컨</span>
+                  </div>
+                  <div data-value="3" class="amenity-icon" onclick="toggleAmenity(this)">
+                    <i class="bi bi-easel"></i>
+                    <span>화이트보드</span>
+                  </div>
+                  <div data-value="4" class="amenity-icon" onclick="toggleAmenity(this)">
+                    <i class="bi bi-projector"></i>
+                    <span>빔프로젝터</span>
+                  </div>
+                  <div data-value="5" class="amenity-icon" onclick="toggleAmenity(this)">
+                    <i class="bi bi-tv"></i>
+                    <span>TV</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="editRoomMainImage1" class="form-label">메인 이미지</label>
+                <input type="file" class="form-control" id="editRoomMainImage1" onchange="previewMainImage(event, 'mainImagePreview1')" />
+                <img id="mainImagePreview1" class="image-preview" src="/public/image/home/studyroom.jpg" />
+              </div>
+              <div class="mb-3">
+                <label for="editRoomDetailImages1" class="form-label">상세 이미지</label>
+                <input type="file" class="form-control" id="editRoomDetailImages1" multiple onchange="previewDetailImages(event, 'detailImagesPreview1')" />
+                <div id="detailImagesPreview1" class="d-flex flex-wrap">
+                  <img src="/public/image/home/studyroom.jpg" class="image-preview me-2" />
+                  <img src="/public/image/home/studyroom2.jpg" class="image-preview me-2" />
+                </div>
+              </div>
+              <div class="d-flex justify-content-end">
+                <button type="button" onclick="update(event)" class="btn btn-primary me-2">저장</button>
+                <button type="button" class="btn btn-secondary" onclick="switchToViewMode(1)">취소</button>
+              </div>
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+
+    <!-- Modal for Registering a New Room -->
+    <div class="modal fade" id="registerRoomModal" tabindex="-1" aria-labelledby="registerRoomModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="d-flex justify-content-center align-items-center d-none" id="successIcon" 
+              style="display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1050; background-color: rgba(255, 255, 255, 0.9); border-radius: 50%; padding: 20px;">
+              <i class="bi bi-check-circle-fill text-success" style="font-size: 3rem;"></i>
+          </div>
+          <div class="modal-header">
+            <h5 class="modal-title" id="registerRoomModalLabel">스터디룸 등록</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <!-- Registration form here -->
+             
+              <div class="mb-3">
+                <label for="study_room_name" class="form-label">스터디룸 이름</label>
+                <input type="text" class="form-control" id="study_room_name" required />
+              </div>
+              <div class="mb-3">
+                <label for="room_description" class="form-label">상세설명</label>
+                <textarea class="form-control" id="room_description" rows="5" required ></textarea>
+              </div>
+              <div class="mb-3">
+                <label for="room_type" class="form-label">수용 인원</label>
+                <select class="form-select" id="room_type" required>
+                  <option value="1">2-4인실</option>
+                  <option value="2">4-6인실</option>
+                  <option value="3">8인실 이상</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="roomStatus" class="form-label">상태</label>
+                <select class="form-select" id="roomStatus" required>
+                  <option value="1">공사중</option>
+                  <option value="2">인테리어중</option>
+                  <option value="3">청소중</option>
+                  <option value="4">사용가능</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">편의시설</label>
+                <div class="amenity-container">
+                  <div class="amenity-icon" data-value="1" onclick="toggleAmenity(this)">
+                    <i class="bi bi-wifi"></i>
+                    <span>Wi-Fi</span>
+                  </div>
+                  <div class="amenity-icon" data-value="2" onclick="toggleAmenity(this)">
+                    <i class="bi bi-snow"></i>
+                    <span>에어컨</span>
+                  </div>
+                  <div class="amenity-icon" data-value="3" onclick="toggleAmenity(this)">
+                    <i class="bi bi-easel"></i>
+                    <span>화이트보드</span>
+                  </div>
+                  <div class="amenity-icon" data-value="4" onclick="toggleAmenity(this)">
+                    <i class="bi bi-projector"></i>
+                    <span>빔프로젝터</span>
+                  </div>
+                  <div class="amenity-icon" data-value="5" onclick="toggleAmenity(this)">
+                    <i class="bi bi-tv"></i>
+                    <span>TV</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="roomMainImage" class="form-label">메인 이미지</label>
+                <input type="file" class="form-control" id="roomMainImage" required onchange="previewMainImage(event)" />
+                <img id="mainImagePreview" class="image-preview" />
+              </div>
+              <div class="mb-3">
+                <label for="roomDetailImages" class="form-label">상세 이미지</label>
+                <input type="file" class="form-control" id="roomDetailImages" multiple required onchange="previewDetailImages(event)" />
+                <div id="detailImagesPreview"></div>
+              </div>
+              <div class="d-flex justify-content-end">
+                <button class="btn btn-primary me-2" onclick="regiterRoom()">등록</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap 스크립트 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script>
+     let registerRoomModal = bootstrap.Modal.getOrCreateInstance(document.getElementById('registerRoomModal'));
+     let room1Modal = bootstrap.Modal.getOrCreateInstance(document.getElementById('room1Modal'));
+
+      function registerModal() {
+        registerRoomModal.show();
+
+        const successIcon = document.getElementById("successIcon");
+        successIcon.style.display = "none"; // 모달을 열 때마다 체크 아이콘 숨기기
+      }
+
+      function test() {
+      // 모든 선택된 요소의 data-value 또는 input 값 가져오기
+      const selectedValues = Array.from(
+        document.querySelectorAll('.amenity-container .selected')
+      ).map(el => el.getAttribute('data-value')); // 또는 el.querySelector('input').value
+
+      return ;
+    }
+
+
+      //1개만 필요할때 innerText로 넣어주기
+      //상세보기 모달
+      function roomDetail(id){
+        fetch(`/api/studyroom/studyRoomData?id=${id}`)
+        .then((r) => r.json())
+        .then((response) => {
+
+          const mainImage = response.data.studyRoomDto.studyRoomDto.image_link; // 메인 이미지 경로 가져오기
+
+            // 메인 이미지 설정
+            const mainImageElement = document.getElementById("mainImageId");
+            if (mainImage) {
+                mainImageElement.src = `/images/${mainImage}`;
+            } else {
+                mainImageElement.src = "/public/image/home/studyroom.jpg"; // 기본 이미지
+
+            }
+
+             // **상세 이미지 처리**
+             const imageDetailddd = document.getElementById("imageDetailddd");
+              console.log("이미지 추가 시작");
+              imageDetailddd.innerHTML = ''; // 기존 이미지 초기화
+              response.data.ImageDto.forEach((file) => {
+              console.log("이미지 경로:", file.location); // 이미지 경로 확인
+              const img = document.createElement('img');
+              img.src = `/images/${file.location}?${new Date().getTime()}`; // 캐시 방지
+              img.classList.add('image-preview', 'me-2'); // 클래스 추가
+              img.style.display = 'block'; // 기본적으로 표시
+              imageDetailddd.appendChild(img);
+              console.log("이미지 추가 완료:", img);
+          });
+
+            
+
+          let editRoomCapacity = document.getElementById("editRoomCapacity");
+          let study_room_name = document.getElementById("editRoomName");
+          let roomstatus = document.getElementById("editRoomStatus");
+          let editRoomDescription = document.getElementById("editRoomDescription");
+          let room_id = document.getElementById("room_id");
+
+          console.log(response.data.studyRoomDto.studyRoomDto);
+          if(response.data.studyRoomDto.studyRoomDto.room_type == '1'){
+            document.getElementById("aaa").innerText = "2-4인실"
+            editRoomCapacity.value = "2-4인실";
+          }
+          if(response.data.studyRoomDto.studyRoomDto.room_type == '2'){
+            document.getElementById("aaa").innerText = "4-6인실"
+            editRoomCapacity.value = "4-6인실";
+          }
+          if(response.data.studyRoomDto.studyRoomDto.room_type == '3'){
+            document.getElementById("aaa").innerText = "8인실 이상"
+            editRoomCapacity.value = "8인실 이상";
+          }
+          if(response.data.studyRoomDto.studyRoomDto.room_status == '1'){
+            document.getElementById("bbb").innerText = "공사중"
+            roomstatus.value = "공사중";
+          }
+          if(response.data.studyRoomDto.studyRoomDto.room_status == '2'){
+            document.getElementById("bbb").innerText = "인테리어중"
+            roomstatus.value = "인테리어중";
+          }
+          if(response.data.studyRoomDto.studyRoomDto.room_status == '3'){
+            document.getElementById("bbb").innerText = "청소중"
+            roomstatus.value = "청소중";
+          }
+          if(response.data.studyRoomDto.studyRoomDto.room_status == '4'){
+            document.getElementById("bbb").innerText = "사용가능"
+            roomstatus.value = "사용가능";
+          }
+
+          
+          
+
+          document.getElementById("ccc").innerText = response.data.studyRoomDto.studyRoomDto.room_description;
+
+
+          // 편의시설 정보
+          const list = response.data.studyRoomDto.amenitiesDto;
+          // 편의시설 정보 가공
+          const result = list.map(item => item.option)
+          .filter(option => option)
+          .join(", ");
+          document.getElementById("amenities").innerText = result;
+          console.log(list);
+
+
+
+          //여기서 수정 부분 처리
+          room_id.value = response.data.studyRoomDto.studyRoomDto.id;
+          study_room_name.value = response.data.studyRoomDto.studyRoomDto.study_room_name;
+          editRoomCapacity.value = response.data.studyRoomDto.studyRoomDto.room_type;
+          editRoomStatus.value = response.data.studyRoomDto.studyRoomDto.room_status;
+          editRoomDescription.value = response.data.studyRoomDto.studyRoomDto.room_description; 
+
+          
+
+          const roomType = document.getElementById("editRoomCapacity");
+          Array.from(roomType.options).forEach((option) => {
+            if (option.value == response.data.studyRoomDto.studyRoomDto.room_type) {
+              option.selected = true;
+            }
+          });
+
+          const roomStatus = document.getElementById("editRoomStatus");
+          Array.from(roomStatus.options).forEach((option) => {
+            if (option.value == response.data.studyRoomDto.studyRoomDto.room_status) {
+              option.selected = true;
+            }
+          }); 
+
+          console.log(">>>" + response.data.studyRoomDto.amenitiesDto);
+          const amenities = document.querySelectorAll(".amenity-icon[data-value]");
+          amenities.forEach((amenity) => {
+            const data = amenity.getAttribute("data-value");
+            if (response.data.studyRoomDto.amenitiesDto.some((amenityDto) => amenityDto.id == data)) {
+              amenity.classList.add("selected");
+            } else {
+              amenity.classList.remove("selected");
+            }
+
+          });
+
+
+          console.log(response.data.ImageDto); 
+
+          document.getElementById("deleteButton").setAttribute("onclick", `deleteButton(${response.data.studyRoomDto.studyRoomDto.id})`);
+
+          room1Modal.show();
+        })
+      }
+
+
+      function deleteButton(id){
+        const iscomframe = confirm("정말 삭제하시겠습니까?");
+        if(iscomframe){
+          fetch(`/api/studyroom/studyRoomDeleteProcess?id=${id}`)
+          .then((r) => r.json())
+          .then((response) => {
+            alert("삭제되었습니다.");
+        })
+          room1Modal.hide();
+        }
+        
+
+      }
+
+      function viewMode1(){
+        const viewMode1 = document.getElementById("viewMode1");
+        viewMode1.style.display = "block";
+        
+      }
+      
+
+      function regiterRoom() {
+        let study_room_name = document.getElementById("study_room_name").value;
+        let room_type = document.getElementById("room_type").value;
+        let roomStatus = document.getElementById("roomStatus").value;
+        let room_description = document.getElementById("room_description").value;
+        let roomMainImage = document.getElementById("roomMainImage").files[0]; // 단일 파일
+        let roomDetailImages = document.getElementById("roomDetailImages").files; // 다중 파일
+
+        const selectedValues = Array.from(
+        document.querySelectorAll('#registerRoomModal .amenity-container .selected')
+        ).map(el => el.getAttribute('data-value')); // 또는 el.querySelector('input').value
+
+        console.log(selectedValues);
+        
+        const formData = new FormData();
+        formData.append('selectedValues', selectedValues);
+        formData.append('study_room_name', study_room_name);
+        formData.append('room_type', room_type);
+        formData.append('room_status', roomStatus);
+        formData.append('uploadFile', roomMainImage); // 단일 파일 추가
+        formData.append('room_description', room_description);
+        Array.from(roomDetailImages).forEach((file) => {
+          formData.append('uploadFiles', file); // 여러 파일 추가
+        });
+
+        // 폼 데이터 전송
+        fetch('/api/studyroom/studyRoomRegisterProcess1', {
+          method: "POST",
+          body: formData // FormData를 직접 전달
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            console.log(data);
+            
+            // 체크 아이콘을 보이도록 설정
+            const successIcon = document.getElementById("successIcon");
+            successIcon.style.display = "flex"; // 체크 아이콘 표시
+
+
+            // 모달 닫기
+            registerRoomModal.hide();
+            location.href = "/studyroom/roomPage";
+            
+          })
+          .catch((error) => {
+            console.error(error);
+          });
+      }
+
+
+      function switchToEditMode(roomId) {
+        const element = document.getElementById(`viewModeFooter${roomId}`);
+        if (element) {
+            element.style.display = 'none';  // 요소가 있을 때만 스타일을 변경
+        } else {
+            console.error(`요소 viewModeFooter${roomId}가 존재하지 않습니다.`);
+        }
+
+        document.getElementById(`viewMode${roomId}`).style.display = 'none';
+        document.getElementById(`editMode${roomId}`).style.display = 'block';
+        document.getElementById(`viewModeFooter${roomId}`).style.display = 'none';
+        
+      }
+
+      function switchToViewMode(roomId) {
+        document.getElementById(`viewMode${roomId}`).style.display = 'block';
+        document.getElementById(`editMode${roomId}`).style.display = 'none';
+        document.getElementById(`viewModeFooter${roomId}`).style.display = 'block';
+      }
+
+      function previewMainImage(event, previewId) {
+        const mainImagePreview = document.getElementById(previewId);
+        mainImagePreview.src = URL.createObjectURL(event.target.files[0]);
+        mainImagePreview.style.display = 'block';
+      }
+
+      function previewDetailImages(event, previewContainerId) {
+        const detailImagesPreview = document.getElementById(previewContainerId);
+        detailImagesPreview.innerHTML = '';
+        Array.from(event.target.files).forEach((file) => {
+          const img = document.createElement('img');
+          img.src = URL.createObjectURL(file);
+          img.classList.add('image-preview');
+          img.style.display = 'block';
+          detailImagesPreview.appendChild(img);
+        });
+      }
+
+      function toggleAmenity(icon) {
+        icon.classList.toggle('selected');
+      }
+
+      function update(event) {
+
+        event.preventDefault(); // 기본 동작 방지
+
+        let editRoomCapacity = document.getElementById("editRoomCapacity").value;
+        let study_room_name = document.getElementById("editRoomName").value;
+        let editRoomStatus = document.getElementById("editRoomStatus").value;
+        let room_description = document.getElementById("editRoomDescription").value;
+        let room_id = document.getElementById("room_id").value;
+        let roomMainImage = document.getElementById("editRoomMainImage1").files[0]; // 단일 파일
+        let roomDetailImages = document.getElementById("editRoomDetailImages1").files; // 다중 파일
+
+        const selectedValues2 = Array.from(
+          document.querySelectorAll('#room1Modal .amenity-container .selected')
+        ).map(el => el.getAttribute('data-value')); // 또는 el.querySelector('input').value
+
+        const formData2 = new FormData();
+        formData2.append('selectedValues', selectedValues2);
+        formData2.append('study_room_name', study_room_name);
+        formData2.append('room_status', editRoomStatus);
+        formData2.append('room_description', room_description);
+        formData2.append('id', room_id);
+        formData2.append('room_type', editRoomCapacity);
+        formData2.append('uploadFile', roomMainImage); // 단일 파일 추가
+        Array.from(roomDetailImages).forEach((file) => {
+          formData2.append('uploadFiles', file); // 여러 파일 추가
+        });
+
+        // 폼 데이터 전송
+        fetch('/api/studyroom/studyRoomUpdateProcess1', {
+          method: "POST",
+          body: formData2 // FormData를 직접 전달
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            console.log("data" + data);
+            
+            // 모달 닫기
+            room1Modal.hide();
+
+            location.href = "/studyroom/roomPage";
+
+            
+          })
+          .catch((error) => {
+            console.error(error);
+          });
+      }
+
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  </body>
+</html>
+ 

@@ -18,14 +18,14 @@ import lombok.extern.slf4j.Slf4j;
 @Service
 @RequiredArgsConstructor
 @Slf4j
-public class KakaoService {
+public class KakaoLoginService {
 
     private String clientId;
     private final String KAUTH_TOKEN_URL_HOST;
     private final String KAUTH_USER_URL_HOST;
     
     @Autowired
-    public KakaoService(@Value("${kakao.client_id}")String clientId) {
+    public KakaoLoginService(@Value("${kakao.client_id}")String clientId) {
         this.clientId = clientId;
         KAUTH_TOKEN_URL_HOST = "https://kauth.kakao.com/oauth/token";
         KAUTH_USER_URL_HOST = "https://kapi.kakao.com/v2/user/me";

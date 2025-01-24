@@ -2,6 +2,54 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.ja.kilometer.hmy.mapper.GiftSqlMapper">
 
+    <insert id="registerGiftProduct">
+        INSERT INTO gift_product(
+            staff_id,
+            category_id,
+            name,
+            brand,
+            content,
+            title_image,
+            quantity,
+            price
+            )
+        VALUES(
+            #{staff_id},
+            #{category_id},
+            #{name},
+            #{brand},
+            #{content},
+            #{title_image},
+            #{quantity},
+            #{price}
+        )
+    </insert>
+
+    <select id="giftProductList">
+        SELECT * FROM gift_product gp
+        ORDER BY gp.id DESC;
+    </select>
+
+    <select id="findCategoryId">
+        SELECT * FROM gift_category gc
+        WHERE gc.id = #{id}
+    </select>
+
+    <delete id="deleteGiftProduct">
+        DELETE FROM gift_product
+        WHERE id = #{id}
+    </delete>
+
+    <update id="updateGiftProduct">
+        UPDATE gift_product 
+        SET 
+            name = #{name},
+            quantity  = #{quantity},
+            price = #{price},
+            status = #{status}
+        WHERE id = #{id}
+    </update>
+
     
     
 </mapper>

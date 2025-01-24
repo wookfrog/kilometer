@@ -41,8 +41,25 @@ public class HomeController {
         return "psh/loginPage";
     }  
 
-    @RequestMapping("/home/sidebar")
-    public String aaaa(){
-        return "home/common/sidebar";
-    }   
+    @RequestMapping("/kakao/kakaopay/fail")
+    public String payFail(){
+        return "kakao/kakaoPayFail";
+    }
+
+    @RequestMapping("/kakao/kakaopay/cancle")
+    public String payCancel(){
+        return "kakao/kakaoPayCancel";
+    }
+
+    @RequestMapping("/user/myPage")
+    public String myPage(){
+        return"kdy/myPage";
+    }
+    // @RequestMapping("/home/sidebar")
+    // public String aaaa(){
+    //     return "home/common/sidebar";
+    // }
+    
+    
+
 }

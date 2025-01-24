@@ -54,5 +54,124 @@
         DELETE FROM parent_user  where id = #{id} 
     </delete>
 
+    <insert id="insertMomChance">
+        INSERT into mom_chance (parent_children_id , booster ,period )
+        values( #{parent_children_id},  #{booster} , #{period})
+    </insert>
+    <select id="findParentChildrenIdByParentIdAndUserId" resultType="int">
+        SELECT id FROM parent_children where parent_id = #{parent_id} and user_id = #{user_id}
+    </select>
+
+
+    <select id="notReceivedMomChance" resultType="com.ja.kilometer.jwm.dto.MomChanceDto">
+
+        SELECT * FROM mom_chance mc where parent_children_id =#{parent_children_id} and acceptance_date IS NULL
+    </select>
+
+    <delete id="deleteMomChance">
+        DELETE from mom_chance where id = #{id}
+    </delete>
+
+    <update id="updateMomChanceReadStateN">
+        update mom_chance  set read_state = 'n' where id =#{id}
+    </update>
+
+
+    <!--주차 입퇴실 정보  -->
+    <select id="weekAttendanceLog" resultType="map">
+            WITH RECURSIVE date_range AS (
+            SELECT DATE(DATE_SUB(#{date}, INTERVAL (DAYOFWEEK(#{date}) - 2 + 7) % 7 DAY)) AS date
+            UNION ALL
+            SELECT DATE_ADD(date, INTERVAL 1 DAY)
+            FROM date_range
+            WHERE date &lt; DATE_ADD(DATE(DATE_SUB(#{date}, INTERVAL (DAYOFWEEK(#{date}) - 2 + 7) % 7 DAY)), INTERVAL 6 DAY)
+        )
+        SELECT 
+            dr.date,
+            DAYNAME(dr.date) AS day_of_week,
+            COALESCE(ual.id, 'No record') AS record_id,
+            COALESCE(ual.duration) AS duration,
+            COALESCE(TIME(ual.entry_time), '00:00:00') AS entry_time,
+            COALESCE(TIME(ual.exit_time), '00:00:00') AS exit_time
+        FROM date_range dr
+        LEFT JOIN user_attendance_log ual ON DATE(ual.date) = dr.date
+        ORDER BY dr.date;
+    </select>
+
+
+    <select id="monthAttendanceLog" resultType="map">
+        WITH RECURSIVE dates(date) AS (
+        SELECT DATE(CONCAT(#{year}, '-', LPAD(#{month}, 2, '0'), '-01'))
+        UNION ALL
+        SELECT date + INTERVAL 1 DAY
+        FROM dates
+        WHERE date &lt; LAST_DAY(DATE(CONCAT(#{year}, '-', LPAD(#{month}, 2, '0'), '-01')))
+        ),
+        weeks(week_number, start_date, end_date) AS (
+        SELECT 
+            WEEK(date, 1) AS week_number, -- ISO 주차 계산: 월요일 시작
+            MIN(date) AS start_date,
+            MAX(date) AS end_date
+        FROM dates
+        GROUP BY WEEK(date, 1)
+        )
+        SELECT 
+        w.week_number,
+        w.start_date,
+        w.end_date,
+        SEC_TO_TIME(AVG(TIME_TO_SEC(time(t.entry_time)))) AS avg_entrytime,
+        SEC_TO_TIME(AVG(TIME_TO_SEC(time(t.exit_time)))) AS avg_exittime,
+        AVG(t.duration) AS avg_duration
+        FROM 
+        weeks w
+        LEFT JOIN 
+        user_attendance_log t ON DATE(t.entry_time) BETWEEN w.start_date AND w.end_date
+        GROUP BY 
+        w.week_number, w.start_date, w.end_date
+        ORDER BY 
+        w.week_number ASC;
+    </select>
+
+    <select id="yearAttendanceLog" resultType="map">
+         WITH RECURSIVE months(month) AS (
+            SELECT 1
+            UNION ALL
+            SELECT month + 1 FROM months WHERE month &lt; 12
+        )
+        SELECT 
+            m.month,
+            TIME_FORMAT(AVG(t.entry_time), '%H:%i:%s') AS avg_entrytime,
+            TIME_FORMAT(AVG(t.exit_time), '%H:%i:%s') AS avg_exittime,
+            TIME_FORMAT(
+                SEC_TO_TIME(
+                    AVG(TIME_TO_SEC(TIMEDIFF(t.exit_time , t.entry_time)))
+                ), 
+                '%H:%i:%s'
+            ) AS avg_duration
+        FROM 
+            months m
+        LEFT JOIN 
+            user_attendance_log t ON MONTH(t.entry_time) = m.month AND YEAR(t.entry_time) = #{year}
+        GROUP BY 
+            m.month
+        ORDER BY 
+            m.month;
+
+    </select>
+
+
+    <select id="findAlramByParentId"  resultType="com.ja.kilometer.jwm.dto.parentAlramDto">
+        SELECT * FROM parent_alram where parent_user_id = #{parent_user_id};
+
+    </select>
+
+    <insert id="insertParentAlram">
+        insert into parent_alram(parent_user_id , title ,content )values(#{parent_user_id},#{title} , #{content} );
+    </insert>
+
+   
+
+
+
     
 </mapper>

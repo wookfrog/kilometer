@@ -6,6 +6,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.ja.kilometer.jwm.dto.MomChanceDto;
 import com.ja.kilometer.jwm.dto.ParentUserDto;
 import com.ja.kilometer.jwm.momsservice.MomsService;
 
@@ -115,7 +116,17 @@ public class MomsController {
     public String momchancePage(HttpSession session , Model model){
         ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
         int parent_id = parentUserDto.getId();
+        MomChanceDto momChanceDto = momsService.notReceivedMomChance(parent_id);
+
+        if(momChanceDto != null){
+            model.addAttribute("momchance", momChanceDto);
+        }
+
         model.addAttribute("userInfo",  momsService.userInfoMap(parent_id));
+
+
+
+
         return "jwm/moms/momchancePage";
     }
 
@@ -155,7 +166,12 @@ public class MomsController {
     }
 
     @RequestMapping("momchanceSendPage")
-    public String momchanceSendPage(){
+    public String momchanceSendPage(HttpSession session , Model model){
+        ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
+        int parent_id = parentUserDto.getId();
+        model.addAttribute("userInfo",  momsService.userInfoMap(parent_id));
+
+
 
 
         return "jwm/moms/momchanceSendPage";
@@ -168,7 +184,35 @@ public class MomsController {
         return "redirect:/moms/loginPage";
     }
 
+    @RequestMapping("momchanceSendProcess")
+    public String momchanceSendProcess(Model model,HttpSession session , @RequestParam("user_id") int user_id , MomChanceDto momchance){
+        ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
+        momsService.insertMomChance(parentUserDto.getId(), user_id, momchance);
+        int parent_id = parentUserDto.getId();
+
+        model.addAttribute("userInfo",  momsService.userInfoMap(parent_id));
+        model.addAttribute("momchance", momchance);
+        return "jwm/moms/momchanceSendCompletePage";
+    }
+
+
+    @RequestMapping("deleteSendMomChance")
+    public String deleteSendMomChance(@RequestParam("id") int id){
+
+        momsService.deleteMomChance(id);
+        return "redirect:/moms/momchancePage";
+    }
     
+
+
+    @RequestMapping("alramPage")
+    public String alramPage(HttpSession session , Model model){
+        ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
+        model.addAttribute("alramInfoList",  momsService.findAlramByParentId(parentUserDto.getId()) );
+        
+
+        return "jwm/moms/alramPage";
+    }
 
 
 }

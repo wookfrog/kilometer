@@ -2,6 +2,7 @@ package com.ja.kilometer.jwm.dto;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.List;
 
 import lombok.Data;
 

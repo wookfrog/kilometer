@@ -30,6 +30,11 @@
         SELECT * FROM study_room WHERE is_delete = 'false' AND study_cafe_id = #{cafeId} ORDER BY id desc;
     </select>
 
+    <!--스터디룸 별 등록 순 뽑기-->
+    <select id="studyRoomUserList" resultType="com.ja.kilometer.kim.dto.StudyRoomDto">
+       SELECT * FROM study_room WHERE study_cafe_id = #{study_cafe_id};
+    </select>
+
     <!--삭제-->
     <update id="deleteStudyRoom">
         UPDATE study_room
@@ -65,10 +70,26 @@
 
     <!--스터디룸 예약-->
     <insert id="insertRoomReservation">
-        INSERT INTO room_reservation(studyroom_id,student_id,status,date,check_in_time,check_out_time)
-        VALUES(#{studyroom_id},#{student_id},#{status},#{date},#{check_in_time},#{check_out_time});
+        <selectKey keyProperty="id" resultType="int" order="AFTER">
+            SELECT max(id) from room_reservation;
+        </selectKey>
+        INSERT INTO room_reservation(studyroom_id,user_id,status,date)
+        VALUES(#{studyroom_id},#{user_id},'사용전',#{date});
     </insert>
 
+    <!--스터디룸 예약시간-->
+    <insert id="insertReservationTime">
+        INSERT INTO room_reservation_time(reservation_id,reservation_time)
+        VALUES(#{reservation_id},#{reservation_time});
+    </insert>
+
+    <select id="alreadyReservation" resultType="com.ja.kilometer.kim.dto.RoomReservationTimeDto">
+        SELECT * FROM room_reservation_time WHERE reservation_id in(SELECT id FROM room_reservation
+        WHERE studyroom_id = #{studyroom_id} AND date = #{date});
+    </select>
+
+
+    <!--스터디룸 리스트 정보-->
     <select id="findReservationStudyroomList" resultType="com.ja.kilometer.kim.dto.RoomReservationDto">
         SELECT * FROM room_reservation rr
         WHERE 1=1
@@ -114,6 +135,26 @@
         <if test="image_link != null"> ,image_link = #{image_link} </if>
         WHERE id = #{id};
     </update>
+
+    <!--예약된 시간 카운트 가져오기-->
+    <select id="countTime" resultType="map">
+        SELECT       rr.date,
+            COUNT(rrt.reservation_time) as count
+        FROM      
+            room_reservation rr 
+        INNER JOIN    
+            room_reservation_time rrt ON rr.id = rrt.reservation_id
+        WHERE       
+            studyroom_id = ${studyroomId} 
+        AND       rr.date BETWEEN  '${startDate}' AND '${endDate}'
+        GROUP BY    
+            rr.date
+        ORDER BY    
+            rr.date ASC 
+        ;
+    </select>
+
+
     
 
 

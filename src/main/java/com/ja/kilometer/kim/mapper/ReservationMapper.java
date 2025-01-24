@@ -1,6 +1,7 @@
 package com.ja.kilometer.kim.mapper;
 
 import java.util.List;
+import java.util.Map;
 
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
@@ -9,6 +10,7 @@ import com.ja.kilometer.kim.dto.AmenitiesDto;
 import com.ja.kilometer.kim.dto.RoomAmenities;
 import com.ja.kilometer.kim.dto.RoomImageDto;
 import com.ja.kilometer.kim.dto.RoomReservationDto;
+import com.ja.kilometer.kim.dto.RoomReservationTimeDto;
 import com.ja.kilometer.kim.dto.StudyRoomDto;
 
 @Mapper
@@ -43,6 +45,17 @@ public interface ReservationMapper {
     public void updateStudyRoom(StudyRoomDto studyRoomDto);
 
     public void deleteStudyRoom(int id);
+
+    //스터디룸 유저 페이지 리스트
+    public List<StudyRoomDto> studyRoomUserList(int study_cafe_id);
+
+    public void insertRoomReservation(RoomReservationDto roomReservationDto);
+
+    public void insertReservationTime(RoomReservationTimeDto roomReservationTimeDto);
+
+    public List<RoomReservationTimeDto> alreadyReservation(RoomReservationDto roomReservationDto);
+
+    public List<Map<String,Object>> countTime (@Param("startDate") String startDate, @Param("studyroomId") int studyroomId , @Param("endDate") String endDate);
 
 
 }

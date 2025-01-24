@@ -1,5 +1,6 @@
 package com.ja.kilometer.jwm.momscontroller;
 
+import java.sql.Time;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -86,6 +87,47 @@ public class RestMomsController {
         return responseDto;
     }
 
+    @RequestMapping("resendMomchance")
+    public RestResponseDto resendMomchance( @RequestParam("id") int id){
+        RestResponseDto responseDto = new RestResponseDto();
+        responseDto.setResult("success");
+
+        momsService.updateMomChanceReadStateN(id);
+        return responseDto;
+    }
+
+    @RequestMapping("weekAttendanceLog")
+    public RestResponseDto weekAttendanceLog(@RequestParam("weeknum") String param){
+        RestResponseDto responseDto = new RestResponseDto();
+        responseDto.setResult("success");
+        responseDto.add("weekAttendanceLog", momsService.AttendanceLog(param));
+
+
+
+        return responseDto;
+    }
+
+    @RequestMapping("monthAttendanceLog")
+    public RestResponseDto monthAttendanceLog(@RequestParam("year") String year , @RequestParam("month") String month){
+        RestResponseDto responseDto = new RestResponseDto();
+        responseDto.setResult("success");
+        responseDto.add("monthAttendanceLog", momsService.monthAttendanceLog(year, month));
+        
+        
+        
+
+
+        return responseDto;
+    }
+
+    @RequestMapping("yearAttendanceLog")
+    public RestResponseDto yearAttendanceLog(@RequestParam("year") String year){
+        RestResponseDto responseDto = new RestResponseDto();
+        responseDto.setResult("success");
+        responseDto.add("yearAttendanceLog", momsService.yearAttendanceLog(year));
+        
+        return responseDto;
+    }
 
 
 }
