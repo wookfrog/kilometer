@@ -9,6 +9,7 @@ import org.apache.ibatis.annotations.Param;
 import com.ja.kilometer.jwm.dto.MomChanceDto;
 import com.ja.kilometer.jwm.dto.ParentChildrenDto;
 import com.ja.kilometer.jwm.dto.ParentUserDto;
+import com.ja.kilometer.jwm.dto.parentAlramDto;
 import com.ja.kilometer.kdy.dto.AttendanceLogDto;
 import com.ja.kilometer.kdy.dto.UserDto;
 
@@ -52,5 +53,8 @@ public interface MomsSqlMapper {
 
     public List<Map<String,Object>> yearAttendanceLog(@Param("year") String year);
 
+    public List<parentAlramDto> findAlramByParentId(int parent_user_id);
+
+    public void insertParentAlram(parentAlramDto parentAlramDto);
 
 }

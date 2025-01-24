@@ -159,6 +159,16 @@
 
     </select>
 
+
+    <select id="findAlramByParentId"  resultType="com.ja.kilometer.jwm.dto.parentAlramDto">
+        SELECT * FROM parent_alram where parent_user_id = #{parent_user_id};
+
+    </select>
+
+    <insert id="insertParentAlram">
+        insert into parent_alram(parent_user_id , title ,content )values(#{parent_user_id},#{title} , #{content} );
+    </insert>
+
    
 
 

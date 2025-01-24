@@ -2,6 +2,7 @@ package com.ja.kilometer.jwm.momsservice;
 
 import java.sql.Time;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -12,6 +13,7 @@ import org.springframework.stereotype.Service;
 import com.ja.kilometer.jwm.dto.MomChanceDto;
 import com.ja.kilometer.jwm.dto.ParentChildrenDto;
 import com.ja.kilometer.jwm.dto.ParentUserDto;
+import com.ja.kilometer.jwm.dto.parentAlramDto;
 import com.ja.kilometer.jwm.momsmapper.MomsSqlMapper;
 import com.ja.kilometer.kdy.dto.AttendanceLogDto;
 import com.ja.kilometer.kdy.dto.UserDto;
@@ -82,8 +84,10 @@ public class MomsService {
         parentChildrenDto.setUser_id(user_id);
         int parentChildrenId= momsSqlMapper.findParentChildrenIdByParentIdAndUserId(parentChildrenDto);
         momChanceDto.setParent_children_id(parentChildrenId);
-
         momsSqlMapper.insertMomChance(momChanceDto);
+
+
+
    }
 
    public MomChanceDto notReceivedMomChance(int parent_id){
@@ -182,6 +186,27 @@ public class MomsService {
         }
 
         return list;
+   }
+
+   public List<Map<String, Object>> findAlramByParentId(int parent_user_id){
+        List<Map<String,Object>> result = new ArrayList<>();
+
+        for(parentAlramDto parentAlramDto : momsSqlMapper.findAlramByParentId(parent_user_id)){
+            Map<String,Object> map = new HashMap<>();
+            Date send_at = parentAlramDto.getCreated_at();
+            
+
+
+            System.out.println(send_at);
+            map.put("parentAlramDto", parentAlramDto);
+            map.put("send_at", send_at);
+
+            result.add(map);
+        }
+        
+
+
+        return result;  
    }
 
 
