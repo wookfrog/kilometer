@@ -27,4 +27,47 @@
     VALUES (#{challenge_id}, #{user_id})
   </insert>
 
+  <!-- 리스트 조회 -->
+  <select id="selectChallenges" resultType="com.ja.kilometer.kmj.dto.ChallengeDto">
+    SELECT 
+      c.*, 
+      ci.challenge_image_url, 
+      COUNT(cp.user_id) AS participant_count 
+    FROM challenge c 
+    LEFT JOIN challenge_image ci ON c.id = ci.challenge_id 
+    LEFT JOIN challenge_player cp ON c.id = cp.challenge_id 
+    <where>
+      <if test="challenge_type != null">
+        c.challenge_type = #{challenge_type}
+      </if>
+    </where>
+    GROUP BY c.id, ci.challenge_image_url
+    ORDER BY c.id DESC
+  </select>
+
+  <!-- 글 작성자 정보 이용 -->
+  <select id="findByUserId" resultType="com.ja.kilometer.kdy.dto.UserDto">
+    SELECT * 
+    FROM `user` u 
+    WHERE u.id = #{id};
+  </select>
+
+  <!-- 이미지 글번호 뽑아내기 -->
+  <select id="imageByChallengeId" resultType="com.ja.kilometer.kmj.dto.ChallengeImageDto">
+    SELECT * FROM challenge_image ci 
+    WHERE challenge_id = #{challenge_id}
+  </select>
+
+  <!-- 참가자 매칭 -->
+  <select id="challengeByPlayer" resultType="com.ja.kilometer.kmj.dto.ChallengePlayerDto">
+    SELECT * FROM challenge_player cp 
+    WHERE cp.challenge_id = {challenge_id}
+  </select>
+
+  <select id="getAllParticipantCounts" resultType="map">
+    SELECT challenge_id, COUNT(*) AS participant_count
+    FROM challenge_player
+    GROUP BY challenge_id
+  </select>
+
 </mapper>

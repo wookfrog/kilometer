@@ -17,6 +17,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.ja.kilometer.jwm.dto.RestResponseDto;
 import com.ja.kilometer.kim.dto.RoomImageDto;
+import com.ja.kilometer.kim.dto.RoomReservationDto;
 import com.ja.kilometer.kim.dto.StudyRoomDto;
 import com.ja.kilometer.kim.service.ReservationService;
 import com.ja.kilometer.psh.dto.StudyCafeAdminDto;
@@ -139,6 +140,17 @@ public class RestReservationController {
         reservationService.deleteStudyRoom(id);
         responseDto.setResult("success");
         return responseDto;
+    }
+
+    @RequestMapping("alreadyReservation")
+    public RestResponseDto alreadyReservation(RoomReservationDto roomReservationDto){
+        RestResponseDto responseDto = new RestResponseDto();
+        responseDto.add("reservedTimes", reservationService.getReservedTimes(roomReservationDto));
+        responseDto.setResult("success");
+        
+        // reservationService.getReservedTimes(roomReservationDto);
+        return responseDto;
+        //@RequestBody를 사용하면, RoomReservationDto 객체를 JSON 형식으로 받을 수 있습니다.
     }
 
     

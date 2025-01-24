@@ -55,4 +55,11 @@ public class GiftController {
         return "redirect:/gift/giftListPage";
     }
 
+    @RequestMapping("updateGiftProduct")
+    public String updateGiftProduct(GiftProductDto giftProductDto, @RequestParam("id") int id){
+        giftService.updateGiftProduct(giftProductDto, id);
+
+        return "redirect:/gift/giftListPage";
+    }
+
 }

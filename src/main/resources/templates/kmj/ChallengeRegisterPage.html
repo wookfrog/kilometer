@@ -290,6 +290,12 @@
     <script>
 
         document.addEventListener('DOMContentLoaded', () => {
+            // 뒤로가기 버튼 클릭 이벤트 처리
+            document.querySelector('.my-back-btn').addEventListener('click', () => {
+                window.location.href = '/challenge/mainPage';
+            });
+
+
             // 포인트 정보
             const pointInfoElement = document.querySelector('.point-info');
             const availablePointsElements = document.querySelectorAll('.available-points');
@@ -308,6 +314,22 @@
                     el.textContent = pointsToDisplay;
                 });
             }
+
+            // entry_points 입력 제한
+            const entryPointsInput = document.getElementById('entry_points');
+            const availablePoints = pointInfoElement
+                ? parseInt(pointInfoElement.getAttribute('data-available-points'), 10)
+                : 0;
+
+            entryPointsInput.addEventListener('input', () => {
+                const enteredValue = parseInt(entryPointsInput.value, 10);
+
+                if (enteredValue > availablePoints) {
+                    alert(`참가비는 보유 포인트(${availablePoints}P)를 초과할 수 없습니다.`);
+                    entryPointsInput.value = availablePoints; // 최대값으로 수정
+                }
+            });
+
             // 챌린지 제목 글자수 카운터
             const inputField = document.getElementById('challenge_title');
             const charCounter = document.getElementById('charCounter');
@@ -337,18 +359,27 @@
             // 날짜 선택 모달
             window.openDatePicker = function () {
                 const today = new Date();
-                const tomorrow = new Date(today);
-                tomorrow.setDate(today.getDate() + 1);
+                const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
 
+                // YYYY-MM-DD 형식으로 포맷
+                const formattedTomorrow = `${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, '0')}-${String(tomorrow.getDate()).padStart(2, '0')}`;
+
+                // 시작일 설정
                 const startDateInput = document.getElementById('start_date');
-                startDateInput.min = tomorrow.toISOString().split('T')[0];
-                startDateInput.value = tomorrow.toISOString().split('T')[0];
+                startDateInput.min = formattedTomorrow; // 최소값
+                startDateInput.value = formattedTomorrow; // 기본값
 
+                // 종료일 초기화
                 const endDateInput = document.getElementById('end_date');
-                endDateInput.min = startDateInput.value;
-                endDateInput.value = '';
+                endDateInput.min = formattedTomorrow; // 최소값
+                endDateInput.value = ''; // 초기화
 
                 document.getElementById('dateModalContainer').style.display = 'flex'; // 모달 열기
+            };
+            
+            // 모달 숨기기기
+            window.closeDatePicker = function () {
+                document.getElementById('dateModalContainer').style.display = 'none';
             };
 
             // 날짜 확인 및 동기화
@@ -434,6 +465,18 @@
                     inputField.max = 360; // 최대 360시간
                 }
 
+                inputField.addEventListener('input', () => {
+                    const value = parseInt(inputField.value, 10);
+                    const min = parseInt(inputField.min, 10);
+                    const max = parseInt(inputField.max, 10);
+
+                    if (value < min) {
+                        inputField.value = min;
+                    } else if (value > max) {
+                        inputField.value = max;
+                    }
+                });
+
                 // 입력 필드 아래에 표시할 텍스트 생성
                 const infoText = document.createElement('div');
                 infoText.className = 'info-text';
@@ -449,7 +492,7 @@
                 innerContainer.appendChild(label);
                 innerContainer.appendChild(inputField);
                 inputContainer.appendChild(innerContainer);
-                inputContainer.appendChild(infoText); // 추가 텍스트 추가
+                inputContainer.appendChild(infoText);
 
                 // 선택한 버튼 바로 아래에 입력 필드 추가
                 buttonElement.parentNode.insertBefore(inputContainer, buttonElement.nextSibling);
@@ -468,7 +511,13 @@
             });
 
             // 폼 제출
-            function submitForm() {
+            function submitForm(event) {
+                event.preventDefault(); // 기본 동작 방지
+
+                const form = document.getElementById('challengeForm');
+                // const formData = new FormData(form);
+
+                // 유효성 검사
                 const period = document.getElementById('period').value;
                 const challengeType = document.getElementById('challenge_type').value;
                 const dailyTargetHours = document.getElementById('daily_target_hours')?.value || null;
@@ -477,35 +526,44 @@
                 const challengeTitle = document.getElementById('challenge_title').value;
                 const challengeContent = document.getElementById('challenge_content').value;
                 const challengeImage = document.getElementById('challenge_image_url').files[0];
-                
-                let targetHours = null;
-                if (challengeType === 'daily') {
-                    targetHours = document.getElementById('daily_target_hours')?.value;
-                } else if (challengeType === 'total') {
-                    targetHours = document.getElementById('total_target_hours')?.value;
+                const targetHours = challengeType === 'daily'
+                    ? document.getElementById('daily_target_hours')?.value
+                    : document.getElementById('total_target_hours')?.value;
+
+                const validations = [
+                    { condition: !period, message: '기간을 선택해주세요.' },
+                    { condition: !challengeType, message: '챌린지 타입을 선택해주세요.' },
+                    { condition: challengeType === 'daily' && (targetHours < 1 || targetHours > 24), message: '매일 목표 시간은 최소 1시간, 최대 24시간입니다.' },
+                    { condition: challengeType === 'total' && (targetHours < 1 || targetHours > 360), message: '총 목표 시간은 최소 1시간, 최대 360시간입니다.' },
+                    { condition: !entryPoints, message: '참가비를 입력해주세요.' },
+                    { condition: isNaN(entryPoints) || entryPoints < 100 || entryPoints > 1000, message: '참가비는 100P에서 1000P 사이여야 합니다.' },
+                    { condition: !challengeTitle, message: '챌린지 이름을 입력해주세요.' },
+                    { condition: !challengeContent, message: '챌린지 설명을 입력해주세요.' },
+                    { condition: !challengeImage, message: '대표 이미지를 업로드해주세요.' }
+                ];
+
+                for (const validation of validations) {
+                    if (validation.condition) {
+                        alert(validation.message); // 오류 메시지 출력
+                        return false; // 폼 전송 중단
+                    }
                 }
 
-                if (dailyTargetHours && (dailyTargetHours < 1 || dailyTargetHours > 24)) {
-                    return alert('매일 목표 시간은 최소 1시간, 최대 24시간입니다.');
-                }
+                // 모든 유효성 검사를 통과한 경우에만 서버로 데이터 전송
+                const formData = new FormData(form);
+                fetch('/api/challenge/create', {
+                    method: 'POST',
+                    body: formData,
+                })
+                .then(response => {
+                    if (response.ok) {
+                        alert('챌린지가 성공적으로 개설되었습니다!');
+                        // 성공 시 mainPage로 이동
+                        window.location.href = '/challenge/mainPage';
+                    }
+                })
 
-                if (totalTargetHours && (totalTargetHours < 1 || totalTargetHours > 360)) {
-                    return alert('총 목표 시간은 최소 1시간, 최대 360시간입니다.');
-                }
-
-                if (entryPoints < 100 || entryPoints > 1000) {
-                    return alert('참가비는 최소 100P, 최대 1000P이어야 합니다.');
-                }
-
-                if (!period) return alert('기간을 선택해주세요.');
-                if (!challengeType) return alert('챌린지 타입을 선택해주세요.');
-                if (!entryPoints) return alert('참가비를 입력해주세요.');
-                if (!challengeTitle) return alert('챌린지 이름을 입력해주세요.');
-                if (!challengeContent) return alert('챌린지 설명을 입력해주세요.');
-                if (!challengeImage) return alert('대표 이미지를 업로드해주세요.');
-
-                // 폼 제출
-                document.querySelector('form').submit();
+                return false; // 기본 폼 제출 방지
             }
 
             document.querySelector('.challenge-open-btn').addEventListener('click', submitForm);
@@ -519,7 +577,7 @@
         <div class="container-fluid container-mv">
 
             <div class="row d-flex align-items-center pt-3">
-                <button class="my-back-btn" type="button">
+                <button class="my-back-btn" type="button" onclick="goBackToMainPage()">
                     <i class="col-1 text-start bi bi-chevron-left"></i>
                 </button>
                 <span class="col fs-0-8 fw-medium text-center">
@@ -533,7 +591,7 @@
                 <div class="col-12 fw-medium fs-0-8" style="color: gray;">특별한 챌린지를 만들어 도전해보세요!</div>
             </div>
             <div class="row">
-                <form action="/api/challenge/create" method="post" enctype="multipart/form-data">
+                <form id="challengeForm" method="post" enctype="multipart/form-data" onsubmit="return submitForm(event);">
                     <label class="col-12 fw-medium fs-0-7" style="color: gray;">기간</label>
                     <input 
                         id="period" 
@@ -606,7 +664,7 @@
                     </div>
                     <!-- 파일 업로드 -->
                     <input type="file" id="challenge_image_url" name="challenge_image_url" class="form-control mt-2" multiple accept="image/*"/>
-                    <button type="button" class="challenge-open-btn" onclick="submitForm()">개설하기</button>
+                    <button type="submit" class="challenge-open-btn">개설하기</button>
                 </form>
             </div>
             <!-- 날짜 선택 모달 -->

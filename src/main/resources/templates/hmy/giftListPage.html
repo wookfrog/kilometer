@@ -6,7 +6,7 @@
     <link rel="stylesheet" th:href="@{/public/css/home/home.css}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <title>기프티콘 관리</title>
+    <title>기프티콘 목록</title>
     <style>
       .card {
         margin: 0.25rem; /* Reduced margin for both horizontal and vertical gaps */
@@ -42,11 +42,11 @@
       <div th:replace="~{home/common/nav::staffTopbar}"></div>
       <div class="row">
           <div th:replace="~{home/common/nav::staffSidebar}"></div>
-          <div class="col p-0">
+          <div class="col">
 
           <div class="row my-3 mx-3">
             <div class="col-md-3">
-              <span class="fs-3 fw-bold">기프티콘 관리 페이지</span>
+              <span class="fs-3 fw-bold">기프티콘 목록</span>
             </div>
           </div>
           
@@ -106,18 +106,24 @@
             <div class="col">판매상태</div>
           </div>
           <div class="row border-bottom mb-2"></div>
-          <div class="row text-center d-flex align-items-center border-bottom mb-2" th:each="gift : ${list}">
-            <div class="col mb-2">
-              <img src="/public/image/home/cake_1.jpg" style="width: 3em; height: 3em;" class="img-fluid" alt="상품 이미지" />
+          <!-- 상품 리스트 -->
+          <div class="container">
+            <div class="row text-center d-flex align-items-center border-bottom mb-2" th:each="gift : ${list}">
+                <div class="col mb-2">
+                    <img th:src="${gift.giftProductDto.title_image}" style="width: 3em; height: 3em;" class="img-fluid" alt="상품 이미지" />
+                </div>
+                <div class="col-3">
+                    <!-- 상품명을 누르면 모달 실행 -->
+                    <button type="button" class="btn btn-link text-dark text-decoration-none" data-bs-toggle="modal" data-bs-target="#viewGiftModal" 
+                        th:attr="data-id=${gift.giftProductDto.id},data-sendPrice=${gift.giftProductDto.price}, data-name=${gift.giftProductDto.name}, data-image=${gift.giftProductDto.title_image}, data-brand=${gift.giftProductDto.brand}, data-category=${gift.giftCategoryDto.category_name}, data-quantity=${gift.giftProductDto.quantity}, data-price=${gift.formattedPrice}, data-status=${gift.giftProductDto.status}"
+                        th:text="${gift.giftProductDto.name}"></button>
+                </div>
+                <div class="col" th:text="${gift.giftProductDto.brand}"></div>
+                <div class="col" th:text="${gift.giftCategoryDto.category_name}"></div>
+                <div class="col" th:text="${gift.giftProductDto.quantity}"></div>
+                <div class="col" th:text="${gift.formattedPrice} + P"></div>
+                <div class="col" th:text="${gift.giftProductDto.status}"></div>
             </div>
-            <div class="col-3">
-              <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#editGiftModal" th:text=${gift.giftProductDto.name}></button>
-            </div>
-            <div class="col" th:text="${gift.giftProductDto.brand}"></div>
-            <div class="col" th:text="${gift.giftCategoryDto.category_name}"></div>
-            <div class="col" th:text="${gift.giftProductDto.quantity}"></div>
-            <div class="col" th:text="${gift.formattedPrice} + P"></div>
-            <div class="col" th:text="${gift.giftProductDto.status}"></div>
           </div>
 
           <!-- 페이지네이션 -->
@@ -183,6 +189,10 @@
               <label for="price" class="form-label">가격</label>
               <input type="number" class="form-control" id="price" name="price" required />
             </div>
+            <div class="mb-1">
+              <label for="expiry" class="form-label">유효기간</label>
+              <input type="number" class="form-control" id="expiry" name="expiry" required />
+            </div>
             <input type="hidden" id="staff_id" name="staff_id" value="3">
           </div>
           <div class="modal-footer">
@@ -193,72 +203,140 @@
     </div>
     
 
-    <!-- Modal for edit a GiftProduct -->
-    <div class="modal fade" id="editGiftModal" tabindex="-1" aria-labelledby="editGiftModalLabel" aria-hidden="true">
-      <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="editGiftModalLabel">기프티콘 수정</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body">
-            <!-- Registration form here -->
-            <form>
-              <div class="mb-1">
-                <label for="name" class="form-label" id="category_id">카테고리</label>
-                <select class="form-select" id="category_id" name="category_id" aria-label="Default select example">
-                  <option value="">카테고리를 선택</option>
-                  <option value="1">카페</option>
-                  <option value="2">편의점</option>
-                  <option value="3">음식점</option>
-                  <option value="4">쇼핑</option>
-                  <option value="5">문화</option>
-                </select>
+
+    <!-- 상세 정보 모달 -->
+    <div class="modal fade" id="viewGiftModal" tabindex="-1" aria-labelledby="viewGiftModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+          <div class="modal-content">
+              <div class="modal-header">
+                  <h5 class="modal-title" id="viewGiftModalLabel">상품 상세 정보</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
               </div>
-              <div class="mb-1">
-                <label for="name" class="form-label">상품 이름</label>
-                <input type="text" class="form-control" id="name" name="name" required />
+              <div class="modal-body">
+                  <div class="text-center">
+                      <img id="modalGiftImage" style="width: 5em; height: 5em;" class="img-fluid" alt="상품 이미지" />
+                      <h5 id="modalGiftName" class="mt-3"></h5>
+                  </div>
+                  <p><strong>브랜드:</strong> <span id="modalGiftBrand"></span></p>
+                  <p><strong>카테고리:</strong> <span id="modalGiftCategory"></span></p>
+                  <p><strong>수량:</strong> <span id="modalGiftQuantity"></span></p>
+                  <p><strong>가격:</strong> <span id="modalGiftPrice"></span></p>
+                  <p><strong>상태:</strong> <span id="modalGiftStatus"></span></p>
+                  <input id="modalGiftId" type="hidden" value="">
               </div>
-              <div class="mb-1">
-                <label for="brand" class="form-label">브랜드</label>
-                <input type="text" class="form-control" id="brand" name="brand" required />
-              </div>
-              <div class="mb-1">
-                <label for="content" class="form-label">내용</label>
-                <textarea class="form-control" id="content" name="content" rows="2" required></textarea>
-              </div>
-              <div class="mb-1">
-                <label for="title_image2" class="form-label">상품 이미지</label>
-                <input type="file" class="form-control" id="title_image2" name="title_image2" accept="image/*"required />
-              </div>
-              <div class="mb-1">
-                <label for="quantity" class="form-label">수량</label>
-                <input type="number" class="form-control" id="quantity" name="quantity" required />
-              </div>
-              <div class="mb-1">
-                <label for="price" class="form-label">가격</label>
-                <input type="number" class="form-control" id="price" name="price" required />
-              </div>
-              <div class="mb-1">
-                <label for="name" class="form-label" id="status">판매상태</label>
-                <select class="form-select" id="status" name="status" aria-label="Default select example">
-                  <option value="">판매상태 선택</option>
-                  <option value="1">판매중</option>
-                  <option value="2">판매중지</option>
-                  <option value="3">품절</option>
-                </select>
-              </div>
-              <input type="hidden" id="staff_id" name="staff_id" value="3">
-            
               <div class="modal-footer">
-                <button type="button" class="btn btn-primary">수정</button>
-                <button type="submit" class="btn btn-danger">삭제</button>
+                  <button type="button" class="btn btn-primary" id="editButton">수정</button>
+                  <button type="button" onclick="deleteGiftProduct(event)" class="btn btn-danger" id="deleteButton">삭제</button>
               </div>
-            </form>
           </div>
-        </div>
       </div>
     </div>
+
+    <!-- 수정 모달 (기본적으로 숨김 처리) -->
+    <div class="modal fade d-none" id="editGiftModal" tabindex="-1" aria-labelledby="editGiftModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+          <div class="modal-content">
+              <div class="modal-header">
+                  <h5 class="modal-title" id="editGiftModalLabel">상품 수정</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                  <form id="editGiftForm" action="/gift/updateGiftProduct" method="post">
+                      <div class="mb-3">
+                          <label for="editGiftName" class="form-label">상품명</label>
+                          <input type="text" class="form-control" id="editGiftName" name="name" />
+                      </div>
+                      <div class="mb-3">
+                          <label for="editGiftQuantity" class="form-label">수량</label>
+                          <input type="number" class="form-control" id="editGiftQuantity" name="quantity" />
+                      </div>
+                      <div class="mb-3">
+                          <label for="editGiftSendPrice" class="form-label">가격</label>
+                          <input class="form-control" type="text" value="" id="editGiftSendPrice" name="price">
+                      </div>
+                      <div class="mb-3">
+                        <label for="editGiftStatus" class="form-label">판매상태</label>
+                        <select class="form-select" id="editGiftStatus" name="status">
+                          <option value="판매중">판매중</option>
+                          <option value="판매중지">판매중지</option>
+                          <option value="품절">품절</option>
+                        </select>
+                      </div>
+                      <input type="hidden" value="" id="editGiftId" name="id">
+                      <button type="submit" class="btn btn-primary">수정 완료</button>
+                  </form>
+              </div>
+          </div>
+      </div>
+    </div>
+
+    <script>
+      // 모달에 데이터 동적 주입
+      document.getElementById('viewGiftModal').addEventListener('show.bs.modal', function (event) {
+          const button = event.relatedTarget; // 버튼을 클릭한 엘리먼트
+          
+          // 데이터 추출
+          const id = button.getAttribute('data-id');
+          const name = button.getAttribute('data-name');
+          const image = button.getAttribute('data-image');
+          const brand = button.getAttribute('data-brand');
+          const category = button.getAttribute('data-category');
+          const quantity = button.getAttribute('data-quantity');
+          const price = button.getAttribute('data-price');
+          const sendPrice = button.getAttribute('data-sendPrice');
+
+          const status = button.getAttribute('data-status');
+
+          // 모달에 데이터 설정
+          document.getElementById('modalGiftImage').src = image;
+          document.getElementById('modalGiftName').textContent = name;
+          document.getElementById('modalGiftBrand').textContent = brand;
+          document.getElementById('modalGiftCategory').textContent = category;
+          document.getElementById('modalGiftQuantity').textContent = quantity;
+          document.getElementById('modalGiftPrice').textContent = price;
+          document.getElementById('modalGiftStatus').textContent = status;
+          document.getElementById('modalGiftId').value = id;
+
+          // 수정 버튼 클릭 시 수정 모달 표시
+          document.getElementById('editButton').onclick = function () {
+              const editModal = document.getElementById('editGiftModal');
+              editModal.classList.remove('d-none');
+              const bsEditModal = new bootstrap.Modal(editModal);
+              bsEditModal.show();
+              
+              // 수정 모달 데이터 채우기
+              document.getElementById('editGiftName').value = name;
+              console.log(document.getElementById('editGiftName').value);
+              document.getElementById('editGiftQuantity').value = quantity;
+              console.log(document.getElementById('editGiftQuantity').value);
+              document.getElementById('editGiftSendPrice').value = sendPrice;
+              document.getElementById('editGiftId').value = id;
+              document.getElementById('editGiftStatus').value = status;
+          };
+
+          // 삭제 버튼 클릭 시 삭제 처리
+          document.getElementById('deleteButton').onclick = function () {
+              if (confirm('정말로 삭제하시겠습니까?')) {
+                  // 삭제 처리 로직 (예: AJAX 요청)
+                  
+                    const giftId = document.getElementById('modalGiftId').value;
+
+                    fetch(`/api/gift/deleteGiftProduct?id=${giftId}`)
+                    .then(r => r.json())
+                    .then(response => {
+                      console.log("deleteId = " + giftId);
+                      location.href="/gift/giftListPage";
+                      return;
+                    })
+                  
+                  alert(`${name} 삭제 완료!`);
+                  // 모달 닫기
+                  const bsModal = bootstrap.Modal.getInstance(document.getElementById('viewGiftModal'));
+                  bsModal.hide();
+              }
+          };
+      });
+    </script>
 
     <!-- Bootstrap 스크립트 -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>

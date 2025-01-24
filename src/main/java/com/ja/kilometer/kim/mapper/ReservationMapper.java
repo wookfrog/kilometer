@@ -9,6 +9,7 @@ import com.ja.kilometer.kim.dto.AmenitiesDto;
 import com.ja.kilometer.kim.dto.RoomAmenities;
 import com.ja.kilometer.kim.dto.RoomImageDto;
 import com.ja.kilometer.kim.dto.RoomReservationDto;
+import com.ja.kilometer.kim.dto.RoomReservationTimeDto;
 import com.ja.kilometer.kim.dto.StudyRoomDto;
 
 @Mapper
@@ -46,6 +47,12 @@ public interface ReservationMapper {
 
     //스터디룸 유저 페이지 리스트
     public List<StudyRoomDto> studyRoomUserList(int study_cafe_id);
+
+    public void insertRoomReservation(RoomReservationDto roomReservationDto);
+
+    public void insertReservationTime(RoomReservationTimeDto roomReservationTimeDto);
+
+    public List<RoomReservationTimeDto> alreadyReservation(RoomReservationDto roomReservationDto);
 
 
 }
