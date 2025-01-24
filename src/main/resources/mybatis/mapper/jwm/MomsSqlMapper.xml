@@ -90,7 +90,7 @@
             dr.date,
             DAYNAME(dr.date) AS day_of_week,
             COALESCE(ual.id, 'No record') AS record_id,
-            COALESCE(TIME(ual.duration), '00:00:00') AS duration,
+            COALESCE(ual.duration) AS duration,
             COALESCE(TIME(ual.entry_time), '00:00:00') AS entry_time,
             COALESCE(TIME(ual.exit_time), '00:00:00') AS exit_time
         FROM date_range dr
@@ -98,6 +98,39 @@
         ORDER BY dr.date;
     </select>
 
+
+    <select id="monthAttendanceLog" resultType="map">
+        WITH RECURSIVE dates(date) AS (
+        SELECT DATE(CONCAT(#{year}, '-', LPAD(#{month}, 2, '0'), '-01'))
+        UNION ALL
+        SELECT date + INTERVAL 1 DAY
+        FROM dates
+        WHERE date &lt; LAST_DAY(DATE(CONCAT(#{year}, '-', LPAD(#{month}, 2, '0'), '-01')))
+        ),
+        weeks(week_number, start_date, end_date) AS (
+        SELECT 
+            WEEK(date, 1) AS week_number, -- ISO 주차 계산: 월요일 시작
+            MIN(date) AS start_date,
+            MAX(date) AS end_date
+        FROM dates
+        GROUP BY WEEK(date, 1)
+        )
+        SELECT 
+        w.week_number,
+        w.start_date,
+        w.end_date,
+        SEC_TO_TIME(AVG(TIME_TO_SEC(time(t.entry_time)))) AS avg_entrytime,
+        SEC_TO_TIME(AVG(TIME_TO_SEC(time(t.exit_time)))) AS avg_exittime,
+        AVG(t.duration) AS avg_duration
+        FROM 
+        weeks w
+        LEFT JOIN 
+        user_attendance_log t ON DATE(t.entry_time) BETWEEN w.start_date AND w.end_date
+        GROUP BY 
+        w.week_number, w.start_date, w.end_date
+        ORDER BY 
+        w.week_number ASC;
+    </select>
 
 
 

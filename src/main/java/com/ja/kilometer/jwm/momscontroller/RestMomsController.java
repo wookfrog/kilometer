@@ -1,5 +1,6 @@
 package com.ja.kilometer.jwm.momscontroller;
 
+import java.sql.Time;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -99,9 +100,21 @@ public class RestMomsController {
     public RestResponseDto weekAttendanceLog(@RequestParam("weeknum") String param){
         RestResponseDto responseDto = new RestResponseDto();
         responseDto.setResult("success");
-        System.out.println(param);
         responseDto.add("weekAttendanceLog", momsService.AttendanceLog(param));
 
+
+
+        return responseDto;
+    }
+
+    @RequestMapping("monthAttendanceLog")
+    public RestResponseDto monthAttendanceLog(@RequestParam("year") String year , @RequestParam("month") String month){
+        RestResponseDto responseDto = new RestResponseDto();
+        responseDto.setResult("success");
+        responseDto.add("monthAttendanceLog", momsService.monthAttendanceLog(year, month));
+        
+        
+        
 
 
         return responseDto;

@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 import com.ja.kilometer.jwm.dto.MomChanceDto;
 import com.ja.kilometer.jwm.dto.ParentChildrenDto;
@@ -46,6 +47,8 @@ public interface MomsSqlMapper {
 
 
     public List<Map<String,Object>> weekAttendanceLog(String date);
+
+    public  List<Map<String,Object>> monthAttendanceLog(@Param("year") String year , @Param("month") String month);
 
 
 }
