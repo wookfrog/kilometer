@@ -6,6 +6,8 @@ import java.util.Map;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
+import com.ja.kilometer.psh.dto.StudyCafeProductDto;
+
 @Mapper
 public interface AdminSqlMapper {
 
@@ -14,13 +16,18 @@ public interface AdminSqlMapper {
     List<Map<String, Object>> getAllCafes();
 
     void updateCafeInfo(@Param("id") int id, 
-                        @Param("cafeName") String cafeName, 
+                        @Param("cafe_name") String cafe_name, 
                         @Param("contact") String contact, 
                         @Param("city") String city, 
                         @Param("district") String district, 
                         @Param("neighborhood") String neighborhood, 
-                        @Param("detailAddress") String detailAddress, 
-                        @Param("mainImage") String mainImage);
+                        @Param("detail_address") String detail_address, 
+                        @Param("main_image") String main_image);
 
-    void insertDetailImage(@Param("studyCafeId") int studyCafeId, @Param("imagePath") String imagePath);
+    void insertDetailImage(@Param("study_cafe_id") int study_cafe_id, @Param("image_path") String image_path);
+
+    void insertProduct(StudyCafeProductDto studyCafeProductDto);
+    void updateProduct(StudyCafeProductDto studyCafeProductDto);
+    void deleteProduct(int id);
+    List<StudyCafeProductDto> getProductsByCafeId(int study_cafe_id);
 }
