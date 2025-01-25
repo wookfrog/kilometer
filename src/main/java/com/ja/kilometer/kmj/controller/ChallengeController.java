@@ -27,15 +27,20 @@ public class ChallengeController {
 
     @RequestMapping("mainPage")
     public String mainPage(HttpSession session, Model model,
-            @RequestParam(required = false) String challenge_type,
+            @RequestParam(value = "challenge_type",required = false) String challenge_type,
             @RequestHeader(value = "X-Requested-With", required = false) String requestedWith) {
 
         UserDto userInfo = (UserDto) session.getAttribute("userInfo");
-        model.addAttribute("userInfo", userInfo);
+
+        if (userInfo == null) {
+            // 세션이 만료된 경우 로그인 페이지로 리다이렉트
+            return "redirect:/home/login";
+        }
 
         // 챌린지 데이터와 게시글 수 가져오기
         Map<String, Object> data = challengeService.getChallengeList(0, challenge_type);
 
+        model.addAttribute("userInfo", userInfo);
         model.addAttribute("challengeList", data.get("challengeList"));
         model.addAttribute("challengeCount", data.get("challengeCount"));
 
@@ -49,7 +54,30 @@ public class ChallengeController {
     }
 
     @RequestMapping("myPage")
-    public String myPage() {
+    public String myPage(HttpSession session, Model model) {
+        // 1. 세션에서 로그인 사용자 정보 가져오기
+        UserDto userInfo = (UserDto) session.getAttribute("userInfo");
+
+        if (userInfo == null) {
+            // 세션이 만료된 경우 로그인 페이지로 리다이렉트
+            return "redirect:/home/login";
+        }
+
+        // 2. 사용자 id로 리스트 호출
+        Integer user_id = userInfo.getId();
+        Map<String, Object> inProgressData = challengeService.getUserAndActiveChallenges(user_id);
+        Map<String, Object> completedData = challengeService.getUserAndCompletedChallenges(user_id, user_id);
+        Map<String, Object> challengeSummary = challengeService.getChallengeSummary(user_id);
+
+        // 3. model 데이터 추가
+        model.addAttribute("userInfo", userInfo);
+        model.addAttribute("inProgressChallenges", inProgressData.get("userChallenges"));
+        model.addAttribute("activeChallenges", inProgressData.get("activeChallenges"));
+        model.addAttribute("completedChallenges", completedData.get("completedChallenges"));
+        model.addAttribute("totalChallenges", challengeSummary.get("totalChallenges"));
+        model.addAttribute("successfulChallenges", challengeSummary.get("successfulChallenges"));
+        model.addAttribute("totalRewardPoints", challengeSummary.get("totalRewardPoints"));
+
         return "kmj/MyChallengePage";
     }
 

@@ -58,16 +58,96 @@
     WHERE challenge_id = #{challenge_id}
   </select>
 
-  <!-- 참가자 매칭 -->
+  <!-- 참가자 매칭 이거 안 쓰는 거 같은데...?? 마지막에 확인해보기--> 
   <select id="challengeByPlayer" resultType="com.ja.kilometer.kmj.dto.ChallengePlayerDto">
     SELECT * FROM challenge_player cp 
     WHERE cp.challenge_id = {challenge_id}
   </select>
 
+  <!-- 참가자의 포인트 정보 -->
   <select id="getAllParticipantCounts" resultType="map">
     SELECT challenge_id, COUNT(*) AS participant_count
     FROM challenge_player
     GROUP BY challenge_id
+  </select>
+
+  <!-- 유저와 관련된 챌린지 정보 가져오기 -->
+  <select id="getUserChallenges" resultType="map">
+    SELECT
+      u.nickname AS user_nickname,
+      up.current_point AS user_current_point,
+      c.*,
+      ci.challenge_image_url,
+      cp.progress,
+      cp.player_status,
+      cp.reward_points,
+      COUNT(cp.user_id) AS participant_count
+    FROM `user` u 
+    INNER JOIN user_point up ON u.id = up.user_id
+    INNER JOIN challenge_player cp ON u.id = cp.user_id
+    INNER JOIN challenge c ON cp.challenge_id = c.id
+    LEFT JOIN challenge_image ci ON c.id = ci.challenge_id 
+    WHERE u.id = #{id}
+    <if test="challenge_status != null">
+      AND c.challenge_status = #{challenge_status}
+    </if>
+    GROUP BY c.id, ci.challenge_image_url
+    ORDER BY c.created_at DESC
+  </select>
+
+  <!-- include : xml 파일 내의 퀴리문 불러오기 -->
+  <!-- 대기중/참여중 챌린지 리스트 -->
+  <select id="getActiveChallenges" parameterType="int" resultType="map">
+    SELECT * 
+    FROM (
+      SELECT
+        u.nickname AS user_nickname,
+        up.current_point AS user_current_point,
+        c.*,
+        ci.challenge_image_url,
+        cp.progress,
+        cp.player_status,
+        cp.reward_points,
+        COUNT(cp.user_id) AS participant_count
+      FROM `user` u 
+      INNER JOIN user_point up ON u.id = up.user_id
+      INNER JOIN challenge_player cp ON u.id = cp.user_id
+      INNER JOIN challenge c ON cp.challenge_id = c.id
+      LEFT JOIN challenge_image ci ON c.id = ci.challenge_id 
+      WHERE u.id = #{id}
+      AND c.challenge_status IN ('대기중', '참여중')
+      GROUP BY c.id, ci.challenge_image_url
+      ORDER BY c.created_at DESC
+    ) AS userChallenges
+  </select>
+
+  <!-- 완료된 챌린지 리스트 -->
+  <select id="getCompletedChallenges" resultType="map">
+    SELECT * 
+    FROM (
+      SELECT
+        u.nickname AS user_nickname,
+        up.current_point AS user_current_point,
+        c.*,
+        ci.challenge_image_url,
+        cp.progress,
+        cp.player_status,
+        cp.reward_points,
+        COUNT(cp.user_id) AS participant_count,
+        CASE 
+          WHEN c.user_id = #{user_id} THEN '내가 만든 챌린지'
+          ELSE '내가 참여한 챌린지'
+        END AS my_challenge
+      FROM `user` u 
+      INNER JOIN user_point up ON u.id = up.user_id
+      INNER JOIN challenge_player cp ON u.id = cp.user_id
+      INNER JOIN challenge c ON cp.challenge_id = c.id
+      LEFT JOIN challenge_image ci ON c.id = ci.challenge_id 
+      WHERE u.id = #{id}
+      AND c.challenge_status = '완료'
+      GROUP BY c.id, ci.challenge_image_url
+      ORDER BY c.created_at DESC
+    ) AS userChallenges
   </select>
 
 </mapper>

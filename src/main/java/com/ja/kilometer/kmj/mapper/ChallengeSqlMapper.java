@@ -28,4 +28,17 @@ public interface ChallengeSqlMapper {
   public ChallengePlayerDto challengeByPlayer(int challenge_id);
 
   public List<Map<String, Object>> getAllParticipantCounts();
+
+  // 유저와 관련된 챌린지 정보 가져오기
+  public List<Map<String, Object>> getUserChallenges(
+      @Param("id") int id,
+      @Param("challenge_status") String challenge_status
+  );
+
+  // 대기중/참여중 챌린지 리스트
+  public List<Map<String, Object>> getActiveChallenges(int id);
+
+  // 완료된 챌린지 리스트
+  public List<Map<String, Object>> getCompletedChallenges(@Param("id") int id, @Param("user_id") int user_id);
+
 }
