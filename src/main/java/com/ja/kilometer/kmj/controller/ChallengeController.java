@@ -82,7 +82,28 @@ public class ChallengeController {
     }
 
     @RequestMapping("detailPage")
-    public String detailPage() {
+    public String detailPage(Model model, HttpSession session,
+            @RequestParam("challenge_id") int challenge_id) {
+
+        // 1. 세션에서 로그인 사용자 정보 가져오기
+        UserDto userInfo = (UserDto) session.getAttribute("userInfo");
+        if (userInfo == null) {
+            // 세션이 만료된 경우 로그인 페이지로 리다이렉트
+            return "redirect:/home/login";
+        }
+
+        // 2. 글 상세정보, 참가자 수, 참가자 정보 가져오기
+        Map<String, Object> challengeDetails = challengeService.getChallengeDetails(challenge_id);
+
+        // 3. 사용자 참가 여부
+        boolean isParticipating = challengeService.isUserParticipating(challenge_id, userInfo.getId());
+
+        model.addAttribute("challengeDto", challengeDetails.get("challengeDto"));
+        model.addAttribute("participantCount", challengeDetails.get("participantCount"));
+        model.addAttribute("participantList", challengeDetails.get("participantList"));
+        model.addAttribute("challengeImageDto", challengeDetails.get("challengeImageDto"));
+        model.addAttribute("isParticipating", isParticipating);
+        
         return "kmj/ChallengeDetailPage";
     }
 

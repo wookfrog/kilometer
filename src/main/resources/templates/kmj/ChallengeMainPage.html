@@ -126,36 +126,38 @@
                     <!-- 리스트 시작 -->
                     <div class="challenge-list-container" th:fragment="challengeListFragment">
                         <div th:each="challenge : ${challengeList}">
-                            <div class="row mt-4" style="margin-left: 3px;">
-                                <div class="col-5 image-container">
-                                    <img th:src="${challenge.challengeImageDto.challenge_image_url}" class="img" alt="챌린지 이미지">
-                                    <div class="image-text fw-semibold">
-                                        <span th:text="${challenge.participantCount}"></span>명 대기중
+                            <a th:href="@{'/challenge/detailPage?challenge_id=' + ${challenge.challengeDto.id}}"
+                                style="text-decoration: none; color: inherit;">
+                                <div class="row mt-4" style="margin-left: 3px; cursor: pointer;">
+                                    <div class="col-5 image-container">
+                                        <img th:src="${challenge.challengeImageDto.challenge_image_url}" class="img" alt="챌린지 이미지">
+                                        <div class="image-text fw-semibold">
+                                            <span th:text="${challenge.participantCount}"></span>명 대기중
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col" style="padding-left: 18px;">
-                                    <button type="button" class="type-btn">
-                                        <i class="bi bi-calendar-check-fill" style="padding: 1px;"></i>
-                                        <span th:text="${challenge.challengeDto.challenge_type == 'daily' ? '매일 ' : '총 '}"></span>
-                                        <span th:text="${challenge.challengeDto.daily_target_hours != null 
-                                                        ? challenge.challengeDto.daily_target_hours 
-                                                        : challenge.challengeDto.total_target_hours}">
+                                    <div class="col" style="padding-left: 18px;">
+                                        <button type="button" class="type-btn">
+                                            <i class="bi bi-calendar-check-fill" style="padding: 1px;"></i>
+                                            <span th:text="${challenge.challengeDto.challenge_type == 'daily' ? '매일 ' : '총 '}"></span>
+                                            <span th:text="${challenge.challengeDto.daily_target_hours != null 
+                                                                                        ? challenge.challengeDto.daily_target_hours 
+                                                                                        : challenge.challengeDto.total_target_hours}">
+                                            </span>
+                                            시간
+                                        </button>
+                                        <div class="fw-semibold fs-0-7" style="margin-top: 0.6rem;" th:text="${challenge.challengeDto.challenge_title}">
+                                        </div>
+                                        <span class="fw-normal fs-0-6" style="color: gray;"
+                                            th:text="${#dates.format(challenge.challengeDto.start_date, 'yyyy.MM.dd(E)')} 
+                                                                                                                    + ' - ' + 
+                                                                                                                    ${#dates.format(challenge.challengeDto.end_date, 'yyyy.MM.dd(E)')}">
                                         </span>
-                                        시간
-                                    </button>
-                                    <div class="fw-semibold fs-0-7" style="margin-top: 0.6rem;"
-                                        th:text="${challenge.challengeDto.challenge_title}">
+                                        <button class="point-btn" style="display: block; margin-top: 0.9rem;"
+                                            th:text="${challenge.challengeDto.entry_points + ' P'}">
+                                        </button>
                                     </div>
-                                    <span class="fw-normal fs-0-6" style="color: gray;"
-                                        th:text="${#dates.format(challenge.challengeDto.start_date, 'yyyy.MM.dd(E)')} 
-                                                                                    + ' - ' + 
-                                                                                    ${#dates.format(challenge.challengeDto.end_date, 'yyyy.MM.dd(E)')}">
-                                    </span>
-                                    <button class="point-btn" style="display: block; margin-top: 0.9rem;"
-                                        th:text="${challenge.challengeDto.entry_points + ' P'}">
-                                    </button>
                                 </div>
-                            </div>
+                            </a>
                         </div>
                     </div>
                     

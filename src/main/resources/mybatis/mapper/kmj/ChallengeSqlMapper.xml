@@ -58,13 +58,7 @@
     WHERE challenge_id = #{challenge_id}
   </select>
 
-  <!-- 참가자 매칭 이거 안 쓰는 거 같은데...?? 마지막에 확인해보기--> 
-  <select id="challengeByPlayer" resultType="com.ja.kilometer.kmj.dto.ChallengePlayerDto">
-    SELECT * FROM challenge_player cp 
-    WHERE cp.challenge_id = {challenge_id}
-  </select>
-
-  <!-- 참가자의 포인트 정보 -->
+  <!-- challenge_id별 참가자수 -->
   <select id="getAllParticipantCounts" resultType="map">
     SELECT challenge_id, COUNT(*) AS participant_count
     FROM challenge_player
@@ -149,5 +143,28 @@
       ORDER BY c.created_at DESC
     ) AS userChallenges
   </select>
+
+  <!-- Challenge 정보 가져오기 -->
+  <select id="findChallengeById" parameterType="int" resultType="com.ja.kilometer.kmj.dto.ChallengeDto">
+    SELECT * 
+    FROM challenge
+    WHERE id = #{challenge_id}
+  </select>
+
+  <!-- 참가자 정보 가져오기 -->
+  <select id="findParticipantsByChallengeId" parameterType="int" resultType="com.ja.kilometer.kmj.dto.ChallengePlayerDto">
+    SELECT *
+    FROM challenge_player
+    WHERE challenge_id = #{challenge_id}
+  </select>
+
+  <!-- 사용자 = 챌린지 참가 여부 -->
+  <select id="isUserParticipating" parameterType="map" resultType="int">
+    SELECT COUNT(*)
+    FROM challenge_player
+    WHERE challenge_id = #{challenge_id}
+      AND user_id = #{user_id}
+  </select>
+
 
 </mapper>
