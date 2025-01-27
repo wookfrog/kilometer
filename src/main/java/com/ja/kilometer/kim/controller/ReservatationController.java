@@ -86,7 +86,21 @@ public class ReservatationController {
         
         reservationService.insertRoomReservationDto(roomReservationDto, result);
 
-        return "redirect:/studyroom/studyRoomTest?id=1";
+        return "redirect:/studyroom/reservationComplete";
+    }
+
+    @RequestMapping("reservationComplete")
+    public String reservationComplete(){
+
+
+        return "kim/reservationComplete";
+    }
+
+    @RequestMapping("studyRoomHistory")
+    public String studyRoomHistory(){
+
+
+        return "kim/studyRoomHistory";
     }
 
     

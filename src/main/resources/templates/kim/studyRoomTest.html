@@ -297,7 +297,7 @@
       </div>
      
       <!--오프캔버스 내용-->
-      <div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvasBottom" aria-labelledby="offcanvasBottomLabel" style="height: 80vh;">
+      <div class="offcanvas offcanvas-bottom rounded-top-4" tabindex="-1" id="offcanvasBottom" aria-labelledby="offcanvasBottomLabel" style="height: 80vh;">
                                         
         <!-- <div class="offcanvas-header">
               <div class="offcanvas-title">
@@ -390,7 +390,8 @@
                   <input type="hidden" id="checkInTime" name="checkInTime" />
                   <input type="hidden" id="checkOutTime" name="checkOutTime" />
                   <input type="hidden" id="alreadyReservedTimes" value="${reservedTimes}">
-                  <button type="button" class="btn bg-primary w-100 text-white" data-bs-toggle="modal" data-bs-target="#staticBackdrop">예약하기</button>
+                  <button type="button" class="btn bg-primary w-100 text-white" data-bs-toggle="modal">예약하기</button>
+
               </form>
               </div>
             </div>
@@ -432,6 +433,26 @@
         // function reservationRoom() {
         //   alert("assad");
         // }
+
+        document.querySelector('[data-bs-toggle="modal"]').addEventListener('click' , function(event){
+           // 선택된 날짜와 시간 값 가져오기
+            const selectedDate = document.getElementById('selectedDate').value;
+            const selectedTime = document.getElementById('selectedTime').value;
+
+            // 날짜와 시간이 선택되지 않았을 경우 alert 띄우기
+            if (!selectedDate || !selectedTime) {
+              event.preventDefault(); // 버튼의 기본 동작(모달 열기) 막기
+              alert('날짜와 시간을 선택해주세요.');
+            }else{
+              const modalInstance = new bootstrap.Modal(document.getElementById('staticBackdrop'));
+              modalInstance.show();
+
+            }
+            // 만약 선택된 날짜와 시간이 있으면, 예약 진행 (예: 모달을 표시하거나 다른 동작 수행)
+             // 여기서 예약 작업을 추가할 수 있습니다.
+
+        })
+        
 
         const selectedDateInput = document.getElementById("selectedDate");
         const selectedTimeInput = document.getElementById("selectedTime");

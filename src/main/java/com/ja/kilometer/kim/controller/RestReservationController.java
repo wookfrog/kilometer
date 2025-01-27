@@ -1,15 +1,11 @@
 package com.ja.kilometer.kim.controller;
 
-import java.io.File;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
-import java.util.UUID;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -152,6 +148,25 @@ public class RestReservationController {
         return responseDto;
         //@RequestBody를 사용하면, RoomReservationDto 객체를 JSON 형식으로 받을 수 있습니다.
     }
+
+    @RequestMapping("reservationCount")
+    public RestResponseDto reservationCount(
+    @RequestParam("startDate") String startDate ,
+    @RequestParam("endDate") String endDate,
+    @RequestParam("studyroomId")int studyroomId){
+
+        RestResponseDto responseDto = new RestResponseDto();
+        responseDto.setResult("success");
+
+        List<Map<String,Object>> result = reservationService.countTime(startDate, studyroomId, endDate);
+        responseDto.add("result", result);
+        System.out.println("start " + startDate);
+        System.out.println("end " + endDate);
+        System.out.println("id " + studyroomId);
+        
+        return responseDto;
+    }
+
 
     
 }

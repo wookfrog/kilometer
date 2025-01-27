@@ -109,6 +109,67 @@
             color: #fff;
         }
 
+        .x-btn {
+            border: none;
+            background-color: transparent;
+            cursor: pointer;
+        }
+
+        .my-box,
+        .player-box {
+            height: 49px; /* 박스 높이를 49px로 고정 */
+            display: flex; /* 내용 정렬을 위해 flex 사용 */
+            align-items: center; /* 세로 정렬 */
+        }
+
+        .my-box {
+            background-color: #6F14DC;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 10px; /* 내부 여백 추가 */
+            margin: 10px 10px; /* 박스 상하 여백 추가 */
+            color: white;  /* 텍스트 색상 변경 (바탕색과 대비되게) */
+            height: 49px; /* 높이를 49px로 고정 */
+        }
+
+        .my-box .col-auto {
+            max-width: 50%; /* 닉네임 영역의 최대 너비 제한 */
+            word-wrap: break-word;  /* 닉네임 줄바꿈 */
+        }
+
+        .player-box {
+            background-color: rgb(235, 233, 233, 0.36);
+            border: none;
+            border-radius: 10px;
+            padding: 10px 10px;  /* 내부 여백 추가 */
+            margin: 10px 10px; /* 박스 상하 여백 추가 */
+            color: black;  /* 텍스트 색상 변경 (바탕색과 대비되게) */
+        }
+
+        /* 전체 화면 모달 */
+        .fullscreen-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .fullscreen-content {
+            width: 100%;
+            max-width: 600px; /* .container-mv의 max-width와 동일하게 설정 */
+            height: 100%;
+            background-color: #fff;
+            border-radius: 0;
+            overflow-y: auto; /* 상하 스크롤 가능 */
+            overflow-x: hidden; /* 좌우 스크롤 불가 */
+        }
 
     </style>
 
@@ -130,6 +191,14 @@
             document.getElementById('cancelModal').style.display = 'flex';
         }
 
+        function openParticipantModal() {
+            document.getElementById('participantModal').style.display = 'flex';
+        }
+
+        function closeParticipantModal() {
+            document.getElementById('participantModal').style.display = 'none';
+        }
+
     </script>
 </head>
     
@@ -137,10 +206,12 @@
         <div class="container-fluid container-mv">
 
             <div class="row" style="position: relative;">
-                <button class="detail-back-btn" type="button">
+                <button class="detail-back-btn" type="button" onclick="location.href='./mainPage'">
                     <i class="bi bi-chevron-left"></i>
                 </button>
-                <img src="/kmj/image/test2.jpg" style="padding: 0%; width: 100%; height: 18.75rem;">
+                <img 
+                    th:src="${challengeImageDto.challenge_image_url}" 
+                    style="padding: 0%; width: 100%; height: 18.75rem;">
                 <div class="col info-overlay">
                     <div class="row py-3 info-box align-items-center">
                         <div class="col-1 icon-column">
@@ -152,7 +223,7 @@
                             <div>평균 공부시간</div>
                         </div>
                         <div class="col-4 text-end-column">
-                            <div>200 P</div>
+                            <div th:text="${challengeDto.total_points} + ' P'"></div>
                             <div>00h 00m</div>
                         </div>
                     </div>
@@ -165,44 +236,79 @@
                     style="padding-left: 0.938rem; padding-right: 0.938rem;">
                     <button type="button" class="detail-type-btn">
                         <i class="bi bi-calendar-check-fill" style="padding: 0.063rem;"></i>
-                        총 5시간
+                        <span th:if="${challengeDto.challenge_type == 'daily'}" 
+                                th:text="'매일 ' + ${challengeDto.daily_target_hours} + '시간'">
+                        </span>
+                        <span th:if="${challengeDto.challenge_type == 'total'}" 
+                                th:text="'총 ' + ${challengeDto.total_target_hours} + '시간'">
+                        </span>
                     </button>
-                    <button class="detail-point-btn">참가비 100K</button>
+                    <button 
+                        class="detail-point-btn"
+                        th:text="'참가비 ' + ${challengeDto.entry_points} + ' P'">
+                    </button>
                     <div class="ms-auto fs-0-7 fw-bold" style="color: gray;">시작 1일전</div>
                 </div>
             </div>
             <div 
                 class="row mt-3"
                 style="padding-left: 0.313; padding-right: 0.313;">
-                <div class="col-12 fw-bold fs-0-8" style="height: 1.75rem;">글 제목임다</div>
-                <div class="col-12 fw-normal fs-0-6" style="color: gray; height: 1.75rem;">2025.07.22 (월) - 2025.05.19 (일)</div>
-                <div class="col-10 fw-normal fs-0-7">글 내용 블라브블라라라라</div>
+                <div 
+                    class="col-12 fw-bold fs-0-8" 
+                    style="height: 1.75rem;"
+                    th:text="${challengeDto.challenge_title}">
+                </div>
+                <div 
+                    class="col-12 fw-normal fs-0-6" 
+                    style="color: gray; height: 1.75rem;"
+                    th:text="|${#dates.format(challengeDto.start_date, 'yyyy.MM.dd (E)')}
+                             - ${#dates.format(challengeDto.end_date, 'yyyy.MM.dd (E)')}|">
+                </div>
+                <div 
+                    class="col-10 fw-normal fs-0-7"
+                    th:text="${challengeDto.challenge_content}">
+                </div>
             </div>
 
             <!-- 참가중일 때 템플릿 -->
-            <!-- <div class="bottom-fix">
-                <button class="player-count-btn" onclick="redirectToPlayerList()">참가자 n명</button>
+            <!-- redirectToPlayerList -->
+            <div class="bottom-fix" th:if="${isParticipating}">
+                <button 
+                    class="player-count-btn" 
+                    onclick="openParticipantModal()"
+                    th:text="'참가자 ' + ${participantCount} + '명'">
+                </button>
                 <button class="player-cancel-btn" onclick="openModal()">참가 취소</button>
             </div>
-            <div class="custom-modal" id="cancelModal">
+            <div class="custom-modal" id="cancelModal" th:if="${isParticipating}">
                 <div class="modal-content">
                     <div class="modal-header">
                         <span class="fs-1-1">챌린지 참가 취소</span>
                     </div>
-                    <div class="fs-0-9 custom-modal-body" id="modalMessage">
-                        + 200 P
+                    <div 
+                        class="fs-0-9 custom-modal-body" 
+                        id="modalMessage"
+                        th:text="'+' + ${challengeDto.entry_points} + ' P'">
                     </div>
                     <div class="cancel-modal-footer">
                         <button class="cancel-btn" onclick="closeModal()">취소</button>
                         <button class="confirm-btn">확인</button>
                     </div>
                 </div>
-            </div> -->
+            </div>
 
             <!-- 참가 이전 템플릿 : 포인트 부족하면 -->
-            <div class="bottom-fix">
-                <button class="player-count-btn" onclick="redirectToPlayerList()">참가자 n명</button>
-                <button class="player-join-btn" onclick="joinModal()">참가 100 P</button>
+            <div class="bottom-fix" th:if="!${isParticipating}">
+                <button 
+                    class="player-count-btn" 
+                    onclick="redirectToPlayerList()">
+                    참가자 n명
+                </button>
+                <button 
+                    class="player-join-btn" 
+                    onclick="joinModal()"
+                    th:text="'참가 ' + ${challengeDto.entry_points} + ' P'">
+                </button>
             </div>
             <div class="custom-modal" id="cancelModal">
                 <div class="modal-content">
@@ -224,6 +330,49 @@
                     </div>
                 </div>
             </div>
+
+
+            <!-- 참가자 리스트 모달 -->
+            <div class="custom-modal fullscreen-modal" id="participantModal" style="display: none;">
+                <div class="modal-content fullscreen-content">
+                    <!-- 헤더 -->
+                    <div class="row mt-2 modal-header">
+                        <div class="col text-end">
+                            <button class="x-btn" onclick="closeParticipantModal()" style="border: none; background: none;">
+                                <i class="bi bi-x-lg x-icon"></i>
+                            </button>
+                        </div>
+                        <div class="row mt-3">
+                            <div 
+                                class="col text-center fw-bold fs-1-0"
+                                th:text="'참가자 ' + ${participantCount} + '명 대기중'">
+                            </div>
+                        </div>
+                        <div class="row ms-2 me-2 mt-4 fs-0-8 fw-medium">
+                            <div class="col text-start" style="color: gray;">닉네임</div>
+                            <div class="col text-end" style="color: gray;">평균 공부시간</div>
+                        </div>
+                    <!-- 본문 -->
+                    <div class="row">
+                        <div th:each="participant : ${participantList}">
+                            <div 
+                                class="row mt-1 d-flex align-items-center"
+                                th:classappend="${participant.isCreator} ? 'my-box fw-medium' : 'player-box fw-medium'">
+                                <div 
+                                    class="col-auto text-center fs-0-6 fw-bold" 
+                                    style="padding-right: 5px;"
+                                    th:text="${participant.nickname}">
+                                </div>
+                                <div class="col-1 text-center" style="padding: 0px" th:if="${participant.isCreator}">
+                                    <img src="/kmj/image/crown-icon.png" style="width: 1.5rem; height: 1.5rem; padding: 0px">
+                                </div>
+                                <div class="col text-end fs-0-6 fw-normal">00h 00m</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
 
 
