@@ -320,41 +320,32 @@
                 
                 
                             <div class="row text-secondary mt-4"  >
-                                <div class="col-6 text-end " style="font-size: 0.7rem;">
+                                <div class="col-4 text-end " style="font-size: 0.7rem;">
                                     
-                                    하루 평균 공부시간
+                                    평균 입실시간
                                 </div>
-                                <div class="col-1"></div>
-                                <div class="col-5 text-start" style="font-size: 0.7rem;">
-                                    공부시간
+                                <div class="col-4 text-center" style="font-size: 0.7rem;">
+                                    평일 평균
+                                </div>
+                                <div class="col-3 text-start" style="font-size: 0.7rem;">
+                                    주말 평균
                                 </div>
                             </div>
                 
                             <div class="row">
-                                <div class="col-3"></div>
-                                <div class="col-3 fw-bold" style="font-size: 0.9rem;color: #6F14DC;">
-                                    00h 00m
+                                
+                                <div class="col-5  fw-bold text-center " style="font-size: 0.9rem;color: #6F14DC;">
+                                    00:00
                                 </div>
-                                <div class="col-4 text-center fw-bold" style="font-size: 0.9rem;">
-                                    00h 00m
+                                <div class="col-2  text-center fw-bold " style="font-size: 0.9rem;">
+                                    00:00
+                                </div>
+                                <div class="col-4 ms-1  text-center fw-bold" style="font-size: 0.9rem;">
+                                    00:00
                                 </div>
                             </div>
                 
-                            <div class="row border rounded-3 border-0 py-3 mx-2 mt-2" style="background-color: #e9ecef87;">
-                                <div class="col">
-                                    <div class="row py-2">
-                                        <div class="col " style="font-size: 0.7rem;">
-                                            <span style="font-weight: 500;">총 공부시간</span> <span  class="text-secondary"><span class="invisible">""</span>2025.01.21 가입</span> 
-                                        </div>
-                                    </div>
-                
-                                    <div class="row pb-1">
-                                        <div class="col  fw-bold" style="font-size: 1.1rem;">
-                                            00h 00m
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                           
                             <div class="row border border-5 mt-4 " style="border-color: #e9ecef !important;">
                                 <div class="col">
                 
@@ -464,27 +455,32 @@
                 
                 
                             <div class="row text-secondary mt-4"  >
-                                <div class="col-6 text-end " style="font-size: 0.7rem;">
+                                <div class="col-4 text-end " style="font-size: 0.7rem;">
                                     
-                                    하루 평균 공부시간
+                                    평균 퇴실시간
                                 </div>
-                                <div class="col-1"></div>
-                                <div class="col-5 text-start" style="font-size: 0.7rem;">
-                                    공부시간
+                                <div class="col-4 text-center" style="font-size: 0.7rem;">
+                                    평일 평균
                                 </div>
-                            </div>
-                
-                            <div class="row">
-                                <div class="col-3"></div>
-                                <div class="col-3 fw-bold" style="font-size: 0.9rem;color: #6F14DC;">
-                                    00h 00m
-                                </div>
-                                <div class="col-4 text-center fw-bold" style="font-size: 0.9rem;">
-                                    00h 00m
+                                <div class="col-3 text-start" style="font-size: 0.7rem;">
+                                    주말 평균
                                 </div>
                             </div>
                 
-                            <div class="row border rounded-3 border-0 py-3 mx-2 mt-2" style="background-color: #e9ecef87; margin-bottom: 12vh;">
+                            <div class="row " style="margin-bottom: 12vh;">
+                                
+                                <div class="col-5  fw-bold text-center " style="font-size: 0.9rem;color: #6F14DC;">
+                                    00:00
+                                </div>
+                                <div class="col-2  text-center fw-bold " style="font-size: 0.9rem;">
+                                    00:00
+                                </div>
+                                <div class="col-4 ms-1  text-center fw-bold" style="font-size: 0.9rem;">
+                                    00:00
+                                </div>
+                            </div>
+                
+                            <!-- <div class="row border rounded-3 border-0 py-3 mx-2 mt-2" style="background-color: #e9ecef87; margin-bottom: 12vh;">
                                 <div class="col">
                                     <div class="row py-2">
                                         <div class="col " style="font-size: 0.7rem;">
@@ -498,7 +494,7 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </div> -->
                             
 
                 </div>
@@ -800,15 +796,21 @@
                 fetch(`/api/moms/weekAttendanceLog?weeknum=${getFormattedDate(today)}`)
                 .then(r => r.json())
                 .then(response =>{
-                    
+                    let date;
+                    let duration;
                     for(e of response.data.weekAttendanceLog) {
                         const formattedDate = e.date.slice(5).replace('-', '.');
+                        if(date == e.date){
+                            continue;
+                        }
+                        date = e.date;
 
                         labels.push(formattedDate);// 날짜 형식 변환 (예: 2024/12/30)
-                        data.push(e.duration);
+
+                        data.push(e.total_duration);
 
                         document.getElementById("weekFirstDate").innerText = response.data.weekAttendanceLog[0].date.slice(0).replaceAll('-', '.');
-                        document.getElementById("weekLastDate").innerText = response.data.weekAttendanceLog[6].date.slice(0).replaceAll('-', '.');
+                        document.getElementById("weekLastDate").innerText = response.data.weekAttendanceLog[response.data.weekAttendanceLog.length-1].date.slice(0).replaceAll('-', '.');
                         //    console.log(e.date);
                         
                     }
@@ -1018,9 +1020,15 @@
                 fetch(`/api/moms/weekAttendanceLog?weeknum=${getFormattedDate(today2)}`)
                 .then(r => r.json())
                 .then(response =>{
-                    
+                    let date;
                     for(e of response.data.weekAttendanceLog) {
                         const formattedDate = e.date.slice(5).replace('-', '.');
+
+                        if(date == e.date){
+                            continue;
+                        }
+                        date = e.date;
+
                         labels.push(formattedDate);// 날짜 형식 변환 (예: 2024/12/30)
 
                         const [entryHour , entryMin] = e.entrytime_hourMin.split(':').map(Number);
@@ -1228,9 +1236,15 @@
                 fetch(`/api/moms/weekAttendanceLog?weeknum=${getFormattedDate(today3)}`)
                 .then(r => r.json())
                 .then(response =>{
-                    
+                    let date;
                     for(e of response.data.weekAttendanceLog) {
                         const formattedDate = e.date.slice(5).replace('-', '.');
+
+                        if(date == e.date){
+                            continue;
+                        }
+                        date = e.date;
+
                         labels.push(formattedDate);// 날짜 형식 변환 (예: 2024/12/30)
 
                         const [exitHour , exitMin] = e.exittime_hourMin.split(':').map(Number);

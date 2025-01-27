@@ -208,43 +208,107 @@
 
             <div  class="offcanvas offcanvas-bottom  rounded-top-4 " tabindex="-1" id="offcanvasBottom"  style="height: 35%;">
              
-              <div class="offcanvas-body small">
-                <div class="row">
-                    <div class="col fs-07 text-secondary fw-bold">
-                        조회기간
+                <div class="offcanvas-body small">
+                    <div class="row">
+                        <div class="col  text-secondary fw-bold" style="font-size: 0.7rem;">
+                            조회기간
+                        </div>
                     </div>
+                    <div class="row mt-1 ">
+                        <div class="col py-2 border rounded-2 text-center ms-2   d-flex justify-content-center align-items-center" 
+                        style="width: 23%;background-color: #f9f6fe; border-color: #6F14DC !important ;color: #6F14DC !important; font-size: 0.7rem;">
+                            이번달
+                        </div>
+                        <div class="col border rounded-2 text-center ms-1   d-flex justify-content-center align-items-center" style="width: 23%;font-size: 0.7rem;">
+                            1개월
+                        </div>
+                        <div class="col border rounded-2 text-center mx-1   d-flex justify-content-center align-items-center" style="width: 23%; font-size: 0.7rem">
+                            3개월
+                        </div>
+                        <div class="col border rounded-2 text-center me-2   d-flex justify-content-center align-items-center" style="width: 23%; font-size: 0.7rem">
+                            직접설정
+                        </div>
+                        
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col  text-secondary fw-bold" style="font-size: 0.7rem;">
+                            내역정렬
+                        </div>
+                    </div>
+                    <div class="row mt-1">
+                        <div class="col py-2 border rounded-2 text-center ms-2 me-1  d-flex justify-content-center align-items-center" 
+                        style="width: 45%;background-color: #f9f6fe; border-color: #6F14DC !important ;color: #6F14DC !important; font-size: 0.7rem;">
+                            최신순
+                        </div>
+                        <div class="col border rounded-2 text-center me-2   d-flex justify-content-center align-items-center" style="width: 45%;font-size: 0.7rem;">
+                            과거순
+                        </div>
+                        
+                        
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-12 d-grid " >
+                            <button type="button" class="btn rounded-3 " style="background-color: #6F14DC;color: #fff; width: 100%;" >적용</button>
+
+                        </div>
+                        
+                    </div>
+
                 </div>
-                <div class="row ">
-                    <div class="col-3 py-2 border rounded-2 text-center ms-auto fs-07 fw-bold d-flex justify-content-center align-items-center" 
-                    style="width: 23%;background-color: #f9f6fe; border-color: #6F14DC !important ;color: #6F14DC !important;">
-                        이번달
-                    </div>
-                    <div class="col-3 border rounded-2 text-center ms-1 fs-07 fw-bold d-flex justify-content-center align-items-center" style="width: 23%;">
-                        1개월
-                    </div>
-                    <div class="col-3 border rounded-2 text-center mx-1 fs-07 fw-bold d-flex justify-content-center align-items-center" style="width: 23%;">
-                        3개월
-                    </div>
-                    <div class="col-3 border rounded-2 text-center me-auto fs-07 fw-bold d-flex justify-content-center align-items-center" style="width: 23%;">
-                        직접설정
-                    </div>
+            </div>
+
+
+
+
+
+
+
+            <div class="row mt-5 d-none " id="historyEmptyTemplate">
+                <div class="col d-flex justify-content-center align-items-center">
+                    <img src="/public/image/home/emptyfile.jpg" class="img-fluid " style="height: 5em;" alt="">
+                    
                     
                 </div>
-              </div>
             </div>
 
+            <div class="row mt-3 " id="historyListBoxTemplate">
+                <div  class="col">
+                    <div id="historyListBox" class="row mx-2 mt-2">
 
+                        <div  class="col border-0 rounded-3 py-3" style="background-color: #e9ecef87;">
+                            <div class="row">
+                                <div class="col  " style="font-size: 0.9rem;" >
+                                    맘 찬스 x <span class="boosterNum">5</span>  | <span class="receivePoint">0</span>p
+        
+                                </div>
+                            </div>
+                            <div class="row mt-2">
+                                <div class="col text-secondary" style="font-size: 0.7rem;">
 
+                                    <span class="acceptanceDate">2025.01.24</span> - <span class="acceptanceDatePlusPeriod">2025.01.24</span>
+                                </div>
 
+                            </div>
 
-
-
-            <div class="row mt-5">
-                <div class="col d-flex justify-content-center align-items-center">
-                    <img src="/public/image/home/emptyfile.jpg" class="img-fluid" style="height: 5em;" alt="">
+                        </div>
+                    </div>
+                    
 
                 </div>
             </div>
+
+
+
+
+            <div class="d-none" id="momchaneHistoryTemplate">
+
+
+            </div>
+
+
+
 
 
             <div th:if="${momchance != null}" class="modal fade"  id="staticBackdrop"  tabindex="0"  >

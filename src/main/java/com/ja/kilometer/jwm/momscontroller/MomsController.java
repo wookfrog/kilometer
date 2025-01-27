@@ -57,17 +57,17 @@ public class MomsController {
     }
 
     @RequestMapping("loginProcess")
-    public String loginProcess(Model model,HttpSession session ,@RequestParam("email") String email , @RequestParam("register_sns") String register_sns){
+    public String loginProcess(Model model,HttpSession session ,@RequestParam("email") String email , @RequestParam(value =  "register_sns" , required = false) String register_sns){
         ParentUserDto parentUserDto = momsService.findParentUserByEmail(email);
         if(parentUserDto == null){
 
             return "jwm/moms/simpleRegistration";
         }
-        if (!parentUserDto.getRegister_sns().equals(register_sns)) {
+        // if (!parentUserDto.getRegister_sns().equals(register_sns)) {
            
-            model.addAttribute("alreadyParentInfo", parentUserDto);
-            return "jwm/moms/alreadyRegistrationPage";
-        }
+        //     model.addAttribute("alreadyParentInfo", parentUserDto);
+        //     return "jwm/moms/alreadyRegistrationPage";
+        // }
 
         session.setAttribute("parentUser", parentUserDto);
 

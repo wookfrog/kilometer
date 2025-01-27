@@ -79,7 +79,7 @@
 
     <!--주차 입퇴실 정보  -->
     <select id="weekAttendanceLog" resultType="map">
-            WITH RECURSIVE date_range AS (
+         WITH RECURSIVE date_range AS (
             SELECT DATE(DATE_SUB(#{date}, INTERVAL (DAYOFWEEK(#{date}) - 2 + 7) % 7 DAY)) AS date
             UNION ALL
             SELECT DATE_ADD(date, INTERVAL 1 DAY)
@@ -89,13 +89,15 @@
         SELECT 
             dr.date,
             DAYNAME(dr.date) AS day_of_week,
-            COALESCE(ual.id, 'No record') AS record_id,
-            COALESCE(ual.duration) AS duration,
-            COALESCE(TIME(ual.entry_time), '00:00:00') AS entry_time,
-            COALESCE(TIME(ual.exit_time), '00:00:00') AS exit_time
+            COALESCE(GROUP_CONCAT(ual.id), 'No record') AS record_id,
+            COALESCE(SUM(ual.duration), 0) AS total_duration,
+            COALESCE(MIN(TIME(ual.entry_time)), '00:00:00') AS first_entry_time,
+            COALESCE(MAX(TIME(ual.exit_time)), '00:00:00') AS last_exit_time
         FROM date_range dr
         LEFT JOIN user_attendance_log ual ON DATE(ual.date) = dr.date
+        GROUP BY dr.date
         ORDER BY dr.date;
+
     </select>
 
 
@@ -169,6 +171,11 @@
         insert into parent_alram(parent_user_id , title ,content )values(#{parent_user_id},#{title} , #{content} );
     </insert>
 
+
+    <select id="selectMomChanceHistory" resultType="com.ja.kilometer.jwm.dto.MomChanceDto">
+        SELECT * FROM mom_chance mc  WHERE parent_children_id  = #{parent_children_id} and acceptance_date is not null
+        and  acceptance_date BETWEEN DATE_SUB(CURDATE(), INTERVAL #{intervalMonth} MONTH) AND CURDATE();
+    </select>
    
 
 
