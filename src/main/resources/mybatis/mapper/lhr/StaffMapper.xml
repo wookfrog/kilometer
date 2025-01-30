@@ -5,7 +5,7 @@
     <select id="userFindByIdAndPassword" resultType="com.ja.kilometer.kdy.dto.UserDto">
         SELECT  *
         FROM    user u
-        WHERE   u.account_name = #{id}
+        WHERE   u.account_name = #{account_name}
         AND     u.password = #{password}
     </select>
     <!-- 스터디 카페 관리자 로그인 체크 -->
@@ -55,4 +55,9 @@
         GROUP BY sc.city
         ORDER BY sc.city 
     </select>
+
+    <insert id="registerCheckIn">
+        INSERT INTO  ()
+    </insert>
+
 </mapper>
