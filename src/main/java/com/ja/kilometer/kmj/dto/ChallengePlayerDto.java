@@ -6,7 +6,6 @@ import lombok.Data;
 
 @Data
 public class ChallengePlayerDto {
-
     private int id;
     private int challenge_id;
     private int user_id;

@@ -10,6 +10,68 @@
             body{
                 font-family: Arial, sans-serif;
             }
+
+            /* @keyframes slideUp {
+                from {
+                    transform: left 3;
+                    opacity: 0;
+                }
+                to {
+                    transform: translateY(0);
+                    opacity: 1;
+                }
+            } */
+
+            @keyframes slidUp{
+                from{
+                    bottom: 2vh;
+                }
+                to{
+                    bottom: 3vh;
+                }
+            }
+
+            .form-control:focus {
+                color: var(--bs-body-color);
+                background-color: var(--bs-body-bg);
+                border-color: #86b7fe;
+                outline: 0;
+                box-shadow: 0 0 0 0 ;
+            }
+            .border{
+                outline-style:none !important;
+            }
+            .form-control{
+                font-size: 0.9rem;
+            }
+
+            
+            input:focus::placeholder{
+                color: transparent;
+
+                
+            }
+            #slideUp {
+                position: absolute !important;
+                bottom: 17vh; /* 초기 위치 */
+                left: 3vw;
+                transition: bottom 0.3s ease;
+                background-color: #fff;
+                font-size: 0.8rem;
+                color: #6F14DC;
+            }
+
+
+
+
+           
+
+            
+
+            
+
+       
+
         </style>
     </head>
     <body>
@@ -21,7 +83,53 @@
 
                 </div>
             </div>
-            <div class="row">
+            <form action="./loginProcess" class="row mx-5 textbox" style="margin-top: -13vh;">
+                <div class="col ">
+                    <div class="input-wrapper  " style="position: relative;">
+                        <div class="row invisible invisiblebox">
+                            <div class="col " >
+                                <span id="slideUp" style="position: absolute;  
+                                transition: bottom 0.3s ease;
+                                background-color: #fff; left: 3vw; font-size: 0.8rem; color: #6F14DC;">이메일 주소</span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col">
+
+                                <input type="email" name="email" class=" form-control py-2 border-2 border" style="font-size: 0.9rem; " value="wpdnjsah1999@naver.com"  placeholder="이메일 주소">
+                            </div>
+                        </div>
+
+                        <div class="row mt-2">
+                            <div class="col d-grid">
+                                <button  class="btn btn-primary">계속</button>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col text-center text-secondary"  style="font-size: 0.8rem;">
+                                계정이 없으신가요? <a href="./simpleRegistration" class="text-decoration-none">회원가입</a>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+
+            
+
+
+
+            <div class="row mt-3">
+                <div class="col text-center text-secondary " style="font-size: 0.8em;">
+                    또는
+                </div>
+            </div>
+
+
+
+            <div class="row mt-3">
                 <div class="col d-flex">
                     <div class="mx-auto text-secondary " style="font-size: 0.8em;">sns 계정으로 로그인 및 간편 가입하기</div>
                 </div>
@@ -59,6 +167,56 @@
                 var btnNaverLogin = document.getElementById("naver_id_login").firstChild;
                 btnNaverLogin.click();
             });
+
+
+
+
+            function bordercolor(){
+            const target= event.target;
+            const border= target.closest(".border");
+            border.style.cssText = 
+              "border-color :  #6F14DC !important";
+            const textbox =  target.closest(".textbox");
+            const invisiblebox = textbox.querySelector(".invisiblebox");
+            console.log(border.value)
+            if(border.value != ''){
+                return;
+            }
+            invisiblebox.classList.remove("invisible");
+            // invisiblebox.querySelector("#slideUp").style.add("bottom : 4vh")
+            
+        }
+           function bordercolorremove(){
+            const target= event.target;
+            const border= target.closest(".border");
+            
+            if(border.value == ''){
+            border.style.cssText = 
+              "border-color :  #6F14DC ";
+                const textbox =  target.closest(".textbox");
+                const invisiblebox = textbox.querySelector(".invisiblebox");
+                invisiblebox.classList.add("invisible");
+                invisiblebox.style.cssText= "";
+            }
+              
+
+           }
+
+
+           window.addEventListener("DOMContentLoaded",()=>{
+
+
+            const inputborder = document.getElementsByClassName("border-2");
+            for(e of inputborder){
+                e.setAttribute("onfocus" , "bordercolor()" );
+                e.setAttribute("onblur" , "bordercolorremove()" );
+            }
+            
+           
+            
+
+           })
+
 
         </script>
     </body>

@@ -113,15 +113,21 @@ public class MomsService {
        List<Map<String,Object>> list  = new ArrayList<>();
 
         for (Map<String, Object> map : momsSqlMapper.weekAttendanceLog(weeknum)) {
-            String entryHourMinuite =(String) map.get("entry_time");
+
+            
+            String entryHourMinuite =(String) map.get("first_entry_time");
 
             map.put("entrytime_hourMin", entryHourMinuite.substring(0, 5));
 
-            String exitHourMinuite =(String) map.get("exit_time");
+            String exitHourMinuite =(String) map.get("last_exit_time");
             map.put("exittime_hourMin", exitHourMinuite.substring(0, 5));
 
             list.add(map);
         }
+
+        
+
+
 
         return list;
    }
@@ -197,7 +203,7 @@ public class MomsService {
             
 
 
-            System.out.println(send_at);
+            // System.out.println(send_at);
             map.put("parentAlramDto", parentAlramDto);
             map.put("send_at", send_at);
 
@@ -209,6 +215,16 @@ public class MomsService {
         return result;  
    }
 
+    public List<MomChanceDto> selectMomChanceHistory(int parent_id , int intervalMonth){
+        int firstUserId = momsSqlMapper.findParentChildrenFirstUserId(parent_id);
+        ParentChildrenDto parentChildrenDto = new ParentChildrenDto();
+        parentChildrenDto.setParent_id(parent_id);
+        parentChildrenDto.setUser_id(firstUserId);
+        int parent_children_id = momsSqlMapper.findParentChildrenIdByParentIdAndUserId(parentChildrenDto);
+        
+        return momsSqlMapper.selectMomChanceHistory(parent_children_id , intervalMonth);
+
+   }
 
 
 

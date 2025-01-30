@@ -7,32 +7,76 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <style>
-      /* Offcanvas 스타일 */
+      body {
+        background-color: #f8f9fa;
+      }
+      .search-bar {
+        background-color: #f8f4f4;
+        border-radius: 8px;
+        padding: 10px;
+      }
+      .search-bar input {
+        border: none;
+        background: none;
+        outline: none;
+        width: 100%;
+      }
+      .search-bar i {
+        color: #6c757d;
+      }
+      .filter-buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 10px;
+      }
+      .filter-buttons button {
+        font-size: 0.9em;
+        border-radius: 8px;
+      }
+      .card-custom {
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s;
+      }
+      .card-custom:hover {
+        transform: translateY(-5px);
+      }
+      .card-img-top {
+        border-top-left-radius: 12px;
+        border-top-right-radius: 12px;
+        height: 200px;
+        object-fit: cover;
+      }
+      .card-body {
+        padding: 15px;
+      }
+      .card-title {
+        font-size: 1.1em;
+        font-weight: bold;
+      }
+      .card-text {
+        font-size: 0.9em;
+        color: #6c757d;
+      }
       .offcanvas-custom {
         height: auto !important;
         border-top-left-radius: 16px;
         border-top-right-radius: 16px;
       }
-
-      /* 리스트 스타일 */
       .list-group-item {
         font-size: 1rem;
         cursor: pointer;
         display: flex;
         align-items: center;
         gap: 0.5rem;
-        border: none; /* 테두리 제거 */
+        border: none;
         padding: 0.75rem 1rem;
-        color: #333; /* 기본 글씨 색상 */
+        color: #333;
       }
-
-      /* Active 상태 스타일 */
       .list-group-item.active {
         color: #6c63ff;
         font-weight: bold;
       }
-
-      /* 구 목록 스크롤 스타일 */
       #districtList {
         max-height: 200px;
         overflow-y: auto;
@@ -53,24 +97,20 @@
       <!-- 검색창 -->
       <div class="row mb-3">
         <div class="col">
-          <div class="input-group">
-            <!-- 돋보기 아이콘 -->
-            <span class="input-group-text border-0 py-2" style="background-color: #f8f4f4">
-              <i class="bi bi-search text-secondary"></i>
-            </span>
-            <!-- 검색 입력창 -->
-            <input type="text" class="form-control border-0 custom-placeholder" id="searchInput" placeholder="지점명 입력" style="background-color: #f8f4f4" oninput="filterCafes()" />
+          <div class="search-bar d-flex align-items-center">
+            <i class="bi bi-search me-2"></i>
+            <input type="text" id="searchInput" placeholder="지점명 입력" oninput="filterCafes()" />
           </div>
         </div>
       </div>
 
-      <!-- 독서실 타입 선택 버튼 -->
-      <div class="row border-bottom pb-3 g-2">
+      <!-- 필터 버튼 -->
+      <div class="row filter-buttons">
         <div class="col-6">
-          <button class="btn btn-outline-secondary w-100" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasBottom" aria-controls="offcanvasBottom" style="font-size: 0.8em" id="selectedTypeButton">인원 수</button>
+          <button class="btn btn-outline-secondary w-100" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasBottom" aria-controls="offcanvasBottom" id="selectedTypeButton">인원 수</button>
         </div>
         <div class="col-6">
-          <button class="btn btn-outline-secondary w-100" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasLocation" aria-controls="offcanvasLocation" style="font-size: 0.8em" id="selectedLocationButton">지역선택</button>
+          <button class="btn btn-outline-secondary w-100" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasLocation" aria-controls="offcanvasLocation" id="selectedLocationButton">지역선택</button>
         </div>
       </div>
     </div>
@@ -209,7 +249,7 @@
 
       // 카페 리스트를 가져와서 화면에 표시하는 함수
       function fetchCafeList() {
-        fetch('/api/cafes')
+        fetch('/api/admin/getAllCafes')
           .then((response) => response.json())
           .then((data) => {
             const cafeListContainer = document.getElementById('cafeListContainer');
@@ -220,12 +260,12 @@
               cafeCard.className = 'col-md-4 mb-3';
               cafeCard.innerHTML = `
                 <a href="/cafe/viewCafeDetailPage/${cafe.id}" class="text-decoration-none">
-                  <div class="card shadow-sm">
+                  <div class="card card-custom">
                     <img src="/uploads/main/${cafe.main_image}" class="card-img-top" alt="스터디 카페 이미지" />
                     <div class="card-body">
-                      <div class="card-title fw-semibold" style="font-size: 1.1em">${cafe.name}</div>
-                      <p style="font-size: 0.9em"><i class="bi bi-star-fill"></i><span class="fw-semibold">&nbsp4.9 </span>(736)</p>
-                      <p class="card-text" style="font-size: 0.9em">${cafe.city} ${cafe.district} ${cafe.neighborhood} ${cafe.detail_address}</p>
+                      <div class="card-title">${cafe.name}</div>
+                      <p class="card-text"><i class="bi bi-star-fill text-warning"></i><span class="fw-semibold">&nbsp4.9 </span>(736)</p>
+                      <p class="card-text">${cafe.city} ${cafe.district} ${cafe.neighborhood} ${cafe.detail_address}</p>
                     </div>
                   </div>
                 </a>

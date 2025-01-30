@@ -1,12 +1,12 @@
 package com.ja.kilometer.psh.service;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.ja.kilometer.psh.dto.StudyCafeProductDto;
 import com.ja.kilometer.psh.mapper.AdminSqlMapper;
 
 @Service
@@ -30,15 +30,33 @@ public class AdminService {
         return adminSqlMapper.getAllCafes();
     }
 
-    public void updateCafeInfo(int id, String cafeName, String contact, String city, String district, String neighborhood, String detailAddress, String mainImage) {
-        adminSqlMapper.updateCafeInfo(id, cafeName, contact, city, district, neighborhood, detailAddress, mainImage);
+    public void updateCafeInfo(int id, String cafe_name, String contact, String city, String district, String neighborhood, String detail_address, String main_image) {
+        adminSqlMapper.updateCafeInfo(id, cafe_name, contact, city, district, neighborhood, detail_address, main_image);
     }
 
-    public void saveDetailImages(int studyCafeId, List<String> detailImagePaths) {
-        for (String imagePath : detailImagePaths) {
-            if (imagePath != null && !imagePath.isEmpty()) {
-                adminSqlMapper.insertDetailImage(studyCafeId, imagePath);
+    public void saveDetailImages(int study_cafe_id, List<String> detail_image_paths) {
+        for (String image_path : detail_image_paths) {
+            if (image_path != null && !image_path.isEmpty()) {
+                adminSqlMapper.insertDetailImage(study_cafe_id, image_path);
             }
         }
     }
+
+    public void insertProduct(StudyCafeProductDto studyCafeProductDto) {
+        adminSqlMapper.insertProduct(studyCafeProductDto);
+    }
+
+    public void updateProduct(StudyCafeProductDto studyCafeProductDto) {
+        adminSqlMapper.updateProduct(studyCafeProductDto);
+    }
+
+    public void deleteProduct(int id) {
+        adminSqlMapper.deleteProduct(id);
+    }
+
+    public List<StudyCafeProductDto> getProducts(int study_cafe_id) {
+        return adminSqlMapper.getProductsByCafeId(study_cafe_id);
+    }
+
+
 }

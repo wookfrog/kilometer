@@ -3,9 +3,11 @@ package com.ja.kilometer.kmj.controller;
 import java.io.File;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Map;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -106,6 +108,125 @@ public class RestChallengeController {
 
     // 챌린지 생성
     challengeService.insertChallenge(challengeDto, challengeImageDto);
+    return response;
+  }
+
+  @GetMapping("active-challenges")
+  public RestResponseDto getUserAndActiveChallenges(HttpSession session) {
+    RestResponseDto responseDto = new RestResponseDto();
+
+    // 세션에서 로그인한 사용자 정보 가져오기
+    try {
+        Integer user_id = (Integer) session.getAttribute("id");
+        if (user_id == null) {
+          responseDto.setResult("fail");
+          responseDto.setReason("SESSION_EXPIRED");
+          responseDto.setMessage("로그인 세션이 만료되었습니다.");
+          return responseDto;
+        }
+
+        Map<String, Object> result = challengeService.getUserAndActiveChallenges(user_id);
+
+        responseDto.setResult("success");
+        responseDto.add("challenges", result);
+
+    } catch (Exception e) {
+      responseDto.setResult("fail");
+      responseDto.setReason("INTERNAL_SERVER_ERROR");
+      responseDto.setMessage("챌린지 정보를 가져오는 중 오류가 발생했습니다.");
+    }
+
+    return responseDto;
+  }
+
+  @GetMapping("/completed-challenges")
+  public RestResponseDto getUserAndCompletedChallenges(HttpSession session) {
+    RestResponseDto responseDto = new RestResponseDto();
+
+    // 세션에서 로그인한 사용자 정보 가져오기
+    try {
+        Integer user_id = (Integer) session.getAttribute("id");
+        if (user_id == null) {
+          responseDto.setResult("fail");
+          responseDto.setReason("SESSION_EXPIRED");
+          responseDto.setMessage("로그인 세션이 만료되었습니다.");
+          return responseDto;
+        }
+        
+        Map<String, Object> result = challengeService.getUserAndCompletedChallenges(user_id, user_id);
+        responseDto.setResult("success");
+        responseDto.add("challenges", result);
+    
+    } catch (Exception e) {
+      responseDto.setResult("fail");
+      responseDto.setReason("INTERNAL_SERVER_ERROR");
+      responseDto.setMessage("챌린지 정보를 가져오는 중 오류가 발생했습니다.");
+    }
+
+    return responseDto;
+  }
+
+  @GetMapping("mainPageCount")
+  public RestResponseDto getChallengeCount(HttpSession session,
+      @RequestParam(value = "challenge_type", required = false) String challenge_type) {
+    
+    RestResponseDto response = new RestResponseDto();
+    
+    try {
+      UserDto userInfo = (UserDto) session.getAttribute("userInfo");
+      if (userInfo == null) {
+        throw new IllegalStateException("User not logged in");
+      }
+
+      int user_id = userInfo.getId();
+
+      // challenge_type null이면 전체
+      if (challenge_type == null || challenge_type.trim().isEmpty()) {
+        challenge_type = null;
+      }
+
+      // 챌린지 데이터 가져오기
+      Map<String, Object> data = challengeService.getChallengeList(0, challenge_type, user_id);
+      Integer challengeCount = (Integer) data.get("challengeCount");
+
+      // 성공 응답 작성
+      response.setResult("success");
+      response.add("challengeCount", challengeCount);
+
+    } catch (Exception e) {
+      // 실패 응답 작성
+      response.setResult("fail");
+      response.setReason(e.getMessage());
+      response.setMessage("Failed to retrieve challenge count");
+    }
+
+    return response;
+  }
+
+  @GetMapping("resultDetail")
+  public RestResponseDto getResultDetail(@RequestParam("challenge_id") int challenge_id,
+      @RequestParam("user_id") int user_id){
+
+    RestResponseDto response = new RestResponseDto();
+
+    try {
+      Map<String, Object> resultDetail = challengeService.getResultDetail(challenge_id, user_id);
+
+      response.setResult("success");
+      response.add("challengeInfo", resultDetail.get("challengeInfo"));
+      response.add("selectParticipantsInfo", resultDetail.get("selectParticipantsInfo"));
+      response.add("participantsProgress", resultDetail.get("participantsProgress"));
+      response.add("myProgress", resultDetail.get("myProgress"));
+      response.add("totalAchievedPoints", resultDetail.get("totalAchievedPoints"));
+      response.add("totalFailedPoints", resultDetail.get("totalFailedPoints"));
+      response.add("processedDates", resultDetail.get("processedDates")); // 날짜별 출석 시간
+
+    } catch (Exception e) {
+      response.setResult("fail");
+      response.setReason("INTERNAL_SERVER_ERROR");
+      response.setMessage("Failed to fetch challenge result details: " + e.getMessage());
+    }
+
     return response;
   }
 }

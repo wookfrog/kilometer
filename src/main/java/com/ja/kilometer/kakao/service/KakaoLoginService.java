@@ -45,7 +45,7 @@ public class KakaoLoginService {
 
         // HTTP 요청 엔티티 생성 (헤더 + 바디)
         HttpEntity<String> request = new HttpEntity<>(body, headers);
-
+        
         // RestTemplate 생성
         RestTemplate restTemplate = new RestTemplate();
 

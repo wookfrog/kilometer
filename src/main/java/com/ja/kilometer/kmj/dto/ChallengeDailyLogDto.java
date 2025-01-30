@@ -10,6 +10,6 @@ public class ChallengeDailyLogDto {
     private int id;
     private int challenge_id;
     private int user_id;
-    private int student_attendance_log_id;
+    private int user_attendance_log_id;
     private Date challenge_log_date;
 }

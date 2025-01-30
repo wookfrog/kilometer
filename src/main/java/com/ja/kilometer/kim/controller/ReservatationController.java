@@ -96,6 +96,13 @@ public class ReservatationController {
         return "kim/reservationComplete";
     }
 
+    @RequestMapping("studyRoomHistory")
+    public String studyRoomHistory(){
+
+
+        return "kim/studyRoomHistory";
+    }
+
     
 
     
