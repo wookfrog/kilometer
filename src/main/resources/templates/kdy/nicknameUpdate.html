@@ -45,12 +45,48 @@
     .text-kilo{
         color: #804FDE !important;
     }
+
+    .modal{
+        display: none;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        overflow: hidden;
+        background-color: rgba(0, 0, 0, 0.5);
+
+    }
+    .modal.on {
+        display: block;
+    }
+
+    .modal .modal-popup{
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%,-50%);
+        padding: 20px;
+        background: #ffffff;
+        border-radius: 20px;
+    }
+
+    .modal .modal-popup .close_btn{
+        display: block;
+        padding: 10px 20px;
+        background-color: rgb(116, 0, 0);
+        border: none;
+        border-radius: 5px;
+        color: #fff;
+        cursor: pointer;
+        transition: box-shadow 0.2s;
+    }
   </style>
   <body>
     <div class="container-fluid container-mv shadow-sm" style="height: 100vh;">
         <!-- 상단 네비바 start -->
       <div class="row py-2 fixed-top container-mv mx-auto bg-white">
-        <div class="col fs-1-4 align-self-center"><i class="bi bi-chevron-left"></i></div>
+        <div class="col fs-1-4 align-self-center"><a class="link_none" href="/user/myPage"><i class="bi bi-chevron-left"></i></a></div>
         <div class="col-auto ms-auto align-self-center fw-bold">
             닉네임 변경
         </div>
@@ -64,17 +100,20 @@
                 사용할 이름이에요
             </div>
        </div>
+
        <div class="row pt-4">
         <div class="col fs-0-8 text-secondary fw-bold-5">
             닉네임
         </div>
        </div>
+
        <div class="row">
         <div class="col position-relative">
             <input type="text" id="nickname" name="nickname" class="input-nickname">
             <i id="removeNickname" class="bi bi-x position-absolute top-0 end-0 me-3 text-secondary"></i>
         </div>
        </div>
+
        <div class="row mt-1">
         <div class="col fs-0-7 text-danger">
             <span id="warning-text"></span>
@@ -83,6 +122,7 @@
             <span id="length">0</span>/12
         </div>
        </div>
+
        <div class="row pt-4 mt-3">
         <div class="col fs-0-7 text-secondary fw-bold-5">
             <div class="mb-1">[닉네임 유의사항]</div>
@@ -93,6 +133,24 @@
             <div class="mb-1">밀리언즈는 혼란 및 불쾌감을 줄 수 있는 부적절한 닉네임 사용을 제한하고<br> 있어요.</div>
             <div class="mb-1">· 욕설/비속어 및 혐오/차별/비방성 표현이 포함된 단어</div>
             <div class="mb-1">· 기타, 사회질서 및 통념에 어긋나는 단어</div>
+        </div>
+       </div>
+
+       <div class="row fixed-bottom container-mv mx-auto mb-4">
+        <div class="col d-grid">
+            <button id="modal_btn" class="btn poinMall-btn fs-0-9 py-2">변경하기</button>
+        </div>
+       </div>
+
+       <div class="modal">
+        <div class="modal-popup">
+            <div class="row">
+                <div class="col">
+                    
+                </div>
+                <div class="col"></div>
+            </div>
+            <button type="button" class="close_btn">닫기</button>
         </div>
        </div>
        
@@ -122,23 +180,25 @@
                 warningText.innerText = "닉네임은 최대 12자까지 입력 가능합니다."
 
                 
+            }else if(input.value.length == 0){
+                warningText.innerText = ""
+
             }else{
                 nicknameInput.classList.remove('input-error');
                 textLenght.classList.remove('text-danger');
                 textLenght.classList.add('text-secondary');
                 warningText.innerText = ""
-                if(istext.result == "success"){
-                warningText.classList.remove("text-danger");
-                warningText.classList.add("text-kilo");
-                warningText.innerText = istext.reason;
                 
+                if(istext.result == "success"){
+                    warningText.classList.remove("text-danger");
+                    warningText.classList.add("text-kilo");
+                    warningText.innerText = istext.reason;
                 }
                 
                 if(istext.result == "fail"){
                     warningText.classList.remove("text-kilo");
                     warningText.classList.add("text-danger");
                     warningText.innerText = istext.reason;
-
                 }
             }
 
@@ -162,6 +222,53 @@
            
            return result;
         }
+
+        const modal = document.querySelector('.modal');
+        const modalOpen = document.getElementById('modal_btn');
+        const modalClose = document.querySelector('.close_btn');
+        
+        modalOpen.addEventListener('click',()=>{
+            const data = {
+                "partner_order_id" : "오더 아이디",
+                "partner_user_id" : "유저 아이디",
+                "item_name" : "아이템 이름",
+                "item_code" : "아이템 코드",
+                "total_amount" : "10000"
+            }
+            fetch(`/api/kakaoPay/Ready`,{
+                method:"POST",
+                headers:{
+                    "Content-Type":"application/json"
+                },
+                body : JSON.stringify(data)
+            })
+            .then(r => r.json())
+            .then(response =>{
+                console.log(response.data.kakaoPay);
+                const kakaoPay = response.data.kakaoPay;
+                 // User-Agent를 사용하여 PC와 모바일 여부 판단
+                const userAgent = navigator.userAgent.toLowerCase();
+                const isMobile = /iphone|ipad|ipod|android|blackberry|webos|windows phone/i.test(userAgent);
+
+                if (isMobile) {
+                    // 모바일 디바이스인 경우
+                    location.href = kakaoPay.next_redirect_mobile_url;
+                } else {
+                    // PC 디바이스인 경우
+                    location.href = kakaoPay.next_redirect_pc_url;
+                }
+            })
+        })
+        // //열기 버튼을 눌렀을 때 모달팝업이 열림
+        // modalOpen.addEventListener('click',function(){
+        //     //'on' class 추가
+        //     modal.classList.add('on');
+        // });
+        // //닫기 버튼을 눌렀을 때 모달팝업이 닫힘
+        // modalClose.addEventListener('click',function(){
+        //     //'on' class 제거
+        //     modal.classList.remove('on');
+        // });
     </script>
   </body>
 </html>

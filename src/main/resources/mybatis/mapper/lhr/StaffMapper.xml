@@ -21,7 +21,7 @@
         SELECT EXISTS (
             SELECT  1
             FROM    user u
-            WHERE   u.nickname like CONCAT('%',#{nickname},'%')
+            WHERE   u.nickname = #{nickname}
         ) AS is_duplicate;
     </select>
 

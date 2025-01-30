@@ -24,6 +24,8 @@ public class KakaoPayService {
     private final String SECRET_KEY = "DEVB390AB6AB9E6412CEF26E109DF02C06DA2EBB";
     private KakaoResponseDto kakaoResponseDto;
     private KakaoApproveResponseDto kakaoApprove;
+    private String partner_order_id;
+    private String partner_user_id;
     
 
 
@@ -41,20 +43,21 @@ public class KakaoPayService {
      * @return
      */
     public KakaoResponseDto KakaopayReady(KakaopayRequestDto readyRequestDto){
-
         Map<String,Object> requestBody = new HashMap<>();
+        partner_order_id = readyRequestDto.getPartner_order_id();
+        partner_user_id = readyRequestDto.getPartner_user_id();
         requestBody.put("cid", "TC0ONETIME");
-        requestBody.put("partner_order_id", "partner_order_id");
-        requestBody.put("partner_user_id", "partner_user_id");
+        requestBody.put("partner_order_id", partner_order_id);
+        requestBody.put("partner_user_id", partner_user_id);
         requestBody.put("item_name", readyRequestDto.getItem_name());
         requestBody.put("item_code", readyRequestDto.getItem_code());
         requestBody.put("quantity", 1);
         requestBody.put("total_amount", readyRequestDto.getTotal_amount());
         requestBody.put("vat_amount", 0);
         requestBody.put("tax_free_amount", 0);
-        requestBody.put("approval_url", "http://localhost:8888/api/kakao/success");
-        requestBody.put("fail_url", "http://localhost:8888/api/kakao/fail");
-        requestBody.put("cancel_url", "http://localhost:8888/api/kakao/cancel");
+        requestBody.put("approval_url", "http://localhost:8888/api/kakaoPay/success");
+        requestBody.put("fail_url", "http://localhost:8888/api/kakaoPay/fail");
+        requestBody.put("cancel_url", "http://localhost:8888/api/kakaoPay/cancel");
 
         HttpEntity<Map<String,Object>> requestEntity = new HttpEntity<>(requestBody, this.getHeaders()); 
 
@@ -76,8 +79,8 @@ public class KakaoPayService {
         Map<String,Object> requestBody = new HashMap<>();
         requestBody.put("cid", "TC0ONETIME");
         requestBody.put("tid", kakaoResponseDto.getTid());
-        requestBody.put("partner_order_id", "partner_order_id");
-        requestBody.put("partner_user_id", "partner_user_id");
+        requestBody.put("partner_order_id", partner_order_id);
+        requestBody.put("partner_user_id", partner_user_id);
         requestBody.put("pg_token", pgToken);
         HttpEntity<Map<String,Object>> requestEntity = new HttpEntity<>(requestBody, this.getHeaders()); 
         System.out.println();
