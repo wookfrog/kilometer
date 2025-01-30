@@ -15,6 +15,7 @@ public interface StaffMapper {
     UserDto userFindByIdAndPassword(UserDto userDto);
     // 스터디 카페 관리자 로그인 확인
     StudyCafeAdminDto studyCarfeAdminAdminFindByIdAndPassword(StudyCafeAdminDto adminDto);
+
     // 본사 관리자 로그인 확인
     Map<String,Object> staffFindByIdAndPassword(StaffDto staffDto);
     // 누적 가입자 수

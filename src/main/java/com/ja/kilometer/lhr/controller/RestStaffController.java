@@ -8,17 +8,23 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.ja.kilometer.home.controller.HomeController;
+import com.ja.kilometer.home.service.HomeService;
 import com.ja.kilometer.jwm.dto.RestResponseDto;
 import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.lhr.dto.StaffDto;
 import com.ja.kilometer.lhr.service.StaffService;
 import com.ja.kilometer.psh.dto.StudyCafeAdminDto;
+import com.ja.kilometer.psh.dto.StudyCafeDto;
 
 import jakarta.servlet.http.HttpSession;
 
 @RestController
 @RequestMapping("api/staff")
 public class RestStaffController {
+
+    @Autowired
+    HomeService homeService;
     @Autowired
     StaffService staffService;
 
@@ -69,6 +75,32 @@ public class RestStaffController {
         responseDto.add("storesCount", staffService.getStoresCount());
         responseDto.add("regiolist", list);
         responseDto.setResult("success");
+
+        return responseDto;
+    }
+
+    /**
+     * 유효한 스터디 카페 결제 정보 가져오기
+     * @param session
+     * @return
+     */
+    @GetMapping("valid-cafe")
+    public RestResponseDto getValidCafe(HttpSession session ){
+        RestResponseDto responseDto = new RestResponseDto();
+        UserDto userInfo = (UserDto)session.getAttribute("userInfo");
+
+        StudyCafeDto cafeDto = homeService.findValidStudyCafesByUserId(userInfo.getId());
+
+        if(cafeDto != null){
+            responseDto.add("cafeInfo", cafeDto);
+            responseDto.setReason("cafeDto is not null");
+            responseDto.setMessage("유효한 스터디 카페 결제 정보가 있습니다.");
+            responseDto.setResult("success"); 
+        }else{
+            responseDto.setResult("fail");
+            responseDto.setReason("cafeDto is null");
+            responseDto.setMessage("유효한 스터디 카페 결제 정보가  없습니다.");
+        }
 
         return responseDto;
     }

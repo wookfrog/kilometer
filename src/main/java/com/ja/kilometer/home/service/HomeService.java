@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import com.ja.kilometer.home.mapper.HomeMapper;
 import com.ja.kilometer.jwm.dto.ParentUserDto;
 import com.ja.kilometer.kdy.dto.UserDto;
+import com.ja.kilometer.psh.dto.StudyCafeDto;
 
 @Service
 public class HomeService {
@@ -24,5 +25,10 @@ public class HomeService {
 
     public UserDto userInfoFindById(int id){
         return homeMapper.findById(id);
+    }
+
+    // 유효한 스터디 카페 결제 정보 가져오기
+    public StudyCafeDto findValidStudyCafesByUserId(int userId){
+    return homeMapper.findValidStudyCafesByUserId(userId);
     }
 }

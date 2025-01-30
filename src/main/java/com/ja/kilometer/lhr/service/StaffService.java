@@ -10,6 +10,7 @@ import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.lhr.dto.StaffDto;
 import com.ja.kilometer.lhr.mapper.StaffMapper;
 import com.ja.kilometer.psh.dto.StudyCafeAdminDto;
+import com.ja.kilometer.psh.dto.StudyCafeDto;
 
 @Service
 public class StaffService {
@@ -34,6 +35,8 @@ public class StaffService {
     public StudyCafeAdminDto getStudyUserInfo(StudyCafeAdminDto adminDto){
         return staffMapper.studyCarfeAdminAdminFindByIdAndPassword(adminDto);
     }
+
+
 
     /**
      * 본사 관리자 로그인 확인
