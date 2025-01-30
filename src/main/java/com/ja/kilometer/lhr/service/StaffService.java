@@ -27,6 +27,10 @@ public class StaffService {
         return staffMapper.userFindByIdAndPassword(userDto);
     }
 
+
+    public void registerCheckIn(int userId, int studyCafeId){
+        staffMapper.registerCheckIn(userId, studyCafeId);
+    }
     /**
      * 스터디 카페 관리자 로그인 확인
      * @param adminDto

@@ -5,10 +5,13 @@ import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.ja.kilometer.home.controller.HomeController;
 import com.ja.kilometer.home.service.HomeService;
 import com.ja.kilometer.jwm.dto.RestResponseDto;
 import com.ja.kilometer.kdy.dto.UserDto;
@@ -101,6 +104,16 @@ public class RestStaffController {
             responseDto.setReason("cafeDto is null");
             responseDto.setMessage("유효한 스터디 카페 결제 정보가  없습니다.");
         }
+
+        return responseDto;
+    }
+
+    @PostMapping("checkin")
+    public RestResponseDto checkin(HttpSession session, @RequestParam("studyCafeId") int studyCafeId){
+        RestResponseDto responseDto = new RestResponseDto();
+        UserDto userInfo = (UserDto)session.getAttribute("userInfo");
+
+        staffService.registerCheckIn(userInfo.getId(), studyCafeId);
 
         return responseDto;
     }

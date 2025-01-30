@@ -628,6 +628,7 @@
 
         let latitude = null;
         let longitude = null;
+        let studycafeId = '';
         // 유저 위치 정보 함수
         function getLocation() {
             // Geolocation API 지원 여부 확인
@@ -666,6 +667,7 @@
             }
         }
 
+        // 체크인 버튼
         document.getElementById('kiloCheckIn').addEventListener('click',()=>{
             fetch(`/api/staff/valid-cafe`)
             .then(r => r.json())
@@ -673,8 +675,10 @@
                 const data = response;
                 if(data.result == 'success'){
                     console.log(data.message);
-                    const cafeInfo = data.data.cafeInfo
-                    const address = cafeInfo.city + ' ' + cafeInfo.district + ' ' + cafeInfo.neighborhood + ' ' + cafeInfo.detail_address
+                    const cafeInfo = data.data.cafeInfo;
+                    console.log(cafeInfo)
+                    const address = cafeInfo.city + ' ' + cafeInfo.district + ' ' + cafeInfo.neighborhood + ' ' + cafeInfo.detail_address;
+                    studycafeId = cafeInfo.id;
                     console.log(address);
                     checkProximity(address);
                 }else{
@@ -716,7 +720,7 @@
         }
        
 
-        // 두 좌표 비교하여 50m 이내인지 확인
+        // 두 좌표 비교하여 10m 이내인지 확인
         async function checkProximity(address) {
             try {
                 const targetLocation = await getCoordinates(address);
@@ -738,10 +742,23 @@
                 } else {
                     console.log("❌ 10m 밖에 있음");
                     alert("❌ 현재 위치가 스터디 카페에서 너무 멀어요. 체크인은 카페 근처에서만 가능합니다.");
+                    await checkin();
                 }
             } catch (error) {
                 console.error("오류 발생:", error.message);
             }
+        }
+
+        async function checkin(){
+            const r = await fetch(`/api/staff/checkin`,{
+                                method : "POST",
+                                headers : {
+                                    "Content-Type" : "application/x-www-form-urlencoded"
+                                },
+                                body : `studyCafeId=${studycafeId}`
+                            });
+            const response = r.json();
+            console.log(response);
         }
 
     </script>
