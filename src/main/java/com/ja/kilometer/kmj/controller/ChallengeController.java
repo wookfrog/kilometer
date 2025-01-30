@@ -37,12 +37,19 @@ public class ChallengeController {
             return "redirect:/home/login";
         }
 
+        // 기본값 설정
+        if (challenge_type == null || challenge_type.trim().isEmpty()) {
+            challenge_type = null;
+        }
+
         // 챌린지 데이터와 게시글 수 가져오기
-        Map<String, Object> data = challengeService.getChallengeList(0, challenge_type);
+        Integer user_id = userInfo.getId();
+        Map<String, Object> data = challengeService.getChallengeList(0, challenge_type, user_id);
 
         model.addAttribute("userInfo", userInfo);
         model.addAttribute("challengeList", data.get("challengeList"));
         model.addAttribute("challengeCount", data.get("challengeCount"));
+        model.addAttribute("userChallengeCount", data.get("userChallengeCount")); // 현재 로그인한 사용자가 참여중인 챌린지 수
 
         // AJAX 요청인 경우 HTML 조각 반환
         // 리스트 부분만 반환하는 템플릿
@@ -55,6 +62,9 @@ public class ChallengeController {
 
     @RequestMapping("myPage")
     public String myPage(HttpSession session, Model model) {
+        // 챌린지 상태 업데이트
+        challengeService.updateChallengeStatuses();
+
         // 1. 세션에서 로그인 사용자 정보 가져오기
         UserDto userInfo = (UserDto) session.getAttribute("userInfo");
 
@@ -71,12 +81,12 @@ public class ChallengeController {
 
         // 3. model 데이터 추가
         model.addAttribute("userInfo", userInfo);
-        model.addAttribute("inProgressChallenges", inProgressData.get("userChallenges"));
-        model.addAttribute("activeChallenges", inProgressData.get("activeChallenges"));
-        model.addAttribute("completedChallenges", completedData.get("completedChallenges"));
-        model.addAttribute("totalChallenges", challengeSummary.get("totalChallenges"));
-        model.addAttribute("successfulChallenges", challengeSummary.get("successfulChallenges"));
-        model.addAttribute("totalRewardPoints", challengeSummary.get("totalRewardPoints"));
+        model.addAttribute("inProgressChallenges", inProgressData.get("userChallenges")); // 유저 관련 챌린지
+        model.addAttribute("activeChallenges", inProgressData.get("activeChallenges")); // 대기중/참여중 챌린지
+        model.addAttribute("completedChallenges", completedData.get("completedChallenges")); // 완료된 챌린지
+        model.addAttribute("totalChallenges", challengeSummary.get("totalChallenges")); // 전체 챌린지 수
+        model.addAttribute("successfulChallenges", challengeSummary.get("successfulChallenges")); // 성공 챌린지 수
+        model.addAttribute("totalRewardPoints", challengeSummary.get("totalRewardPoints")); // 총 보상 포인트
 
         return "kmj/MyChallengePage";
     }
@@ -103,6 +113,7 @@ public class ChallengeController {
         model.addAttribute("participantList", challengeDetails.get("participantList"));
         model.addAttribute("challengeImageDto", challengeDetails.get("challengeImageDto"));
         model.addAttribute("isParticipating", isParticipating);
+        model.addAttribute("d_day", challengeDetails.get("d_day"));
         
         return "kmj/ChallengeDetailPage";
     }
@@ -113,7 +124,24 @@ public class ChallengeController {
     }
 
     @RequestMapping("resultDetailPage")
-    public String resultDetailPage() {
+    public String resultDetailPage(HttpSession session, Model model, 
+            @RequestParam("challenge_id") int challenge_id) {
+
+        UserDto userInfo = (UserDto) session.getAttribute("userInfo");
+        if (userInfo == null) {
+            return "redirect:/home/login";
+        }
+
+        Map<String, Object> resultDetail = challengeService.getResultDetail(challenge_id, userInfo.getId());
+
+        model.addAttribute("challengeInfo", resultDetail.get("challengeInfo"));
+        model.addAttribute("selectParticipantsInfo", resultDetail.get("selectParticipantsInfo"));
+        model.addAttribute("participantsProgress", resultDetail.get("participantsProgress"));
+        model.addAttribute("myProgress", resultDetail.get("myProgress"));
+        model.addAttribute("totalAchievedPoints", resultDetail.get("totalAchievedPoints")); // 100% 달성자 합계
+        model.addAttribute("totalFailedPoints", resultDetail.get("totalFailedPoints")); // 100% 미만 합계
+        model.addAttribute("processedDates", resultDetail.get("processedDates")); // 날짜별 출석 시간
+
         return "kmj/ChallengeResultDetailPage";
     }
 

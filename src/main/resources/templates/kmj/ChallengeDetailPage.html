@@ -206,7 +206,7 @@
         <div class="container-fluid container-mv">
 
             <div class="row" style="position: relative;">
-                <button class="detail-back-btn" type="button" onclick="location.href='./mainPage'">
+                <button class="detail-back-btn" type="button" onclick="history.back()">
                     <i class="bi bi-chevron-left"></i>
                 </button>
                 <img 
@@ -247,7 +247,9 @@
                         class="detail-point-btn"
                         th:text="'참가비 ' + ${challengeDto.entry_points} + ' P'">
                     </button>
-                    <div class="ms-auto fs-0-7 fw-bold" style="color: gray;">시작 1일전</div>
+                    <div class="ms-auto fs-0-7 fw-bold" style="color: gray;" th:if="${d_day > 0}">
+                        <span th:text="'시작 ' + ${d_day} + '일 전'"></span>
+                    </div>
                 </div>
             </div>
             <div 
@@ -264,10 +266,11 @@
                     th:text="|${#dates.format(challengeDto.start_date, 'yyyy.MM.dd (E)')}
                              - ${#dates.format(challengeDto.end_date, 'yyyy.MM.dd (E)')}|">
                 </div>
-                <div 
-                    class="col-10 fw-normal fs-0-7"
+                <pre 
+                    class="col-10 fw-normal fs-0-7" 
+                    style="font-family: inherit; white-space: pre-line;"
                     th:text="${challengeDto.challenge_content}">
-                </div>
+                </pre>
             </div>
 
             <!-- 참가중일 때 템플릿 -->

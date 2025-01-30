@@ -165,4 +165,68 @@ public class RestChallengeController {
 
     return responseDto;
   }
+
+  @GetMapping("mainPageCount")
+  public RestResponseDto getChallengeCount(HttpSession session,
+      @RequestParam(value = "challenge_type", required = false) String challenge_type) {
+    
+    RestResponseDto response = new RestResponseDto();
+    
+    try {
+      UserDto userInfo = (UserDto) session.getAttribute("userInfo");
+      if (userInfo == null) {
+        throw new IllegalStateException("User not logged in");
+      }
+
+      int user_id = userInfo.getId();
+
+      // challenge_type null이면 전체
+      if (challenge_type == null || challenge_type.trim().isEmpty()) {
+        challenge_type = null;
+      }
+
+      // 챌린지 데이터 가져오기
+      Map<String, Object> data = challengeService.getChallengeList(0, challenge_type, user_id);
+      Integer challengeCount = (Integer) data.get("challengeCount");
+
+      // 성공 응답 작성
+      response.setResult("success");
+      response.add("challengeCount", challengeCount);
+
+    } catch (Exception e) {
+      // 실패 응답 작성
+      response.setResult("fail");
+      response.setReason(e.getMessage());
+      response.setMessage("Failed to retrieve challenge count");
+    }
+
+    return response;
+  }
+
+  @GetMapping("resultDetail")
+  public RestResponseDto getResultDetail(@RequestParam("challenge_id") int challenge_id,
+      @RequestParam("user_id") int user_id){
+
+    RestResponseDto response = new RestResponseDto();
+
+    try {
+      Map<String, Object> resultDetail = challengeService.getResultDetail(challenge_id, user_id);
+
+      response.setResult("success");
+      response.add("challengeInfo", resultDetail.get("challengeInfo"));
+      response.add("selectParticipantsInfo", resultDetail.get("selectParticipantsInfo"));
+      response.add("participantsProgress", resultDetail.get("participantsProgress"));
+      response.add("myProgress", resultDetail.get("myProgress"));
+      response.add("totalAchievedPoints", resultDetail.get("totalAchievedPoints"));
+      response.add("totalFailedPoints", resultDetail.get("totalFailedPoints"));
+      response.add("processedDates", resultDetail.get("processedDates")); // 날짜별 출석 시간
+
+    } catch (Exception e) {
+      response.setResult("fail");
+      response.setReason("INTERNAL_SERVER_ERROR");
+      response.setMessage("Failed to fetch challenge result details: " + e.getMessage());
+    }
+
+    return response;
+  }
 }

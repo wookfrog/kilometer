@@ -11,42 +11,61 @@
 
     <script>
 
+        function updateChallengeCount(challengeType = '') {
+            // 서버로 요청 보내기
+            fetch(`/api/challenge/mainPageCount?challenge_type=${challengeType}`, {
+                method: 'GET',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest', // AJAX 요청임을 명시
+                },
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Failed to fetch challenge count');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.result === 'success') {
+                        // challenge-count 업데이트
+                        const challengeCountElement = document.querySelector('.challenge-count');
+                        const challengeCount = data.data.challengeCount;
+                        challengeCountElement.textContent = `${challengeCount}개의 챌린지`;
+
+                    } else {
+                        console.error('Error:', data.reason || data.message);
+                    }
+                })
+                .catch(error => console.error('Error fetching challenge count:', error));
+        }
+
         function change_btn(event, challengeType = '') {
             // 버튼 활성화 상태 변경
             const buttons = document.querySelectorAll(".total-btn, .sum-count-btn, .daily-count-btn");
             buttons.forEach(btn => btn.classList.remove("active")); // 모든 버튼에서 'active' 제거
             event.currentTarget.classList.add("active"); // 클릭된 버튼에 'active' 추가
 
-            // 서버로 요청 보내기
+            // 서버로 리스트 데이터 요청
             fetch(`/challenge/mainPage?challenge_type=${challengeType}`, {
                 method: 'GET',
                 headers: {
-                    'X-Requested-With': 'XMLHttpRequest', // AJAX 요청임을 명시
+                    'X-Requested-With': 'XMLHttpRequest',
                 },
             })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Failed to fetch challenges');
-                }
-                return response.text();
-            })
-            .then(html => {
-                const container = document.querySelector('.challenge-list-container');
-                container.innerHTML = html; // 서버에서 반환된 HTML 삽입
-            })
-            .catch(error => console.error('Error fetching challenges:', error));
-        }
-
-        function updateChallengeCount() {
-            fetch('./mainPage')
-                .then(response => response.json())
-                .then(data => {
-                    const challengeCountElement = document.querySelector('.challenge-count');
-                    challengeCountElement.textContent = `${data.challengeCount}개의 챌린지`;
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Failed to fetch challenges');
+                    }
+                    return response.text();
                 })
-                .catch(error => {
-                    console.error('Error fetching challenge count:', error);
-                });
+                .then(html => {
+                    const container = document.querySelector('.challenge-list-container');
+                    container.innerHTML = html; // 리스트 업데이트
+                })
+                .catch(error => console.error('Error fetching challenges:', error));
+
+            // 챌린지 개수 업데이트
+            updateChallengeCount(challengeType);
         }
 
 
@@ -64,8 +83,10 @@
             <div class="row mt-5 mb-3 d-flex align-items-center">
                 <div class="col-9 text-start fs-0-8 fw-semibold" style="padding-left: 20px;">
                     오늘 뿌셔야 할 챌린지
-                    <span class="fs-0-8" style="color: gray;">
-                        0
+                    <span 
+                        class="fs-0-8" 
+                        style="color: gray;"
+                        th:text="${userChallengeCount}">
                     </span>
                 </div>
                 <a class="col-3 text-end fs-0-6 fw-semibold text-dark text-decoration-none" style="padding-right: 20px;" th:href="@{./myPage}">MY 챌린지 ></a>
@@ -126,38 +147,40 @@
                     <!-- 리스트 시작 -->
                     <div class="challenge-list-container" th:fragment="challengeListFragment">
                         <div th:each="challenge : ${challengeList}">
-                            <a th:href="@{'/challenge/detailPage?challenge_id=' + ${challenge.challengeDto.id}}"
-                                style="text-decoration: none; color: inherit;">
-                                <div class="row mt-4" style="margin-left: 3px; cursor: pointer;">
-                                    <div class="col-5 image-container">
-                                        <img th:src="${challenge.challengeImageDto.challenge_image_url}" class="img" alt="챌린지 이미지">
-                                        <div class="image-text fw-semibold">
-                                            <span th:text="${challenge.participantCount}"></span>명 대기중
+                            <div th:if="${challenge.challengeDto.challenge_status == '대기중'}">
+                                <a th:href="@{'/challenge/detailPage?challenge_id=' + ${challenge.challengeDto.id}}" style="text-decoration: none; color: inherit;">
+                                    <div class="row mt-4" style="margin-left: 3px; cursor: pointer;">
+                                        <div class="col-5 image-container">
+                                            <img th:src="${challenge.challengeImageDto.challenge_image_url}" class="img" alt="챌린지 이미지">
+                                            <div class="image-text fw-semibold">
+                                                <span th:text="${challenge.participantCount}"></span>명 대기중
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="col" style="padding-left: 18px;">
-                                        <button type="button" class="type-btn">
-                                            <i class="bi bi-calendar-check-fill" style="padding: 1px;"></i>
-                                            <span th:text="${challenge.challengeDto.challenge_type == 'daily' ? '매일 ' : '총 '}"></span>
-                                            <span th:text="${challenge.challengeDto.daily_target_hours != null 
-                                                                                        ? challenge.challengeDto.daily_target_hours 
-                                                                                        : challenge.challengeDto.total_target_hours}">
+                                        <div class="col" style="padding-left: 18px;">
+                                            <button type="button" class="type-btn">
+                                                <i class="bi bi-calendar-check-fill" style="padding: 1px;"></i>
+                                                <span th:if="${challenge.challengeDto.challenge_type == 'daily'}"
+                                                    th:text="'매일 ' + ${challenge.challengeDto.daily_target_hours} + '시간'">
+                                                </span>
+                                                <span th:if="${challenge.challengeDto.challenge_type == 'total'}"
+                                                    th:text="'총 ' + ${challenge.challengeDto.total_target_hours} + '시간'">
+                                                </span>
+                                            </button>
+                                            <div class="fw-semibold fs-0-7" style="margin-top: 0.6rem;"
+                                                th:text="${challenge.challengeDto.challenge_title}">
+                                            </div>
+                                            <span class="fw-normal fs-0-6" style="color: gray;"
+                                                th:text="${#dates.format(challenge.challengeDto.start_date, 'yyyy.MM.dd(E)')} 
+                                                                                                                                                    + ' - ' + 
+                                                                                                                                                    ${#dates.format(challenge.challengeDto.end_date, 'yyyy.MM.dd(E)')}">
                                             </span>
-                                            시간
-                                        </button>
-                                        <div class="fw-semibold fs-0-7" style="margin-top: 0.6rem;" th:text="${challenge.challengeDto.challenge_title}">
+                                            <button class="point-btn" style="display: block; margin-top: 0.9rem;"
+                                                th:text="${challenge.challengeDto.entry_points + ' P'}">
+                                            </button>
                                         </div>
-                                        <span class="fw-normal fs-0-6" style="color: gray;"
-                                            th:text="${#dates.format(challenge.challengeDto.start_date, 'yyyy.MM.dd(E)')} 
-                                                                                                                    + ' - ' + 
-                                                                                                                    ${#dates.format(challenge.challengeDto.end_date, 'yyyy.MM.dd(E)')}">
-                                        </span>
-                                        <button class="point-btn" style="display: block; margin-top: 0.9rem;"
-                                            th:text="${challenge.challengeDto.entry_points + ' P'}">
-                                        </button>
                                     </div>
-                                </div>
-                            </a>
+                                </a>
+                            </div>
                         </div>
                     </div>
                     

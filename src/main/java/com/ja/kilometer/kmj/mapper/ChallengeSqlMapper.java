@@ -19,7 +19,7 @@ public interface ChallengeSqlMapper {
 
   public void insertChallengePlayer(@Param("challenge_id") int challenge_id, @Param("user_id") int user_id);
 
-  public List<ChallengeDto> selectChallenges(String challenge_type);
+  public List<ChallengeDto> selectChallenges(@Param("challenge_type") String challenge_type);
 
   public UserDto findByUserId(int id);
 
@@ -47,5 +47,38 @@ public interface ChallengeSqlMapper {
 
   // 사용자 = 챌린지 참가 여부
   public int isUserParticipating(@Param("challenge_id") int challenge_id, @Param("user_id") int user_id);
+
+  // 참가중인 사람들 정보 + nickname
+  public Map<String, Object> selectParticipantsInfo(int challenge_id);
+
+  // 챌린지 정보 가져오기
+  public Map<String, Object> selectChallengeInfo(int challenge_id);
+
+  // 참가자들 달성률
+  public List<Map<String, Object>> calculateParticipantsProgress(int challenge_id);
+
+  // 유저의 달성률
+  public Map<String, Object> calculateMyProgress(@Param("user_id") int user_id, @Param("challenge_id") int challenge_id);
+
+  // 챌린지 기간 동안의 출석 시간
+  public List<Map<String, Object>> getDailyAttendanceLogs(@Param("user_id") int user_id, @Param("challenge_id") int challenge_id);
+
+  // 챌린지 기간 동안의 날짜 리스트 생성
+  public List<Map<String, Object>> generateChallengeDates(int challenge_id);
+
+  // 참가자 달성률 업데이트
+  public void updateParticipantProgress(@Param("user_id") int user_id, @Param("challenge_id") int challenge_id);
+
+  // 진행중으로 챌린지 상태 변경
+  public void updateChallengeStatusToActive();
+
+  // 완료로 챌린지 상태 변경
+  public void updateChallengeStatusToCompleted();
+
+  // 참가자 상태도 완료로 변경
+  public void updatePlayerStatusToCompleted();
+
+  // 챌린지 디데이 계산
+  public Integer getChallengeDday(int challenge_id);  
 
 }
