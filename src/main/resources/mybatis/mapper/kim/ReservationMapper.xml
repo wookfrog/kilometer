@@ -77,6 +77,18 @@
         VALUES(#{studyroom_id},#{user_id},'사용전',#{date});
     </insert>
 
+
+    <select id="reservationInfo" resultType="com.ja.kilometer.kim.dto.RoomReservationTimeDto">
+        SELECT * FROM room_reservation_time;
+    </select>
+
+
+    <select id="roomReservation" resultType="com.ja.kilometer.kim.dto.RoomReservationDto">
+        SELECT * FROM room_reservation rr WHERE rr.id = #{id};
+    </select>
+
+    
+
     <!--스터디룸 예약시간-->
     <insert id="insertReservationTime">
         INSERT INTO room_reservation_time(reservation_id,reservation_time)
@@ -91,7 +103,10 @@
 
     <!--스터디룸 리스트 정보-->
     <select id="findReservationStudyroomList" resultType="com.ja.kilometer.kim.dto.RoomReservationDto">
-        SELECT * FROM room_reservation rr
+        SELECT 
+            DATE_FORMAT(rr.date, '%Y-%m-%d') as dateType1, 
+            rr.* 
+        FROM room_reservation rr
         WHERE 1=1
         AND studyroom_id in(
             SELECT id FROM study_room
@@ -153,6 +168,45 @@
             rr.date ASC 
         ;
     </select>
+
+    
+    <select id="findByUserId" resultType="com.ja.kilometer.kdy.dto.UserDto">
+        SELECT * FROM user u WHERE u.id= #{id};
+    </select>
+
+    <!--스터디룸 예약된 시간 가져오기-->
+    <select id="reservationTime" resultType="com.ja.kilometer.kim.dto.RoomReservationTimeDto">
+        SELECT * FROM room_reservation_time rrt WHERE rrt.reservation_id = #{reservation_id};
+    </select>
+
+    <!--유저 아이디로 예약된 등록날짜 순으로 리스트 뽑기-->
+    <select id="userReservationList" resultType="com.ja.kilometer.kim.dto.RoomReservationDto">
+    SELECT
+        DATE_FORMAT(a.date, '%Y-%m-%d') as dateType1, 
+        a.* 
+    FROM room_reservation a
+    WHERE user_id = #{userId} ORDER BY date ASC;
+    </select>
+
+    <select id="userReservationListByDate" resultType="com.ja.kilometer.kim.dto.RoomReservationDto">
+        SELECT 
+            DATE_FORMAT(a.date, '%Y-%m-%d') as dateType1,
+            a.* 
+        FROM room_reservation a
+        WHERE user_id = #{user_id} 
+        AND id = #{id}
+        ORDER BY date ASC;
+    </select>
+
+    <select id="studyCafeIdfromId" resultType="com.ja.kilometer.psh.dto.StudyCafeDto">
+        SELECT * FROM study_cafe WHERE id= #{id};
+    </select>
+
+    <delete id="deleteReservation">
+        DELETE FROM room_reservation WHERE id = #{id};
+    </delete>
+
+
 
 
     

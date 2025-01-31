@@ -4,9 +4,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
+import java.text.SimpleDateFormat;
+import java.util.Locale;
 
-import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -49,10 +49,6 @@ public class ReservationService {
     }
 
     public void updateStudyroom(StudyRoomDto studyRoomDto , List<RoomImageDto> roomImageDtoList, int[] amenitiesIdList) {
-        
-        System.out.println("테스트1" + studyRoomDto);
-        System.out.println("테스트2" + roomImageDtoList);
-        System.out.println("테스트3" + amenitiesIdList);
         
         reservationMapper.updateStudyRoom(studyRoomDto);
         
@@ -164,7 +160,7 @@ public class ReservationService {
         reservationMapper.deleteStudyRoom(id);
     }
 
-    public void insertRoomReservationDto(RoomReservationDto roomReservationDto, String[] result){
+    public int insertRoomReservationDto(RoomReservationDto roomReservationDto, String[] result){
 
         RoomReservationTimeDto roomReservationTimeDto = new RoomReservationTimeDto();
 
@@ -183,6 +179,8 @@ public class ReservationService {
             
             reservationMapper.insertReservationTime(roomReservationTimeDto);
         }
+
+        return lastRoomReservationPk;
 
     }
 
@@ -213,5 +211,108 @@ public class ReservationService {
 
         return reservationMapper.countTime(startDate, studyroomId, endDate);
         
+    }
+
+
+    //서로 맞는 값들 찾아와서 매핑시키기!
+    public Map<String,Object> reservationInfo(int reservationId){
+
+        Map<String,Object> map = new HashMap<>();
+
+        // List<RoomReservationTimeDto> reservationTimeDtoList = reservationMapper.reservationInfo(id);
+
+
+        RoomReservationDto roomReservationDto = reservationMapper.roomReservation(reservationId);
+
+        StudyRoomDto studyRoomDto = reservationMapper.findByStudyRoomId(roomReservationDto.getStudyroom_id());
+
+        UserDto userDto = reservationMapper.findByUserId(roomReservationDto.getUser_id());
+
+        List<RoomReservationTimeDto> list = reservationMapper.reservationTime(roomReservationDto.getId());
+
+        map.put("roomReservationDto", roomReservationDto);
+        map.put("studyRoomDto", studyRoomDto);
+        map.put("userDto", userDto);
+        map.put("list", list);
+
+
+        return map;
+    }
+
+
+    public Map<String, Object> studyRoomHistory(UserDto userDto, String date) {
+        Map<String, Object> map = new HashMap<>();
+
+        List<RoomReservationDto> userReservationList;
+
+        //Date 값이 안들어오기 때문에 주석처리
+        // if (date != null && !date.isEmpty()) {
+        //     userReservationList = reservationMapper.userReservationListByDate(userDto.getId(), date);
+        // } else {
+        //     userReservationList = reservationMapper.userReservationList(userDto.getId());
+        // }
+    
+        userReservationList = reservationMapper.userReservationList(userDto.getId());
+
+        // 날짜 포맷 설정
+        SimpleDateFormat dateFormat = new SimpleDateFormat("MM월 dd일 (E)", Locale.KOREAN);
+    
+        // 날짜 변환
+        userReservationList.forEach(reservation -> {
+            reservation.setDateFormatted(dateFormat.format(reservation.getDate())); // 변환된 날짜 저장
+        });
+    
+        UserDto userInfo = reservationMapper.findByUserId(userDto.getId());
+        // RoomReservationDto roomReservationDto = reservationMapper.roomReservation(userInfo.getId());
+        // StudyRoomDto studyRoomDto = reservationMapper.findByStudyRoomId(roomReservationDto.getStudyroom_id());
+        // List<RoomReservationTimeDto> list = reservationMapper.reservationTime(roomReservationDto.getId());
+    
+        // map.put("roomReservationDto", roomReservationDto);
+        // map.put("studyRoomDto", studyRoomDto);
+        // map.put("list", list);
+        map.put("userDto", userInfo);
+        map.put("userReservationList", userReservationList);
+
+        return map;
+    }
+
+
+    //서로 맞는 값들 찾아와서 매핑시키기!
+    public Map<String, Object> studyRoomAllHistory(UserDto userDto, String id) {
+        Map<String, Object> map = new HashMap<>();
+
+        List<RoomReservationDto> userReservationList = reservationMapper.userReservationListByDate(userDto.getId(), id);
+
+        if (!userReservationList.isEmpty()) {
+            RoomReservationDto roomReservationDto = userReservationList.get(0);
+    
+            RoomReservationDto roomReservationDto2 = reservationMapper.roomReservation(roomReservationDto.getId());
+            List<RoomReservationTimeDto> list = reservationMapper.reservationTime(roomReservationDto.getId());
+            StudyRoomDto studyRoomDto = reservationMapper.findByStudyRoomId(roomReservationDto.getStudyroom_id());
+            StudyCafeDto studyCafeDto = reservationMapper.studyCafeIdfromId(studyRoomDto.getStudy_cafe_id());
+            UserDto userInfo = reservationMapper.findByUserId(roomReservationDto.getUser_id());
+    
+            map.put("roomReservationDto", roomReservationDto2);
+            map.put("studyRoomDto", studyRoomDto);
+            map.put("list", list);
+            map.put("studyCafeDto", studyCafeDto);
+            map.put("userDto", userInfo);
+        }
+    
+        // 날짜 포맷 설정
+        SimpleDateFormat dateFormat = new SimpleDateFormat("MM월 dd일 (E)", Locale.KOREAN);
+    
+        // 날짜 변환
+        userReservationList.forEach(reservation -> {
+            reservation.setDateFormatted(dateFormat.format(reservation.getDate()));
+        });
+    
+        map.put("userReservationList", userReservationList);
+    
+        return map;
+    }
+
+    public void deleteReservation(int id) {
+        reservationMapper.deleteReservation(id);
     }
 }
