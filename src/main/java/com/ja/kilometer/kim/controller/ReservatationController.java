@@ -1,6 +1,11 @@
 package com.ja.kilometer.kim.controller;
 
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -84,21 +89,37 @@ public class ReservatationController {
         
         String [] result = selecteTime.split(",");
         
-        reservationService.insertRoomReservationDto(roomReservationDto, result);
+        int reservationId =  reservationService.insertRoomReservationDto(roomReservationDto, result);
 
-        return "redirect:/studyroom/reservationComplete";
+        return "redirect:/studyroom/reservationComplete?id=" + reservationId;
     }
 
     @RequestMapping("reservationComplete")
-    public String reservationComplete(){
+    public String reservationComplete(Model model , @RequestParam("id")int reservationId){
+    Map<String, Object> reservationInfo = reservationService.reservationInfo(reservationId);
 
+        // 날짜를 포맷팅
+            Date date = ((RoomReservationDto) reservationInfo.get("roomReservationDto")).getDate();
+            LocalDate localDate = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd (EEEE)", Locale.KOREAN);
+            String formattedDate = localDate.format(formatter);
 
+            // 포맷된 날짜를 Model에 추가
+            model.addAttribute("formattedDate", formattedDate);
+            model.addAttribute("reservationInfo", reservationInfo);
+        
         return "kim/reservationComplete";
     }
 
     @RequestMapping("studyRoomHistory")
-    public String studyRoomHistory(){
+    public String studyRoomHistory(HttpSession session, Model model,@RequestParam(name = "date", required = false) String date){
 
+        UserDto userDto = (UserDto) session.getAttribute("userInfo");
+        if(userDto == null){
+            return "redirect:/home/login";
+        }
+
+        model.addAttribute("roomHistory", reservationService.studyRoomHistory(userDto,date));
 
         return "kim/studyRoomHistory";
     }

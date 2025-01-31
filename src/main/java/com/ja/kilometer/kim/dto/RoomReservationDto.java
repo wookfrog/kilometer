@@ -19,5 +19,26 @@ public class RoomReservationDto {
     private Date check_in_time;
     private Date check_out_time;
     private String status;
+    private String dateFormatted; // 변환된 날짜
+    private String dateType1;
+     // dateFormatted 필드의 getter와 setter 추가
+     public String getDateFormatted() {
+        return dateFormatted;
+    }
 
+    public void setDateFormatted(String dateFormatted) {
+        this.dateFormatted = dateFormatted;
+        System.out.println("dateFormatted >>> " + dateFormatted);
+    }
+
+    
+    // 기존의 getter와 setter들
+    public Date getDate() {
+        return date;
+    }
+    
+    public void setDate(Date date) {
+        this.date = date;
+    }
+    
 }

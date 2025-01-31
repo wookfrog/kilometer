@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.ja.kilometer.jwm.dto.RestResponseDto;
+import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.kim.dto.RoomImageDto;
 import com.ja.kilometer.kim.dto.RoomReservationDto;
 import com.ja.kilometer.kim.dto.StudyRoomDto;
@@ -74,7 +75,7 @@ public class RestReservationController {
         RestResponseDto restResponseDto = new RestResponseDto();
         restResponseDto.setResult("success");
         restResponseDto.add("list", reservationService.findReservationStudyroomList(startDate, endDate, roomType, studyCafeAdminDto.getStudy_cafe_id()));
-        System.out.println(reservationService.findReservationStudyroomList(startDate, endDate, roomType, studyCafeAdminDto.getStudy_cafe_id()));
+        System.out.println("reservationservice" + reservationService.findReservationStudyroomList(startDate, endDate, roomType, studyCafeAdminDto.getStudy_cafe_id()));
         return restResponseDto;
     }
 
@@ -166,6 +167,29 @@ public class RestReservationController {
         
         return responseDto;
     }
+
+
+    @RequestMapping("studyRoomAllHistory")
+    public RestResponseDto studyRoomAllHistory(@RequestParam(name = "id", required = false) String id, HttpSession session) {
+    UserDto userDto = (UserDto) session.getAttribute("userInfo");
+
+    RestResponseDto responseDto = new RestResponseDto();
+    Map<String, Object> historyData = reservationService.studyRoomAllHistory(userDto, id);
+    System.out.println("studyRoomAllHistory data: " + historyData); // 로그 추가
+    responseDto.add("studyRoomAllHistory", historyData);
+    responseDto.setResult("success");
+    return responseDto;
+}
+
+    @RequestMapping("deleteReservation")
+    public RestResponseDto deleteReservation(@RequestParam(name = "id", required = false) int id, HttpSession session) {
+        UserDto userDto = (UserDto) session.getAttribute("userInfo");
+        RestResponseDto responseDto = new RestResponseDto();
+        reservationService.deleteReservation(id);
+        responseDto.setResult("success");
+        return responseDto;
+    }
+    
 
 
     
