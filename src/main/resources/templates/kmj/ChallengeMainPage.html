@@ -9,19 +9,108 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="/kmj/css/challenge.css" /> <!--my css-->
 
+    <style>
+
+        .total-btn.active,
+        .sum-count-btn.active,
+        .daily-count-btn.active{
+            border: 0.09rem solid #6F14DC !important;
+            background-color:#F9F6FD !important;
+            color: #6F14DC !important;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: flex-end;
+            align-items: flex-end;
+            z-index: 10000; /* 최상위 레이어 */
+        }
+        .array-modal-content {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            border-radius: 20px 20px 0 0;
+            padding: 20px 20px 0px 20px;
+            text-align: center;
+        }
+        .array-modal-header {
+            display: flex; 
+            justify-content: space-between; align-items: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        .array-modal-body ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .array-modal-body li {
+            padding: 10px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            text-align: start;
+        }
+
+    </style>
+
     <script>
 
-        function change_btn(event, challengeType = '') {
-            // 버튼 활성화 상태 변경
-            const buttons = document.querySelectorAll(".total-btn, .sum-count-btn, .daily-count-btn");
-            buttons.forEach(btn => btn.classList.remove("active")); // 모든 버튼에서 'active' 제거
-            event.currentTarget.classList.add("active"); // 클릭된 버튼에 'active' 추가
-
+        function updateChallengeCount(challengeType = '') {
             // 서버로 요청 보내기
-            fetch(`/challenge/mainPage?challenge_type=${challengeType}`, {
+            fetch(`/api/challenge/mainPageCount?challenge_type=${challengeType}`, {
                 method: 'GET',
                 headers: {
                     'X-Requested-With': 'XMLHttpRequest', // AJAX 요청임을 명시
+                },
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Failed to fetch challenge count');
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.result === 'success') {
+                    // challenge-count 업데이트
+                    const challengeCountElement = document.querySelector('.challenge-count');
+                    const challengeCount = data.data.challengeCount;
+                    challengeCountElement.textContent = `${challengeCount}개의 챌린지`;
+
+                } else {
+                    console.error('Error:', data.reason || data.message);
+                }
+            })
+            .catch(error => console.error('Error fetching challenge count:', error));
+        }
+
+        function change_btn(event, challengeType = '') {
+           // 버튼 활성화 상태 변경
+            const buttons = document.querySelectorAll(".total-btn, .sum-count-btn, .daily-count-btn");
+            const selectedSortElement = document.getElementById("selectedSort");
+
+            // 모든 버튼에서 'active' 제거 후, 클릭된 버튼에 'active' 추가
+            buttons.forEach(btn => btn.classList.remove("active"));
+            event.currentTarget.classList.add("active");
+
+            // "전체" 버튼이 클릭된 경우 정렬 텍스트도 기본값('등록일순')으로 변경!
+            if (challengeType == '') {
+                selectedSortElement.textContent = '등록일순';
+            }
+
+            // 서버로 리스트 데이터 요청
+            fetch(`/challenge/mainPage?challenge_type=${challengeType}`, {
+                method: 'GET',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
                 },
             })
             .then(response => {
@@ -31,24 +120,83 @@
                 return response.text();
             })
             .then(html => {
+                 document.querySelector('.challenge-list-container').innerHTML = html;
+            })
+            .catch(error => console.error('Error fetching challenges:', error));
+
+            // 챌린지 개수 업데이트
+            updateChallengeCount(challengeType);
+        }
+
+        function openSortModal() {
+            document.getElementById('arrayModal').style.display = 'flex';
+        }
+
+        function closeSortModal() {
+            document.getElementById('arrayModal').style.display = 'none';
+        }
+
+        function updateChallengeList(challengeType = '', orderBy = '') {
+            // 현재 URL에서 challengeType과 orderBy 유지
+            const currentUrl = new URL(window.location.href);
+            const params = new URLSearchParams(currentUrl.search);
+
+            if (challengeType) {
+                params.set("challenge_type", challengeType);
+            } else {
+                params.delete("challenge_type");
+            }
+
+            if (orderBy) {
+                params.set("orderBy", orderBy);
+            } else {
+                params.delete("orderBy");
+            }
+
+            // 비동기 요청 (AJAX)
+            fetch(`/challenge/mainPage?${params.toString()}`, {
+                method: 'GET',
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Failed to fetch challenges');
+                }
+                return response.text();
+            })
+            .then(html => {
                 const container = document.querySelector('.challenge-list-container');
-                container.innerHTML = html; // 서버에서 반환된 HTML 삽입
+                container.innerHTML = html; // 리스트 업데이트
             })
             .catch(error => console.error('Error fetching challenges:', error));
         }
 
-        function updateChallengeCount() {
-            fetch('./mainPage')
-                .then(response => response.json())
-                .then(data => {
-                    const challengeCountElement = document.querySelector('.challenge-count');
-                    challengeCountElement.textContent = `${data.challengeCount}개의 챌린지`;
-                })
-                .catch(error => {
-                    console.error('Error fetching challenge count:', error);
-                });
-        }
+        // 정렬 변경
+        function selectArray(orderBy) {
+            closeSortModal(); // 모달 닫기
 
+            let challengeType = '';
+            if (document.querySelector('.sum-count-btn.active')) {
+                challengeType = 'total';
+            } else if (document.querySelector('.daily-count-btn.active')) {
+                challengeType = 'daily';
+            }
+
+            // 정렬 기준 변경 후 화면에 반영
+            const selectedSortElement = document.getElementById("selectedSort");
+            
+            if (orderBy === 'id') {
+                selectedSortElement.textContent = '등록일순';
+            } else if (orderBy === 'participant_count') {
+                selectedSortElement.textContent = '인기순';
+            } else if (orderBy === 'start_date') {
+                selectedSortElement.textContent = '시작일순';
+            } else if (orderBy === 'entry_points') {
+                selectedSortElement.textContent = '참가비순';
+            }
+
+            updateChallengeList(challengeType, orderBy);
+        }
 
 
     </script>
@@ -64,8 +212,10 @@
             <div class="row mt-5 mb-3 d-flex align-items-center">
                 <div class="col-9 text-start fs-0-8 fw-semibold" style="padding-left: 20px;">
                     오늘 뿌셔야 할 챌린지
-                    <span class="fs-0-8" style="color: gray;">
-                        0
+                    <span 
+                        class="fs-0-8" 
+                        style="color: gray;"
+                        th:text="${userChallengeCount}">
                     </span>
                 </div>
                 <a class="col-3 text-end fs-0-6 fw-semibold text-dark text-decoration-none" style="padding-right: 20px;" th:href="@{./myPage}">MY 챌린지 ></a>
@@ -108,7 +258,6 @@
                     </div>
                     <!-- 구분선 -->
                     <div class="row my-4" style="border: solid 0.01rem; border-color: lightgray;"></div>
-
                     <div class="row align-items-center">
                         <div 
                             class="col-9 fs-0-6 fw-medium" 
@@ -118,50 +267,80 @@
                                 th:text="${challengeCount} + '개의 챌린지'">
                             </span>
                         </div>
-                        <div class="col-3 fs-0-6 fw-medium d-flex align-items-center justify-content-end" style="color: gray;">
-                            <span>인기순</span>
-                            <i class="bi bi-arrow-down-up fs-0-7" style="margin-left: 0.3rem; margin-right: 8px;"></i>
+                        <div 
+                            class="col-3 fs-0-6 fw-medium d-flex align-items-center justify-content-end" 
+                            style="color: gray;">
+                            <span
+                                id="selectedSort"
+                                th:text="${selectedOrderBy == null or selectedOrderBy == 'id' ? '등록일순' 
+                                        : (selectedOrderBy == 'participant_count' ? '인기순' 
+                                        : (selectedOrderBy == 'start_date' ? '시작일순' 
+                                        : '참가비순'))}"
+                                style="cursor: pointer;"
+                                onclick="openSortModal()">
+                            </span>
+                            <i 
+                                class="bi bi-arrow-down-up fs-0-7" 
+                                style="margin-left: 0.3rem; margin-right: 8px;">
+                            </i>
+                        </div>
+
+                        <!-- 정렬 선택 모달 -->
+                        <div id="arrayModal" class="modal-overlay">
+                            <div class="array-modal-content">
+                                <div class="array-modal-header">
+                                    <div>정렬</div>
+                                    <button onclick="closeSortModal()" class="close-btn">&times;</button>
+                                </div>
+                                <div class="array-modal-body">
+                                    <ul>
+                                        <li onclick="selectArray('id')">등록일순</li>
+                                        <li onclick="selectArray('participant_count')">인기순</li>
+                                        <li onclick="selectArray('start_date')">시작일순</li>
+                                        <li onclick="selectArray('entry_points')">참가비순</li>
+                                    </ul>
+                            </div>
                         </div>
                     </div>
                     <!-- 리스트 시작 -->
                     <div class="challenge-list-container" th:fragment="challengeListFragment">
                         <div th:each="challenge : ${challengeList}">
-                            <a th:href="@{'/challenge/detailPage?challenge_id=' + ${challenge.challengeDto.id}}"
-                                style="text-decoration: none; color: inherit;">
-                                <div class="row mt-4" style="margin-left: 3px; cursor: pointer;">
-                                    <div class="col-5 image-container">
-                                        <img th:src="${challenge.challengeImageDto.challenge_image_url}" class="img" alt="챌린지 이미지">
-                                        <div class="image-text fw-semibold">
-                                            <span th:text="${challenge.participantCount}"></span>명 대기중
+                            <div th:if="${challenge.challengeDto.challenge_status == '대기중'}">
+                                <a th:href="@{'/challenge/detailPage?challenge_id=' + ${challenge.challengeDto.id}}" style="text-decoration: none; color: inherit;">
+                                    <div class="row mt-4" style="margin-left: 3px; cursor: pointer;">
+                                        <div class="col-5 image-container">
+                                            <img th:src="${challenge.challengeImageDto.challenge_image_url}" class="img" alt="챌린지 이미지">
+                                            <div class="image-text fw-semibold">
+                                                <span th:text="${challenge.participantCount}"></span>명 대기중
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="col" style="padding-left: 18px;">
-                                        <button type="button" class="type-btn">
-                                            <i class="bi bi-calendar-check-fill" style="padding: 1px;"></i>
-                                            <span th:text="${challenge.challengeDto.challenge_type == 'daily' ? '매일 ' : '총 '}"></span>
-                                            <span th:text="${challenge.challengeDto.daily_target_hours != null 
-                                                                                        ? challenge.challengeDto.daily_target_hours 
-                                                                                        : challenge.challengeDto.total_target_hours}">
+                                        <div class="col" style="padding-left: 18px;">
+                                            <button type="button" class="type-btn">
+                                                <i class="bi bi-calendar-check-fill" style="padding: 1px;"></i>
+                                                <span th:if="${challenge.challengeDto.challenge_type == 'daily'}"
+                                                    th:text="'매일 ' + ${challenge.challengeDto.daily_target_hours} + '시간'">
+                                                </span>
+                                                <span th:if="${challenge.challengeDto.challenge_type == 'total'}"
+                                                    th:text="'총 ' + ${challenge.challengeDto.total_target_hours} + '시간'">
+                                                </span>
+                                            </button>
+                                            <div class="fw-semibold fs-0-7" style="margin-top: 0.6rem;"
+                                                th:text="${challenge.challengeDto.challenge_title}">
+                                            </div>
+                                            <span class="fw-normal fs-0-6" style="color: gray;"
+                                                th:text="${#dates.format(challenge.challengeDto.start_date, 'yyyy.MM.dd(E)')} 
+                                                        + ' - ' + 
+                                                        ${#dates.format(challenge.challengeDto.end_date, 'yyyy.MM.dd(E)')}">
                                             </span>
-                                            시간
-                                        </button>
-                                        <div class="fw-semibold fs-0-7" style="margin-top: 0.6rem;" th:text="${challenge.challengeDto.challenge_title}">
+                                            <button class="point-btn" style="display: block; margin-top: 0.9rem;"
+                                                th:text="${challenge.challengeDto.entry_points + ' P'}">
+                                            </button>
                                         </div>
-                                        <span class="fw-normal fs-0-6" style="color: gray;"
-                                            th:text="${#dates.format(challenge.challengeDto.start_date, 'yyyy.MM.dd(E)')} 
-                                                                                                                    + ' - ' + 
-                                                                                                                    ${#dates.format(challenge.challengeDto.end_date, 'yyyy.MM.dd(E)')}">
-                                        </span>
-                                        <button class="point-btn" style="display: block; margin-top: 0.9rem;"
-                                            th:text="${challenge.challengeDto.entry_points + ' P'}">
-                                        </button>
                                     </div>
-                                </div>
-                            </a>
+                                </a>
+                            </div>
                         </div>
                     </div>
-                    
-                    
                     <!-- 리스트 마지막 공백 -->
                     <div class="row mb-5"></div>
                     <div class="row">

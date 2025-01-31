@@ -10,6 +10,7 @@ import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.lhr.dto.StaffDto;
 import com.ja.kilometer.lhr.mapper.StaffMapper;
 import com.ja.kilometer.psh.dto.StudyCafeAdminDto;
+import com.ja.kilometer.psh.dto.StudyCafeDto;
 
 @Service
 public class StaffService {
@@ -26,6 +27,10 @@ public class StaffService {
         return staffMapper.userFindByIdAndPassword(userDto);
     }
 
+
+    public void registerCheckIn(int userId, int studyCafeId){
+        staffMapper.registerCheckIn(userId, studyCafeId);
+    }
     /**
      * 스터디 카페 관리자 로그인 확인
      * @param adminDto
@@ -34,6 +39,8 @@ public class StaffService {
     public StudyCafeAdminDto getStudyUserInfo(StudyCafeAdminDto adminDto){
         return staffMapper.studyCarfeAdminAdminFindByIdAndPassword(adminDto);
     }
+
+
 
     /**
      * 본사 관리자 로그인 확인
@@ -66,6 +73,16 @@ public class StaffService {
      */
     public List<Map<String,Object>> getStoresByRegio(){
         return staffMapper.getStoresByRegio();
+    }
+
+    /**
+     * 닉네임 중복 확인
+     * @param nickname
+     * @return boolean
+     */
+    public boolean isNickname(String nickname){
+        return staffMapper.isNickname(nickname) == 0 ? true : false;
+
     }
 
     
