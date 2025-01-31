@@ -28,6 +28,7 @@ public class ChallengeController {
     @RequestMapping("mainPage")
     public String mainPage(HttpSession session, Model model,
             @RequestParam(value = "challenge_type",required = false) String challenge_type,
+            @RequestParam(value = "orderBy", defaultValue = "id") String orderBy,
             @RequestHeader(value = "X-Requested-With", required = false) String requestedWith) {
 
         UserDto userInfo = (UserDto) session.getAttribute("userInfo");
@@ -44,13 +45,14 @@ public class ChallengeController {
 
         // 챌린지 데이터와 게시글 수 가져오기
         Integer user_id = userInfo.getId();
-        Map<String, Object> data = challengeService.getChallengeList(0, challenge_type, user_id);
+        Map<String, Object> data = challengeService.getChallengeList(0, challenge_type, user_id, orderBy);
 
         model.addAttribute("userInfo", userInfo);
         model.addAttribute("challengeList", data.get("challengeList"));
         model.addAttribute("challengeCount", data.get("challengeCount"));
         model.addAttribute("userChallengeCount", data.get("userChallengeCount")); // 현재 로그인한 사용자가 참여중인 챌린지 수
-
+        model.addAttribute("selectedOrderBy", orderBy);
+    
         // AJAX 요청인 경우 HTML 조각 반환
         // 리스트 부분만 반환하는 템플릿
         if ("XMLHttpRequest".equals(requestedWith)) {
@@ -114,6 +116,7 @@ public class ChallengeController {
         model.addAttribute("challengeImageDto", challengeDetails.get("challengeImageDto"));
         model.addAttribute("isParticipating", isParticipating);
         model.addAttribute("d_day", challengeDetails.get("d_day"));
+        model.addAttribute("currentPoint", challengeDetails.get("currentPoint"));
         
         return "kmj/ChallengeDetailPage";
     }

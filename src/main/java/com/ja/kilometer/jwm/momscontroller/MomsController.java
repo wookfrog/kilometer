@@ -214,5 +214,18 @@ public class MomsController {
         return "jwm/moms/alramPage";
     }
 
+    @RequestMapping("notificationPage")
+    public String notificationPage(){
+
+        return "jwm/moms/notificationPage";
+    }
+
+    @RequestMapping("inquiryPage")
+    public String inquiryPage(){
+
+        
+        return "jwm/moms/inquiryPage";
+    }
+
 
 }

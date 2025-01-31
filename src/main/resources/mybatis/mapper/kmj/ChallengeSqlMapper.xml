@@ -29,14 +29,46 @@
 
   <!-- 챌린지 참여 포인트 차감 -->
   <insert id="insertUserPointForChallenge">
+    INSERT INTO user_point (user_id, type_id, minus_point, current_point, total_point, reson, created_at)
+    SELECT 
+      #{user_id}, 
+      2,
+      #{entry_points},
+      up.current_point - #{entry_points},
+      up.total_point,
+      '챌린지 참가 차감',
+      NOW()
+    FROM user_point up
+    WHERE up.id = (
+        SELECT MAX(id) 
+        FROM user_point 
+        WHERE user_id = #{user_id}
+        ORDER BY id DESC LIMIT 1
+    )
   </insert>
+
+  <!-- 챌린지 누적 포인트 증가 -->
+  <update id="updateChallengeTotalPoints">
+    UPDATE challenge
+    SET total_points = total_points + #{entry_points}
+    WHERE id = #{challenge_id}
+  </update>
+
+  <!-- 유저의 가용포인트 조회 -->
+  <select id="getUserCurrentPoint" parameterType="int" resultType="int">
+    SELECT up.current_point 
+    FROM user_point up 
+    WHERE up.user_id = #{user_id}
+    ORDER BY up.id DESC 
+    LIMIT 1
+  </select>
 
   <!-- 리스트 조회 -->
   <select id="selectChallenges" resultType="com.ja.kilometer.kmj.dto.ChallengeDto">
     SELECT 
       c.*, 
       ci.challenge_image_url, 
-      COUNT(cp.user_id) AS participant_count 
+      COUNT(DISTINCT CASE WHEN cp.player_status = '참가중' THEN cp.user_id END) AS participant_count 
     FROM challenge c 
     LEFT JOIN challenge_image ci ON c.id = ci.challenge_id 
     LEFT JOIN challenge_player cp ON c.id = cp.challenge_id 
@@ -45,7 +77,13 @@
         AND c.challenge_type = #{challenge_type}
       </if>
     GROUP BY c.id, ci.challenge_image_url
-    ORDER BY c.id DESC
+    ORDER BY
+      <choose>
+      <when test="orderBy == 'start_date'"> c.start_date ASC </when>
+      <when test="orderBy == 'participant_count'"> participant_count DESC </when>
+      <when test="orderBy == 'entry_points'"> c.entry_points DESC </when>
+      <otherwise> c.id DESC </otherwise>
+    </choose>
   </select>
 
   <!-- 글 작성자 정보 이용 -->
@@ -63,24 +101,23 @@
 
   <!-- challenge_id별 참가자수 -->
   <select id="getAllParticipantCounts" resultType="map">
-    SELECT challenge_id, COUNT(*) AS participant_count
-    FROM challenge_player
-    GROUP BY challenge_id
+    SELECT cp.challenge_id, COUNT(cp.user_id) AS participant_count
+    FROM challenge_player cp
+    WHERE cp.player_status = '참가중'
+    GROUP BY cp.challenge_id
   </select>
 
   <!-- 유저와 관련된 챌린지 정보 가져오기 -->
   <select id="getUserChallenges" resultType="map">
     SELECT
       u.nickname AS user_nickname,
-      up.current_point AS user_current_point,
       c.*,
       ci.challenge_image_url,
       cp.progress,
       cp.player_status,
       cp.reward_points,
-      COUNT(cp.user_id) AS participant_count
+      (SELECT COUNT(*) FROM challenge_player WHERE challenge_id = c.id AND player_status = '참가중') AS participant_count
     FROM `user` u 
-    INNER JOIN user_point up ON u.id = up.user_id
     INNER JOIN challenge_player cp ON u.id = cp.user_id
     INNER JOIN challenge c ON cp.challenge_id = c.id
     LEFT JOIN challenge_image ci ON c.id = ci.challenge_id 
@@ -88,8 +125,8 @@
     <if test="challenge_status != null">
       AND c.challenge_status = #{challenge_status}
     </if>
-    GROUP BY c.id, ci.challenge_image_url
-    ORDER BY c.created_at DESC
+    GROUP BY c.id, ci.challenge_image_url, u.nickname, cp.progress, cp.player_status, cp.reward_points
+    ORDER BY c.id DESC
   </select>
 
   <!-- include : xml 파일 내의 퀴리문 불러오기 -->
@@ -99,23 +136,22 @@
     FROM (
       SELECT
         u.nickname AS user_nickname,
-        up.current_point AS user_current_point,
         c.*,
         ci.challenge_image_url,
         cp.progress,
         cp.player_status,
         cp.reward_points,
-        COUNT(cp.user_id) AS participant_count
+        (SELECT COUNT(*) FROM challenge_player WHERE challenge_id = c.id AND player_status = '참가중') AS participant_count
       FROM `user` u 
-      INNER JOIN user_point up ON u.id = up.user_id
       INNER JOIN challenge_player cp ON u.id = cp.user_id
       INNER JOIN challenge c ON cp.challenge_id = c.id
       LEFT JOIN challenge_image ci ON c.id = ci.challenge_id 
       WHERE u.id = #{id}
       AND c.challenge_status IN ('대기중', '진행중')
-      GROUP BY c.id, ci.challenge_image_url
-      ORDER BY c.created_at DESC
+      AND cp.player_status = '참가중'
+      GROUP BY c.id, ci.challenge_image_url, u.nickname, cp.progress, cp.player_status, cp.reward_points
     ) AS userChallenges
+    ORDER BY id DESC
   </select>
 
   <!-- 완료된 챌린지 리스트 -->
@@ -124,27 +160,25 @@
     FROM (
       SELECT
         u.nickname AS user_nickname,
-        up.current_point AS user_current_point,
         c.*,
         ci.challenge_image_url,
         cp.progress,
         cp.player_status,
         cp.reward_points,
-        COUNT(cp.user_id) AS participant_count,
+        (SELECT COUNT(*) FROM challenge_player WHERE challenge_id = c.id AND player_status = '참가중') AS participant_count,
         CASE 
           WHEN c.user_id = #{user_id} THEN '내가 만든 챌린지'
           ELSE '내가 참여한 챌린지'
         END AS my_challenge
       FROM `user` u 
-      INNER JOIN user_point up ON u.id = up.user_id
       INNER JOIN challenge_player cp ON u.id = cp.user_id
       INNER JOIN challenge c ON cp.challenge_id = c.id
       LEFT JOIN challenge_image ci ON c.id = ci.challenge_id 
       WHERE u.id = #{id}
       AND c.challenge_status = '완료'
-      GROUP BY c.id, ci.challenge_image_url
-      ORDER BY c.created_at DESC
+      GROUP BY c.id, ci.challenge_image_url, u.nickname, cp.progress, cp.player_status, cp.reward_points
     ) AS userChallenges
+    ORDER BY id DESC
   </select>
 
   <!-- Challenge 정보 가져오기 -->
@@ -167,6 +201,7 @@
     FROM challenge_player
     WHERE challenge_id = #{challenge_id}
       AND user_id = #{user_id}
+      AND player_status = '참가중'
   </select>
 
   <!-- 진행&결과 상세보기 관련 쿼리문들... -->
@@ -185,12 +220,10 @@
     SELECT
       c.*,
       ci.challenge_image_url,
-      COUNT(cp.user_id) AS participant_count
+      (SELECT COUNT(*) FROM challenge_player WHERE challenge_id = c.id AND player_status = '참가중') AS participant_count
     FROM challenge c 
     LEFT JOIN challenge_image ci ON c.id = ci.challenge_id 
-    LEFT JOIN challenge_player cp ON c.id = cp.challenge_id 
     WHERE c.id = #{id}
-    GROUP BY c.id, ci.challenge_image_url
   </select>
 
   <!-- 참가자들 달성률 계산 -->
@@ -336,5 +369,85 @@
     FROM challenge
     WHERE id = #{challenge_id}
   </select>
+
+  <!-- 개설자가 참가 취소할 경우 -->
+  <insert id="insertRefundUserPointForAll">
+   INSERT INTO user_point (user_id, type_id, plus_point, current_point, total_point, reson, created_at)
+    SELECT 
+      up.user_id,
+      2,
+      c.entry_points,
+      up.current_point + c.entry_points,
+      up.total_point + c.entry_points,
+      '챌린지 취소로 참가비 반환',
+      NOW()
+    FROM user_point up
+    JOIN (
+        SELECT DISTINCT user_id FROM (
+            SELECT user_id FROM challenge_player 
+            WHERE challenge_id = #{challenge_id}
+            UNION
+            SELECT user_id FROM challenge 
+            WHERE id = #{challenge_id}
+        ) AS unique_users
+    ) AS all_users ON up.user_id = all_users.user_id
+    JOIN challenge c ON #{challenge_id} = c.id
+    WHERE up.id = (
+      SELECT MAX(id) FROM user_point WHERE user_id = up.user_id
+    )
+  </insert>
+
+  <delete id="deleteChallengePlayers">
+    DELETE FROM challenge_player WHERE challenge_id = #{challenge_id}
+  </delete>
+
+  <delete id="deleteChallengeImages">
+      DELETE FROM challenge_image WHERE challenge_id = #{challenge_id}
+  </delete>
+
+  <delete id="deleteChallenge">
+      DELETE FROM challenge WHERE id = #{challenge_id}
+  </delete>
+
+  <!-- 참가자 상태 취소로 변경 -->
+  <update id="updatePlayerStatusToCancelled">
+    UPDATE challenge_player
+    SET player_status = '취소'
+    WHERE challenge_id = #{challenge_id}
+    AND user_id = #{user_id}
+    AND EXISTS (
+      SELECT 1 FROM challenge
+      WHERE id = #{challenge_id}
+      AND challenge_status = '대기중'
+    )
+  </update>
+
+  <!-- 사용자 포인트 반환 -->
+  <insert id="insertRefundUserPoint">
+    INSERT INTO user_point(user_id, type_id, plus_point, current_point, total_point, reson, created_at)
+    SELECT
+      #{user_id},
+      2,
+      c.entry_points,
+      up.current_point + c.entry_points,
+      up.total_point + c.entry_points,
+      '챌린지 참가 취소로 참가비 반환',
+      NOW()
+    FROM user_point up
+    JOIN challenge c ON c.id = #{challenge_id}
+    WHERE up.user_id = #{user_id}
+      AND up.id = (SELECT MAX(id) FROM user_point WHERE user_id = #{user_id})
+      AND c.challenge_status = '대기중'
+  </insert>
+
+  <!-- 챌린지 누적 포인트 감소 -->
+  <update id="updateChallengeTotalPointsOnCancel">
+    UPDATE challenge
+    SET total_points = total_points - (
+      SELECT entry_points FROM challenge WHERE id = #{challenge_id}
+    )
+    WHERE id = #{challenge_id}
+    AND challenge_status = '대기중'
+  </update>
 
 </mapper>

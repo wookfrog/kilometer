@@ -79,4 +79,6 @@ public interface ReservationMapper {
 
     public void deleteReservation(int id);
 
+    public void realDeleteStudyRoom(@Param("studyRoomId") int studyRoomId, @Param("studyCafeId")int studyCafeId);
+
 }
