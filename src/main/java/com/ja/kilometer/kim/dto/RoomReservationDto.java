@@ -28,7 +28,6 @@ public class RoomReservationDto {
 
     public void setDateFormatted(String dateFormatted) {
         this.dateFormatted = dateFormatted;
-        System.out.println("dateFormatted >>> " + dateFormatted);
     }
 
     

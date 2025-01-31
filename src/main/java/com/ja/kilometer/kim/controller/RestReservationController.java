@@ -86,6 +86,7 @@ public class RestReservationController {
         restResponseDto.add("studyRoomDto", reservationService.findByStudyRoomId(id));
         System.out.println(">>>>>>>" +  reservationService.findByStudyRoomId(id));
         restResponseDto.add("ImageDto", reservationService.findImageByStudyRoomid(id));
+        restResponseDto.add("studyCafeDto", reservationService.findImageByStudyRoomid(id));
 
         return restResponseDto;
     }
@@ -135,6 +136,14 @@ public class RestReservationController {
     public RestResponseDto studyRoomDeleteProcess(@RequestParam("id")int id , HttpSession session){
         RestResponseDto responseDto = new RestResponseDto();
         reservationService.deleteStudyRoom(id);
+        responseDto.setResult("success");
+        return responseDto;
+    }
+
+    @RequestMapping("studyRoomDelete")
+    public RestResponseDto studyRoomDelete(@RequestParam("studyRoomId") int studyRoomId , @RequestParam("studyCafeId") int studyCafeId, HttpSession session){
+        RestResponseDto responseDto = new RestResponseDto();
+        reservationService.deleteByStudyRoom(studyRoomId, studyCafeId);
         responseDto.setResult("success");
         return responseDto;
     }

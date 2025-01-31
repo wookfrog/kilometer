@@ -67,6 +67,9 @@ public class ReservatationController {
     public String studyRoomTest(@RequestParam("id")int id, Model model, HttpSession session, RoomReservationDto roomReservationDto){
         
         UserDto userDto = (UserDto) session.getAttribute("userInfo");
+        if(userDto == null){
+            return "/home/login";
+        }
         
         Map<String, Object> cafeInfo = adminService.getCafeAndAdminInfo(id);
 
