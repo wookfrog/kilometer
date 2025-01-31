@@ -32,7 +32,7 @@
 
     <!--스터디룸 별 등록 순 뽑기-->
     <select id="studyRoomUserList" resultType="com.ja.kilometer.kim.dto.StudyRoomDto">
-       SELECT * FROM study_room WHERE study_cafe_id = #{study_cafe_id};
+       SELECT * FROM study_room WHERE study_cafe_id = #{study_cafe_id} and is_delete = 'false';
     </select>
 
     <!--삭제-->
@@ -41,6 +41,10 @@
         SET is_delete = 'true'
         WHERE id = #{id};
     </update>
+
+    <delete id= "realDeleteStudyRoom">
+        DELETE FROM study_room WHERE id = #{studyRoomId} and study_cafe_id = #{studyCafeId};
+    </delete>
 
     <!--이미지-->
     <insert id="insertRoomImage">
