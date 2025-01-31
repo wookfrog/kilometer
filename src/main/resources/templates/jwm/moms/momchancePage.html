@@ -19,6 +19,11 @@
             .fs-07{
                 font-size: 0.7em;
             }
+            .fs-07r{
+                font-size: 0.7rem;
+            }
+
+
             .fs-06{
                 font-size: 0.6em;
             }
@@ -215,17 +220,23 @@
                         </div>
                     </div>
                     <div class="row mt-1 ">
-                        <div class="col py-2 border rounded-2 text-center ms-2   d-flex justify-content-center align-items-center" 
-                        style="width: 23%;background-color: #f9f6fe; border-color: #6F14DC !important ;color: #6F14DC !important; font-size: 0.7rem;">
+                        <div id="defaultInterval" onclick="selectIntervalMonth(0)" class="col 
+                        intervalbtn
+                        py-2 border rounded-2 text-center ms-2 fs-07r  d-flex justify-content-center align-items-center" 
+                        >
                             이번달
                         </div>
-                        <div class="col border rounded-2 text-center ms-1   d-flex justify-content-center align-items-center" style="width: 23%;font-size: 0.7rem;">
+                        <div onclick="selectIntervalMonth(1)" class="col 
+                        intervalbtn
+                        border rounded-2 text-center ms-1 fs-07r   d-flex justify-content-center align-items-center" >
                             1개월
                         </div>
-                        <div class="col border rounded-2 text-center mx-1   d-flex justify-content-center align-items-center" style="width: 23%; font-size: 0.7rem">
+                        <div onclick="selectIntervalMonth(3)" class="col
+                        intervalbtn
+                        border rounded-2 text-center mx-1 fs-07r  d-flex justify-content-center align-items-center" >
                             3개월
                         </div>
-                        <div class="col border rounded-2 text-center me-2   d-flex justify-content-center align-items-center" style="width: 23%; font-size: 0.7rem">
+                        <div class="col border rounded-2 text-center me-2   d-flex justify-content-center align-items-center fs-07r" >
                             직접설정
                         </div>
                         
@@ -237,11 +248,15 @@
                         </div>
                     </div>
                     <div class="row mt-1">
-                        <div class="col py-2 border rounded-2 text-center ms-2 me-1  d-flex justify-content-center align-items-center" 
-                        style="width: 45%;background-color: #f9f6fe; border-color: #6F14DC !important ;color: #6F14DC !important; font-size: 0.7rem;">
+                        <div onclick="selectAscOrDesc(1)"
+                        class="col py-2 border rounded-2 fs-07r text-center selectOrderBybtn
+                         ms-2 me-1  d-flex justify-content-center align-items-center" 
+                        >
                             최신순
                         </div>
-                        <div class="col border rounded-2 text-center me-2   d-flex justify-content-center align-items-center" style="width: 45%;font-size: 0.7rem;">
+                        <div onclick="selectAscOrDesc(2)"
+                        class="col border rounded-2 text-center me-2 fs-07r  d-flex selectOrderBybtn
+                        justify-content-center align-items-center" >
                             과거순
                         </div>
                         
@@ -390,6 +405,10 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
         <script >
 
+            let intervalMonth= 0;
+            let orderBy = 0;
+
+
             document.getElementById("filterBtn").addEventListener("click", function(){
                 const offcanvas = new bootstrap.Offcanvas(document.getElementById('offcanvasBottom'),{
                     
@@ -426,6 +445,49 @@
                 })
                     
             });
+
+            function selectIntervalMonth(param){
+                const target =  event.target;
+                // console.log(param)
+                intervalMonth = param;
+                console.log(intervalMonth);
+                const intervalbtn= document.querySelectorAll(".intervalbtn");
+                for( e of intervalbtn){
+                    e.style.cssText = '';
+                }
+                target.style.cssText="background-color: #f9f6fe; border-color: #6F14DC  !important;color: #6F14DC ;";
+
+            }
+
+            function selectAscOrDesc(param){
+                const target = event.target;
+                orderBy = param;
+                console.log("orderby = " + orderBy);
+                const selectOrderBybtn= document.querySelectorAll(".selectOrderBybtn");
+                for( e of selectOrderBybtn){
+                    e.style.cssText = '';
+                }
+                target.style.cssText="background-color: #f9f6fe; border-color: #6F14DC  !important;color: #6F14DC ;";
+
+            }
+
+            function findMomchanceHistroy(){
+                
+
+
+            }
+
+
+
+
+
+
+
+            window.addEventListener("DOMContentLoaded", ()=>{
+                document.getElementById("defaultInterval").click();
+                document.querySelector(".selectOrderBybtn").click();
+                    
+            })
             
 
 

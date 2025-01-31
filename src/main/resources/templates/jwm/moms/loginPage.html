@@ -95,7 +95,7 @@
                         </div>
 
                         <div class="row">
-                            <div class="col">
+                            <div class="col ">
 
                                 <input type="email" name="email" class=" form-control py-2 border-2 border" style="font-size: 0.9rem; " value="wpdnjsah1999@naver.com"  placeholder="이메일 주소">
                             </div>
@@ -103,12 +103,12 @@
 
                         <div class="row mt-2">
                             <div class="col d-grid">
-                                <button  class="btn btn-primary">계속</button>
+                                <button  class="btn text-white" style="background-color: #6F14DC;">계속</button>
                             </div>
                         </div>
                         <div class="row mt-3">
-                            <div class="col text-center text-secondary"  style="font-size: 0.8rem;">
-                                계정이 없으신가요? <a href="./simpleRegistration" class="text-decoration-none">회원가입</a>
+                            <div class="col text-center text-secondary"  style="font-size: 0.9rem;">
+                                계정이 없으신가요? <a href="./simpleRegistration" class="text-decoration-none" style="color: #6F14DC;">회원가입</a>
                             </div>
                             
                         </div>
@@ -131,7 +131,7 @@
 
             <div class="row mt-3">
                 <div class="col d-flex">
-                    <div class="mx-auto text-secondary " style="font-size: 0.8em;">sns 계정으로 로그인 및 간편 가입하기</div>
+                    <div class="mx-auto text-secondary " style="font-size: 0.9rem;">sns 계정으로 로그인 및 간편 가입하기</div>
                 </div>
             </div>
             <div class="row mt-3">
@@ -179,9 +179,9 @@
             const textbox =  target.closest(".textbox");
             const invisiblebox = textbox.querySelector(".invisiblebox");
             console.log(border.value)
-            if(border.value != ''){
-                return;
-            }
+            // if(border.value != ''){
+            //     return;
+            // }
             invisiblebox.classList.remove("invisible");
             // invisiblebox.querySelector("#slideUp").style.add("bottom : 4vh")
             
@@ -211,7 +211,9 @@
                 e.setAttribute("onfocus" , "bordercolor()" );
                 e.setAttribute("onblur" , "bordercolorremove()" );
             }
+            document.querySelector(".form-control").focus();
             
+
            
             
 
