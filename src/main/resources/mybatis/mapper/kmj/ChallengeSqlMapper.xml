@@ -27,7 +27,7 @@
     VALUES (#{challenge_id}, #{user_id})
   </insert>
 
-  <!-- 챌린지 참여 포인트 차감 기록 추가 -->
+  <!-- 챌린지 참여 포인트 차감 -->
   <insert id="insertUserPointForChallenge">
     INSERT INTO user_point (user_id, type_id, minus_point, current_point, total_point, reson, created_at)
     SELECT 
@@ -46,6 +46,22 @@
         ORDER BY id DESC LIMIT 1
     )
   </insert>
+
+  <!-- 챌린지 누적 포인트 증가 -->
+  <update id="updateChallengeTotalPoints">
+    UPDATE challenge
+    SET total_points = total_points + #{entry_points}
+    WHERE id = #{challenge_id}
+  </update>
+
+  <!-- 유저의 가용포인트 조회 -->
+  <select id="getUserCurrentPoint" parameterType="int" resultType="int">
+    SELECT up.current_point 
+    FROM user_point up 
+    WHERE up.user_id = #{user_id}
+    ORDER BY up.id DESC 
+    LIMIT 1
+  </select>
 
   <!-- 리스트 조회 -->
   <select id="selectChallenges" resultType="com.ja.kilometer.kmj.dto.ChallengeDto">

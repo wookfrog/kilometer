@@ -117,7 +117,7 @@ public class RestChallengeController {
 
     // 세션에서 로그인한 사용자 정보 가져오기
     try {
-        Integer user_id = (Integer) session.getAttribute("id");
+        Integer user_id = (Integer) session.getAttribute("userInfo");
         if (user_id == null) {
           responseDto.setResult("fail");
           responseDto.setReason("SESSION_EXPIRED");
@@ -145,7 +145,7 @@ public class RestChallengeController {
 
     // 세션에서 로그인한 사용자 정보 가져오기
     try {
-        Integer user_id = (Integer) session.getAttribute("id");
+        Integer user_id = (Integer) session.getAttribute("userInfo");
         if (user_id == null) {
           responseDto.setResult("fail");
           responseDto.setReason("SESSION_EXPIRED");
@@ -278,6 +278,27 @@ public class RestChallengeController {
 
     response.setResult("success");
     response.setData(Map.of("challengeDeleted", challengeDeleted));
+    return response;
+  }
+
+  @PostMapping("/joinChallenge")
+  public RestResponseDto joinChallenge(HttpSession session, @RequestParam("challenge_id") int challenge_id) {
+    RestResponseDto response = new RestResponseDto();
+
+    UserDto userInfo = (UserDto) session.getAttribute("userInfo");
+
+    if (userInfo == null) {
+      response.setResult("로그인이 필요합니다.");
+      return response;
+    }
+
+    String result = challengeService.joinChallenge(challenge_id, userInfo.getId());
+
+    if ("챌린지 참가되었습니다.".equals(result)) {
+      response.setResult("SUCCESS");
+    } else {
+      response.setResult(result);
+    }
     return response;
   }
 }

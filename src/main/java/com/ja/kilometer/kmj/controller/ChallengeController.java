@@ -116,6 +116,7 @@ public class ChallengeController {
         model.addAttribute("challengeImageDto", challengeDetails.get("challengeImageDto"));
         model.addAttribute("isParticipating", isParticipating);
         model.addAttribute("d_day", challengeDetails.get("d_day"));
+        model.addAttribute("currentPoint", challengeDetails.get("currentPoint"));
         
         return "kmj/ChallengeDetailPage";
     }

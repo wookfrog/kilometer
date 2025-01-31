@@ -187,10 +187,6 @@
             window.location.href = "playerList";
         }
 
-        function joinModal(){
-            document.getElementById('cancelModal').style.display = 'flex';
-        }
-
         function openParticipantModal() {
             document.getElementById('participantModal').style.display = 'flex';
         }
@@ -215,7 +211,7 @@
             })
             .then(response => response.json()) // 서버에서 JSON 응답 받음
             .then(data => {
-                console.log("🚀 [DEBUG] 서버 응답 데이터:", data); // 서버 응답 확인
+                console.log("[DEBUG] 서버 응답 데이터:", data); // 서버 응답 확인
 
                 if (data.result === "success") {
                     alert("챌린지 참가가 취소되었습니다."); // 성공 메시지 출력
@@ -237,6 +233,27 @@
                 }
             })
             .catch(error => console.error("[ERROR] 참가 취소 중 오류 발생:", error));
+        }
+
+        function joinChallenge() {
+            let challenge_id = document.querySelector(".join-btn").getAttribute("data-challenge-id");
+
+            fetch("/api/challenge/joinChallenge", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: "challenge_id=" + encodeURIComponent(challenge_id)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.result == "SUCCESS") {
+                    alert("챌린지 참가 완료");
+                    location.reload();
+                } else {
+                    alert(data.reason);
+                }
+            })
         }
 
 
@@ -346,7 +363,7 @@
                 </div>
             </div>
 
-            <!-- 참가 이전 템플릿 : 포인트 부족하면 -->
+            <!-- 참가 이전 템플릿 : -->
             <div class="bottom-fix" th:if="!${isParticipating}">
                 <button 
                     class="player-count-btn" 
@@ -355,30 +372,61 @@
                 </button>
                 <button 
                     class="player-join-btn" 
-                    onclick="joinModal()"
+                    onclick="openModal()"
                     th:text="'참가 ' + ${challengeDto.entry_points} + ' P'">
                 </button>
             </div>
             <div class="custom-modal" id="cancelModal">
                 <div class="modal-content">
-                    <div class="modal-header">
-                        <span class="fs-0-8">챌린지 참가가 불가능해요</span>
+                    <!-- 참가 이전 템플릿 : 보유 포인트 부족하면-->
+                    <div th:if="${currentPoint lt challengeDto.entry_points}">
+                        <div class="modal-header">
+                            <span class="fs-0-8">챌린지 참가가 불가능해요</span>
+                        </div>
+                        <span class="fs-0-7 fw-normal join-modal-body">
+                            챌린지 참가에 필요한 포인트가 부족해요.
+                        </span>
+                        <div class="row d-flex align-items-center join-challenge-summary">
+                            <div class="col fs-0-6 fw-bold" style="padding-left: 0.6rem;">보유 포인트</div>
+                            <img src="/kmj/image/coin.png" alt="" style="width: 2rem; height: 1.3rem; padding: 0rem 0.313rem;">
+                            <div class="col-auto text-end fs-0-6 fw-semibold" style="color: #6F14DC; padding-left: 0.3rem; padding-right: 0.6rem;"
+                                th:text="${#numbers.formatInteger(currentPoint, 3, 'COMMA')} + ' P'">
+                            </div>
+                        </div>
+                        <div class="join-modal-footer">
+                            <button class="join-confirm-btn" onclick="closeModal()">
+                                확인
+                            </button>
+                        </div>
                     </div>
-                    <span class="fs-0-7 fw-normal join-modal-body">
-                        챌린지 참가에 필요한 포인트가 부족해요.
-                    </span>
-                    <div class="row d-flex align-items-center join-challenge-summary">
-                        <div class="col fs-0-6 fw-bold" style="padding-left: 0.75rem;">보유 포인트</div>
-                        <img src="/kmj/image/coin.png" alt="" style="width: 2rem; height: 1.3rem; padding: 0rem 0.313rem;">
-                        <div 
-                            class="col-auto text-end fs-0-6 fw-semibold" 
-                            style="color: #6F14DC; padding-left: 0rem;">649 P</div>
+                    <!-- 참가 이전 템플릿 : 보유 포인트 충분하면 -->
+                    <div th:unless="${currentPoint lt challengeDto.entry_points}">
+                        <div class="modal-header">
+                            <span class="fs-0-8">챌린지에 참여하시겠습니까?</span>
+                        </div>
+                        <span class="fs-0-7 fw-normal join-modal-body">
+                            챌린지 참가에 필요한 포인트가 충분해요.
+                        </span>
                     </div>
-                    <div class="join-modal-footer">
-                        <button 
-                            class="join-confirm-btn" 
-                            onclick="closeModal()">
-                            확인
+                    <div class="row join-challenge-summary">
+                        <div class="d-flex align-items-center">
+                            <div class="col-3 fs-0-6 fw-bold" style="padding-left: 0.8rem;">보유 포인트</div>
+                            <img src="/kmj/image/coin.png" alt="" style="width: 2rem; height: 1.3rem; padding: 0rem 0.313rem;">
+                            <div class="col-7 text-end fs-0-6 fw-semibold" style="color: #6F14DC; padding-left: 0.3rem; padding-right: 0rem;"
+                                th:text="${#numbers.formatInteger(currentPoint, 3, 'COMMA')} + ' P'">
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="col-3 fs-0-6 fw-bold" style="padding-left: 0.8rem;">필요 포인트</div>
+                            <img src="/kmj/image/coin.png" alt="" style="width: 2rem; height: 1.3rem; padding: 0rem 0.313rem;">
+                            <div class="col-7 text-end fs-0-6 fw-semibold" style="color: #6F14DC; padding-left: 0.3rem; padding-right: 0rem;"
+                                th:text="${#numbers.formatInteger(challengeDto.entry_points, 3, 'COMMA')} + ' P'">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="join-modal-footer" th:unless="${currentPoint lt challengeDto.entry_points}">
+                        <button class="join-btn" th:attr="data-challenge-id=${challengeDto.id}" onclick="joinChallenge()">
+                            참가하기
                         </button>
                     </div>
                 </div>

@@ -97,4 +97,10 @@ public interface ChallengeSqlMapper {
   // 챌린지 제거
   public void deleteChallenge(int challenge_id);
 
+  // 챌린지 누적 포인트 증가
+  public void updateChallengeTotalPoints(@Param("entry_points") int entry_points, @Param("challenge_id") int challenge_id);
+
+  // 유저의 가용포인트 조회
+  public int getUserCurrentPoint(int user_id);
+
 }

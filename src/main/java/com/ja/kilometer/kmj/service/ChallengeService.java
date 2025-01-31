@@ -64,10 +64,7 @@ public class ChallengeService {
     // 3. 개설자 entry_points 가져오기
     int entryPoints = challengeDto.getEntry_points();
 
-    // 5. 가용 포인트 업데이트
-    // challengeSqlMapper.updateUserCurrentPoint(challengeDto.getUser_id(), entryPoints);
-
-    // 6. 포인트 차감 기록 추가
+    // 5. 포인트 차감 기록 추가
     challengeSqlMapper.insertUserPointForChallenge(challengeDto.getUser_id(), entryPoints);
 
   }
@@ -241,13 +238,50 @@ public class ChallengeService {
     // 이미지 정보
     ChallengeImageDto challengeImageDto = challengeSqlMapper.imageByChallengeId(challenge_id);
 
+    // 유저의 가용 포인트
+    int currentPoint = challengeSqlMapper.getUserCurrentPoint(challengeDto.getUser_id());
+
     result.put("challengeDto", challengeDto);
     result.put("participantCount", participantCount);
     result.put("participantList", participantDetails);
     result.put("challengeImageDto", challengeImageDto);
     result.put("d_day", d_day);
+    result.put("currentPoint", currentPoint);
+
 
     return result;
+  }
+
+  // 챌린지 참가
+  public String joinChallenge(int challenge_id, int user_id){
+
+    // 유저의 가용포인트
+    int currentPoint = challengeSqlMapper.getUserCurrentPoint(user_id);
+
+    // 챌린지 정보 가져오기
+    ChallengeDto challengeDto = challengeSqlMapper.findChallengeById(challenge_id);
+    if (challengeDto == null) {
+      return "존재하지 않는 챌린지입니다.";
+    }
+    
+    // 이미 참가한 유저인가
+    int isParticipating = challengeSqlMapper.isUserParticipating(challenge_id, user_id);
+    if (isParticipating > 0) {
+      return "이미 참가중인 챌린지입니다.";
+    }
+    
+    int entryPoints = challengeDto.getEntry_points(); // 참가 포인트 가져오기
+
+    // 가용 포인트 부족하면 참가 불가
+    if (currentPoint < entryPoints) {
+      return "포인트가 부족합니다.";
+    }
+    
+    challengeSqlMapper.insertChallengePlayer(challenge_id, user_id); // 참가자 추가
+    challengeSqlMapper.insertUserPointForChallenge(user_id, entryPoints); // 참여시 포인트 차감
+    challengeSqlMapper.updateChallengeTotalPoints(entryPoints, challenge_id); // 챌린지 누적 포인트 증가
+
+    return "챌린지 참가되었습니다.";
   }
 
   // 사용자 = 챌린지 참가 여부

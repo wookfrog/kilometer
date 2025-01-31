@@ -215,14 +215,14 @@
                         .then((data) => {
                             if (data.result !== "success") return;
 
-                            // ✅ 데이터 추출
+                            // 데이터 추출
                             const challengeInfo = data.data.challengeInfo;
                             const myProgress = data.data.myProgress;
                             const totalDays = myProgress.total_days;
                             const dailyRates = myProgress.daily_success_rates || [];
                             const dailyTimes = challengeInfo.study_goal_minutes || []; 
                             
-                            // ✅ 기존 차트 삭제 후 새로운 UI 추가
+                            // 기존 차트 삭제 후 새로운 UI 추가
                             const dailyChartElement = document.querySelector("#daily-chart");
                             if (dailyChartElement) {
                                 dailyChartElement.innerHTML = ""; // 기존 요소 제거
@@ -237,7 +237,7 @@
                                     if (dailyRates[i] && dailyRates[i] >= 100) {
                                         step.classList.add("active");
 
-                                        // ✅ 체크 아이콘 추가 (✔)
+                                        // 체크 아이콘 추가 (✔)
                                         const checkIcon = document.createElement("span");
                                         checkIcon.innerHTML = "✔"; // ✔ 유니코드 체크 아이콘
                                         checkIcon.classList.add("check-icon");
