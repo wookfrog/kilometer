@@ -79,10 +79,6 @@
     background-color: #E6E6E6;
 }
 
-.footer-icon-select{
-
-}
-
 /* Carousel Indicator Container (전체 버튼 영역) */
 .carousel-indicators {
     bottom: -50px !important; /* 위치 조정 */
@@ -107,4 +103,10 @@
     background-color: white !important; 
     border-top-left-radius: 1rem !important; 
     border-top-right-radius: 1rem !important;
+}
+
+.bg-btn-purple{
+    background-color: #804FDE !important;
+    border: 0 !important;
+    color: white !important;
 }

@@ -162,47 +162,53 @@
         const textLenght = document.getElementById('textLenght');
         
         nicknameInput.addEventListener('input',async (e)=>{
+            const regex = /^[가-힣a-zA-Z0-9]{1,12}$/;
             const input = e.target;
             const maxLength = 12;
 
             const istext = await nicknameCheck(input.value);
             console.log(istext.reason)
-            
-            
-
-            if(input.value.length >= maxLength){
+            console.log(regex.test(input));
+                        
+            if (input.value.length >= maxLength) {
+                // 최대 길이 초과
                 input.value = input.value.slice(0, maxLength);
                 textLenght.classList.remove('text-secondary');
                 textLenght.classList.add('text-danger');
                 nicknameInput.classList.add('input-error');
                 warningText.classList.remove("text-kilo");
-                
-                warningText.innerText = "닉네임은 최대 12자까지 입력 가능합니다."
-
-                
-            }else if(input.value.length == 0){
-                warningText.innerText = ""
-
-            }else{
+                warningText.classList.add("text-danger");
+                warningText.innerText = "닉네임은 최대 12자까지 입력 가능합니다.";
+            } else if (input.value.length === 0) {
+                // 입력값이 비어있는 경우
+                warningText.innerText = "";
                 nicknameInput.classList.remove('input-error');
                 textLenght.classList.remove('text-danger');
                 textLenght.classList.add('text-secondary');
-                warningText.innerText = ""
-                
-                if(istext.result == "success"){
+            } else if (!regex.test(input.value)) {
+                // 정규식 검사 실패
+                warningText.classList.remove("text-kilo");
+                warningText.classList.add("text-danger");
+                warningText.innerText = "닉네임은 한글, 영문, 숫자로만 이루어져야 하며, 2~12자여야 합니다.";
+            } else {
+                // 정규식 통과한 경우 (닉네임 검증 결과 적용)
+                nicknameInput.classList.remove('input-error');
+                textLenght.classList.remove('text-danger');
+                textLenght.classList.add('text-secondary');
+
+                if (istext.result === "success") {
                     warningText.classList.remove("text-danger");
                     warningText.classList.add("text-kilo");
                     warningText.innerText = istext.reason;
-                }
-                
-                if(istext.result == "fail"){
+                } else if (istext.result === "fail") {
                     warningText.classList.remove("text-kilo");
                     warningText.classList.add("text-danger");
                     warningText.innerText = istext.reason;
+                } else {
+                    warningText.innerText = "";
                 }
             }
 
-            
             document.getElementById('length').innerText = input.value.length;
         })
         
