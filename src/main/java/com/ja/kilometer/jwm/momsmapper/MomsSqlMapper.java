@@ -47,11 +47,11 @@ public interface MomsSqlMapper {
     public void updateMomChanceReadStateN(int id);
 
 
-    public List<Map<String,Object>> weekAttendanceLog(String date);
+    public List<Map<String,Object>> weekAttendanceLog( @Param("user_id") int user_id , @Param("date") String date );
 
-    public  List<Map<String,Object>> monthAttendanceLog(@Param("year") String year , @Param("month") String month);
+    public  List<Map<String,Object>> monthAttendanceLog(@Param("user_id") int user_id , @Param("year") String year , @Param("month") String month);
 
-    public List<Map<String,Object>> yearAttendanceLog(@Param("year") String year);
+    public List<Map<String,Object>> yearAttendanceLog(@Param("user_id") int user_id , @Param("year") String year);
 
     public List<parentAlramDto> findAlramByParentId(int parent_user_id);
 

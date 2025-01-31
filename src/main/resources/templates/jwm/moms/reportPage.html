@@ -188,24 +188,24 @@
                     <div class="row">
                         <div class="col-3"></div>
                         <div class="col-3 fw-bold" style="font-size: 0.9rem;color: #6F14DC;">
-                            00h 00m
+                            <span id="avgDurationHour">00</span>h <span id="avgDurationMinute">00</span>m
                         </div>
                         <div class="col-4 text-center fw-bold" style="font-size: 0.9rem;">
-                            00h 00m
+                            <span id="sumDurationHour">00</span>h <span id="sumDurationMinute">00</span>m
                         </div>
                     </div>
         
                     <div class="row border rounded-3 border-0 py-3 mx-2 mt-2" style="background-color: #e9ecef87;">
                         <div class="col">
                             <div class="row py-2">
-                                <div class="col " style="font-size: 0.7rem;">
-                                    <span style="font-weight: 500;">총 공부시간</span> <span  class="text-secondary"><span class="invisible">""</span>2025.01.21 가입</span> 
+                                <div class="col " style="font-size: 0.7rem;" >
+                                    <span style="font-weight: 500;">총 공부시간</span> <span  class="text-secondary" th:text="${#dates.format(userInfo.userDto.created_at , 'yyyy.MM.dd')}"><span class="invisible">""</span> </span><span class="text-secondary">가입</span> 
                                 </div>
                             </div>
         
                             <div class="row pb-1">
                                 <div class="col  fw-bold" style="font-size: 1.1rem;">
-                                    00h 00m
+                                    <span th:text="${userInfo.totalHour}">00</span>h <span th:text="${userInfo.totalMinute}">00</span>m
                                 </div>
                             </div>
                         </div>
@@ -319,31 +319,57 @@
                             </div>
                 
                 
-                            <div class="row text-secondary mt-4"  >
-                                <div class="col-4 text-end " style="font-size: 0.7rem;">
+                            <div class="row d-none" id="selectWeekBadgeTemplate">
+                                <div class="col">
+                                    <div class="row text-secondary mt-4"  >
+                                        <div class="col-4 text-end " style="font-size: 0.7rem;">
+                                            
+                                            평균 입실시간
+                                        </div>
+                                        <div class="col-4 text-center " style="font-size: 0.7rem;">
+                                            평일 평균
+                                        </div>
+                                        <div class="col-3 text-start" style="font-size: 0.7rem;">
+                                            주말 평균
+                                        </div>
+                                    </div>
+                        
+                                    <div class="row">
+                                        
+                                        <div class="col-5  fw-bold text-center " style="font-size: 0.9rem;color: #6F14DC;">
+                                            <span id="avgEntryHour">00</span>:<span id="avgEntryMinute">00</span>
+                                        </div>
+                                        <div class="col-2  text-center fw-bold " style="font-size: 0.9rem;">
+                                            <span id="avgEntryHourWeekdays">00</span>:<span id="avgEntryMinuteWeekdays">00</span>
+                                        </div>
+                                        <div class="col-4 ms-1  text-center fw-bold" style="font-size: 0.9rem;">
+                                            <span id="avgEntryHourWeekends">00</span>:<span id="avgEntryMinuteWeekends">00</span>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="row " id="selectMonthBadgeTemplate">
+                                <div class="col">
+                                    <!-- <div class="row text-secondary mt-4"  >
+                                        <div class="col-4 text-end invisible" style="font-size: 0.7rem;">
+                                            평일 평균
+                                        </div>
+                                        <div class="col-4 text-center " style="font-size: 0.7rem;">
+                                            
+                                            평균 입실시간
+                                        </div>
+                                        <div class="col-3 text-start invisible" style="font-size: 0.7rem;">
+                                            주말 평균
+                                        </div>
+                                    </div> -->
+                        
                                     
-                                    평균 입실시간
-                                </div>
-                                <div class="col-4 text-center" style="font-size: 0.7rem;">
-                                    평일 평균
-                                </div>
-                                <div class="col-3 text-start" style="font-size: 0.7rem;">
-                                    주말 평균
+
                                 </div>
                             </div>
-                
-                            <div class="row">
-                                
-                                <div class="col-5  fw-bold text-center " style="font-size: 0.9rem;color: #6F14DC;">
-                                    00:00
-                                </div>
-                                <div class="col-2  text-center fw-bold " style="font-size: 0.9rem;">
-                                    00:00
-                                </div>
-                                <div class="col-4 ms-1  text-center fw-bold" style="font-size: 0.9rem;">
-                                    00:00
-                                </div>
-                            </div>
+                           
                 
                            
                             <div class="row border border-5 mt-4 " style="border-color: #e9ecef !important;">
@@ -470,13 +496,13 @@
                             <div class="row " style="margin-bottom: 12vh;">
                                 
                                 <div class="col-5  fw-bold text-center " style="font-size: 0.9rem;color: #6F14DC;">
-                                    00:00
+                                    <span id="avgExitHour">00</span>:<span id="avgExitMinute">00</span>
                                 </div>
                                 <div class="col-2  text-center fw-bold " style="font-size: 0.9rem;">
-                                    00:00
+                                    <span id="avgExitHourWeekdays">00</span>:<span id="avgExitMinuteWeekdays">00</span>
                                 </div>
                                 <div class="col-4 ms-1  text-center fw-bold" style="font-size: 0.9rem;">
-                                    00:00
+                                    <span id="avgExitHourWeekends">00</span>:<span id="avgExitMinuteWeekends">00</span>
                                 </div>
                             </div>
                 
@@ -699,7 +725,6 @@
                         type: 'bar',
 
                         data: {
-
                             labels: [],
                             datasets: [{
                                 label: [],
@@ -797,7 +822,7 @@
                 .then(r => r.json())
                 .then(response =>{
                     let date;
-                    let duration;
+                    let duration = 0;
                     for(e of response.data.weekAttendanceLog) {
                         const formattedDate = e.date.slice(5).replace('-', '.');
                         if(date == e.date){
@@ -808,12 +833,22 @@
                         labels.push(formattedDate);// 날짜 형식 변환 (예: 2024/12/30)
 
                         data.push(e.total_duration);
+                        duration = duration +  Number(e.total_duration) ;
+                        // console.log(Number(e.total_duration, 10));
 
                         document.getElementById("weekFirstDate").innerText = response.data.weekAttendanceLog[0].date.slice(0).replaceAll('-', '.');
                         document.getElementById("weekLastDate").innerText = response.data.weekAttendanceLog[response.data.weekAttendanceLog.length-1].date.slice(0).replaceAll('-', '.');
                         //    console.log(e.date);
                         
                     }
+                    let onlyHour = Math.floor(duration/7);
+                    // console.log(duration/7- onlyHour);///
+                    document.getElementById("avgDurationHour").innerText = onlyHour.toString().padStart(2 , '0');
+                    document.getElementById("avgDurationMinute").innerText = Math.round(((duration/7 - onlyHour) * 60), 2).toString().padStart(2 , '0');
+                    document.getElementById("sumDurationHour").innerText = Math.floor(duration).toString().padStart(2 , '0');
+                    document.getElementById("sumDurationMinute").innerText = Math.round(((duration - Math.floor(duration)) * 60), 2).toString().padStart(2 , '0');
+                    // console.log(Math.round(((duration - Math.floor(duration)) * 60), 2).toString().padStart(2 , '0'));
+
 
                     chart.data.labels = labels;
                     chart.data.datasets.forEach((datasets)=>{
@@ -834,6 +869,7 @@
                 let labels =[];
                 let data = [];
                 let monthchart;
+                let duration = 0;
                 // 현재 날짜 가져오기
                 // function formatTime(timeString) {
                 //     const [hours, minutes,second] = timeString.split(':').map(Number);
@@ -887,22 +923,31 @@
                         // const [hour , min] = e.avg_entrytime_hourMin.split(':').map(Number);
                         // const hourmintotalminute = (hour * 60 + min)/60;
 
-                        const [entryHour , entryMin] = e.avg_entrytime_hourMin.split(':').map(Number);
-                        const entryHourMinTotal = (entryHour * 60 + entryMin)/60;
+                        // const [entryHour , entryMin] = e.avg_entrytime_hourMin.split(':').map(Number);
+                        // const entryHourMinTotal = (entryHour * 60 + entryMin)/60;
 
-                        const [leaveHour , leaveMin] = e.avg_exittime_hourMin.split(':').map(Number);
-                        const leaveHourMinTotal = (leaveHour * 60 + leaveMin)/60;
+                        // const [leaveHour , leaveMin] = e.avg_exittime_hourMin.split(':').map(Number);
+                        // const leaveHourMinTotal = (leaveHour * 60 + leaveMin)/60;
 
-                        const avgDuration = leaveHourMinTotal - entryHourMinTotal;
+                        // const avgDuration = leaveHourMinTotal - entryHourMinTotal;
                         // console.log(avgDuration);
 
-                        data.push(avgDuration);
+                        data.push(e.avg_duration);
                         
                         labels.push([i+1]+"주차");
-                        
+                        duration = duration +  Number(e.avg_duration) ;
 
 
                     }
+                    function getDaysInMonth(year, month) {
+                    return new Date(year, month, 0).getDate();
+                    }
+                    let onlyHour = Math.floor(duration/ getDaysInMonth(year , month));
+                    // console.log(duration/7- onlyHour);///
+                    document.getElementById("avgDurationHour").innerText = isNaN(onlyHour.toString().padStart(2 , '0'))? '00' : onlyHour.toString().padStart(2 , '0');
+                    document.getElementById("avgDurationMinute").innerText = isNaN(Math.round(((duration/ getDaysInMonth(year , month) - onlyHour) * 60), 2).toString().padStart(2 , '0')) ? '00': Math.round(((duration/ getDaysInMonth(year , month) - onlyHour) * 60), 2).toString().padStart(2 , '0'); 
+                    document.getElementById("sumDurationHour").innerText = isNaN(Math.floor(duration).toString().padStart(2 , '0'))? '00' : Math.floor(duration).toString().padStart(2 , '0');
+                    document.getElementById("sumDurationMinute").innerText = isNaN(Math.round(((duration - Math.floor(duration)) * 60), 2).toString().padStart(2 , '0'))? '00' : Math.round(((duration - Math.floor(duration)) * 60), 2).toString().padStart(2 , '0'); 
 
 
                     chart.data.labels = labels;
@@ -921,6 +966,7 @@
             function getYearInfo(param){
                 let labels =[];
                 let data = [];
+                let duration =  0;
                 
 
                 if(param =='year' ){
@@ -956,22 +1002,35 @@
                         // const [hour , min] = e.avg_entrytime_hourMin.split(':').map(Number);
                         // const hourmintotalminute = (hour * 60 + min)/60;
 
-                        const [entryHour , entryMin] = e.avg_entrytime_hourMin.split(':').map(Number);
-                        const entryHourMinTotal = (entryHour * 60 + entryMin)/60;
+                        // const [entryHour , entryMin] = e.avg_entrytime_hourMin.split(':').map(Number);
+                        // const entryHourMinTotal = (entryHour * 60 + entryMin)/60;
 
-                        const [leaveHour , leaveMin] = e.avg_exittime_hourMin.split(':').map(Number);
-                        const leaveHourMinTotal = (leaveHour * 60 + leaveMin)/60;
+                        // const [leaveHour , leaveMin] = e.avg_exittime_hourMin.split(':').map(Number);
+                        // const leaveHourMinTotal = (leaveHour * 60 + leaveMin)/60;
 
-                        const avgDuration = leaveHourMinTotal - entryHourMinTotal;
-                        console.log(avgDuration);
+                        // const avgDuration = leaveHourMinTotal - entryHourMinTotal;
+                        // console.log(avgDuration);
 
-                        data.push(avgDuration);
+                        data.push(e.avg_duration);
+                        // console.log(e.avg_duration);
+                        let result =  Number(e.avg_duration) || 0 ;
+                        duration = duration +  result;
                         
                         labels.push([i+1]);
                         
 
 
                     }
+
+                    let onlyHour = Math.floor(duration/365);
+                    // console.log(duration/7- onlyHour);///
+                    document.getElementById("avgDurationHour").innerText = onlyHour.toString().padStart(2 , '0');
+                    document.getElementById("avgDurationMinute").innerText = Math.round(((duration/365 - onlyHour) * 60), 2).toString().padStart(2 , '0');
+                    document.getElementById("sumDurationHour").innerText = Math.floor(duration).toString().padStart(2 , '0');
+                    document.getElementById("sumDurationMinute").innerText = Math.round(((duration - Math.floor(duration)) * 60), 2).toString().padStart(2 , '0');
+                    // console.log(Math.round(((duration - Math.floor(duration)) * 60), 2).toString().padStart(2 , '0'));
+
+
 
                     chart.data.labels = labels;
                     chart.data.datasets.forEach((datasets)=>{
@@ -982,6 +1041,9 @@
                 })
 
             }
+
+
+
 
             let today2 = new Date();
             let weekchart2;
@@ -1003,6 +1065,8 @@
                     document.getElementById('weekTemplate2').classList.remove('d-none');
                     document.getElementById('monthTemplate2').classList.add('d-none');
                     document.getElementById('yearTemplate2').classList.add('d-none');
+                    document.getElementById("selectWeekBadgeTemplate").classList.remove('d-none');
+                    document.getElementById("selectMonthBadgeTemplate").classList.add('d-none');
                     chart2.options.scales.y.max=24;
                     chart2.options.scales.y.stepSize=4;
                     
@@ -1021,6 +1085,14 @@
                 .then(r => r.json())
                 .then(response =>{
                     let date;
+                    let avgDuration = 0;
+                    let avgDurationWeekDays = 0;
+                    let avgDurationWeekends = 0;
+
+                    let weekDaysCount = 0;
+                    let weekendCount = 0;
+                    let count = 0;
+                    let i = 0;
                     for(e of response.data.weekAttendanceLog) {
                         const formattedDate = e.date.slice(5).replace('-', '.');
 
@@ -1033,13 +1105,57 @@
 
                         const [entryHour , entryMin] = e.entrytime_hourMin.split(':').map(Number);
                         const entryHourMinTotal = (entryHour * 60 + entryMin)/60;
+                        // console.log(entryHourMinTotal);
+
                         data.push(entryHourMinTotal);
 
+                        if( Number(entryHourMinTotal) == 0) {
+                            count--;
+                        }
+                        avgDuration +=Number(entryHourMinTotal);
+                        count++;
+                        if(i < 5){
+                            avgDurationWeekDays  += Number(entryHourMinTotal);
+                            if(Number(entryHourMinTotal) == 0){
+                                weekDaysCount--;
+                            }
+                            weekDaysCount++;
+                        }else{
+                            avgDurationWeekends  += Number(entryHourMinTotal);
+                            if(Number(entryHourMinTotal) == 0){
+                                weekendCount--;
+                            }
+                            weekendCount++;
+                            
+                        }
+
+                       i++;
+                       
                         document.getElementById("weekFirstDate2").innerText = response.data.weekAttendanceLog[0].date.slice(0).replaceAll('-', '.');
                         document.getElementById("weekLastDate2").innerText = response.data.weekAttendanceLog[6].date.slice(0).replaceAll('-', '.');
                         //    console.log(e.date);
                         
                     }
+                    
+                    let weekAvgDuration =  avgDuration / count;
+                    let weekAvgDurationHour =  Math.floor(weekAvgDuration);
+                    
+                    document.getElementById("avgEntryHour").innerText = isNaN( weekAvgDurationHour.toString().padStart(2 , '0'))? '00' :  weekAvgDurationHour.toString().padStart(2 , '0');
+                    document.getElementById("avgEntryMinute").innerText = isNaN( Math.round(((weekAvgDuration - weekAvgDurationHour) * 60), 2).toString().padStart(2 , '0'))? '00' :  Math.round(((weekAvgDuration - weekAvgDurationHour) * 60), 2).toString().padStart(2 , '0');
+
+                    let weekAvgDurationWeekDays = avgDurationWeekDays / weekDaysCount;
+                    // console.log(avgDurationWeekDays);
+                    // console.log(weekAvgDurationWeekDays);
+                    document.getElementById("avgEntryHourWeekdays").innerText = isNaN(Math.floor(weekAvgDurationWeekDays).toString().padStart(2,'0'))? '00': Math.floor(weekAvgDurationWeekDays).toString().padStart(2,'0'); 
+                    document.getElementById("avgEntryMinuteWeekdays").innerText = isNaN(Math.round(((weekAvgDurationWeekDays - Math.floor(weekAvgDurationWeekDays))* 60 ), 2).toString().padStart(2 , '0')) ? '00' :Math.round(((weekAvgDurationWeekDays - Math.floor(weekAvgDurationWeekDays))* 60 ), 2).toString().padStart(2 , '0');
+
+
+                    let weekAvgDurationWeekends = avgDurationWeekends / weekendCount;
+
+                    let weekAvgDurationWeekendsHour = Math.floor(weekAvgDurationWeekends);
+                    document.getElementById("avgEntryHourWeekends").innerText = isNaN(weekAvgDurationWeekendsHour.toString().padStart(2,'0'))? '00' : weekAvgDurationWeekendsHour.toString().padStart(2,'0'); 
+                    document.getElementById("avgEntryMinuteWeekends").innerText = isNaN(Math.round(((weekAvgDurationWeekends - weekAvgDurationWeekendsHour) * 60), 2).toString().padStart(2 , '0')) ? '00' : Math.round(((weekAvgDurationWeekends - weekAvgDurationWeekendsHour) * 60), 2).toString().padStart(2 , '0');   
+
 
                     chart2.data.labels = labels;
                     chart2.data.datasets.forEach((datasets)=>{
@@ -1070,8 +1186,10 @@
                     document.getElementById('monthTemplate2').classList.remove('d-none');
                     document.getElementById('yearTemplate2').classList.add('d-none');
                     document.getElementById('monthLabel2').innerText = `${year2}.${month2}`;
-                    chart2.options.scales.y.max=168;
-                    chart2.options.scales.y.stepSize=28;
+                    document.getElementById("selectWeekBadgeTemplate").classList.add('d-none');
+                    document.getElementById("selectMonthBadgeTemplate").classList.remove('d-none');
+                    // chart2.options.scales.y.max=168;
+                    // chart2.options.scales.y.stepSize=28;
                 }
                 if(param == 'oneMonthAgo'){
                     if(month2 == 1){
@@ -1095,11 +1213,11 @@
                 }
 
 
-
                 fetch(`/api/moms/monthAttendanceLog?year=${year2}&month=${month2}`)
                 .then(r => r.json())
                 .then(response =>{
-                    
+                    let avgEntry = 0;
+                    let count = 0;
                     
 
                     for(let i = 0; i < response.data.monthAttendanceLog.length; i++){
@@ -1114,17 +1232,27 @@
                         const [entryHour , entryMin] = e.avg_entrytime_hourMin.split(':').map(Number);
                         const entryHourMinTotal = (entryHour * 60 + entryMin)/60;
 
+                        // console.log(entryHourMinTotal);
                         
 
                         // console.log(avgDuration);
 
                         data.push(entryHourMinTotal);
+                        // avgEntry += Number(entryHourMinTotal);
+                        // if(Number(entryHourMinTotal) == 0){
+                        //     count --;
+                        // }
+                        // count ++;
                         
                         labels.push([i+1]+"주차");
                         
-
-
+                        
                     }
+
+                    // console.log();
+                    // let avgEntryHour =Math.floor(avgEntry/count) ;
+                    // document.getElementById("avgEntryHour2").innerText = isNaN(avgEntryHour.toString().padStart(2 , '0'))? '00':  avgEntryHour.toString().padStart(2 , '0');
+                    // document.getElementById("avgEntryMinute2").innerText = isNaN(Math.round(((avgEntry/count -avgEntryHour)* 60) , 2).toString().padStart(2 , '0'))? '00': Math.round(((avgEntry/count -avgEntryHour)* 60) , 2).toString().padStart(2 , '0'); 
 
 
                     chart2.data.labels = labels;
@@ -1148,8 +1276,10 @@
                     document.getElementById('monthTemplate2').classList.add('d-none');
                     document.getElementById('yearTemplate2').classList.remove('d-none');
                     document.getElementById('yearLabel2').innerText = `${solYear2}`;
-                    chart2.options.scales.y.max=744;
-                    chart2.options.scales.y.stepSize=124;
+                    document.getElementById("selectWeekBadgeTemplate").classList.add('d-none');
+                    document.getElementById("selectMonthBadgeTemplate").classList.remove('d-none');
+                    // chart2.options.scales.y.max=744;
+                    // chart2.options.scales.y.stepSize=124;
                 }
                 if(param == 'oneYearAgo'){
                     solYear2--;
@@ -1219,8 +1349,8 @@
                     document.getElementById('weekTemplate3').classList.remove('d-none');
                     document.getElementById('monthTemplate3').classList.add('d-none');
                     document.getElementById('yearTemplate3').classList.add('d-none');
-                    chart.options.scales.y.max=24;
-                    chart.options.scales.y.stepSize=4;
+                    chart3.options.scales.y.max=24;
+                    chart3.options.scales.y.stepSize=4;
                     
                 }
                 if(param == 'sevenDayAgo'){
@@ -1237,6 +1367,14 @@
                 .then(r => r.json())
                 .then(response =>{
                     let date;
+                    let avgDuration = 0;
+                    let avgDurationWeekDays = 0;
+                    let avgDurationWeekends = 0;
+
+                    let weekDaysCount = 0;
+                    let weekendCount = 0;
+                    let count = 0;
+                    let i = 0;
                     for(e of response.data.weekAttendanceLog) {
                         const formattedDate = e.date.slice(5).replace('-', '.');
 
@@ -1250,12 +1388,51 @@
                         const [exitHour , exitMin] = e.exittime_hourMin.split(':').map(Number);
                         const exitHourMinTotal = (exitHour * 60 + exitMin)/60;
                         data.push(exitHourMinTotal);
+                        if( Number(exitHourMinTotal) == 0) {
+                            count--;
+                        }
+                        avgDuration +=Number(exitHourMinTotal);
+                        count++;
+                        if(i < 5){
+                            avgDurationWeekDays  += Number(exitHourMinTotal);
+                            if(Number(exitHourMinTotal) == 0){
+                                weekDaysCount--;
+                            }
+                            weekDaysCount++;
+                        }else{
+                            avgDurationWeekends  += Number(exitHourMinTotal);
+                            if(Number(exitHourMinTotal) == 0){
+                                weekendCount--;
+                            }
+                            weekendCount++;
+                            
+                        }
+
+                       i++;
 
                         document.getElementById("weekFirstDate3").innerText = response.data.weekAttendanceLog[0].date.slice(0).replaceAll('-', '.');
                         document.getElementById("weekLastDate3").innerText = response.data.weekAttendanceLog[6].date.slice(0).replaceAll('-', '.');
                         //    console.log(e.date);
                         
                     }
+                    let weekAvgDuration =  avgDuration / count;
+                    let weekAvgDurationHour =  Math.floor(weekAvgDuration);
+                    
+                    document.getElementById("avgExitHour").innerText = isNaN( weekAvgDurationHour.toString().padStart(2 , '0'))? '00' :  weekAvgDurationHour.toString().padStart(2 , '0');
+                    document.getElementById("avgExitMinute").innerText = isNaN( Math.round(((weekAvgDuration - weekAvgDurationHour) * 60), 2).toString().padStart(2 , '0'))? '00' :  Math.round(((weekAvgDuration - weekAvgDurationHour) * 60), 2).toString().padStart(2 , '0');
+
+                    let weekAvgDurationWeekDays = avgDurationWeekDays / weekDaysCount;
+                    // console.log(avgDurationWeekDays);
+                    // console.log(weekAvgDurationWeekDays);
+                    document.getElementById("avgExitHourWeekdays").innerText = isNaN(Math.floor(weekAvgDurationWeekDays).toString().padStart(2,'0'))? '00': Math.floor(weekAvgDurationWeekDays).toString().padStart(2,'0'); 
+                    document.getElementById("avgExitMinuteWeekdays").innerText = isNaN(Math.round(((weekAvgDurationWeekDays - Math.floor(weekAvgDurationWeekDays))* 60 ), 2).toString().padStart(2 , '0')) ? '00' :Math.round(((weekAvgDurationWeekDays - Math.floor(weekAvgDurationWeekDays))* 60 ), 2).toString().padStart(2 , '0');
+
+
+                    let weekAvgDurationWeekends = avgDurationWeekends / weekendCount;
+
+                    let weekAvgDurationWeekendsHour = Math.floor(weekAvgDurationWeekends);
+                    document.getElementById("avgExitHourWeekends").innerText = isNaN(weekAvgDurationWeekendsHour.toString().padStart(2,'0'))? '00' : weekAvgDurationWeekendsHour.toString().padStart(2,'0'); 
+                    document.getElementById("avgExitMinuteWeekends").innerText = isNaN(Math.round(((weekAvgDurationWeekends - weekAvgDurationWeekendsHour) * 60), 2).toString().padStart(2 , '0')) ? '00' : Math.round(((weekAvgDurationWeekends - weekAvgDurationWeekendsHour) * 60), 2).toString().padStart(2 , '0');   
 
                     chart3.data.labels = labels;
                     chart3.data.datasets.forEach((datasets)=>{
@@ -1286,8 +1463,8 @@
                     document.getElementById('monthTemplate3').classList.remove('d-none');
                     document.getElementById('yearTemplate3').classList.add('d-none');
                     document.getElementById('monthLabel3').innerText = `${year3}.${month3}`;
-                    chart3.options.scales.y.max=168;
-                    chart3.options.scales.y.stepSize=28;
+                    // chart3.options.scales.y.max=168;
+                    // chart3.options.scales.y.stepSize=28;
                 }
                 if(param == 'oneMonthAgo'){
                     if(month3 == 1){
@@ -1357,8 +1534,8 @@
                     document.getElementById('monthTemplate3').classList.add('d-none');
                     document.getElementById('yearTemplate3').classList.remove('d-none');
                     document.getElementById('yearLabel3').innerText = `${solYear3}`;
-                    chart3.options.scales.y.max=744;
-                    chart3.options.scales.y.stepSize=124;
+                    // chart3.options.scales.y.max=744;
+                    // chart3.options.scales.y.stepSize=124;
                 }
                 if(param == 'oneYearAgo'){
                     solYear3--;
