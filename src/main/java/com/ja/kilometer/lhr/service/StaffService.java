@@ -6,6 +6,7 @@ import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.ja.kilometer.kdy.dto.AttendanceLogDto;
 import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.lhr.dto.StaffDto;
 import com.ja.kilometer.lhr.mapper.StaffMapper;
@@ -27,10 +28,37 @@ public class StaffService {
         return staffMapper.userFindByIdAndPassword(userDto);
     }
 
-
+    /**
+     * 체크인 등록 
+     * @param userId
+     * @param studyCafeId
+     */
     public void registerCheckIn(int userId, int studyCafeId){
         staffMapper.registerCheckIn(userId, studyCafeId);
     }
+
+    /**
+     * 체크인 유무 확인
+     * @param userId
+     * @return
+     */
+    public AttendanceLogDto ischeckIn(int userId){
+        return staffMapper.ischeckIn(userId);
+    }   
+
+    /**
+     * 체크아웃 등록 업데이트
+     * @param userId
+     * @param exitTime
+     * @return
+     */
+    public int exitTimeUpdate(int userId, double exitTime){
+        AttendanceLogDto attendanceLogDto = staffMapper.ischeckIn(userId);
+        staffMapper.totalTimeUpdate(userId,exitTime);
+        return staffMapper.exitTimeUpdate(attendanceLogDto.getId(), exitTime);
+    }
+
+
     /**
      * 스터디 카페 관리자 로그인 확인
      * @param adminDto
@@ -39,7 +67,6 @@ public class StaffService {
     public StudyCafeAdminDto getStudyUserInfo(StudyCafeAdminDto adminDto){
         return staffMapper.studyCarfeAdminAdminFindByIdAndPassword(adminDto);
     }
-
 
 
     /**

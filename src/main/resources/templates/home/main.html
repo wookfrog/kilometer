@@ -112,7 +112,32 @@
             color: #804FDE !important;
         }
 
+        .kilo-btn {
+            background: linear-gradient(to bottom, #ffdd57, #ffbb33);
+            border: none;
+            color: #333;
+            transition: 0.3s;
+        }
 
+        .kilo-btn:hover {
+            background: linear-gradient(to bottom, #ffcc00, #ff9900);
+        }
+
+        .gradient-border {
+            position: relative;
+            /* border-radius: 10px; */
+            padding: 10px; /* 내부 여백 */
+            background-color: white !important;
+        }
+
+        .gradient-border::before {
+            content: "";
+            position: absolute;
+            top: -1px; left: -1px; right: -1px; bottom: -1px;
+            background: linear-gradient(45deg, #ffcc00, #ff9900, #804FDE);
+            z-index: -1;
+            border-radius: inherit;
+        }
 
     </style>
 </head>
@@ -154,7 +179,7 @@
                 </div>
             </div>
             <div class="col-5 align-self-end ms-auto text-end mb-4">
-                <img class="img-fluid" src="/public/image/home/레오_v3.png" style="height: auto;" alt="">
+                <img class="img-fluid" src="/public/image/home/레오_v3.png" style="height: 15vh;" alt="">
             </div>
         </div>
         <div class="row px-3 border-0 rounded-4 " style="margin-top: -15px; background-color: white; position: sticky !important; top: 800px; " >
@@ -164,14 +189,14 @@
                 </div>
                 <div class="row">
                     <div class="col">
-                        <div class="row">
+                        <div class="row mb-3">
                             <div class="col p-0">
                                 <div id="adInterval1" class="carousel slide" data-bs-ride="carousel">
                                     <div class="carousel-inner rounded-4">
-                                      <div class="carousel-item active" data-bs-interval="3000">
+                                      <div class="carousel-item active" data-bs-interval="5000">
                                         <img src="/public/image/home/ad_banner1.png" class="d-block w-100" alt="...">
                                       </div>
-                                      <div class="carousel-item" data-bs-interval="3000">
+                                      <div class="carousel-item" data-bs-interval="5000">
                                         <img src="/public/image/home/ad_banner1.png" class="d-block w-100" alt="...">
                                       </div>
                                     </div>
@@ -186,9 +211,27 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row mt-3">
+                        <div id="studyTimeContainer" class="row py-3 gradient-border rounded-4 d-none">
+                            <div class="col-auto fs-0-7 align-self-center"> 
+                                <span class="py-1 fw-bold px-2 rounded-3" style="background-color: #CEFFD9; color: #3EC07E;">공부중</span>
+                            </div>
+                            <div class="col-auto p-0 align-self-center fs-0-8">
+                                <span class="py-1 px-4 rounded-3 position-relative" style="background-color: #804FDE;">
+                                    <i class="bi bi-lightning-charge-fill position-absolute top-50 start-50 translate-middle text-white"></i>
+                                </span>
+                            </div>
+                            <div class="col text-center align-self-center">
+                                <span id="studyTime" class="fw-bold">00:00:00</span>
+                            </div>
+                        </div>
+                        <div class="row mt-2 d-none" id="kiloCheckIn">
                             <div class="col p-0 d-grid">
-                                <button id="kiloCheckIn" class="btn btn-warning py-3 fs-0-9 fw-bold rounded-4">킬로존 체크인</button>
+                                <button id="kiloCheckOutBtn" onclick="checkIn()" class="btn kilo-btn py-3 fs-0-9 fw-bold rounded-4">킬로존 체크인</button>
+                            </div>
+                        </div>
+                        <div class="row mt-2 d-none" id="kiloCheckOut">
+                            <div class="col p-0 d-grid">
+                                <button id="kiloCheckOutBtn" onclick="checkOut()" class="btn kilo-btn py-3 fs-0-9 fw-bold rounded-4">킬로존 체크아웃</button>
                             </div>
                         </div>
                         <!-- 우리동네 빌보드 start -->
@@ -534,6 +577,96 @@
             </div>
 
         </div>
+
+        <div id="checkinModal" class="modal fade" tabindex="-1" aria-labelledby="exampleModalLabel">
+            <div class="modal-dialog  modal-dialog-centered">
+                <div class="modal-content rounded-4">
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-auto ms-auto">
+                                  <!-- <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button> -->
+                            </div>
+                        </div>
+                        <div class="row text-center">
+                            <div class="col fs-2-5">
+                                <i class="bi bi-geo-alt-fill" style="color: #6c757d;"></i>
+                            </div>
+                        </div>
+                        <div class="row py-3 text-center">
+                            <div class="col">
+                                <div class="row fs-0-9">
+                                    <div id="checkinText" class="col"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="checkInFail" class="row px-3 pt-3">
+                            <div class="col d-grid">
+                                <button type="button" class="btn btn-light rounded-4 fs-0-9" style="height: 3rem;" data-bs-dismiss="modal">닫기</button>
+                            </div>
+                            <div class="col-1"></div>
+                            <div class="col d-grid">
+                                <button id="reCheckIn" type="button" class="btn bg-btn-purple rounded-4 fs-0-9" style="height: 3rem;">다시 체크인</button>
+                            </div>
+                        </div>
+                        <div id="checkInSuccess" class="row px-3 pt-3">
+                            <div class="col d-grid">
+                                <button type="button" class="btn btn-light rounded-4 fs-0-9" style="height: 3rem;" data-bs-dismiss="modal">닫기</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="checkOutModal" class="modal fade" tabindex="-1">
+            <div class="modal-dialog  modal-dialog-centered">
+                <div class="modal-content rounded-4">
+                    <div class="modal-body">
+                        <div id="checkOutSelect" class="row d-none">
+                            <div class="col">
+                                <div class="row">
+                                    <div class="col">
+                                        체크아웃 할꺼야??? 
+                                    </div>
+                                </div>
+                                <div class="row px-3 pt-3">
+                                    <div class="col d-grid">
+                                        <button type="button" class="btn btn-light rounded-4 fs-0-9" style="height: 3rem;" data-bs-dismiss="modal">닫기</button>
+                                    </div>
+                                    <div class="col-1"></div>
+                                    <div class="col d-grid">
+                                        <button type="button" class="btn bg-btn-purple rounded-4 fs-0-9" onclick="checkOutProcess()" style="height: 3rem;">체크아웃</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id=checkOutSuccess class="row d-none">
+                            <div class="col">
+                                <div class="row">
+                                    <div class="col">
+                                        😎
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col">
+                                        체크 아웃 완료! <br>
+                                        공부 하느라 수고~~
+                                    </div>
+                                </div>
+                                <div class="row px-3 pt-3">
+                                    <div class="col d-grid">
+                                        <button type="button" class="btn btn-light rounded-4 fs-0-9" style="height: 3rem;" data-bs-dismiss="modal">닫기</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
         <div th:replace="~{home/common/nav::userBottomNav}"></div>
         
        
@@ -541,22 +674,29 @@
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <script>
-        window.addEventListener('DOMContentLoaded',()=>{
+        let checkinModal = bootstrap.Modal.getOrCreateInstance(document.getElementById('checkinModal'));
+        let checkOutModal = bootstrap.Modal.getOrCreateInstance(document.getElementById('checkOutModal'));
+
+        window.addEventListener('DOMContentLoaded',async ()=>{
+            await ischeckIn();
             getLocation();
+            getUserInfo();
         })
 
-        document.addEventListener("DOMContentLoaded", function () {
-            var carouselElement = document.querySelector("#reportCarousel");
-            var carousel = new bootstrap.Carousel(carouselElement, {
-                touch: true
-            });
-        });
+        // document.addEventListener("DOMContentLoaded", function () {
+        //     var carouselElement = document.querySelector("#reportCarousel");
+        //     var carousel = new bootstrap.Carousel(carouselElement, {
+        //         touch: true
+        //     });
+        // });
 
         document.addEventListener('DOMContentLoaded', function () {
             // 1. Popover 인스턴스 생성 또는 가져오기
+            
             const popover = bootstrap.Popover.getOrCreateInstance('#example',{html:true});
             let popoverTimeoutDuration = 5000;
             let popoverTimeout;
+
             // 2. 버튼 클릭 시 Popover 내용 변경
             document.getElementById('example').addEventListener('click', function () {
                 const newContent = document.getElementById('popover-content').innerHTML; 
@@ -577,6 +717,7 @@
                 popover.hide(); // 5초 후 Popover 자동 닫기
                 }, popoverTimeoutDuration);
             });
+            // 
             document.addEventListener('click', function (event) {
                 const isPopoverOpen = document.querySelector('.popover.show');
                 const isPopoverButton = document.getElementById('example').contains(event.target);
@@ -588,54 +729,70 @@
             });
         });
 
+        let userInfo = null;
+        function getUserInfo(){
+            fetch(`/api/staff/getUserInfo`)
+            .then(r => r.json())
+            .then(response => {
+                const item = response.data.userInfo;
+                if(item == null){
+                    return location.href = '/home/login';
+                }
 
-        const scrollContainer = document.querySelector('.custom-scroll-container');
+                userInfo = item;
+                console.log(userInfo);
+                
+            })
+        }
 
-        let isDragging = false;
-        let startX, scrollLeft;
 
-        scrollContainer.addEventListener('mousedown', (e) => {
-            isDragging = true;
-            startX = e.pageX - scrollContainer.offsetLeft;
-            scrollLeft = scrollContainer.scrollLeft;
-            scrollContainer.style.cursor = 'grabbing';
-        });
+        // const scrollContainer = document.querySelector('.custom-scroll-container');
 
-        scrollContainer.addEventListener('mouseleave', () => {
-            isDragging = false;
-            scrollContainer.style.cursor = 'grab';
-        });
+        // let isDragging = false;
+        // let startX, scrollLeft;
 
-        scrollContainer.addEventListener('mouseup', () => {
-            isDragging = false;
-            scrollContainer.style.cursor = 'grab';
-        });
+        // scrollContainer.addEventListener('mousedown', (e) => {
+        //     isDragging = true;
+        //     startX = e.pageX - scrollContainer.offsetLeft;
+        //     scrollLeft = scrollContainer.scrollLeft;
+        //     scrollContainer.style.cursor = 'grabbing';
+        // });
 
-        scrollContainer.addEventListener('mousemove', (e) => {
-            if (!isDragging) return;
-            e.preventDefault();
-            const x = e.pageX - scrollContainer.offsetLeft;
-            const walk = (x - startX) * 2; // 드래그 이동 속도 조절
-            scrollContainer.scrollLeft = scrollLeft - walk;
-        });
+        // scrollContainer.addEventListener('mouseleave', () => {
+        //     isDragging = false;
+        //     scrollContainer.style.cursor = 'grab';
+        // });
 
-        // 캐릭터 이미지 축소 확대
-        window.addEventListener('scroll', function() {
-            const image = document.getElementById('scroll-image');
-            const maxScroll = 300; // 이미지가 줄어들기 시작하는 스크롤 위치
-            const minSize = 10; // 이미지의 최소 너비 (%)
-            const maxSize = 37; // 이미지의 최대 너비 (%)
-            const scrollY = window.scrollY;
-            const newSize = Math.max(minSize, maxSize - (scrollY / maxScroll) * (maxSize - minSize));
+        // scrollContainer.addEventListener('mouseup', () => {
+        //     isDragging = false;
+        //     scrollContainer.style.cursor = 'grab';
+        // });
+
+        // scrollContainer.addEventListener('mousemove', (e) => {
+        //     if (!isDragging) return;
+        //     e.preventDefault();
+        //     const x = e.pageX - scrollContainer.offsetLeft;
+        //     const walk = (x - startX) * 2; // 드래그 이동 속도 조절
+        //     scrollContainer.scrollLeft = scrollLeft - walk;
+        // });
+
+        // // 캐릭터 이미지 축소 확대
+        // window.addEventListener('scroll', function() {
+        //     const image = document.getElementById('scroll-image');
+        //     const maxScroll = 300; // 이미지가 줄어들기 시작하는 스크롤 위치
+        //     const minSize = 10; // 이미지의 최소 너비 (%)
+        //     const maxSize = 37; // 이미지의 최대 너비 (%)
+        //     const scrollY = window.scrollY;
+        //     const newSize = Math.max(minSize, maxSize - (scrollY / maxScroll) * (maxSize - minSize));
             
-            image.style.width = newSize + '%';
+        //     image.style.width = newSize + '%';
     
-            // 이미지의 위치를 중앙으로 이동
-            const maxOffset = 50; // 최대 이동 거리 (px)
-            const newOffset = Math.min(maxOffset, (scrollY / maxScroll) * maxOffset);
-            image.style.bottom = newOffset + 'px';
-            image.style.right = 'calc(50% - ' + (newSize / 2) + '%)';
-        });
+        //     // 이미지의 위치를 중앙으로 이동
+        //     const maxOffset = 50; // 최대 이동 거리 (px)
+        //     const newOffset = Math.min(maxOffset, (scrollY / maxScroll) * maxOffset);
+        //     image.style.bottom = newOffset + 'px';
+        //     image.style.right = 'calc(50% - ' + (newSize / 2) + '%)';
+        // });
 
         let latitude = null;
         let longitude = null;
@@ -676,10 +833,12 @@
             } else {
                 alert("이 브라우저는 Geolocation을 지원하지 않습니다.");
             }
+            console.log("로컬 위치 확인")
+            setTimeout(getLocation,10000);
         }
 
         // 체크인 버튼
-        document.getElementById('kiloCheckIn').addEventListener('click',()=>{
+        function checkIn(){
             fetch(`/api/staff/valid-cafe`)
             .then(r => r.json())
             .then(response => {
@@ -697,7 +856,7 @@
                 }
                 
             })
-        })
+        }
 
         // Haversine 공식: 두 지점 간 거리 계산 (단위: 미터)
         function getDistance(lat1, lon1, lat2, lon2) {
@@ -720,7 +879,9 @@
             
             const result = response.documents[0];
             
+            // 위도
             const x = result.x;
+            // 경도
             const y = result.y;
             
             console.log(result.x);
@@ -733,33 +894,43 @@
 
         // 두 좌표 비교하여 10m 이내인지 확인
         async function checkProximity(address) {
+            const checkinText = document.getElementById('checkinText');
+            const checkInFail = document.getElementById('checkInFail');
+            const checkInSuccess = document.getElementById('checkInSuccess');
             try {
                 const targetLocation = await getCoordinates(address);
 
                 const distance = getDistance(
                     latitude, longitude,
-                    targetLocation.x, targetLocation.y
+                    targetLocation.y, targetLocation.x
                 );
 
                 console.log(distance);
 
                 console.log(`현재 위치: ${latitude}, ${longitude}`);
-                console.log(`목적지 위치: ${targetLocation.x}, ${targetLocation.y}`);
+                console.log(`목적지 위치: ${targetLocation.y}, ${targetLocation.x}`);
                 console.log(`두 지점 간 거리: ${distance.toFixed(2)}m`);
 
-                if (distance <= 10) {
+                if (distance <= 20) {
                     console.log("✅ 10m 이내에 있음");
-                    alert("✅ 체크인 완료! 즐거운 공부 시간 보내세요. 📚✨")
+                    checkinText.innerText = "✅ 체크인 완료! 즐거운 공부 시간 보내세요. 📚✨";
+                    checkInSuccess.classList.remove('d-none');
+                    checkInFail.classList.add('d-none');
+                    checkinModal.show();
+                    await checkin();
                 } else {
                     console.log("❌ 10m 밖에 있음");
-                    alert("❌ 현재 위치가 스터디 카페에서 너무 멀어요. 체크인은 카페 근처에서만 가능합니다.");
-                    await checkin();
+                    checkinText.innerText = `❌ 현재 위치가 스터디 카페에서 너무 멀어요.\n 체크인은 카페 근처에서만 가능합니다.`;
+                    checkInSuccess.classList.add('d-none');
+                    checkInFail.classList.remove('d-none');
+                    checkinModal.show();
                 }
             } catch (error) {
                 console.error("오류 발생:", error.message);
             }
         }
 
+        // 체크인 등록 (데이터베이스 저장)
         async function checkin(){
             const r = await fetch(`/api/staff/checkin`,{
                                 method : "POST",
@@ -769,8 +940,117 @@
                                 body : `studyCafeId=${studycafeId}`
                             });
             const response = r.json();
-            console.log(response);
         }
+
+        // (다시 체크인) 버튼 이벤트
+        document.getElementById('reCheckIn').addEventListener('click',()=>{
+            checkinModal.hide();
+            setTimeout(checkIn,1000)
+        })
+
+        let intervalId;
+        let entryTime;
+        // 체크인 유무 확인
+        async function ischeckIn(){
+            const r = await fetch(`/api/staff/isCheckIn`);
+            const response = await r.json();
+            
+            const data = response.data;
+            
+            const kiloCheckIn = document.getElementById("kiloCheckIn");
+            const kiloCheckOut = document.getElementById("kiloCheckOut");
+            const studyTimeContainer = document.getElementById('studyTimeContainer');
+            if(response.result == 'fail'){
+                console.log(data);
+                kiloCheckIn.classList.remove('d-none');
+                kiloCheckOut.classList.add('d-none');
+            }
+
+            if(response.result == 'success'){
+                // console.log(data);
+                kiloCheckIn.classList.add('d-none');
+                kiloCheckOut.classList.remove('d-none');
+                studyTimeContainer.classList.remove('d-none');
+                entryTime=data.isCheckIn.entry_time;
+                updateStudyTime();
+                intervalId = setInterval(updateStudyTime,1000);
+                
+            }
+            
+        }
+
+        // 공부 시간 계산
+        function calculateStudyTime(){
+            const checkInTime = new Date(Date.parse(entryTime));
+            const currentTime = new Date();
+            // console.log("체크인 시간 >>>> "+checkInTime);
+            // console.log("현재 시간 >>>>> "+currentTime);
+            const elapsedMilliseconds = currentTime - checkInTime;
+
+            const elapsedSeconds = Math.floor(elapsedMilliseconds / 1000 );   // 경과 초
+            const hours = String(Math.floor(elapsedSeconds / 3600)).padStart(2,'0');  // 경과 시간
+            const minutes = String(Math.floor((elapsedSeconds % 3600) / 60)).padStart(2,'0');    // 남은 분?
+            const seconds = String(elapsedSeconds % 60).padStart(2, '0'); // 초
+            return `${hours}:${minutes}:${seconds}`
+        }
+
+        // 공부 시간 셋팅
+        function updateStudyTime(){
+            const studyTime = document.getElementById('studyTime');
+
+            studyTime.innerText = calculateStudyTime();
+        }
+
+        function checkOut(){
+            const checkOutSelect = document.getElementById("checkOutSelect");
+            const checkOutSuccess = document.getElementById("checkOutSuccess");
+            checkOutSelect.classList.remove('d-none');
+            checkOutSuccess.classList.add('d-none');
+            checkOutModal.show();
+        }
+        // 체크아웃 
+        function checkOutProcess(){
+            const totaltime = calculateStudyTime(); 
+            const hours = parseInt( totaltime.substring(0,2));
+            const minutes = totaltime.substring(3,5);
+            const decimalTime = hours + (minutes / 60);
+            const roundedTime = decimalTime.toFixed(2);
+            console.log(totaltime);
+            console.log(hours);
+            console.log(minutes);
+            console.log(decimalTime);
+            console.log(roundedTime);
+
+            fetch(`/api/staff/checkOut`,{
+                method:"PUT",
+                headers:{
+                    "Content-Type" : "application/x-www-form-urlencoded"
+                },
+                body:`exitTime=${roundedTime}`
+            })
+            .then(r => r.json())
+            .then(response => {
+                const item = response.result;
+                const kiloCheckIn = document.getElementById('kiloCheckIn');
+                const kiloCheckOut = document.getElementById('kiloCheckOut');
+                const studyTimeContainer = document.getElementById('studyTimeContainer');
+                const checkOutSelect = document.getElementById("checkOutSelect");
+                const checkOutSuccess = document.getElementById("checkOutSuccess");
+            
+            if(item == 'success'){
+                clearInterval(intervalId);
+                kiloCheckIn.classList.remove("d-none");
+                kiloCheckOut.classList.add("d-none");
+                studyTimeContainer.classList.add("d-none");
+                checkOutSelect.classList.add('d-none');
+                checkOutSuccess.classList.remove('d-none');
+                checkOutModal.show();
+                
+                }
+            })
+        }
+
+        
 
     </script>
     <script th:src="@{/public/js/home.js}"></script>

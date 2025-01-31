@@ -6,19 +6,21 @@ import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.ja.kilometer.home.service.HomeService;
 import com.ja.kilometer.jwm.dto.RestResponseDto;
+import com.ja.kilometer.kdy.dto.AttendanceLogDto;
 import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.lhr.dto.StaffDto;
 import com.ja.kilometer.lhr.service.StaffService;
 import com.ja.kilometer.psh.dto.StudyCafeAdminDto;
 import com.ja.kilometer.psh.dto.StudyCafeDto;
 
+import io.netty.handler.codec.http.HttpScheme;
 import jakarta.servlet.http.HttpSession;
 
 @RestController
@@ -40,6 +42,16 @@ public class RestStaffController {
             session.setAttribute("userInfo", userInfo);
         }
         
+        return responseDto;
+    }
+
+    @RequestMapping("getUserInfo")
+    public RestResponseDto getUserInfo(HttpSession session){
+        RestResponseDto responseDto = new RestResponseDto();
+        UserDto userInfo = (UserDto)session.getAttribute("userInfo");
+        userInfo.setAccount_name(null);
+        userInfo.setPassword(null);
+        responseDto.add("userInfo",userInfo);
         return responseDto;
     }
     
@@ -122,6 +134,12 @@ public class RestStaffController {
         return responseDto;
     }
 
+    /**
+     * 체크인 등록 
+     * @param session
+     * @param studyCafeId
+     * @return
+     */
     @PostMapping("checkin")
     public RestResponseDto checkin(HttpSession session, @RequestParam("studyCafeId") int studyCafeId){
         RestResponseDto responseDto = new RestResponseDto();
@@ -130,5 +148,50 @@ public class RestStaffController {
         staffService.registerCheckIn(userInfo.getId(), studyCafeId);
 
         return responseDto;
+    }
+
+    /**
+     * 체크인 기록 확인
+     * @param session
+     * @return
+     */
+    @GetMapping("isCheckIn")
+    public RestResponseDto isCheckIn(HttpSession session){
+        RestResponseDto respnoseDto = new RestResponseDto();
+        UserDto userInfo = (UserDto)session.getAttribute("userInfo");
+        AttendanceLogDto attendanceLogDto = staffService.ischeckIn(userInfo.getId());
+        
+        if(attendanceLogDto != null){
+            respnoseDto.add("isCheckIn", attendanceLogDto);
+            respnoseDto.setResult("success");
+            respnoseDto.setReason("data ok");
+            respnoseDto.setMessage("입실기록이 있습니다.");
+        }else{
+            respnoseDto.setResult("fail");
+            respnoseDto.setReason("data null");
+            respnoseDto.setMessage("입실기록이 없습니다.");
+        }
+
+        return respnoseDto;
+    }
+
+    @PutMapping("checkOut")
+    public RestResponseDto checkOut(HttpSession session, @RequestParam("exitTime")double exitTime){
+        RestResponseDto responseDto = new RestResponseDto();
+        UserDto userInfo = getSessionUserInfo(session);
+        int result = staffService.exitTimeUpdate(userInfo.getId(),exitTime);
+        if(result == 1){
+            responseDto.setResult("success");
+            responseDto.setMessage("퇴실완료");
+        }else{
+            responseDto.setResult("fail");
+            responseDto.setMessage("퇴실실패");
+
+        }
+        return responseDto;
+    }
+
+    private UserDto getSessionUserInfo(HttpSession session){
+        return (UserDto)session.getAttribute("userInfo");
     }
 }
