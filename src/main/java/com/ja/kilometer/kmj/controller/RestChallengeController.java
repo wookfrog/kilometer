@@ -168,7 +168,8 @@ public class RestChallengeController {
 
   @GetMapping("mainPageCount")
   public RestResponseDto getChallengeCount(HttpSession session,
-      @RequestParam(value = "challenge_type", required = false) String challenge_type) {
+      @RequestParam(value = "challenge_type", required = false) String challenge_type,
+      @RequestParam(value = "orderBy", defaultValue = "id") String orderBy) {
     
     RestResponseDto response = new RestResponseDto();
     
@@ -185,13 +186,14 @@ public class RestChallengeController {
         challenge_type = null;
       }
 
-      // 챌린지 데이터 가져오기
-      Map<String, Object> data = challengeService.getChallengeList(0, challenge_type, user_id);
+      // 챌린지 데이터 가져오기(정렬 포함)
+      Map<String, Object> data = challengeService.getChallengeList(0, challenge_type, user_id, orderBy);
       Integer challengeCount = (Integer) data.get("challengeCount");
 
       // 성공 응답 작성
       response.setResult("success");
       response.add("challengeCount", challengeCount);
+      response.add("data", data);
 
     } catch (Exception e) {
       // 실패 응답 작성
@@ -227,6 +229,55 @@ public class RestChallengeController {
       response.setMessage("Failed to fetch challenge result details: " + e.getMessage());
     }
 
+    return response;
+  }
+
+  @PostMapping("/cancel")
+  public RestResponseDto cancel(HttpSession session, @RequestParam(value = "challenge_id", required = false) Integer challenge_id) {
+    RestResponseDto response = new RestResponseDto();
+
+    // challenge_id가 null이면 즉시 오류 처리
+    if (challenge_id == null) {
+      response.setResult("fail");
+      response.setReason("잘못된 요청입니다. (challenge_id가 없습니다)");
+      return response;
+    }
+
+    // 세션에서 유저 정보 가져오기
+    RestResponseDto sessionResponse = getUserIdFromSession(session);
+    if ("fail".equals(sessionResponse.getResult())) {
+      response.setResult("fail");
+      response.setReason(sessionResponse.getReason());
+      return response;
+    }
+    // 세션에서 가져온 사용자 ID 설정
+    Integer userId = (Integer) sessionResponse.getData().get("id");
+
+    // 1. 챌린지 정보 가져오기
+    ChallengeDto challengeDto = challengeService.findChallengeById(challenge_id);
+
+    // 1-2. 챌린지가 이미 삭제된 경우
+    if (challengeDto == null) {
+      response.setResult("fail");
+      response.setReason("챌린지가 이미 삭제되었습니다.");
+      return response;
+    }
+
+    // 챌린지 개설자의 취소가 아니면~
+    if (challengeDto.getUser_id() != userId) {
+      response.setResult("fail");
+      response.setReason("챌린지를 취소할 수 없습니다.");
+      return response;
+    }
+
+    // 챌린지 삭제 처리
+    boolean challengeDeleted = challengeService.cancelChallengeByOwner(challenge_id);
+
+    // 로그 추가: challengeDeleted 값 확인
+    System.out.println("🚀 [DEBUG] 챌린지 삭제 여부: " + challengeDeleted);
+
+    response.setResult("success");
+    response.setData(Map.of("challengeDeleted", challengeDeleted));
     return response;
   }
 }

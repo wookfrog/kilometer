@@ -37,18 +37,6 @@
     text-decoration: gray;
 }
 
-.total-btn.active,
-.total-btn:hover,
-.total-btn:active,
-.sum-count-btn:hover,
-.sum-count-btn:active,
-.daily-count-btn:hover,
-.daily-count-btn:active{
-    border: 0.09rem solid #6F14DC;
-    background-color:#F9F6FD;
-    color: #6F14DC;
-}
-
 .image-container {
 position: relative;
 display: block;

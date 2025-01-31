@@ -19,7 +19,7 @@ public interface ChallengeSqlMapper {
 
   public void insertChallengePlayer(@Param("challenge_id") int challenge_id, @Param("user_id") int user_id);
 
-  public List<ChallengeDto> selectChallenges(@Param("challenge_type") String challenge_type);
+  public List<ChallengeDto> selectChallenges(@Param("challenge_type") String challenge_type, @Param("orderBy") String orderBy);
 
   public UserDto findByUserId(int id);
 
@@ -80,5 +80,21 @@ public interface ChallengeSqlMapper {
 
   // 챌린지 디데이 계산
   public Integer getChallengeDday(int challenge_id);  
+
+  // 챌린지 참여 포인트 차감 기록 추가
+  public void insertUserPointForChallenge(@Param("user_id") int user_id, 
+      @Param("entry_points") int entry_points);
+  
+  // 개설자 참가 취소할 경우 모든 유저 참가비 반환환
+  public void insertRefundUserPointForAll(int challenge_id);
+
+  // 플레이어 목록 제거
+  public void deleteChallengePlayers(int challenge_id);
+
+  // 이미지 제거
+  public void deleteChallengeImages(int challenge_id);
+
+  // 챌린지 제거
+  public void deleteChallenge(int challenge_id);
 
 }

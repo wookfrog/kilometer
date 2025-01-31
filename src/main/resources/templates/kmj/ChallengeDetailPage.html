@@ -199,6 +199,47 @@
             document.getElementById('participantModal').style.display = 'none';
         }
 
+        function cancelParticipation() {
+            let challenge_id = document.querySelector(".confirm-btn").getAttribute("data-challenge-id");
+            
+            if (!confirm("정말 참가 취소하시겠습니까?")) {
+                return;
+            }
+
+            fetch("/api/challenge/cancel", { 
+                method: 'POST',
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: "challenge_id=" + encodeURIComponent(challenge_id)
+            })
+            .then(response => response.json()) // 서버에서 JSON 응답 받음
+            .then(data => {
+                console.log("🚀 [DEBUG] 서버 응답 데이터:", data); // 서버 응답 확인
+
+                if (data.result === "success") {
+                    alert("챌린지 참가가 취소되었습니다."); // 성공 메시지 출력
+
+                // 챌린지 삭제 여부 확인 후 이동 처리
+                if (data.data && typeof data.data.challengeDeleted !== "undefined") {
+                    if (data.data.challengeDeleted) {
+                        console.log("[DEBUG] 챌린지가 삭제됨 → 메인 페이지로 이동");
+                        window.location.href = "/challenge/mainPage"; // 챌린지 목록 페이지로 이동
+                    } else {
+                        console.log("[DEBUG] 챌린지가 남아 있음 → 새로고침");
+                        window.location.reload(); // 챌린지가 남아 있다면 현재 페이지 새로고침
+                    }
+                } else {
+                    console.error("[ERROR] challengeDeleted 값이 응답에 없음! 데이터:", data);
+                }
+                } else {
+                    alert(data.reason); // 실패 시, 이유 출력
+                }
+            })
+            .catch(error => console.error("[ERROR] 참가 취소 중 오류 발생:", error));
+        }
+
+
     </script>
 </head>
     
@@ -295,7 +336,12 @@
                     </div>
                     <div class="cancel-modal-footer">
                         <button class="cancel-btn" onclick="closeModal()">취소</button>
-                        <button class="confirm-btn">확인</button>
+                        <button 
+                            class="confirm-btn" 
+                            onclick="cancelParticipation()"
+                            th:attr="data-challenge-id=${challengeDto.id}">
+                            확인
+                        </button>
                     </div>
                 </div>
             </div>
@@ -329,7 +375,11 @@
                             style="color: #6F14DC; padding-left: 0rem;">649 P</div>
                     </div>
                     <div class="join-modal-footer">
-                        <button class="join-confirm-btn" onclick="closeModal()">확인</button>
+                        <button 
+                            class="join-confirm-btn" 
+                            onclick="closeModal()">
+                            확인
+                        </button>
                     </div>
                 </div>
             </div>

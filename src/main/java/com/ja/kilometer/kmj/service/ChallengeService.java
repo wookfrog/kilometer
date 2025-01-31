@@ -42,6 +42,11 @@ public class ChallengeService {
     challengeSqlMapper.updatePlayerStatusToCompleted();
   }
 
+  // 챌린지 글 번호 바로 가져오기
+  public ChallengeDto findChallengeById(int challenge_id) {
+    return challengeSqlMapper.findChallengeById(challenge_id);
+  }
+
   public void insertChallenge(ChallengeDto challengeDto, ChallengeImageDto challengeImageDto) {
     // end_date 시간 설정: 23:59:59로 설정
     adjustEndDate(challengeDto);
@@ -53,26 +58,36 @@ public class ChallengeService {
     challengeImageDto.setChallenge_id(challengeDto.getId());
     challengeSqlMapper.insertChallengeImage(challengeImageDto);
 
-    // 3. 개설자 자동 참가
+    // 4. 개설자 자동 참가
     challengeSqlMapper.insertChallengePlayer(challengeDto.getId(), challengeDto.getUser_id());
+
+    // 3. 개설자 entry_points 가져오기
+    int entryPoints = challengeDto.getEntry_points();
+
+    // 5. 가용 포인트 업데이트
+    // challengeSqlMapper.updateUserCurrentPoint(challengeDto.getUser_id(), entryPoints);
+
+    // 6. 포인트 차감 기록 추가
+    challengeSqlMapper.insertUserPointForChallenge(challengeDto.getUser_id(), entryPoints);
+
   }
 
-  public Map<String, Object> getChallengeList(int challenge_id, String challenge_type, int user_id) {
+  public Map<String, Object> getChallengeList(int challenge_id, String challenge_type, int user_id, String orderBy) {
     Map<String, Object> response = new HashMap<>();
     List<Map<String, Object>> result = new ArrayList<>();
 
     updateChallengeStatuses();
 
     // 전체 챌린지 목록 조회
-    List<ChallengeDto> challengeDtoList = challengeSqlMapper.selectChallenges(challenge_type);
+    List<ChallengeDto> challengeDtoList = challengeSqlMapper.selectChallenges(challenge_type, orderBy);
     
     // 모든 챌린지의 참가자 수 한 번에 가져오기
     List<Map<String, Object>> participantCountsRaw = challengeSqlMapper.getAllParticipantCounts();
     Map<Integer, Integer> participantCounts = new HashMap<>();
 
     for (Map<String, Object> row : participantCountsRaw) {
-      // LONG 타입을 INTEGER로 변환
-      Integer count = ((Long) row.get("participant_count")).intValue();
+      // INTEGER로 변환
+      Integer count = ((Number) row.get("participant_count")).intValue();
       participantCounts.put((Integer) row.get("challenge_id"), count);
     }
 
@@ -341,6 +356,26 @@ public class ChallengeService {
     result.put("totalFailedPoints", totalFailedPoints); // 100% 미만 entry_points 합계
 
     return result;
+  }
+
+  // 개설자가 챌린지 참가 취소(= 챌린지 삭제)
+  public boolean cancelChallengeByOwner(int challenge_id){
+
+    // ✅ 삭제 전, 챌린지가 존재하는지 확인
+    ChallengeDto challengeDto = challengeSqlMapper.findChallengeById(challenge_id);
+    if (challengeDto == null) {
+      return false; // 챌린지가 이미 삭제된 경우 false 반환
+    }
+
+    // 개설자&참가자 전원 포인트 반환
+    challengeSqlMapper.insertRefundUserPointForAll(challenge_id);
+
+    // 챌린지 관련 데이터 삭제
+    challengeSqlMapper.deleteChallengePlayers(challenge_id);
+    challengeSqlMapper.deleteChallengeImages(challenge_id);
+    challengeSqlMapper.deleteChallenge(challenge_id);
+
+    return true;
   }
 
 }
