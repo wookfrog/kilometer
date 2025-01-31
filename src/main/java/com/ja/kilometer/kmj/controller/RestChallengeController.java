@@ -30,18 +30,19 @@ public class RestChallengeController {
   private ChallengeService challengeService;
 
   @RequestMapping("/getUserIdFromSession")
-  public RestResponseDto getUserIdFromSession(HttpSession session) {
+  public RestResponseDto getUserIdResponse(HttpSession session) {
     RestResponseDto responseDto = new RestResponseDto();
-    responseDto.setResult("success");
 
     UserDto userDto = (UserDto) session.getAttribute("userInfo");
 
     if (userDto == null) {
       responseDto.setResult("fail");
       responseDto.setReason("로그인이 필요합니다.");
-    } else {
-      responseDto.add("id", userDto.getId());
+      return responseDto;
     }
+
+    responseDto.setResult("success");
+    responseDto.add("id", userDto.getId());
     return responseDto;
   }
 
@@ -53,13 +54,9 @@ public class RestChallengeController {
       HttpSession session) {
 
     RestResponseDto response = new RestResponseDto();
-    RestResponseDto sessionResponse = getUserIdFromSession(session);
-
-    if ("fail".equals(sessionResponse.getResult())) {
-      response.setResult("fail");
-      response.setReason(sessionResponse.getReason()); // 로그인 필요 메시지 반환
-      return response;
-    }
+    RestResponseDto sessionResponse = getUserIdResponse(session);
+    if ("fail".equals(sessionResponse.getResult()))
+      return sessionResponse;
 
     // 세션에서 가져온 사용자 ID 설정
     Integer userId = (Integer) sessionResponse.getData().get("id");
@@ -117,18 +114,16 @@ public class RestChallengeController {
 
     // 세션에서 로그인한 사용자 정보 가져오기
     try {
-        Integer user_id = (Integer) session.getAttribute("userInfo");
-        if (user_id == null) {
-          responseDto.setResult("fail");
-          responseDto.setReason("SESSION_EXPIRED");
-          responseDto.setMessage("로그인 세션이 만료되었습니다.");
-          return responseDto;
-        }
+      RestResponseDto sessionResponse = getUserIdResponse(session);
+      if ("fail".equals(sessionResponse.getResult()))
+        return sessionResponse;
 
-        Map<String, Object> result = challengeService.getUserAndActiveChallenges(user_id);
+      Integer user_id = (Integer) sessionResponse.getData().get("id");
 
-        responseDto.setResult("success");
-        responseDto.add("challenges", result);
+      Map<String, Object> result = challengeService.getUserAndActiveChallenges(user_id);
+
+      responseDto.setResult("success");
+      responseDto.add("challenges", result);
 
     } catch (Exception e) {
       responseDto.setResult("fail");
@@ -145,18 +140,18 @@ public class RestChallengeController {
 
     // 세션에서 로그인한 사용자 정보 가져오기
     try {
-        Integer user_id = (Integer) session.getAttribute("userInfo");
-        if (user_id == null) {
-          responseDto.setResult("fail");
-          responseDto.setReason("SESSION_EXPIRED");
-          responseDto.setMessage("로그인 세션이 만료되었습니다.");
-          return responseDto;
-        }
-        
-        Map<String, Object> result = challengeService.getUserAndCompletedChallenges(user_id, user_id);
-        responseDto.setResult("success");
-        responseDto.add("challenges", result);
-    
+      Integer user_id = (Integer) session.getAttribute("userInfo");
+      if (user_id == null) {
+        responseDto.setResult("fail");
+        responseDto.setReason("SESSION_EXPIRED");
+        responseDto.setMessage("로그인 세션이 만료되었습니다.");
+        return responseDto;
+      }
+
+      Map<String, Object> result = challengeService.getUserAndCompletedChallenges(user_id, user_id);
+      responseDto.setResult("success");
+      responseDto.add("challenges", result);
+
     } catch (Exception e) {
       responseDto.setResult("fail");
       responseDto.setReason("INTERNAL_SERVER_ERROR");
@@ -170,9 +165,9 @@ public class RestChallengeController {
   public RestResponseDto getChallengeCount(HttpSession session,
       @RequestParam(value = "challenge_type", required = false) String challenge_type,
       @RequestParam(value = "orderBy", defaultValue = "id") String orderBy) {
-    
+
     RestResponseDto response = new RestResponseDto();
-    
+
     try {
       UserDto userInfo = (UserDto) session.getAttribute("userInfo");
       if (userInfo == null) {
@@ -207,7 +202,7 @@ public class RestChallengeController {
 
   @GetMapping("resultDetail")
   public RestResponseDto getResultDetail(@RequestParam("challenge_id") int challenge_id,
-      @RequestParam("user_id") int user_id){
+      @RequestParam("user_id") int user_id) {
 
     RestResponseDto response = new RestResponseDto();
 
@@ -232,8 +227,9 @@ public class RestChallengeController {
     return response;
   }
 
-  @PostMapping("/cancel")
-  public RestResponseDto cancel(HttpSession session, @RequestParam(value = "challenge_id", required = false) Integer challenge_id) {
+  @PostMapping("/cancelAll")
+  public RestResponseDto cancelAll(HttpSession session,
+      @RequestParam(value = "challenge_id", required = false) Integer challenge_id) {
     RestResponseDto response = new RestResponseDto();
 
     // challenge_id가 null이면 즉시 오류 처리
@@ -244,12 +240,10 @@ public class RestChallengeController {
     }
 
     // 세션에서 유저 정보 가져오기
-    RestResponseDto sessionResponse = getUserIdFromSession(session);
-    if ("fail".equals(sessionResponse.getResult())) {
-      response.setResult("fail");
-      response.setReason(sessionResponse.getReason());
-      return response;
-    }
+    RestResponseDto sessionResponse = getUserIdResponse(session);
+    if ("fail".equals(sessionResponse.getResult()))
+      return sessionResponse;
+
     // 세션에서 가져온 사용자 ID 설정
     Integer userId = (Integer) sessionResponse.getData().get("id");
 
@@ -273,9 +267,6 @@ public class RestChallengeController {
     // 챌린지 삭제 처리
     boolean challengeDeleted = challengeService.cancelChallengeByOwner(challenge_id);
 
-    // 로그 추가: challengeDeleted 값 확인
-    System.out.println("🚀 [DEBUG] 챌린지 삭제 여부: " + challengeDeleted);
-
     response.setResult("success");
     response.setData(Map.of("challengeDeleted", challengeDeleted));
     return response;
@@ -285,20 +276,52 @@ public class RestChallengeController {
   public RestResponseDto joinChallenge(HttpSession session, @RequestParam("challenge_id") int challenge_id) {
     RestResponseDto response = new RestResponseDto();
 
-    UserDto userInfo = (UserDto) session.getAttribute("userInfo");
+    RestResponseDto sessionResponse = getUserIdResponse(session);
+    if ("fail".equals(sessionResponse.getResult()))
+      return sessionResponse;
 
-    if (userInfo == null) {
-      response.setResult("로그인이 필요합니다.");
-      return response;
-    }
-
-    String result = challengeService.joinChallenge(challenge_id, userInfo.getId());
+    Integer userId = (Integer) sessionResponse.getData().get("id");
+    String result = challengeService.joinChallenge(challenge_id, userId);
 
     if ("챌린지 참가되었습니다.".equals(result)) {
       response.setResult("SUCCESS");
     } else {
       response.setResult(result);
     }
+    return response;
+  }
+
+  @PostMapping("/cancel")
+  public RestResponseDto cancel(HttpSession session,
+      @RequestParam(value = "challenge_id", required = false) Integer challenge_id) {
+    RestResponseDto response = new RestResponseDto();
+
+    // challenge_id가 null이면 즉시 오류 처리
+    if (challenge_id == null) {
+      response.setResult("fail");
+      response.setReason("잘못된 요청입니다. (challenge_id가 없습니다)");
+      return response;
+    }
+
+    // 세션에서 유저 정보 가져오기
+    RestResponseDto sessionResponse = getUserIdResponse(session);
+    if ("fail".equals(sessionResponse.getResult()))
+      return sessionResponse;
+
+    // 세션에서 가져온 사용자 ID 설정
+    Integer userId = (Integer) sessionResponse.getData().get("id");
+
+    ChallengeDto challengeDto = challengeService.findChallengeById(challenge_id);
+    if (challengeDto == null) {
+      response.setResult("fail");
+      response.setReason("챌린지가 존재하지 않습니다다.");
+      return response;
+    }
+
+    challengeService.cancelPlayer(userId, challenge_id);
+
+    response.setResult("success");
+    response.setReason("참가 취소가 완료되었습니다.");
     return response;
   }
 }
