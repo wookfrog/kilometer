@@ -60,10 +60,12 @@ public class HomeController {
     public String nicknameUpate(){
         return "kdy/nicknameUpdate";
     }
-    // @RequestMapping("/home/sidebar")
-    // public String aaaa(){
-    //     return "home/common/sidebar";
-    // }
+    
+    @RequestMapping("/user/logout")
+    public String logout(HttpSession session){
+        session.invalidate();
+        return "redirect:/home/login";
+    }
     
     
 
