@@ -20,7 +20,6 @@ import com.ja.kilometer.lhr.service.StaffService;
 import com.ja.kilometer.psh.dto.StudyCafeAdminDto;
 import com.ja.kilometer.psh.dto.StudyCafeDto;
 
-import io.netty.handler.codec.http.HttpScheme;
 import jakarta.servlet.http.HttpSession;
 
 @RestController
@@ -49,9 +48,12 @@ public class RestStaffController {
     public RestResponseDto getUserInfo(HttpSession session){
         RestResponseDto responseDto = new RestResponseDto();
         UserDto userInfo = (UserDto)session.getAttribute("userInfo");
-        userInfo.setAccount_name(null);
-        userInfo.setPassword(null);
-        responseDto.add("userInfo",userInfo);
+        if(userInfo != null){
+            userInfo.setAccount_name(null);
+            userInfo.setPassword(null);
+            responseDto.add("userInfo",userInfo);
+
+        }
         return responseDto;
     }
     

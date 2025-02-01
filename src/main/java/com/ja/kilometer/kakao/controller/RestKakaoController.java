@@ -49,6 +49,13 @@ public class RestKakaoController {
     public void sucess(@RequestParam("pg_token")String pgToken, Model model, HttpServletResponse response){
         KakaoApproveResponseDto approveResponseDto = kakaoPayService.KakaoPayApprove(pgToken);
         System.out.println(approveResponseDto);
+        if(approveResponseDto.getItem_code().equals("1")){
+            
+        }
+
+        if(approveResponseDto.getItem_code().equals("2")){
+
+        }
     }
 
 
