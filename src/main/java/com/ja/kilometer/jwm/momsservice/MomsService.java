@@ -229,14 +229,14 @@ public class MomsService {
         return result;  
    }
 
-    public List<MomChanceDto> selectMomChanceHistory(int parent_id , int intervalMonth){
+    public List<MomChanceDto> selectMomChanceHistory(int parent_id , int intervalMonth , int orderBy){
         int firstUserId = momsSqlMapper.findParentChildrenFirstUserId(parent_id);
         ParentChildrenDto parentChildrenDto = new ParentChildrenDto();
         parentChildrenDto.setParent_id(parent_id);
         parentChildrenDto.setUser_id(firstUserId);
         int parent_children_id = momsSqlMapper.findParentChildrenIdByParentIdAndUserId(parentChildrenDto);
 
-        return momsSqlMapper.selectMomChanceHistory(parent_children_id , intervalMonth);
+        return momsSqlMapper.selectMomChanceHistory(parent_children_id , intervalMonth , orderBy);
 
    }
 

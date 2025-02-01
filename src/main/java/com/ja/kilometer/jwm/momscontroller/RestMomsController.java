@@ -135,7 +135,16 @@ public class RestMomsController {
     }
 
     
+    @RequestMapping("getMomchanceHistroyList")
+    public RestResponseDto getMomchanceHistroyList(HttpSession session ,@RequestParam("intervalMonth") int intervalMonth , @RequestParam("orderBy") int orderBy){
+        RestResponseDto responseDto = new RestResponseDto();
+        responseDto.setResult("success");
+        ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
 
+        responseDto.add("momchanceHistory",  momsService.selectMomChanceHistory(parentUserDto.getId() , intervalMonth , orderBy));
+
+        return responseDto;
+    }
 
 
 

@@ -57,7 +57,7 @@ public interface MomsSqlMapper {
 
     public void insertParentAlram(parentAlramDto parentAlramDto);
 
-    public List<MomChanceDto> selectMomChanceHistory(@Param("parent_children_id") int parent_children_id , @Param("intervalMonth") int intervalMonth);
+    public List<MomChanceDto> selectMomChanceHistory(@Param("parent_children_id") int parent_children_id , @Param("intervalMonth") int intervalMonth,@Param("orderBy") int orderBy);
 
 
 }

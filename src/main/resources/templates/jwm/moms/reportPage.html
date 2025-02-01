@@ -823,6 +823,7 @@
                 .then(response =>{
                     let date;
                     let duration = 0;
+                    let count = 0;
                     for(e of response.data.weekAttendanceLog) {
                         const formattedDate = e.date.slice(5).replace('-', '.');
                         if(date == e.date){
@@ -833,8 +834,13 @@
                         labels.push(formattedDate);// 날짜 형식 변환 (예: 2024/12/30)
 
                         data.push(e.total_duration);
-                        duration = duration +  Number(e.total_duration) ;
+                        
                         // console.log(Number(e.total_duration, 10));
+                        // if( Number(e.total_duration) == 0) {
+                        //     count--;
+                        // }
+                        duration = duration +  Number(e.total_duration) ;
+                        count++;
 
                         document.getElementById("weekFirstDate").innerText = response.data.weekAttendanceLog[0].date.slice(0).replaceAll('-', '.');
                         document.getElementById("weekLastDate").innerText = response.data.weekAttendanceLog[response.data.weekAttendanceLog.length-1].date.slice(0).replaceAll('-', '.');

@@ -168,9 +168,20 @@
     </insert>
 
 
+
+
     <select id="selectMomChanceHistory" resultType="com.ja.kilometer.jwm.dto.MomChanceDto">
         SELECT * FROM mom_chance mc  WHERE parent_children_id  = #{parent_children_id} and acceptance_date is not null
-        and  acceptance_date BETWEEN DATE_SUB(CURDATE(), INTERVAL #{intervalMonth} MONTH) AND CURDATE();
+        and  acceptance_date BETWEEN DATE_SUB(CURDATE(), INTERVAL #{intervalMonth} MONTH) AND CURDATE() and
+        CURDATE() AND CURDATE() &gt; DATE_ADD(acceptance_date, INTERVAL period DAY)
+        <choose>
+            <when test="orderBy == 0">
+                order by id asc
+            </when>
+            <when test="orderBy == 1">
+                order by id desc
+            </when>
+        </choose>
     </select>
    
 
