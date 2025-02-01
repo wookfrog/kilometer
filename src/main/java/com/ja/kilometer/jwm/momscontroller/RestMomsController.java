@@ -146,6 +146,16 @@ public class RestMomsController {
         return responseDto;
     }
 
+    @RequestMapping("isCheckIn")
+    public RestResponseDto isCheckIn(@RequestParam("user_id")int user_id){
+        RestResponseDto responseDto = new RestResponseDto();
+        responseDto.setResult("success");
+
+        responseDto.add("isCheckIn",  momsService.isCheckInByUserId(user_id));
+        
+        return responseDto;
+    }
+
 
 
 }

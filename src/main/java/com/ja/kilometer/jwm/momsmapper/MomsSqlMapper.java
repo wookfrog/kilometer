@@ -59,5 +59,6 @@ public interface MomsSqlMapper {
 
     public List<MomChanceDto> selectMomChanceHistory(@Param("parent_children_id") int parent_children_id , @Param("intervalMonth") int intervalMonth,@Param("orderBy") int orderBy);
 
+    public AttendanceLogDto isCheckInByUserId(int user_id);
 
 }

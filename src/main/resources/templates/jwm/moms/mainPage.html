@@ -69,6 +69,7 @@
 
             <div class="row mt-3" th:unless="${userInfo.userDto == null}" style="padding-top: 10vh;">
                 <div class="col">
+                    <input id="userId" type="hidden" th:value="${userInfo.userDto.id}">
                     <div class="card pt-4 pb-3  mx-2 border border-0 rounded-4" style="background-color: #f9f6fd; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
                         <div class="row">
                             <div class="col-6 ms-4">
@@ -110,7 +111,7 @@
                         <div class="row ">
                             <div class="col text-start ms-2 ">
                                 <span th:if="${userInfo.userDto == null}" class="badge text-body rounded-pill invisible" style="background-color: #ebebeb;">미입실</span>
-                                <span th:unless="${userInfo.userDto == null}" class="badge text-secondary rounded-pill " style="background-color: #ebebeb;">미입실</span>
+                                <span th:unless="${userInfo.userDto == null}" id="checkInBadge" class="badge text-secondary rounded-pill " style="background-color: #ebebeb;">미입실</span>
                             </div>
                         </div>
                         <div class="row">
@@ -121,7 +122,7 @@
                         <div class="row">
                             <div class="col text-center mx-3 fw-bold  d-grid">
                                 <div class="clock">
-                                    <h1 id="time" class="" style="">00:00:00</h1>
+                                    <h1 id="time" class="" style="font-size: 3em !important;" >00:00:00</h1>
                                   </div>
                                   <button id="go" class="d-none">GO</button>
                                 </div>
@@ -150,38 +151,66 @@
         </div>
     </body>
     <script>
-        let handleId = 0; 
-        const h1 = document.getElementById("time")
-        const go = document.getElementById("go")
-        const stop = document.getElementById("stop")
-        
-        function getTime(){
-        const date = new Date()
-        const hour = date.getHours();
-        const minutes = date.getMinutes();
-        const seconds = date.getSeconds();
-        // const time = `${hour<10?'0'+hour:hour}:${minutes<10?'0'+minutes:minutes}:${seconds<10?'0'+seconds:seconds}`
-        const time = `00:00:00`
-        h1.textContent = time;
-        h1.style.cssText = "font-size :  3em !important" ;
-        }
-        
-        go.onclick = function(){
-        if(handleId == 0){
-            handleId = setInterval(getTime, 1000)
-        }
-        }
-        
-        // stop.onclick = function(){
-        // clearInterval(handleId)
-        // handleId = 0;
-        // }
-        
-        getTime()
+        const userId = document.getElementById("userId").value;
+        let entryTime ;
 
+        let handleId = 0; 
+        const h1 = document.getElementById("time");
+        const go = document.getElementById("go");
+        // const stop = document.getElementById("stop")
+
+
+      
+
+        function updateTime() {
+            const now = new Date();
+            const elapsedTime = now - entryTime; // 밀리초 단위의 경과 시간
+
+            const hours = Math.floor(elapsedTime / 3600000);
+            const minutes = Math.floor((elapsedTime % 3600000) / 60000);
+            const seconds = Math.floor((elapsedTime % 60000) / 1000);
+
+            const timeString = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+            h1.textContent = timeString;
+            h1.style.cssText = "font-size: 3em !important";
+
+            setTimeout(updateTime, 1000); // 1초마다 업데이트
+        }
+
+        // 초기화
+        // isCheckIn();
+
+        
+       
+        
+        
+        function isCheckIn(){
+            fetch(`/api/moms/isCheckIn?user_id=${userId}`)
+            .then(r => r.json())
+            .then(response => {
+
+                // console.log(userId);
+                // console.log(response.data.isCheckIn); 
+                if(response.data.isCheckIn != null){
+                    document.getElementById("checkInBadge").innerText = '입실중';
+                    entryTime = new Date(response.data.isCheckIn.entry_time);
+                    updateTime();
+
+                }else{
+                    document.getElementById("checkInBadge").innerText = '미입실';
+
+
+                }
+            })
+
+
+        }
+
+        
         window.addEventListener("DOMContentLoaded",()=>{
-            // const go = document.getElementById("go");
-            // go.click();
+             isCheckIn();
+            
         })
 
 

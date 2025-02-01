@@ -510,15 +510,21 @@
                 .then(response => {
                     const listBox = document.getElementById("historyListBox");
                     listBox.innerHTML = '';
+                    // alert('das');
+                    if(response.data.momchanceHistory.length == 0){
+                        document.getElementById("historyEmptyTemplate").classList.remove('d-none');
+                    }else{
+                        document.getElementById("historyEmptyTemplate").classList.add('d-none');
 
-                    for(e of response.data.momchanceHistory){
-                        const momchanceHistoryListClone =   document.querySelector("#momchaneHistoryTemplate .momchanceHistoryList").cloneNode(true);
-                        momchanceHistoryListClone.querySelector(".boosterNum").innerText= e.booster;
-                        momchanceHistoryListClone.querySelector(".receivePoint").innerText = e.send_point;
-                        momchanceHistoryListClone.querySelector(".acceptanceDate").innerText = e.acceptance_date;
-                        momchanceHistoryListClone.querySelector(".acceptanceDatePlusPeriod")
-                        listBox.appendChild(momchanceHistoryListClone);
-
+                        for(e of response.data.momchanceHistory){
+                            const momchanceHistoryListClone =   document.querySelector("#momchaneHistoryTemplate .momchanceHistoryList").cloneNode(true);
+                            momchanceHistoryListClone.querySelector(".boosterNum").innerText= e.booster;
+                            momchanceHistoryListClone.querySelector(".receivePoint").innerText = e.send_point;
+                            momchanceHistoryListClone.querySelector(".acceptanceDate").innerText = e.acceptance_date;
+                            momchanceHistoryListClone.querySelector(".acceptanceDatePlusPeriod")
+                            listBox.appendChild(momchanceHistoryListClone);
+    
+                        }
                     }
 
 

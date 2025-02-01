@@ -240,6 +240,10 @@ public class MomsService {
 
    }
 
+   public AttendanceLogDto isCheckInByUserId(int user_id){
+
+        return momsSqlMapper.isCheckInByUserId(user_id) ;
+   }
 
 
 

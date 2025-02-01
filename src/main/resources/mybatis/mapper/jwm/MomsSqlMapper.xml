@@ -184,6 +184,10 @@
         </choose>
     </select>
    
+   <select id="isCheckInByUserId" resultType="com.ja.kilometer.kdy.dto.AttendanceLogDto">
+        SELECT * FROM user_attendance_log ual WHERE ual.user_id = #{user_id} and ual.`date` = CURDATE() 
+        and entry_time is not null and exit_time is null;
+   </select>
 
 
 
