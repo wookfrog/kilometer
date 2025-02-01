@@ -63,8 +63,10 @@ public class MomsService {
         map.put("userDto", momsSqlMapper.findUserById(user_id)) ;
         map.put("todayUserInfo", momsSqlMapper.todayUserInfo(parent_id));
         Double totalduration = momsSqlMapper.userTotalDuration(user_id);
+        // System.out.println(totalduration);
         int hour = (int)Math.floor(totalduration) ;
-        int minute = (int)(totalduration - hour)* 60;
+        Long minute =Math.round((totalduration - hour)* 60);
+        // System.out.println(minute);
         // System.out.println(momsSqlMapper.findUserById(user_id).getCreated_at());
         // System.out.println(totalduration);
      
@@ -246,7 +248,21 @@ public class MomsService {
    }
 
 
+   public void changeFirstChild(int parent_id , int user_id){
+        int firstUserId = momsSqlMapper.findParentChildrenFirstUserId(parent_id);
+        int changeUserId = user_id;
+        ParentChildrenDto firstParentChildrenDto = momsSqlMapper.getParentChildrenDtoByParentIdandUserId(parent_id, firstUserId);
+        ParentChildrenDto otherParentChildrenDto = momsSqlMapper.getParentChildrenDtoByParentIdandUserId(parent_id, user_id);
+        int firstId = firstParentChildrenDto.getId();
+        int chageId = otherParentChildrenDto.getId();
+        momsSqlMapper.deleteParentChildrenById(firstId);
+        momsSqlMapper.changeFirstChild(firstId, chageId);
+        firstParentChildrenDto.setId(chageId);
+        momsSqlMapper.deleteUpdateAfterInsert(firstParentChildrenDto);
 
+
+
+   }
 
 
 
