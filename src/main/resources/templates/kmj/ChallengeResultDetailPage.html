@@ -349,12 +349,12 @@
                     </button>
                     <button class="progress-achieve-view mt-3">
                         <span class="col-4">예상 100% </span>
-                        <span th:text="${#lists.size(participantsProgress.?[total_success_rate == 100.0])} + '명'"></span>
+                        <span th:text="${#lists.size(participantsProgress.?[total_success_rate >= 99.9])} + '명'"></span>
                         <span class="col-5 text-end" th:text="${totalAchievedPoints} + ' P'"></span>
                     </button>
                     <button class="progress-fail-view mt-3">
                         <span class="col-4">예상 100% 미만</span>
-                        <span th:text="${#lists.size(participantsProgress.?[total_success_rate != 100.0])} + '명'"></span>
+                        <span th:text="${#lists.size(participantsProgress.?[total_success_rate &lt; 99.9])} + '명'"></span>
                         <span class="col-5 text-end" th:text="${totalFailedPoints} + ' P'"></span>
                     </button>
                 </div>
@@ -380,7 +380,7 @@
                     style="color: #6C25DE;" 
                     th:text="${#numbers.formatInteger(T(java.lang.Math).floor(myProgress['total_time']), 2) + 'h ' + 
                               #numbers.formatInteger(T(java.lang.Math).round((myProgress['total_time'] % 1) * 60), 2) + 'm'}">
-                </div>
+                </div> 
                     <div 
                         class="col text-center fs-0-6 fw-bold"
                         th:text="'총 ' + ${challengeInfo.total_target_hours} + '시간'">

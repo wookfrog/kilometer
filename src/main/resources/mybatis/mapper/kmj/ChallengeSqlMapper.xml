@@ -233,15 +233,18 @@
         ual.user_id,
         cp.challenge_id,
         SUM(CASE WHEN ual.duration IS NOT NULL AND ual.duration &gt;= c.daily_target_hours THEN 1 ELSE 0 END) AS successful_days_count,
-        DATEDIFF(c.end_date, c.start_date) + 1 AS total_days,
+        DATEDIFF(LEAST(NOW(), c.end_date), c.start_date) + 1 AS total_days,
         CASE 
             WHEN c.challenge_type = 'daily' THEN 
-                (SUM(CASE WHEN ual.duration IS NOT NULL AND ual.duration &gt;= c.daily_target_hours THEN 1 ELSE 0 END) / 
-                (DATEDIFF(c.end_date, c.start_date) + 1)) * 100 
+              ROUND(
+              (SUM(CASE WHEN ual.duration IS NOT NULL AND ual.duration &gt;= c.daily_target_hours THEN 1 ELSE 0 END) 
+              / (DATEDIFF(LEAST(NOW(), c.end_date), c.start_date) + 1)) * 100, 2
+            )
             WHEN c.challenge_type = 'total' THEN 
                 CASE 
-                    WHEN SUM(ual.duration) &gt;= c.total_target_hours THEN 100
-                    ELSE (SUM(ual.duration) / c.total_target_hours) * 100
+                  WHEN SUM(ual.duration) &gt;= c.total_target_hours THEN 100
+                  ELSE 
+                    ROUND((SUM(ual.duration) / (c.total_target_hours / (DATEDIFF(LEAST(NOW(), c.end_date), c.start_date) + 1))) * 100, 2)
                 END
         END AS total_success_rate,
         c.entry_points
@@ -249,7 +252,7 @@
     INNER JOIN challenge_player cp ON ual.user_id = cp.user_id AND cp.challenge_id = #{challenge_id}
     INNER JOIN challenge c ON cp.challenge_id = c.id
     WHERE cp.challenge_id = #{challenge_id}
-      AND ual.date BETWEEN c.start_date AND c.end_date
+      AND ual.date BETWEEN c.start_date AND LEAST(NOW(), c.end_date)
     GROUP BY ual.user_id, cp.challenge_id, c.start_date, c.end_date, c.challenge_type, c.total_target_hours, c.daily_target_hours, c.entry_points
   </select>
 
@@ -380,13 +383,13 @@
   <insert id="insertRefundUserPointForAll">
    INSERT INTO user_point (user_id, type_id, plus_point, current_point, total_point, reson, created_at)
     SELECT 
-      up.user_id,
-      2,
-      c.entry_points,
-      up.current_point + c.entry_points,
-      up.total_point + c.entry_points,
-      '챌린지 취소로 참가비 반환',
-      NOW()
+        up.user_id,
+        2,
+        c.entry_points,
+        up.current_point + c.entry_points,
+        up.total_point + c.entry_points,
+        '챌린지 취소로 참가비 반환',
+        NOW()
     FROM user_point up
     JOIN (
         SELECT DISTINCT user_id FROM (
@@ -399,7 +402,13 @@
     ) AS all_users ON up.user_id = all_users.user_id
     JOIN challenge c ON #{challenge_id} = c.id
     WHERE up.id = (
-      SELECT MAX(id) FROM user_point WHERE user_id = up.user_id
+        SELECT MAX(id) FROM user_point WHERE user_id = up.user_id
+    )
+    AND NOT EXISTS (
+        SELECT 1 FROM user_point 
+        WHERE user_id = up.user_id 
+        AND reson = '챌린지 취소로 참가비 반환'
+        AND challenge_id = #{challenge_id}
     )
   </insert>
 
@@ -444,7 +453,14 @@
     WHERE up.user_id = #{user_id}
       AND up.id = (SELECT MAX(id) FROM user_point WHERE user_id = #{user_id})
       AND c.challenge_status = '대기중'
+      AND NOT EXISTS (
+          SELECT 1 FROM user_point 
+          WHERE user_id = #{user_id} 
+          AND reson = '챌린지 참가 취소로 참가비 반환'
+          AND challenge_id = #{challenge_id}
+      )
   </insert>
+
 
   <!-- 챌린지 누적 포인트 감소 -->
   <update id="updateChallengeTotalPointsOnCancel">
@@ -468,7 +484,7 @@
   </update>
   
   <!-- 최소 인원 미달 사용자 포인트 반환 -->
-  <insert id="refundEntryPointsForCancelledChallenges">
+  <!-- <insert id="refundEntryPointsForCancelledChallenges">
     INSERT INTO user_point(user_id, type_id, plus_point, current_point, total_point, reson, created_at)
     SELECT DISTINCT
       cp.user_id,
@@ -488,7 +504,14 @@
       AND up.id = (
         SELECT MAX(id) FROM user_point WHERE user_id = up.user_id
       )
-  </insert>
+      AND NOT EXISTS (
+          SELECT 1 FROM user_point 
+          WHERE user_id = up.user_id 
+          AND reson = '챌린지 최소 인원 미달로 참가비 반환'
+          AND challenge_id = c.id
+      )
+  </insert> -->
+
 
   <!-- 인원 2명 미만이면 삭제 -->
   <delete id="purgeInvalidChallengeEntries">

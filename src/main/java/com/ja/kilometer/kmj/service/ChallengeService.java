@@ -7,6 +7,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.math.BigDecimal;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -358,13 +359,19 @@ public class ChallengeService {
 
     // 3-1. 100% 달성자 참가포인트 합계 계산
     int totalAchievedPoints = participantsProgress.stream()
-        .filter(participant -> (double) participant.get("total_success_rate") == 100.0) // 성공률이 100%인 경우
+        .filter(participant -> {
+          BigDecimal successRate = new BigDecimal(participant.get("total_success_rate").toString());
+          return successRate.compareTo(new BigDecimal("99.9")) >= 0; // 99.9 이상이면 100%로 간주
+        })
         .mapToInt(participant -> (int) participant.get("entry_points")) // entry_points 합산
         .sum();
 
     // 3-2. 100% 미만 참가자 entry_points 합계 계산
     int totalFailedPoints = participantsProgress.stream()
-        .filter(participant -> (double) participant.get("total_success_rate") != 100.0) // 성공률이 100% 미만인 경우
+        .filter(participant -> {
+          BigDecimal successRate = new BigDecimal(participant.get("total_success_rate").toString());
+          return successRate.compareTo(new BigDecimal("99.9")) < 0; // 99.9 미만이면 100% 미만으로 간주
+        })
         .mapToInt(participant -> (int) participant.get("entry_points")) // entry_points 합산
         .sum();
 
@@ -385,9 +392,6 @@ public class ChallengeService {
           : 0.0;
 
       myProgress.put("total_time", totalTime); // 변환된 값 저장
-
-    System.out.println("=== total_time after conversion (double): " + totalTime);
-
     }
 
     // 변환된 값 확인 로그
@@ -437,7 +441,7 @@ public class ChallengeService {
 
   // 최소 인원 미달 시 챌린지 폭파
   public void dropEmptyChallenge(){
-    challengeSqlMapper.refundEntryPointsForCancelledChallenges();
+    // challengeSqlMapper.refundEntryPointsForCancelledChallenges();
     challengeSqlMapper.purgeInvalidChallengeEntries();
     challengeSqlMapper.purgeStaleChallengeImages();
     challengeSqlMapper.purgeStaleChallenges();
