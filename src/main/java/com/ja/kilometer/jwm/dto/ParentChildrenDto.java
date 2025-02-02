@@ -7,4 +7,5 @@ public class ParentChildrenDto {
     private int id;
     private int parent_id;
     private int user_id;
+    private String accept_state;
 }

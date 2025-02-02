@@ -27,7 +27,7 @@
 
 
     <select id="findParentChildrenFirstUserId" resultType="int">
-        select max(user_id) from parent_children where parent_id = #{parent_id} and accept_state = 'y'
+        select  user_id from parent_children where parent_id = #{parent_id} and accept_state = 'y' limit 1
     </select>
 
     <select id="findUserById" resultType="com.ja.kilometer.kdy.dto.UserDto">
@@ -43,7 +43,9 @@
     </select>
 
     <select id="parentChildrenInfoList" resultType="com.ja.kilometer.kdy.dto.UserDto">
-        SELECT * FROM `user` u  where id in (SELECT pc.user_id FROM parent_children pc where pc.accept_state = 'y' and pc.parent_id = #{parent_id});
+       SELECT u.* FROM parent_children pc inner join `user` u on pc.user_id = u.id where parent_id = #{parent_id} and 
+        pc.accept_state ='y'
+        order by pc.id asc;
     </select>
     
     <delete id="deleteChild">
@@ -94,7 +96,7 @@
             COALESCE(MIN(TIME(ual.entry_time)), '00:00:00') AS first_entry_time,
             COALESCE(MAX(TIME(ual.exit_time)), '00:00:00') AS last_exit_time
         FROM date_range dr
-        LEFT JOIN user_attendance_log ual ON DATE(ual.date) = dr.date
+        LEFT JOIN user_attendance_log ual ON DATE(ual.date) = dr.date and ual.user_id = #{user_id}
         GROUP BY dr.date
         ORDER BY dr.date;
 
@@ -123,11 +125,11 @@
         w.end_date,
         SEC_TO_TIME(AVG(TIME_TO_SEC(time(t.entry_time)))) AS avg_entrytime,
         SEC_TO_TIME(AVG(TIME_TO_SEC(time(t.exit_time)))) AS avg_exittime,
-        AVG(t.duration) AS avg_duration
+        sum(t.duration) AS avg_duration
         FROM 
         weeks w
         LEFT JOIN 
-        user_attendance_log t ON DATE(t.entry_time) BETWEEN w.start_date AND w.end_date
+        user_attendance_log t ON DATE(t.entry_time) BETWEEN w.start_date AND w.end_date and t.user_id = #{user_id}
         GROUP BY 
         w.week_number, w.start_date, w.end_date
         ORDER BY 
@@ -141,19 +143,15 @@
             SELECT month + 1 FROM months WHERE month &lt; 12
         )
         SELECT 
-            m.month,
-            TIME_FORMAT(AVG(t.entry_time), '%H:%i:%s') AS avg_entrytime,
-            TIME_FORMAT(AVG(t.exit_time), '%H:%i:%s') AS avg_exittime,
-            TIME_FORMAT(
-                SEC_TO_TIME(
-                    AVG(TIME_TO_SEC(TIMEDIFF(t.exit_time , t.entry_time)))
-                ), 
-                '%H:%i:%s'
-            ) AS avg_duration
+            m.month AS month,
+            SEC_TO_TIME(AVG(TIME_TO_SEC(time(t.entry_time)))) AS avg_entrytime,
+            SEC_TO_TIME(AVG(TIME_TO_SEC(time(t.exit_time)))) AS avg_exittime,
+            COALESCE(AVG(TIMESTAMPDIFF(MINUTE, t.entry_time , t.exit_time)), 0) AS duration,
+            sum(t.duration) AS avg_duration
         FROM 
             months m
         LEFT JOIN 
-            user_attendance_log t ON MONTH(t.entry_time) = m.month AND YEAR(t.entry_time) = #{year}
+            user_attendance_log t ON MONTH(t.entry_time) = m.month AND YEAR(t.entry_time) = #{year} and t.user_id = #{user_id}
         GROUP BY 
             m.month
         ORDER BY 
@@ -172,11 +170,40 @@
     </insert>
 
 
+
+
     <select id="selectMomChanceHistory" resultType="com.ja.kilometer.jwm.dto.MomChanceDto">
         SELECT * FROM mom_chance mc  WHERE parent_children_id  = #{parent_children_id} and acceptance_date is not null
-        and  acceptance_date BETWEEN DATE_SUB(CURDATE(), INTERVAL #{intervalMonth} MONTH) AND CURDATE();
+        and  acceptance_date BETWEEN DATE_SUB(CURDATE(), INTERVAL #{intervalMonth} MONTH) AND CURDATE() and
+        CURDATE() AND CURDATE() &gt; DATE_ADD(acceptance_date, INTERVAL period DAY)
+        <choose>
+            <when test="orderBy == 0">
+                order by id asc
+            </when>
+            <when test="orderBy == 1">
+                order by id desc
+            </when>
+        </choose>
     </select>
    
+   <select id="isCheckInByUserId" resultType="com.ja.kilometer.kdy.dto.AttendanceLogDto">
+        SELECT * FROM user_attendance_log ual WHERE ual.user_id = #{user_id} and ual.`date` = CURDATE() 
+        and entry_time is not null and exit_time is null;
+   </select>
+
+   <select id="getParentChildrenDtoByParentIdandUserId" resultType="com.ja.kilometer.jwm.dto.ParentChildrenDto">
+        SELECT * FROM parent_children pc where parent_id = #{parent_id} and user_id =#{user_id}
+   </select>
+   <delete id="deleteParentChildrenById">
+    DELETE from parent_children where id = #{firstId};
+   </delete>
+   <update id="changeFirstChild">
+        update parent_children set id = #{firstId} where id =#{id} ;
+   </update>
+   <insert id="deleteUpdateAfterInsert">
+        INSERT into parent_children (id , parent_id , user_id , accept_state)
+        values(#{id} , #{parent_id} ,#{user_id} ,#{accept_state});
+   </insert>
 
 
 

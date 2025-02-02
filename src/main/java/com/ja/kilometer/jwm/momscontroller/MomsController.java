@@ -43,6 +43,7 @@ public class MomsController {
         int parent_id = parentUserDto.getId();
         model.addAttribute("userInfo",  momsService.userInfoMap(parent_id));
 
+        
 
 
         return "jwm/moms/mainPage";
@@ -109,6 +110,8 @@ public class MomsController {
         ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
         int parent_id = parentUserDto.getId();
         model.addAttribute("userInfo",  momsService.userInfoMap(parent_id));
+
+
         return "jwm/moms/reportPage";
     }
 
@@ -212,6 +215,19 @@ public class MomsController {
         
 
         return "jwm/moms/alramPage";
+    }
+
+    @RequestMapping("notificationPage")
+    public String notificationPage(){
+
+        return "jwm/moms/notificationPage";
+    }
+
+    @RequestMapping("inquiryPage")
+    public String inquiryPage(){
+
+
+        return "jwm/moms/inquiryPage";
     }
 
 

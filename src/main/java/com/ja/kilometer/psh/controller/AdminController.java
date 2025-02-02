@@ -71,15 +71,28 @@ public class AdminController {
     public String viewCafeDetailPage(@PathVariable("id") int id, Model model, HttpSession session) {
         Map<String, Object> cafeInfo = adminService.getCafeAndAdminInfo(id);
         UserDto userDto = (UserDto) session.getAttribute("userInfo");
-        
 
-        // model.addAttribute("roomReservationTimeDto", reservationService.alreadyReservation(roomReservationTimeDto));
-
+        List<StudyCafeProductDto> productList = adminService.getProducts(id);
 
         model.addAttribute("roomList", reservationService.studyRoomUserList(id));
         model.addAttribute("cafeInfo", cafeInfo);
-        model.addAttribute("cafeInfo", cafeInfo);
+        model.addAttribute("productList", productList);
         return "psh/viewCafeDetailPage";
+    }
+
+    // 리뷰 전체보기 페이지
+    @RequestMapping("allReviewsPage")
+    public String allReviewsPage() {
+        return "psh/allReviewsPage";
+    }
+
+    @RequestMapping("paymentPage/{productId}")
+    public String paymentPage(@PathVariable("productId") int productId, Model model) {
+        StudyCafeProductDto product = adminService.getProductById(productId);
+        model.addAttribute("productName", product.getProduct_description());
+        model.addAttribute("productPrice", product.getProduct_price());
+        model.addAttribute("productId", productId);
+        return "psh/paymentPage";
     }
 
     @PostMapping("/admin/updateInfo")

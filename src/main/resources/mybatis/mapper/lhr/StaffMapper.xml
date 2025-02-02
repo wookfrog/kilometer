@@ -56,8 +56,35 @@
         ORDER BY sc.city 
     </select>
 
+    <!-- 체크인 등록 -->
     <insert id="registerCheckIn">
-        INSERT INTO  ()
+        INSERT INTO user_attendance_log (user_id, study_cafe_id, entry_time)
+        VALUES(#{userId}, #{studyCafeId}, now())
     </insert>
+
+    <!-- 체크인 유무 확인 -->
+    <select id="ischeckIn" resultType="com.ja.kilometer.kdy.dto.AttendanceLogDto">
+        SELECT  *
+        FROM    user_attendance_log ual 
+        WHERE   user_id = #{userId}
+        AND     entry_time IS NOT NULL
+        AND     exit_time IS NULL
+
+    </select>
+
+    <!-- 체크아웃 업데이트 -->
+    <update id="exitTimeUpdate">
+        UPDATE  user_attendance_log
+        SET     exit_time = now(),
+                duration = #{exitTime}
+        WHERE   id = #{attendanceId}
+    </update>
+
+    <!-- 누적 공부시간 업데이트 -->
+    <update id="totalTimeUpdate">
+        UPDATE  user
+        SET     total_hours = total_hours + #{exitTime}
+        WHERE   id = #{userId}
+    </update>
 
 </mapper>

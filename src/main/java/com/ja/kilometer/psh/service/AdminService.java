@@ -58,5 +58,8 @@ public class AdminService {
         return adminSqlMapper.getProductsByCafeId(study_cafe_id);
     }
 
+    public StudyCafeProductDto getProductById(int productId) {
+        return adminSqlMapper.getProductById(productId);
+    }
 
 }

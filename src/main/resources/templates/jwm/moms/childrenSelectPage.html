@@ -46,7 +46,7 @@
                 </div>
                 <div class="col-7 text-end  ms-auto pb-1 hstack gap-4">
                     <span class="text-end ms-auto"><a href="./alramPage"><img src="/public/image/home/alram.jpg" class="img-fluid" style="height: 1.5em;" alt=""></a></span>
-                    <span class="text-end "><img src="/public/image/home/closebtn.jpg" class="img-fluid" style="height: 1.4em;" alt="" onclick="history.back()"></span>
+                    <span class="text-end "><img src="/public/image/home/closebtn.jpg" class="img-fluid" style="height: 1.4em;" alt="" onclick="backRedirect()"></span>
                 </div>
                 <div class="col-auto ms-auto text-start">
                     
@@ -88,12 +88,13 @@
 
                         </div>
                         <div class="carousel-indicators mt-1" style="position: relative; " >
-                            <button type="button" id="slidebtn1" data-bs-target="#carouselExample" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1" style="background-color: gray; "></button>
+
+                            <button type="button" id="slidebtn1"  data-bs-target="#carouselExample" data-bs-slide-to="0" class="active " aria-current="true" aria-label="Slide 1" style="background-color: gray; "></button>
                         </div>
                     </div>
                 </div>
             </div>
-
+            
 
 
             
@@ -107,29 +108,25 @@
                             <div class="col fw-bold ">
                                 <div class="row">
                                     <div class="col text-end me-3">
-                                        <button class="btn btn-primary btn-check" id="offcanvas" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasBottom" aria-controls="offcanvasBottom">Toggle bottom offcanvas</button>
-                                        <label for="offcanvas"><i class="bi bi-three-dots-vertical" ></i></label>
+                                        <!-- <button onclick="offcanvasOpen()" class="btn btn-primary btn-check" id="offcanvas" type="button" >Toggle bottom offcanvas</button> -->
+                                        <i onclick="offcanvasOpen()" class="bi bi-three-dots-vertical" ></i>
+                                        <input type="hidden" class="hiddenUserId">
 
-
-                                        <div class="offcanvas offcanvas-bottom rounded-top-4 " tabindex="-1" id="offcanvasBottom" aria-labelledby="offcanvasBottomLabel" style="height: 12%;">
-                                        <div class="offcanvas-body small text-start text-danger fs-08">
-                                            <input type="hidden" class="hiddenUserId">
-                                            <div class="my-2 childInfoDeltebtn" onclick="deletechild()">자녀 정보 삭제</div>
+                                        
+                                    </div>
+                                    <div class="row mt-5">
+                                        <div class="col text-end me-3">
+                                            <span class="badge   text-white  " style="background-color: #6F14DC;font-size: 0.7em; ">뉴비</span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col text-end me-3 fs-09 purplecolor fw-bold nickname"  style="color: #6F14DC;" >
+                                            원모ahah
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
-                                <div class="row mt-5">
-                                    <div class="col text-end me-3">
-                                        <span class="badge   text-white  " style="background-color: #6F14DC;font-size: 0.7em; ">뉴비</span>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col text-end me-3 fs-09 purplecolor fw-bold nickname"   >
-                                        원모ahah
-                                    </div>
-                                </div>
                                 
                             </div>
                         </div>
@@ -155,11 +152,11 @@
                 </a>
             </div>
 
-            <button type="button"  class="slidebtn d-none" data-bs-target="#carouselExample" data-bs-slide-to="1"    style="background-color: gray; "></button>
+                <button type="button"  class="slidebtn d-none" data-bs-target="#carouselExample" data-bs-slide-to="1"    style="background-color: gray; "></button>
 
+            
 
-
-
+            
 
 
            
@@ -169,13 +166,13 @@
 
             <div class="row fixed-bottom py-3" style="background-color:#f8f9fa;">
                 <div class="col text-center fw-bold border-end ms-3" >
-                    <a href="#" class="text-decoration-none fs-07 text-body "  >공지사항</a>
+                    <a href="./notificationPage" class="text-decoration-none fs-07 text-body "  >공지사항</a>
                 </div>
-                <div class="col text-center fw-bold  border-end" >
+                <!-- <div class="col text-center fw-bold  border-end" >
                     <a href="#" class="text-decoration-none fs-07 text-body"  >이용안내</a>
-                </div>
+                </div> -->
                 <div class="col text-center fw-bold  border-end" >
-                    <a href="#" class="text-decoration-none fs-07 text-body"  >문의</a>
+                    <a href="./inquiryPage" class="text-decoration-none fs-07 text-body"  >문의사항</a>
                 </div>
                 <div class="col text-center fw-bold me-3" >
                     <a href="./setupPage" class="text-decoration-none fs-07 text-body"  >설정</a>
@@ -187,12 +184,32 @@
             
         </div>
 
+        <div class="offcanvas offcanvas-bottom rounded-top-4 fw-bold" tabindex="-1" id="offcanvasBottom"  style="height: 15vh;">
+            <div class="offcanvas-body small text-start  fs-08">
+                <input type="hidden" class="OffcavasHiddenUserId">
+                <div class="my-2 updateFirstChildbtn" onclick="firstChildUpdate()">자녀 선택</div>
+                <div class="my-2 childInfoDeltebtn text-danger" onclick="deletechild()">자녀 정보 삭제</div>
+                
+        </div>
 
 
         <script type="text/javascript" src="https://static.nid.naver.com/js/naverLogin_implicit-1.0.3.js" charset="utf-8"></script>
         <script type="text/javascript" src="http://code.jquery.com/jquery-1.11.3.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
         <script >
+
+            const offcanvas = new bootstrap.Offcanvas(document.getElementById("offcanvasBottom"),{
+
+            });
+            
+
+            function offcanvasOpen(){
+                const target= event.target;
+                const col = target.closest('.col');
+                const OffcavasHiddenUserId= document.querySelector(".OffcavasHiddenUserId");
+                OffcavasHiddenUserId.value= col.querySelector(".hiddenUserId").value;
+                offcanvas.show();
+            }
 
             function childInfo(){
                 
@@ -201,7 +218,15 @@
                 .then(response => {
                     const box = document.querySelector(".box");
                     box.innerHTML="";
+                   
                     const carouselindicators = document.querySelector(".carousel-indicators");
+                    // document.querySelectorAll(".slideBtn").classList.add("d-none");
+                    for(e of carouselindicators.querySelectorAll('.slidebtn')){
+
+                            carouselindicators.removeChild(e);
+                            document.getElementById("slidebtn1").classList.add('active');
+                        }
+                    
                     const forlength= response.data.parentChildrenListInfo.length;
                     const defaultcarousel = document.querySelector(".defaultcarousel").cloneNode(true);
                     if(forlength == 0){
@@ -218,17 +243,23 @@
                     for(var i = 0 ; i < forlength; i++) {
                         const card = document.querySelector("#template .wrapper").cloneNode(true);
                         const nickname = card.querySelector(".nickname");
-                        nickname.innerText = response.data.parentChildrenListInfo[i].nickname;
+                        nickname.innerText = response.data.parentChildrenListInfo[i].name;
+                        console.log(response.data.parentChildrenListInfo[i].name);
                         const hiddenUserId = card.querySelector(".hiddenUserId");
+
                         hiddenUserId.value = response.data.parentChildrenListInfo[i].id;
                         box.appendChild(card);
-                        if(i >= 2){
+                        if(i >= 1){
                             card.classList.remove("active")
                         }
+                        // const slidebtn1= document.querySelector("#slideTemplate #slidebtn1").cloneNode(true);
+                        // console.log(slidebtn1);
+                        // carouselindicators.appendChild(slidebtn1);
+                        // slidebtn1.classList.remove('d-none');
                         const slidebtn= document.querySelector(".slidebtn").cloneNode(true);
                         slidebtn.classList.remove("d-none");
                         slidebtn.setAttribute('data-bs-slide-to', i+1);
-                        const carouselindicators = document.querySelector(".carousel-indicators");
+                        
                         carouselindicators.appendChild(slidebtn);
 
 
@@ -244,17 +275,40 @@
                 })
 
             }
+
             function deletechild(){
                 const target= event.target;
                 const small= target.closest(".small");
-                const hiddenUserId= small.querySelector(".hiddenUserId").value;
+                const hiddenUserId= small.querySelector(".OffcavasHiddenUserId").value;
+                // console.log(hiddenUserId);
                 fetch(`/api/moms/deletechild?user_id=${hiddenUserId}`)
                 .then(r => r.json())
                 .then(response => {
                     childInfo();
+                    offcanvas.hide();
 
                 })
 
+            }
+
+            function firstChildUpdate(){
+                const target= event.target;
+                const small= target.closest(".small");
+                const hiddenUserId= small.querySelector(".OffcavasHiddenUserId").value;
+                console.log(hiddenUserId);
+                fetch(`/api/moms/firstChildUpdate?user_id=${hiddenUserId}`)
+                .then(r => r.json())
+                .then(response => {
+                    childInfo();
+                    offcanvas.hide();
+
+
+                })
+
+            }
+
+            function backRedirect(){
+                window.location.href = document.referrer;
             }
 
             
@@ -263,6 +317,7 @@
 
             window.addEventListener("DOMContentLoaded",()=>{
                 childInfo();
+                // console.log(offcanvas);
 
             })
 
