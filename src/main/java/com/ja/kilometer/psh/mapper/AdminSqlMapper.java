@@ -30,4 +30,5 @@ public interface AdminSqlMapper {
     void updateProduct(StudyCafeProductDto studyCafeProductDto);
     void deleteProduct(int id);
     List<StudyCafeProductDto> getProductsByCafeId(int study_cafe_id);
+    StudyCafeProductDto getProductById(int productId);
 }
