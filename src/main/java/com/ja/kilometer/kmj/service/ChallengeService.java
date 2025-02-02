@@ -245,6 +245,7 @@ public class ChallengeService {
     result.put("challengeImageDto", challengeImageDto);
     result.put("d_day", d_day);
     result.put("currentPoint", currentPoint);
+    result.put("creatorUserId", creatorUserId);
 
     return result;
   }
@@ -293,7 +294,7 @@ public class ChallengeService {
     Map<String, Object> challengeInfo = challengeSqlMapper.selectChallengeInfo(challenge_id);
 
     // 2. 참가중인 사람들 정보 가져오기
-    Map<String, Object> selectParticipantsInfo = challengeSqlMapper.selectParticipantsInfo(challenge_id);
+    List<Map<String, Object>> selectParticipantsInfo = challengeSqlMapper.selectParticipantsInfo(challenge_id);
 
     // 추가 - 챌린지 기간 동안의 날짜 리스트 생성
     List<Map<String, Object>> challengeDates = challengeSqlMapper.generateChallengeDates(challenge_id);
@@ -413,6 +414,19 @@ public class ChallengeService {
     challengeSqlMapper.updatePlayerStatusToCancelled(user_id, challenge_id);
     challengeSqlMapper.insertRefundUserPoint(user_id, challenge_id);
     challengeSqlMapper.updateChallengeTotalPointsOnCancel(challenge_id);
+  }
+
+  // 참가자가 챌린지 포기
+  public void updatePlayerStatusToQuit(int user_id, int challenge_id){
+    challengeSqlMapper.updatePlayerStatusToQuit(user_id, challenge_id);
+  }
+
+  // 최소 인원 미달 시 챌린지 폭파
+  public void dropEmptyChallenge(){
+    challengeSqlMapper.refundEntryPointsForCancelledChallenges();
+    challengeSqlMapper.purgeInvalidChallengeEntries();
+    challengeSqlMapper.purgeStaleChallengeImages();
+    challengeSqlMapper.purgeStaleChallenges();
   }
 
 }

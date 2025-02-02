@@ -324,4 +324,38 @@ public class RestChallengeController {
     response.setReason("참가 취소가 완료되었습니다.");
     return response;
   }
+
+  @PostMapping("giveUp")
+  public RestResponseDto giveUp(HttpSession session,@RequestParam(value = "challenge_id", required = false) Integer challenge_id){
+    RestResponseDto response = new RestResponseDto();
+
+    // challenge_id가 null이면 즉시 오류 처리
+    if (challenge_id == null) {
+      response.setResult("fail");
+      response.setReason("잘못된 요청입니다. (challenge_id가 없습니다)");
+      return response;
+    }
+
+    // 세션에서 유저 정보 가져오기
+    RestResponseDto sessionResponse = getUserIdResponse(session);
+    if ("fail".equals(sessionResponse.getResult()))
+      return sessionResponse;
+
+    // 세션에서 가져온 사용자 ID 설정
+    Integer userId = (Integer) sessionResponse.getData().get("id");
+
+    ChallengeDto challengeDto = challengeService.findChallengeById(challenge_id);
+    if (challengeDto == null) {
+      response.setResult("fail");
+      response.setReason("챌린지가 존재하지 않습니다다.");
+      return response;
+    }
+
+    challengeService.updatePlayerStatusToQuit(userId, challenge_id);
+
+    response.setResult("success");
+    response.setReason("챌린지 포기가 완료되었습니다.");
+
+    return response;
+  }
 }

@@ -92,6 +92,10 @@
             .catch(error => console.error('Error fetching challenge count:', error));
         }
 
+        // 정렬 기준 저장 변수 추가
+        // 기본값: 등록일순
+        let currentOrderBy = 'id';  
+
         function change_btn(event, challengeType = '') {
            // 버튼 활성화 상태 변경
             const buttons = document.querySelectorAll(".total-btn, .sum-count-btn, .daily-count-btn");
@@ -101,13 +105,18 @@
             buttons.forEach(btn => btn.classList.remove("active"));
             event.currentTarget.classList.add("active");
 
-            // "전체" 버튼이 클릭된 경우 정렬 텍스트도 기본값('등록일순')으로 변경!
-            if (challengeType == '') {
+            // "전체" 버튼이 클릭된 경우 정렬+텍스트 기본값('등록일순')으로 변경!
+            if (challengeType === '') {
+                currentOrderBy = 'id';
                 selectedSortElement.textContent = '등록일순';
+            }
+            // 총 공부시간, 하루 공부시간 간에 이동 시, 선택한 정렬 기준 유지
+            else if  (challengeType == 'total' || challengeType == 'daily') {
+
             }
 
             // 서버로 리스트 데이터 요청
-            fetch(`/challenge/mainPage?challenge_type=${challengeType}`, {
+            fetch(`/challenge/mainPage?challenge_type=${challengeType}&orderBy=${currentOrderBy}`, {
                 method: 'GET',
                 headers: {
                     'X-Requested-With': 'XMLHttpRequest',
@@ -174,25 +183,25 @@
         // 정렬 변경
         function selectArray(orderBy) {
             closeSortModal(); // 모달 닫기
+            currentOrderBy = orderBy;  // 선택된 정렬 기준 저장
 
+            // 정렬 기준에 따른 텍스트 변경
+            // 정렬 기준 변경 후 화면에 반영
+            const selectedSortElement = document.getElementById("selectedSort");
+            const sortTextMap = {
+                'id': '등록일순',
+                'participant_count': '인기순',
+                'start_date': '시작일순',
+                'entry_points': '참가비순'
+            };
+            selectedSortElement.textContent = sortTextMap[orderBy] || '등록일순';
+            
+            // 현재 타입 확인 후 정렬 유지
             let challengeType = '';
             if (document.querySelector('.sum-count-btn.active')) {
                 challengeType = 'total';
             } else if (document.querySelector('.daily-count-btn.active')) {
                 challengeType = 'daily';
-            }
-
-            // 정렬 기준 변경 후 화면에 반영
-            const selectedSortElement = document.getElementById("selectedSort");
-            
-            if (orderBy === 'id') {
-                selectedSortElement.textContent = '등록일순';
-            } else if (orderBy === 'participant_count') {
-                selectedSortElement.textContent = '인기순';
-            } else if (orderBy === 'start_date') {
-                selectedSortElement.textContent = '시작일순';
-            } else if (orderBy === 'entry_points') {
-                selectedSortElement.textContent = '참가비순';
             }
 
             updateChallengeList(challengeType, orderBy);
@@ -372,6 +381,18 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
             crossorigin="anonymous">
+        </script>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                if (!localStorage.getItem('reloaded')) {
+                    localStorage.setItem('reloaded', 'true');
+                    location.reload();
+                } else {
+                    localStorage.removeItem('reloaded');
+                }
+
+            });
         </script>
     </body>
 </html>

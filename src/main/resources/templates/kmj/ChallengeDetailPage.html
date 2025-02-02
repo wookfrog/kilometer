@@ -201,6 +201,12 @@
             overflow-x: hidden;
             /* 좌우 스크롤 불가 */
         }
+
+        .join .x-btn {
+            position: absolute;
+            top: 10px; /* 위에서 10px */
+            right: 10px; /* 오른쪽에서 10px */
+        }
     </style>
 
     <script>
@@ -228,7 +234,7 @@
         function cancelParticipation(button) {
             let challenge_id = button.getAttribute("data-challenge-id");
 
-            if (!confirm("정말 참가 취소하시겠습니까?")) {
+            if (!confirm("정말 개설을 취소하시겠습니까?")) {
                 return;
             }
 
@@ -244,7 +250,7 @@
                     console.log("[DEBUG] 서버 응답 데이터:", data); // 서버 응답 확인
 
                     if (data.result === "success") {
-                        alert("챌린지 참가가 취소되었습니다."); // 성공 메시지 출력
+                        alert("챌린지 개설이 취소되었습니다."); // 성공 메시지 출력
 
                         // 챌린지 삭제 여부 확인 후 이동 처리
                         if (data.data && typeof data.data.challengeDeleted !== "undefined") {
@@ -263,7 +269,7 @@
                         alert(data.reason); // 실패 시, 이유 출력
                     }
                 })
-                .catch(error => console.error("[ERROR] 참가 취소 중 오류 발생:", error));
+                .catch(error => console.error("[ERROR] 개설 취소 중 오류 발생:", error));
         }
 
         function joinChallenge() {
@@ -290,7 +296,7 @@
         function withdrawParticipation(button) {
             let challenge_id = button.getAttribute("data-challenge-id");
 
-            if (!confirm("정말 참가 취소하시겠습니까?")) {
+            if (!confirm("정말 참가를 취소하시겠습니까?")) {
                 return;
             }
 
@@ -377,7 +383,10 @@
             <button class="player-count-btn" onclick="openParticipantModal()"
                 th:text="'참가자 ' + ${participantCount} + '명'">
             </button>
-            <button class="player-cancel-btn" onclick="openModal()" th:attr="data-challenge-id=${challengeDto.id}">
+            <button class="player-cancel-btn" th:if="${isOwner}" onclick="openModal()" th:attr="data-challenge-id=${challengeDto.id}">
+                개설 취소
+            </button>
+            <button class="player-cancel-btn" th:unless="${isOwner}" onclick="openModal()" th:attr="data-challenge-id=${challengeDto.id}">
                 참가 취소
             </button>
         </div>
@@ -391,7 +400,7 @@
                 </div>
                 <div class="cancel-modal-footer">
                     <button class="cancel-btn" onclick="closeModal()">취소</button>
-                    <button class="confirm-btn" th:if="${isOwner}" onclick="withdrawParticipation(this)"
+                    <button class="confirm-btn" th:if="${isOwner}" onclick="cancelParticipation(this)"
                         th:attr="data-challenge-id=${challengeDto.id}">
                         확인
                     </button>
@@ -437,7 +446,8 @@
                     </div>
                 </div>
                 <!-- 참가 이전 템플릿 : 보유 포인트 충분하면 -->
-                <div th:unless="${currentPoint lt challengeDto.entry_points}">
+                <div th:unless="${currentPoint lt challengeDto.entry_points}" class="join">
+                    <button onclick="closeModal()" class="x-btn">&times;</button>
                     <div class="modal-header">
                         <span class="fs-0-8">챌린지에 참여하시겠습니까?</span>
                     </div>
@@ -517,7 +527,9 @@
 
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
-            </script>
+        </script>
+
+        
 </body>
 
 </html>

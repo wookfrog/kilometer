@@ -49,7 +49,7 @@ public interface ChallengeSqlMapper {
   public int isUserParticipating(@Param("challenge_id") int challenge_id, @Param("user_id") int user_id);
 
   // 참가중인 사람들 정보 + nickname
-  public Map<String, Object> selectParticipantsInfo(int challenge_id);
+  public List<Map<String, Object>> selectParticipantsInfo(int challenge_id);
 
   // 챌린지 정보 가져오기
   public Map<String, Object> selectChallengeInfo(int challenge_id);
@@ -114,5 +114,20 @@ public interface ChallengeSqlMapper {
 
   // 챌린지 누적 포인트 감소
   public void updateChallengeTotalPointsOnCancel(int challenge_id);
+
+  // 참가자 상태 포기로 변경
+  public void updatePlayerStatusToQuit(@Param("user_id") int user_id, @Param("challenge_id") int challenge_id);
+
+  // 최소 인원 미달 사용자 포인트 반환
+  public void refundEntryPointsForCancelledChallenges();
+
+  // 최소 인원 미달 참가자정보 삭제
+  public void purgeInvalidChallengeEntries();
+
+  // 최소 인원 미달 챌린지이미지 삭제
+  public void purgeStaleChallengeImages();
+
+ // 최소 인원 미달 챌린지 삭제
+  public void purgeStaleChallenges();
 
 }

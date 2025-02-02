@@ -32,7 +32,6 @@ public class ChallengeController {
             @RequestHeader(value = "X-Requested-With", required = false) String requestedWith) {
 
         UserDto userInfo = (UserDto) session.getAttribute("userInfo");
-
         if (userInfo == null) {
             // 세션이 만료된 경우 로그인 페이지로 리다이렉트
             return "redirect:/home/login";
@@ -46,6 +45,9 @@ public class ChallengeController {
         // 챌린지 데이터와 게시글 수 가져오기
         Integer user_id = userInfo.getId();
         Map<String, Object> data = challengeService.getChallengeList(0, challenge_type, user_id, orderBy);
+
+        // 최소 인원 미달 챌린지 폭파
+        challengeService.dropEmptyChallenge();
 
         model.addAttribute("userInfo", userInfo);
         model.addAttribute("challengeList", data.get("challengeList"));
@@ -64,9 +66,6 @@ public class ChallengeController {
 
     @RequestMapping("myPage")
     public String myPage(HttpSession session, Model model) {
-        // 챌린지 상태 업데이트
-        challengeService.updateChallengeStatuses();
-
         // 1. 세션에서 로그인 사용자 정보 가져오기
         UserDto userInfo = (UserDto) session.getAttribute("userInfo");
 
@@ -74,6 +73,9 @@ public class ChallengeController {
             // 세션이 만료된 경우 로그인 페이지로 리다이렉트
             return "redirect:/home/login";
         }
+
+        // 챌린지 상태 업데이트
+        challengeService.updateChallengeStatuses();
 
         // 2. 사용자 id로 리스트 호출
         Integer user_id = userInfo.getId();
@@ -110,6 +112,9 @@ public class ChallengeController {
         // 3. 사용자 참가 여부
         boolean isParticipating = challengeService.isUserParticipating(challenge_id, userInfo.getId());
 
+        // 4. 로그인한 사용자가 챌린지 개설자인가
+        boolean isOwner = challengeDetails.get("creatorUserId").equals(userInfo.getId());
+
         model.addAttribute("challengeDto", challengeDetails.get("challengeDto"));
         model.addAttribute("participantCount", challengeDetails.get("participantCount"));
         model.addAttribute("participantList", challengeDetails.get("participantList"));
@@ -117,6 +122,7 @@ public class ChallengeController {
         model.addAttribute("isParticipating", isParticipating);
         model.addAttribute("d_day", challengeDetails.get("d_day"));
         model.addAttribute("currentPoint", challengeDetails.get("currentPoint"));
+        model.addAttribute("isOwner", isOwner);
         
         return "kmj/ChallengeDetailPage";
     }
