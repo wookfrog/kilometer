@@ -191,16 +191,18 @@
                             </div>
                             <span class="fw-normal fs-0-7" style="color: gray;"
                                 th:text="${#dates.format(challenge.start_date, 'yyyy.MM.dd(E)')} 
-                                                                            + ' - ' + 
-                                                                            ${#dates.format(challenge.end_date, 'yyyy.MM.dd(E)')}">
+                                        + ' - ' + 
+                                        ${#dates.format(challenge.end_date, 'yyyy.MM.dd(E)')}">
                             </span>
                             <button class="point-btn" style="display: block; margin-top: 0.4rem;"
                                 th:if="${challenge.challenge_status == '대기중'}"
                                 th:text="${challenge.entry_points + ' P'}">
                             </button>
-                            <button class="progress-btn" style="display: block; margin-top: 0.4rem;"
+                            <button 
+                                class="progress-btn" 
+                                style="display: block; margin-top: 0.4rem;"
                                 th:if="${challenge.challenge_status == '진행중'}"
-                                th:text="'달성률 ' + ${challenge.progress} + '%'">
+                                th:text="'달성률 ' + ${#numbers.formatDecimal(challenge.progress, 1, 1)} + '%'">
                             </button>
                         </div>
                     </div>

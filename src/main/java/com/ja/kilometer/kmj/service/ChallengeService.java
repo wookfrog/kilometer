@@ -325,17 +325,21 @@ public class ChallengeService {
       String formattedDate = sdf.format(date); // 날짜를 "yyyy-MM-dd" 형식으로 변환
 
       Double duration = attendanceMap.getOrDefault(formattedDate, 0.0); // 날짜에 대한 출석 시간
-      Map<String, Object> dateInfo = new HashMap<>();
-      dateInfo.put("challenge_date", formattedDate);
-      dateInfo.put("total_duration", duration);
-      processedDates.add(dateInfo);
-
-      // 하루 성공률 계산 (daily_target_hours와 비교)
+      
+      // 목표 시간 가져오기
       Object dailyTargetObj = challengeInfo.get("daily_target_hours");
       double dailyTarget = (dailyTargetObj instanceof Number) ? ((Number) dailyTargetObj).doubleValue() : 0.0;
 
+      // 하루 성공률 계산
       double successRate = (dailyTarget > 0) ? (duration / dailyTarget) * 100 : 0.0;
       dailySuccessRates.add(successRate);
+
+      // 날짜별 출석 데이터 저장
+      Map<String, Object> dateInfo = new HashMap<>();
+      dateInfo.put("challenge_date", formattedDate);
+      dateInfo.put("total_duration", duration);
+      dateInfo.put("success_rate", successRate);
+      processedDates.add(dateInfo);
     }
 
     // 3. 참가자들 달성률 가져오기
@@ -376,7 +380,17 @@ public class ChallengeService {
       myProgress.put("successful_days_count", ((Number) myProgressRaw.get("successful_days_count")).intValue()); // 성공 일수 변환
       myProgress.put("total_success_rate", ((Number) myProgressRaw.get("total_success_rate")).doubleValue()); // 성공률 변환
       myProgress.put("daily_success_rates", dailySuccessRates);
+      double totalTime = myProgressRaw.get("total_time") != null
+          ? ((Number) myProgressRaw.get("total_time")).doubleValue()
+          : 0.0;
+
+      myProgress.put("total_time", totalTime); // 변환된 값 저장
+
+    System.out.println("=== total_time after conversion (double): " + totalTime);
+
     }
+
+    // 변환된 값 확인 로그
 
     result.put("challengeInfo", challengeInfo); // 챌린지 기본 정보
     result.put("selectParticipantsInfo", selectParticipantsInfo); // 참가중인 사람들 정보

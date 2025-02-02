@@ -127,11 +127,6 @@ public class ChallengeController {
         return "kmj/ChallengeDetailPage";
     }
 
-    @RequestMapping("playerList")
-    public String playerList() {
-        return "kmj/PlayerListPage";
-    }
-
     @RequestMapping("resultDetailPage")
     public String resultDetailPage(HttpSession session, Model model, 
             @RequestParam("challenge_id") int challenge_id) {

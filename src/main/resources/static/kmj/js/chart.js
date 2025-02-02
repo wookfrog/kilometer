@@ -2,8 +2,11 @@ document.addEventListener("DOMContentLoaded", function () {
   // 1. 총 공부시간 차트 렌더링
   const totalChartElement = document.querySelector("#total-chart");
   const progressElement = document.getElementById("progressData");
-  const totalSuccessRate = progressElement.dataset.totalSuccessRate;
 
+  const totalSuccessRate = progressElement.dataset.totalSuccessRate;
+  
+  console.log(totalSuccessRate);
+    
   if (totalChartElement) {
     const totalOptions = {
       series: [totalSuccessRate], // 진행률 설정
@@ -34,7 +37,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const totalChart = new ApexCharts(totalChartElement, totalOptions);
     totalChart.render();
   }
-
 
   // 2. 하루 공부시간 차트 렌더링
   const urlParams = new URLSearchParams(window.location.search);

@@ -259,6 +259,7 @@
       ual.user_id,
       cp.challenge_id,
       SUM(CASE WHEN ual.duration IS NOT NULL AND ual.duration &gt;= c.daily_target_hours THEN 1 ELSE 0 END) AS successful_days_count,
+      CAST(SUM(ual.duration) AS DECIMAL(10,2)) AS total_time,
       DATEDIFF(MAX(c.end_date), MAX(c.start_date)) + 1 AS total_days,
       CASE 
           WHEN MAX(c.challenge_type) = 'daily' THEN 
