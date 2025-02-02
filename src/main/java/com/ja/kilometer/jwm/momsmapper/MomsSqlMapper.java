@@ -61,4 +61,10 @@ public interface MomsSqlMapper {
 
     public AttendanceLogDto isCheckInByUserId(int user_id);
 
+    public ParentChildrenDto getParentChildrenDtoByParentIdandUserId(@Param("parent_id") int parent_id, @Param("user_id") int user_id);
+
+    public void deleteParentChildrenById(@Param("firstId")int firstId);
+    public void changeFirstChild(@Param("firstId") int firstId , @Param("id") int id);
+    public void deleteUpdateAfterInsert(ParentChildrenDto parentChildrenDto);
+
 }

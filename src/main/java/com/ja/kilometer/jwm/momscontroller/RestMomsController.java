@@ -152,9 +152,21 @@ public class RestMomsController {
         responseDto.setResult("success");
 
         responseDto.add("isCheckIn",  momsService.isCheckInByUserId(user_id));
-        
+
         return responseDto;
     }
+
+    @RequestMapping("firstChildUpdate")
+    public RestResponseDto firstChildUpdate(HttpSession session,@RequestParam("user_id") int user_id){
+        RestResponseDto responseDto = new RestResponseDto();
+        responseDto.setResult("success");
+        ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
+        momsService.changeFirstChild(parentUserDto.getId(), user_id);
+
+        return responseDto;
+    }
+
+
 
 
 

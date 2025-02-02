@@ -27,7 +27,7 @@
 
 
     <select id="findParentChildrenFirstUserId" resultType="int">
-        select max(user_id) from parent_children where parent_id = #{parent_id} and accept_state = 'y'
+        select  user_id from parent_children where parent_id = #{parent_id} and accept_state = 'y' limit 1
     </select>
 
     <select id="findUserById" resultType="com.ja.kilometer.kdy.dto.UserDto">
@@ -43,7 +43,9 @@
     </select>
 
     <select id="parentChildrenInfoList" resultType="com.ja.kilometer.kdy.dto.UserDto">
-        SELECT * FROM `user` u  where id in (SELECT pc.user_id FROM parent_children pc where pc.accept_state = 'y' and pc.parent_id = #{parent_id});
+       SELECT u.* FROM parent_children pc inner join `user` u on pc.user_id = u.id where parent_id = #{parent_id} and 
+        pc.accept_state ='y'
+        order by pc.id asc;
     </select>
     
     <delete id="deleteChild">
@@ -188,6 +190,20 @@
         SELECT * FROM user_attendance_log ual WHERE ual.user_id = #{user_id} and ual.`date` = CURDATE() 
         and entry_time is not null and exit_time is null;
    </select>
+
+   <select id="getParentChildrenDtoByParentIdandUserId" resultType="com.ja.kilometer.jwm.dto.ParentChildrenDto">
+        SELECT * FROM parent_children pc where parent_id = #{parent_id} and user_id =#{user_id}
+   </select>
+   <delete id="deleteParentChildrenById">
+    DELETE from parent_children where id = #{firstId};
+   </delete>
+   <update id="changeFirstChild">
+        update parent_children set id = #{firstId} where id =#{id} ;
+   </update>
+   <insert id="deleteUpdateAfterInsert">
+        INSERT into parent_children (id , parent_id , user_id , accept_state)
+        values(#{id} , #{parent_id} ,#{user_id} ,#{accept_state});
+   </insert>
 
 
 
