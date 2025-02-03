@@ -138,6 +138,23 @@
   padding: 5px 10px 5px 10px;
   color: #333;
 }
+/* 
+.day-cell:nth-child(7n + 1) { 
+  color: red !important;
+}
+.day-cell:nth-child(7n) { 
+  color: blue !important;
+} */
+
+.sunday {
+    color: red !important;
+    font-weight: bold;
+}
+
+.saturday {
+    color: blue !important;
+    font-weight: bold;
+}
 
 
     </style>
@@ -578,6 +595,13 @@
               const cellDate = new Date(year, month, day);
               cellDate.setHours(0, 0, 0, 0);
 
+               // 요일별 색상 설정 (일요일: 빨간색, 토요일: 파란색)
+               if (cellDate.getDay() === 0) {
+                  dayCell.classList.add("sunday");
+              } else if (cellDate.getDay() === 6) {
+                  dayCell.classList.add("saturday");
+              }
+  
               dayCell.addEventListener('click', () => {
                 selectedDateInput.value = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 

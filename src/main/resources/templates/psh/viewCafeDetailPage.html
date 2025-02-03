@@ -179,6 +179,8 @@
 
 
 
+      /* 일민 css부분 */
+
 
       /* Offcanvas 스타일 */
       .offcanvas-custom {
@@ -311,6 +313,15 @@
   padding: 5px 10px 5px 10px;
   color: #333;
 }
+
+.sunday {
+    color: red !important;
+}
+
+.saturday {
+    color: blue !important;
+}
+
     </style>
   </head>
   <body>
@@ -634,14 +645,14 @@
           <div class="row">
             <div class="col">
               <div class="calendar-grid">
-                <div class="row text-center px-2 fw-bold border-bottom">
-                    <div class="col day-hell">일</div>
+                <div class="row text-center px-2 border-bottom">
+                    <div class="col day-hell text-danger">일</div>
                     <div class="col day-hell">월</div>
                     <div class="col day-hell">화</div>
                     <div class="col day-hell">수</div>
                     <div class="col day-hell">목</div>
                     <div class="col day-hell">금</div>
-                    <div class="col day-hell">토</div>
+                    <div class="col day-hell text-primary">토</div>
                 </div>
                 <div class="row mt-2" id="calendarDays"></div>
               </div>
@@ -1062,6 +1073,14 @@
 
               const cellDate = new Date(year, month, day);
               cellDate.setHours(0, 0, 0, 0);
+
+               // 요일별 색상 설정 (일요일: 빨간색, 토요일: 파란색)
+               if (cellDate.getDay() === 0) {
+                  dayCell.classList.add("sunday");
+              } else if (cellDate.getDay() === 6) {
+                  dayCell.classList.add("saturday");
+              }
+  
 
               dayCell.addEventListener('click', () => {
                 selectedDateInput.value = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
