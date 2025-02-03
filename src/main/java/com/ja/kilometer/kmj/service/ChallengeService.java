@@ -7,10 +7,13 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.math.BigDecimal;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.kmj.dto.ChallengeDto;
@@ -36,6 +39,7 @@ public class ChallengeService {
   }
 
   // 챌린지 상태 변경 업데이트
+  @Transactional
   public void updateChallengeStatuses() {
     challengeSqlMapper.updateChallengeStatusToActive();
     challengeSqlMapper.updateChallengeStatusToCompleted();
@@ -73,7 +77,11 @@ public class ChallengeService {
     Map<String, Object> response = new HashMap<>();
     List<Map<String, Object>> result = new ArrayList<>();
 
+    // 챌린지 상태 변경
     updateChallengeStatuses();
+
+    // 최소 인원 미달 챌린지 폭파
+    dropEmptyChallenge();
 
     // 전체 챌린지 목록 조회
     List<ChallengeDto> challengeDtoList = challengeSqlMapper.selectChallenges(challenge_type, orderBy);
@@ -245,6 +253,7 @@ public class ChallengeService {
     result.put("challengeImageDto", challengeImageDto);
     result.put("d_day", d_day);
     result.put("currentPoint", currentPoint);
+    result.put("creatorUserId", creatorUserId);
 
     return result;
   }
@@ -293,7 +302,7 @@ public class ChallengeService {
     Map<String, Object> challengeInfo = challengeSqlMapper.selectChallengeInfo(challenge_id);
 
     // 2. 참가중인 사람들 정보 가져오기
-    Map<String, Object> selectParticipantsInfo = challengeSqlMapper.selectParticipantsInfo(challenge_id);
+    List<Map<String, Object>> selectParticipantsInfo = challengeSqlMapper.selectParticipantsInfo(challenge_id);
 
     // 추가 - 챌린지 기간 동안의 날짜 리스트 생성
     List<Map<String, Object>> challengeDates = challengeSqlMapper.generateChallengeDates(challenge_id);
@@ -324,17 +333,21 @@ public class ChallengeService {
       String formattedDate = sdf.format(date); // 날짜를 "yyyy-MM-dd" 형식으로 변환
 
       Double duration = attendanceMap.getOrDefault(formattedDate, 0.0); // 날짜에 대한 출석 시간
-      Map<String, Object> dateInfo = new HashMap<>();
-      dateInfo.put("challenge_date", formattedDate);
-      dateInfo.put("total_duration", duration);
-      processedDates.add(dateInfo);
-
-      // 하루 성공률 계산 (daily_target_hours와 비교)
+      
+      // 목표 시간 가져오기
       Object dailyTargetObj = challengeInfo.get("daily_target_hours");
       double dailyTarget = (dailyTargetObj instanceof Number) ? ((Number) dailyTargetObj).doubleValue() : 0.0;
 
+      // 하루 성공률 계산
       double successRate = (dailyTarget > 0) ? (duration / dailyTarget) * 100 : 0.0;
       dailySuccessRates.add(successRate);
+
+      // 날짜별 출석 데이터 저장
+      Map<String, Object> dateInfo = new HashMap<>();
+      dateInfo.put("challenge_date", formattedDate);
+      dateInfo.put("total_duration", duration);
+      dateInfo.put("success_rate", successRate);
+      processedDates.add(dateInfo);
     }
 
     // 3. 참가자들 달성률 가져오기
@@ -353,13 +366,19 @@ public class ChallengeService {
 
     // 3-1. 100% 달성자 참가포인트 합계 계산
     int totalAchievedPoints = participantsProgress.stream()
-        .filter(participant -> (double) participant.get("total_success_rate") == 100.0) // 성공률이 100%인 경우
+        .filter(participant -> {
+          BigDecimal successRate = new BigDecimal(participant.get("total_success_rate").toString());
+          return successRate.compareTo(new BigDecimal("99.9")) >= 0; // 99.9 이상이면 100%로 간주
+        })
         .mapToInt(participant -> (int) participant.get("entry_points")) // entry_points 합산
         .sum();
 
     // 3-2. 100% 미만 참가자 entry_points 합계 계산
     int totalFailedPoints = participantsProgress.stream()
-        .filter(participant -> (double) participant.get("total_success_rate") != 100.0) // 성공률이 100% 미만인 경우
+        .filter(participant -> {
+          BigDecimal successRate = new BigDecimal(participant.get("total_success_rate").toString());
+          return successRate.compareTo(new BigDecimal("99.9")) < 0; // 99.9 미만이면 100% 미만으로 간주
+        })
         .mapToInt(participant -> (int) participant.get("entry_points")) // entry_points 합산
         .sum();
 
@@ -375,6 +394,11 @@ public class ChallengeService {
       myProgress.put("successful_days_count", ((Number) myProgressRaw.get("successful_days_count")).intValue()); // 성공 일수 변환
       myProgress.put("total_success_rate", ((Number) myProgressRaw.get("total_success_rate")).doubleValue()); // 성공률 변환
       myProgress.put("daily_success_rates", dailySuccessRates);
+      double totalTime = myProgressRaw.get("total_time") != null
+          ? ((Number) myProgressRaw.get("total_time")).doubleValue()
+          : 0.0;
+
+      myProgress.put("total_time", totalTime); // 변환된 값 저장
     }
 
     result.put("challengeInfo", challengeInfo); // 챌린지 기본 정보
@@ -391,7 +415,7 @@ public class ChallengeService {
   // 개설자가 챌린지 참가 취소(= 챌린지 삭제)
   public boolean cancelChallengeByOwner(int challenge_id) {
 
-    // ✅ 삭제 전, 챌린지가 존재하는지 확인
+    // 삭제 전, 챌린지가 존재하는지 확인
     ChallengeDto challengeDto = challengeSqlMapper.findChallengeById(challenge_id);
     if (challengeDto == null) {
       return false; // 챌린지가 이미 삭제된 경우 false 반환
@@ -413,6 +437,20 @@ public class ChallengeService {
     challengeSqlMapper.updatePlayerStatusToCancelled(user_id, challenge_id);
     challengeSqlMapper.insertRefundUserPoint(user_id, challenge_id);
     challengeSqlMapper.updateChallengeTotalPointsOnCancel(challenge_id);
+  }
+
+  // 참가자가 챌린지 포기
+  public void updatePlayerStatusToQuit(int user_id, int challenge_id){
+    challengeSqlMapper.updatePlayerStatusToQuit(user_id, challenge_id);
+  }
+
+  // 최소 인원 미달 시 챌린지 폭파
+  @Transactional(propagation = Propagation.REQUIRES_NEW)
+  public void dropEmptyChallenge(){
+    challengeSqlMapper.refundEntryPointsForCancelledChallenges();
+    challengeSqlMapper.purgeInvalidChallengeEntries();
+    challengeSqlMapper.purgeStaleChallengeImages();
+    challengeSqlMapper.purgeStaleChallenges();
   }
 
 }

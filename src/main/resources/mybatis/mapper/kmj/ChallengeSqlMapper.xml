@@ -193,6 +193,7 @@
     SELECT *
     FROM challenge_player
     WHERE challenge_id = #{challenge_id}
+    AND player_status = '참가중'
   </select>
 
   <!-- 사용자 = 챌린지 참가 여부 -->
@@ -232,15 +233,18 @@
         ual.user_id,
         cp.challenge_id,
         SUM(CASE WHEN ual.duration IS NOT NULL AND ual.duration &gt;= c.daily_target_hours THEN 1 ELSE 0 END) AS successful_days_count,
-        DATEDIFF(c.end_date, c.start_date) + 1 AS total_days,
+        DATEDIFF(LEAST(NOW(), c.end_date), c.start_date) + 1 AS total_days,
         CASE 
             WHEN c.challenge_type = 'daily' THEN 
-                (SUM(CASE WHEN ual.duration IS NOT NULL AND ual.duration &gt;= c.daily_target_hours THEN 1 ELSE 0 END) / 
-                (DATEDIFF(c.end_date, c.start_date) + 1)) * 100 
+              ROUND(
+              (SUM(CASE WHEN ual.duration IS NOT NULL AND ual.duration &gt;= c.daily_target_hours THEN 1 ELSE 0 END) 
+              / (DATEDIFF(LEAST(NOW(), c.end_date), c.start_date) + 1)) * 100, 2
+            )
             WHEN c.challenge_type = 'total' THEN 
                 CASE 
-                    WHEN SUM(ual.duration) &gt;= c.total_target_hours THEN 100
-                    ELSE (SUM(ual.duration) / c.total_target_hours) * 100
+                  WHEN SUM(ual.duration) &gt;= c.total_target_hours THEN 100
+                  ELSE 
+                    ROUND((SUM(ual.duration) / (c.total_target_hours / (DATEDIFF(LEAST(NOW(), c.end_date), c.start_date) + 1))) * 100, 2)
                 END
         END AS total_success_rate,
         c.entry_points
@@ -248,40 +252,36 @@
     INNER JOIN challenge_player cp ON ual.user_id = cp.user_id AND cp.challenge_id = #{challenge_id}
     INNER JOIN challenge c ON cp.challenge_id = c.id
     WHERE cp.challenge_id = #{challenge_id}
-      AND ual.date BETWEEN c.start_date AND c.end_date
+      AND ual.date BETWEEN c.start_date AND LEAST(NOW(), c.end_date)
     GROUP BY ual.user_id, cp.challenge_id, c.start_date, c.end_date, c.challenge_type, c.total_target_hours, c.daily_target_hours, c.entry_points
   </select>
 
   <!-- 유저의 달성률 -->
   <select id="calculateMyProgress" parameterType="map" resultType="map">
     SELECT 
-        ual.user_id,
-        cp.challenge_id,
-        CASE 
-            WHEN c.challenge_type = 'daily' THEN 
-                SUM(CASE WHEN ual.duration IS NOT NULL AND ual.duration &gt;= c.daily_target_hours THEN 1 ELSE 0 END)
-            WHEN c.challenge_type = 'total' THEN 
-                SUM(ual.duration)
-        END AS successful_days_count,
-        DATEDIFF(c.end_date, c.start_date) + 1 AS total_days,
-        CASE 
-            WHEN c.challenge_type = 'daily' THEN 
-                (SUM(CASE WHEN ual.duration IS NOT NULL AND ual.duration &gt;= c.daily_target_hours THEN 1 ELSE 0 END) /
-                (DATEDIFF(c.end_date, c.start_date) + 1)) * 100
-            WHEN c.challenge_type = 'total' THEN 
-                CASE 
-                    WHEN SUM(ual.duration) &gt;= c.total_target_hours THEN 100
-                    ELSE (SUM(ual.duration) / c.total_target_hours) * 100
-                END
-        END AS total_success_rate,
-        c.entry_points
+      ual.user_id,
+      cp.challenge_id,
+      SUM(CASE WHEN ual.duration IS NOT NULL AND ual.duration &gt;= c.daily_target_hours THEN 1 ELSE 0 END) AS successful_days_count,
+      CAST(SUM(ual.duration) AS DECIMAL(10,2)) AS total_time,
+      DATEDIFF(MAX(c.end_date), MAX(c.start_date)) + 1 AS total_days,
+      CASE 
+          WHEN MAX(c.challenge_type) = 'daily' THEN 
+              (SUM(CASE WHEN ual.duration IS NOT NULL AND ual.duration &gt;= c.daily_target_hours THEN 1 ELSE 0 END) / 
+              (DATEDIFF(MAX(c.end_date), MAX(c.start_date)) + 1)) * 100 
+          WHEN MAX(c.challenge_type) = 'total' THEN 
+              CASE 
+                  WHEN SUM(ual.duration) &gt;= MAX(c.total_target_hours) THEN 100
+                  ELSE (SUM(ual.duration) / MAX(c.total_target_hours)) * 100
+              END
+      END AS total_success_rate,
+      MAX(c.entry_points) AS entry_points
     FROM user_attendance_log ual
     INNER JOIN challenge_player cp ON ual.user_id = cp.user_id AND cp.challenge_id = #{challenge_id}
     INNER JOIN challenge c ON cp.challenge_id = c.id
     WHERE cp.challenge_id = #{challenge_id}
       AND ual.user_id = #{user_id}
       AND ual.date BETWEEN c.start_date AND c.end_date 
-    GROUP BY ual.user_id, cp.challenge_id, c.start_date, c.end_date, c.challenge_type, c.entry_points
+    GROUP BY ual.user_id, cp.challenge_id
   </select>
 
 
@@ -339,14 +339,22 @@
       AND user_id = #{user_id}
   </update>
 
-  <!-- 챌린지 상태 변경 -->
+  <!-- 대기중 > 진행중으로 챌린지 상태 변경 -->
   <update id="updateChallengeStatusToActive">
-    UPDATE challenge
-    SET challenge_status = '진행중'
-    WHERE challenge_status = '대기중' 
-      AND start_date &lt;= NOW()
+    UPDATE challenge c
+    JOIN (
+      SELECT challenge_id
+      FROM challenge_player
+      WHERE player_status = '참가중'
+      GROUP BY challenge_id
+      HAVING COUNT(user_id) &gt;= 2
+    ) cp ON c.id = cp.challenge_id
+    SET c.challenge_status = '진행중'
+    WHERE c.challenge_status = '대기중'
+    AND c.start_date &lt;= NOW();
   </update>
 
+  <!-- 진행중 > 완료로 챌린지 상태 변경 -->
   <update id="updateChallengeStatusToCompleted">
     UPDATE challenge
     SET challenge_status = '완료'
@@ -354,6 +362,7 @@
       AND end_date &lt;= NOW()
   </update>
 
+  <!-- 참가자 상태 변경 -->
   <update id="updatePlayerStatusToCompleted">
     UPDATE challenge_player
     SET player_status = '완료'
@@ -374,13 +383,13 @@
   <insert id="insertRefundUserPointForAll">
    INSERT INTO user_point (user_id, type_id, plus_point, current_point, total_point, reson, created_at)
     SELECT 
-      up.user_id,
-      2,
-      c.entry_points,
-      up.current_point + c.entry_points,
-      up.total_point + c.entry_points,
-      '챌린지 취소로 참가비 반환',
-      NOW()
+        up.user_id,
+        2,
+        c.entry_points,
+        up.current_point + c.entry_points,
+        up.total_point + c.entry_points,
+        '챌린지 취소로 참가비 반환',
+        NOW()
     FROM user_point up
     JOIN (
         SELECT DISTINCT user_id FROM (
@@ -393,7 +402,7 @@
     ) AS all_users ON up.user_id = all_users.user_id
     JOIN challenge c ON #{challenge_id} = c.id
     WHERE up.id = (
-      SELECT MAX(id) FROM user_point WHERE user_id = up.user_id
+        SELECT MAX(id) FROM user_point WHERE user_id = up.user_id
     )
   </insert>
 
@@ -440,6 +449,7 @@
       AND c.challenge_status = '대기중'
   </insert>
 
+
   <!-- 챌린지 누적 포인트 감소 -->
   <update id="updateChallengeTotalPointsOnCancel">
     UPDATE challenge
@@ -450,4 +460,79 @@
     AND challenge_status = '대기중'
   </update>
 
+  <!-- 참가자 상태 포기로 변경 -->
+  <update id="updatePlayerStatusToQuit">
+    UPDATE challenge_player cp
+    JOIN challenge c ON cp.challenge_id = c.id
+    SET cp.player_status = '포기'
+    WHERE cp.challenge_id = #{challenge_id}
+    AND cp.user_id = #{user_id}
+    AND c.challenge_status = '진행중'
+    AND cp.player_status != '포기';
+  </update>
+  
+  <!-- 최소 인원 미달 사용자 포인트 반환 -->
+  <insert id="refundEntryPointsForCancelledChallenges">
+    INSERT INTO user_point(user_id, type_id, plus_point, current_point, total_point, reson, created_at)
+    SELECT DISTINCT
+      cp.user_id,
+      2,
+      c.entry_points,
+      up.current_point + c.entry_points,
+      up.total_point + c.entry_points,
+      '참가 인원 부족으로 자동 취소',
+      NOW()
+    FROM user_point up
+    JOIN challenge_player cp ON cp.user_id = up.user_id
+    JOIN challenge c ON c.id = cp.challenge_id
+    WHERE c.challenge_status = '대기중'
+      AND c.end_date &lt;= NOW()
+      AND (
+        SELECT COUNT(*) FROM challenge_player WHERE challenge_id = c.id AND player_status = '참가중'
+      ) &lt; 2
+      AND up.id = (
+        SELECT MAX(id) FROM user_point WHERE user_id = up.user_id
+      )
+  </insert>
+
+  <!-- 인원 2명 미만이면 삭제 -->
+  <delete id="purgeInvalidChallengeEntries">
+    DELETE challenge_player 
+    FROM challenge_player 
+    JOIN (
+        SELECT c.id FROM challenge c
+        LEFT JOIN challenge_player cp ON c.id = cp.challenge_id
+        WHERE c.challenge_status = '대기중'
+        AND c.start_date &lt;= NOW()
+        GROUP BY c.id
+        HAVING COUNT(cp.user_id) &lt; 2
+    ) AS temp ON challenge_player.challenge_id = temp.id
+  </delete>
+
+  <delete id="purgeStaleChallengeImages">
+    DELETE ci FROM challenge_image ci
+    JOIN (
+        SELECT c.id FROM challenge c
+        LEFT JOIN challenge_player cp ON c.id = cp.challenge_id
+        WHERE c.challenge_status = '대기중'
+        AND c.start_date &lt;= NOW()
+        GROUP BY c.id
+        HAVING COUNT(cp.user_id) &lt; 2
+    ) AS temp ON ci.challenge_id = temp.id
+  </delete>
+
+  <delete id="purgeStaleChallenges">
+    DELETE c FROM challenge c
+    JOIN (
+        SELECT c.id FROM challenge c
+        LEFT JOIN challenge_player cp ON c.id = cp.challenge_id
+        WHERE c.challenge_status = '대기중'
+        AND c.start_date &lt;= NOW()
+        GROUP BY c.id
+        HAVING COUNT(cp.user_id) &lt; 2
+    ) AS temp ON c.id = temp.id
+  </delete>
+
+  <!-- 여기부터는 결과 관련 로직입니다 -->
+  <!--  -->
 </mapper>

@@ -764,7 +764,6 @@
             // 00h00m 형식식
             const formattedHours = String(h).padStart(2,'0');
             const formattedMinutes = String(m).padStart(2,'0');
-
             return `${formattedHours}h ${formattedMinutes}m  기록`;
         }
 
@@ -867,18 +866,22 @@
             .then(response => {
                 const data = response;
                 if(data.result == 'success'){
-                    console.log(data.message);
+                    // console.log(data.message);
                     const cafeInfo = data.data.cafeInfo;
                     console.log(cafeInfo)
-                    const address = cafeInfo.city + ' ' + cafeInfo.district + ' ' + cafeInfo.neighborhood + ' ' + cafeInfo.detail_address;
-                    studycafeId = cafeInfo.id;
-                    console.log(address);
-                    checkProximity(address);
+                    // studycafeId = cafeInfo.id;
+                    // console.log(address);
+                    checkProximity(cafeInfo);
                 }else{
                     console.log(data.message);
                 }
                 
             })
+        }
+        // 주소 포멧멧
+        function formattedAddress(cafeInfo){
+            const formattAddress = cafeInfo.city + ' ' + cafeInfo.district + ' ' + cafeInfo.neighborhood + ' ' + cafeInfo.detail_address;
+            return formattAddress;
         }
 
         // Haversine 공식: 두 지점 간 거리 계산 (단위: 미터)
@@ -907,10 +910,10 @@
             // 경도
             const y = result.y;
             
-            console.log(result.x);
-            console.log(result.y);
 
-            return result;
+            const xy = {'x': parseFloat(x) , 'y' : parseFloat(y)};
+
+            return xy;
             
         }
        
@@ -920,49 +923,94 @@
             const checkinText = document.getElementById('checkinText');
             const checkInFail = document.getElementById('checkInFail');
             const checkInSuccess = document.getElementById('checkInSuccess');
-            try {
-                const targetLocation = await getCoordinates(address);
 
-                const distance = getDistance(
-                    latitude, longitude,
-                    targetLocation.y, targetLocation.x
-                );
+            // 주소 형식 변환
+            const formatAddress = [];
+            for (let index = 0; index < address.length; index++) {
+                const element = address[index];
+                formatAddress.push(formattedAddress(element));
+            }
 
-                console.log(distance);
 
-                console.log(`현재 위치: ${latitude}, ${longitude}`);
-                console.log(`목적지 위치: ${targetLocation.y}, ${targetLocation.x}`);
-                console.log(`두 지점 간 거리: ${distance.toFixed(2)}m`);
+            // console.log(address);
+        
+            // 좌표 가져오기기
+            const targetLocation = [];
+            for (let index = 0; index < formatAddress.length; index++) {
+                const e = formatAddress[index];
+                const cafe = {
+                    "location": await getCoordinates(e),
+                    "cafeInfo": address[index]
+                };
+                targetLocation.push(cafe);
+            }
 
-                if (distance <= 20) {
-                    console.log("✅ 10m 이내에 있음");
-                    checkinText.innerText = "✅ 체크인 완료! 즐거운 공부 시간 보내세요. 📚✨";
-                    checkInSuccess.classList.remove('d-none');
-                    checkInFail.classList.add('d-none');
-                    checkinModal.show();
-                    await checkin();
-                } else {
-                    console.log("❌ 10m 밖에 있음");
-                    checkinText.innerText = `❌ 현재 위치가 스터디 카페에서 너무 멀어요.\n 체크인은 카페 근처에서만 가능합니다.`;
-                    checkInSuccess.classList.add('d-none');
-                    checkInFail.classList.remove('d-none');
-                    checkinModal.show();
+            
+            // console.log("=======좌표값======");
+            // console.log(targetLocation);
+            // console.log(address)
+            // console.log("===================");
+
+            let minDistance = Infinity;
+            let checkInCafeInfo = null;
+            // 좌표값으로 거리 계산
+            for (const e of targetLocation) {
+                const distance = getDistance(latitude, longitude, e.location.y, e.location.x);
+                console.log("거리 >>>>>>>>>>>>>>> " + distance);
+
+                if (distance < minDistance) {
+                    minDistance = distance;
+                    studycafeId = e.cafeInfo.id;  // e의 cafeInfo.id로 변경
+                    checkInCafeInfo = e;  // e 전체를 할당
                 }
-            } catch (error) {
-                console.error("오류 발생:", error.message);
+            }
+
+
+            
+
+            console.log(`카페아이디 : ${studycafeId}   카페이름 : ${checkInCafeInfo.cafeInfo.name}`)    
+            console.log(`현재 위치: ${latitude}, ${longitude}`);
+            console.log(`목적지 위치: ${checkInCafeInfo.location.y}, ${checkInCafeInfo.location.x}`);
+            console.log(`두 지점 간 거리: ${minDistance.toFixed(2)}m`);
+            
+            if (minDistance <= 15) {
+                console.log('✅ 15m 범위 내에 있음!!')
+                checkinText.innerText = "✅ 체크인 완료! 즐거운 공부 시간 보내세요. 📚✨";
+                checkInSuccess.classList.remove('d-none');
+                checkInFail.classList.add('d-none');
+                checkinModal.show();
+                await checkin();
+                await dNoneProcess();
+            } else {
+                console.log('❌ 15m 범위 밖에 있음!!')
+                checkinText.innerText = `❌ 현재 위치가 스터디 카페에서 너무 멀어요.\n 체크인은 카페 근처에서만 가능합니다.`;
+                checkInSuccess.classList.add('d-none');
+                checkInFail.classList.remove('d-none');
+                checkinModal.show();
             }
         }
-
+        
         // 체크인 등록 (데이터베이스 저장)
         async function checkin(){
             const r = await fetch(`/api/staff/checkin`,{
-                                method : "POST",
-                                headers : {
-                                    "Content-Type" : "application/x-www-form-urlencoded"
-                                },
-                                body : `studyCafeId=${studycafeId}`
-                            });
-            const response = r.json();
+                method : "POST",
+                headers : {
+                    "Content-Type" : "application/x-www-form-urlencoded"
+                },
+                body : `studyCafeId=${studycafeId}`
+            });
+            const response = await r.json();
+            
+            const kiloCheckIn = document.getElementById('kiloCheckIn');
+            const kiloCheckOut = document.getElementById('kiloCheckOut');
+            const studyTimeContainer = document.getElementById('studyTimeContainer');
+            
+            kiloCheckIn.classList.add("d-none");
+            kiloCheckOut.classList.remove("d-none");
+            studyTimeContainer.classList.remove("d-none");
+            entryTime = new Date();
+            updateStudyTime();
+            intervalId = setInterval(updateStudyTime,1000);
         }
 
         // (다시 체크인) 버튼 이벤트
@@ -994,7 +1042,7 @@
                 kiloCheckIn.classList.add('d-none');
                 kiloCheckOut.classList.remove('d-none');
                 studyTimeContainer.classList.remove('d-none');
-                entryTime=data.isCheckIn.entry_time;
+                entryTime = data.isCheckIn.entry_time;
                 updateStudyTime();
                 intervalId = setInterval(updateStudyTime,1000);
                 
@@ -1024,6 +1072,7 @@
             studyTime.innerText = calculateStudyTime();
         }
 
+        // 체크아웃 모달
         function checkOut(){
             const checkOutSelect = document.getElementById("checkOutSelect");
             const checkOutSuccess = document.getElementById("checkOutSuccess");
@@ -1031,6 +1080,7 @@
             checkOutSuccess.classList.add('d-none');
             checkOutModal.show();
         }
+
         // 체크아웃 
         function checkOutProcess(){
             const totaltime = calculateStudyTime(); 

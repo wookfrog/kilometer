@@ -18,7 +18,7 @@ public class UserDto {
   private String gender;
   private String email;
   private String phone;
-  private int total_hours;
+  private double total_hours;
   private int level_id;
   private int character_id;
   private Date created_at;

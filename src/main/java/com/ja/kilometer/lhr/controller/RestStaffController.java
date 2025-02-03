@@ -120,10 +120,10 @@ public class RestStaffController {
         RestResponseDto responseDto = new RestResponseDto();
         UserDto userInfo = (UserDto)session.getAttribute("userInfo");
 
-        StudyCafeDto cafeDto = homeService.findValidStudyCafesByUserId(userInfo.getId());
+        List<StudyCafeDto> list = homeService.findValidStudyCafesByUserId(userInfo.getId());
 
-        if(cafeDto != null){
-            responseDto.add("cafeInfo", cafeDto);
+        if(list.size() > 0 ){
+            responseDto.add("cafeInfo", list);
             responseDto.setReason("cafeDto is not null");
             responseDto.setMessage("유효한 스터디 카페 결제 정보가 있습니다.");
             responseDto.setResult("success"); 
