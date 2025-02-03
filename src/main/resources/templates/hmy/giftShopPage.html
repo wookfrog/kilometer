@@ -19,33 +19,38 @@
 <body>
     <div class="container-fluid container-mv">
         <!-- Fixed Header -->
-        <div class="row fixed-top bg-white border-bottom mx-auto" style="max-width: 600px; z-index: 1;">
-            <div class="row">
-                <div class="col text-center fw-bold">포인트몰</div>
+        <div class="row fixed-top bg-white border-bottom">
+            <div class="d-flex align-items-center justify-content-between">
+                <div><a href="/user/myPage"><i class="bi bi-chevron-left"></i></a></i></div>
+                <div class="fw-bold text-center flex-grow-1">포인트몰</div>
+                <div><i class="bi bi-search"></i></div>
             </div>
+            
     
-            <div class="row">
-                <div class="col">
-                    <ul class="nav nav-underline d-flex justify-content-center">
-                        <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="#">전체</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#">카페</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#">편의점</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#">음식점</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#">쇼핑</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#">문화</a>
-                        </li>
-                    </ul>
+            <div class="container">
+                <div class="row justify-content-center p-0">
+                    <div class="col-auto p-0">
+                        <ul class="nav nav-underline text-dark">
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="#">전체</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="#">카페</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="#">편의점</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="#">음식점</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="#">쇼핑</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="#">문화</a>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
@@ -59,11 +64,11 @@
                     <div class="col-6 mb-2" th:each="gift : ${list}">
                         <a class="card align-items-center text-decoration-none" data-bs-toggle="offcanvas" data-bs-target="#detailGift" aria-controls="offcanvasBottom"
                             th:attr="data-id=${gift.giftProductDto.id},data-sendPrice=${gift.giftProductDto.price}, data-name=${gift.giftProductDto.name}, data-image=${gift.giftProductDto.title_image}, data-brand=${gift.giftProductDto.brand}, data-category=${gift.giftCategoryDto.category_name}, data-quantity=${gift.giftProductDto.quantity}, data-price=${gift.formattedPrice}, data-status=${gift.giftProductDto.status}, data-content=${gift.giftProductDto.content}">
-                            <img th:src="${gift.giftProductDto.title_image}" style="aspect-ratio: 9/8;" class="card-img img-fluid" alt="...">
-                            <div class="card-body text-center">
+                            <img th:src="${gift.giftProductDto.title_image}" style="aspect-ratio: 9/8;" class="card-img img-fluid mt-2" alt="...">
+                            <div class="card-body text-start">
                                 <span class="text-muted" th:text="${gift.giftProductDto.brand}" style="font-size: 0.7em;"></span>
                                 <br>
-                                <span class="" th:text="${gift.giftProductDto.name}" style="font-size: 0.7em;"></span>
+                                <span class="d-inline-block text-truncate fw-bold w-100" style="max-width: 150px; font-size: 0.7em;" th:text="${gift.giftProductDto.name}"></span>
                                 <p class="card-text fw-bold" th:text="${gift.formattedPrice} + P" style="font-size: 0.8em;"></p>
                             </div>
                         </a>
@@ -118,13 +123,13 @@
             const scrollY = window.scrollY;
             const newSize = Math.max(minSize, maxSize - (scrollY / maxScroll) * (maxSize - minSize));
             
-            image.style.width = newSize + '%';
+            // image.style.width = newSize + '%';
     
             // 이미지의 위치를 중앙으로 이동
             const maxOffset = 50; // 최대 이동 거리 (px)
             const newOffset = Math.min(maxOffset, (scrollY / maxScroll) * maxOffset);
-            image.style.bottom = newOffset + 'px';
-            image.style.right = 'calc(50% - ' + (newSize / 2) + '%)';
+            // image.style.bottom = newOffset + 'px';
+            // image.style.right = 'calc(50% - ' + (newSize / 2) + '%)';
         });
 
         // 오프캔버스에 데이터 동적 주입
@@ -154,6 +159,8 @@
                 // 추가 데이터 설정 (예: 구매하기 버튼 클릭 시 id, 가격 등 사용 가능)
                 const purchaseButton = document.querySelector('#detailGift .btn-primary');
                 purchaseButton.onclick = function() {
+                    const url = `/gift/giftOrderPage?id=${id}&price=${sendPrice}`;
+                    window.location.href = url;
                     console.log(`상품 ID: ${id}, 상품 가격: ${sendPrice}`);
                     // 구매 로직 추가 가능 (예: AJAX 요청)
                 };

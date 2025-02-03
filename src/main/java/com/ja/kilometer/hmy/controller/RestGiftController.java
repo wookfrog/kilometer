@@ -25,4 +25,15 @@ public class RestGiftController {
 
         return responseDto;
     }
+
+    @RequestMapping("cancelGiftOrder")
+    public RestResponseDto cancelGiftOrder(@RequestParam("id") int id){
+        RestResponseDto responseDto = new RestResponseDto();
+
+        responseDto.setResult("success");
+
+        giftService.cancelGiftOrder(id);
+
+        return responseDto;
+    }
 }
