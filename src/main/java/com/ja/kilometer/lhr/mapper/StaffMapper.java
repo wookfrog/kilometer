@@ -8,6 +8,7 @@ import org.apache.ibatis.annotations.Param;
 
 import com.ja.kilometer.kdy.dto.AttendanceLogDto;
 import com.ja.kilometer.kdy.dto.UserDto;
+import com.ja.kilometer.kdy.dto.UserPointDto;
 import com.ja.kilometer.lhr.dto.StaffDto;
 import com.ja.kilometer.psh.dto.StudyCafeAdminDto;
 
@@ -37,4 +38,8 @@ public interface StaffMapper {
     List<Map<String,Object>> getStoresByRegio();
     // 닉네임 중복 유무
     int isNickname(String nickname);
+    // 레벨 업데이트
+    void updateLevel(@Param("userId") int userId, @Param("level")int level);
+    // 포인트 추가
+    void createPoint(UserPointDto userPointDto);
 }

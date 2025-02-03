@@ -12,6 +12,8 @@ import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.kmj.dto.ChallengeDto;
@@ -37,6 +39,7 @@ public class ChallengeService {
   }
 
   // 챌린지 상태 변경 업데이트
+  @Transactional
   public void updateChallengeStatuses() {
     challengeSqlMapper.updateChallengeStatusToActive();
     challengeSqlMapper.updateChallengeStatusToCompleted();
@@ -74,7 +77,11 @@ public class ChallengeService {
     Map<String, Object> response = new HashMap<>();
     List<Map<String, Object>> result = new ArrayList<>();
 
+    // 챌린지 상태 변경
     updateChallengeStatuses();
+
+    // 최소 인원 미달 챌린지 폭파
+    dropEmptyChallenge();
 
     // 전체 챌린지 목록 조회
     List<ChallengeDto> challengeDtoList = challengeSqlMapper.selectChallenges(challenge_type, orderBy);
@@ -394,8 +401,6 @@ public class ChallengeService {
       myProgress.put("total_time", totalTime); // 변환된 값 저장
     }
 
-    // 변환된 값 확인 로그
-
     result.put("challengeInfo", challengeInfo); // 챌린지 기본 정보
     result.put("selectParticipantsInfo", selectParticipantsInfo); // 참가중인 사람들 정보
     result.put("participantsProgress", participantsProgress); // 참가자 달성률
@@ -410,7 +415,7 @@ public class ChallengeService {
   // 개설자가 챌린지 참가 취소(= 챌린지 삭제)
   public boolean cancelChallengeByOwner(int challenge_id) {
 
-    // ✅ 삭제 전, 챌린지가 존재하는지 확인
+    // 삭제 전, 챌린지가 존재하는지 확인
     ChallengeDto challengeDto = challengeSqlMapper.findChallengeById(challenge_id);
     if (challengeDto == null) {
       return false; // 챌린지가 이미 삭제된 경우 false 반환
@@ -440,8 +445,9 @@ public class ChallengeService {
   }
 
   // 최소 인원 미달 시 챌린지 폭파
+  @Transactional(propagation = Propagation.REQUIRES_NEW)
   public void dropEmptyChallenge(){
-    // challengeSqlMapper.refundEntryPointsForCancelledChallenges();
+    challengeSqlMapper.refundEntryPointsForCancelledChallenges();
     challengeSqlMapper.purgeInvalidChallengeEntries();
     challengeSqlMapper.purgeStaleChallengeImages();
     challengeSqlMapper.purgeStaleChallenges();

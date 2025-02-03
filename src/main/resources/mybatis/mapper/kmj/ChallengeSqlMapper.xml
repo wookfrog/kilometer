@@ -404,12 +404,6 @@
     WHERE up.id = (
         SELECT MAX(id) FROM user_point WHERE user_id = up.user_id
     )
-    AND NOT EXISTS (
-        SELECT 1 FROM user_point 
-        WHERE user_id = up.user_id 
-        AND reson = '챌린지 취소로 참가비 반환'
-        AND challenge_id = #{challenge_id}
-    )
   </insert>
 
   <delete id="deleteChallengePlayers">
@@ -453,12 +447,6 @@
     WHERE up.user_id = #{user_id}
       AND up.id = (SELECT MAX(id) FROM user_point WHERE user_id = #{user_id})
       AND c.challenge_status = '대기중'
-      AND NOT EXISTS (
-          SELECT 1 FROM user_point 
-          WHERE user_id = #{user_id} 
-          AND reson = '챌린지 참가 취소로 참가비 반환'
-          AND challenge_id = #{challenge_id}
-      )
   </insert>
 
 
@@ -484,7 +472,7 @@
   </update>
   
   <!-- 최소 인원 미달 사용자 포인트 반환 -->
-  <!-- <insert id="refundEntryPointsForCancelledChallenges">
+  <insert id="refundEntryPointsForCancelledChallenges">
     INSERT INTO user_point(user_id, type_id, plus_point, current_point, total_point, reson, created_at)
     SELECT DISTINCT
       cp.user_id,
@@ -492,26 +480,20 @@
       c.entry_points,
       up.current_point + c.entry_points,
       up.total_point + c.entry_points,
-      '챌린지 최소 인원 미달로 참가비 반환',
+      '참가 인원 부족으로 자동 취소',
       NOW()
     FROM user_point up
     JOIN challenge_player cp ON cp.user_id = up.user_id
     JOIN challenge c ON c.id = cp.challenge_id
     WHERE c.challenge_status = '대기중'
+      AND c.end_date &lt;= NOW()
       AND (
         SELECT COUNT(*) FROM challenge_player WHERE challenge_id = c.id AND player_status = '참가중'
       ) &lt; 2
       AND up.id = (
         SELECT MAX(id) FROM user_point WHERE user_id = up.user_id
       )
-      AND NOT EXISTS (
-          SELECT 1 FROM user_point 
-          WHERE user_id = up.user_id 
-          AND reson = '챌린지 최소 인원 미달로 참가비 반환'
-          AND challenge_id = c.id
-      )
-  </insert> -->
-
+  </insert>
 
   <!-- 인원 2명 미만이면 삭제 -->
   <delete id="purgeInvalidChallengeEntries">
@@ -551,4 +533,6 @@
     ) AS temp ON c.id = temp.id
   </delete>
 
+  <!-- 여기부터는 결과 관련 로직입니다 -->
+  <!--  -->
 </mapper>

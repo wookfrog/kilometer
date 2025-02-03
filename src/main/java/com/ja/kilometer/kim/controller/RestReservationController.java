@@ -101,25 +101,37 @@ public class RestReservationController {
         HttpSession session
     ) {
 
+
         RestResponseDto responseDto = new RestResponseDto();
 
-        studyroomDto.setImage_link(AppUtil.saveImage(roomMainImage));
+        
+        
+        if(roomMainImage != null){
+            
+            studyroomDto.setImage_link(AppUtil.saveImage(roomMainImage));
 
 
-       List<RoomImageDto> roomImageDtoList = new ArrayList<>();
+            
+        }
+        List<RoomImageDto> roomImageDtoList = new ArrayList<>();
+        
+        if(roomDetailImages != null){
+            
+            for(MultipartFile uploadFile : roomDetailImages){
+                if(uploadFile.isEmpty()){
+                    continue;
+                }
+                
+                
+                // DB작업용 Dto 생성
+                RoomImageDto roomImageDto = new RoomImageDto();
+                roomImageDto.setLocation(AppUtil.saveImage(uploadFile));
+                roomImageDtoList.add(roomImageDto);
+            }
+        }
+
 
        //파일 처리 구간
-       for(MultipartFile uploadFile : roomDetailImages){
-           if(uploadFile.isEmpty()){
-               continue;
-           }
-           
-           
-           // DB작업용 Dto 생성
-           RoomImageDto roomImageDto = new RoomImageDto();
-           roomImageDto.setLocation(AppUtil.saveImage(uploadFile));
-           roomImageDtoList.add(roomImageDto);
-       }
 
        StudyCafeAdminDto studyCafeAdminDto = (StudyCafeAdminDto) session.getAttribute("studyCafeAdminInfo");
         int cafeId = studyCafeAdminDto.getStudy_cafe_id();

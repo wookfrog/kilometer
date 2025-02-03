@@ -138,6 +138,23 @@
   padding: 5px 10px 5px 10px;
   color: #333;
 }
+/* 
+.day-cell:nth-child(7n + 1) { 
+  color: red !important;
+}
+.day-cell:nth-child(7n) { 
+  color: blue !important;
+} */
+
+.sunday {
+    color: red !important;
+    font-weight: bold;
+}
+
+.saturday {
+    color: blue !important;
+    font-weight: bold;
+}
 
 
     </style>
@@ -301,24 +318,6 @@
      
       <!--오프캔버스 내용-->
       <div class="offcanvas offcanvas-bottom rounded-top-4" tabindex="-1" id="offcanvasBottom" aria-labelledby="offcanvasBottomLabel" style="height: 80vh;">
-                                        
-        <!-- <div class="offcanvas-header">
-              <div class="offcanvas-title">
-                <div class="row">
-                  <div class="col">
-                    <h5 id="offcanvasBottomLabel">예약하기</h5>
-                  </div>
-                  <div class="col">
-                    <button class="btn btn-outline-secondary" id="prevMonth">&#8249;</button>
-                    <h5 id="currentMonth" class="m-0"></h5>
-                    <button class="btn btn-outline-secondary" id="nextMonth">&#8250;</button>
-                  </div>
-                </div>
-              </div>
-        </div>
-                   -->
-                               
-
           <div class="offcanvas-body">
             <div class="row pb-2">
               <div class="col-auto ms-auto">
@@ -596,6 +595,13 @@
               const cellDate = new Date(year, month, day);
               cellDate.setHours(0, 0, 0, 0);
 
+               // 요일별 색상 설정 (일요일: 빨간색, 토요일: 파란색)
+               if (cellDate.getDay() === 0) {
+                  dayCell.classList.add("sunday");
+              } else if (cellDate.getDay() === 6) {
+                  dayCell.classList.add("saturday");
+              }
+  
               dayCell.addEventListener('click', () => {
                 selectedDateInput.value = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 
