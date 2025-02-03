@@ -1,5 +1,5 @@
 package com.ja.kilometer.jwm.usermapper;
 
-public class UserSqlMapper {
+public class JWMUserSqlMapper {
 
 }

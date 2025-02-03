@@ -1,5 +1,5 @@
 package com.ja.kilometer.jwm.userservice;
 
-public class UserService {
+public class JWMUserService {
 
 }
