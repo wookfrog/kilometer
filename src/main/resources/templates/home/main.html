@@ -169,7 +169,7 @@
                 </div>
                 <div class="row">
                     <div class="col ms-2 mb-1">
-                        <span class="py-1 px-2 text-white text-center bg-secondary rounded-3 fs-0-7" style="background-color: #804FDE !important;">뉴비</span>
+                        <span id="level" class="py-1 px-2 text-white text-center bg-secondary rounded-3 fs-0-7" style="background-color: #804FDE !important;">뉴비</span>
                     </div>
                 </div>
                 <div class="row mb-2">
@@ -630,8 +630,8 @@
                     <div class="modal-body">
                         <div id="checkOutSelect" class="row d-none">
                             <div class="col">
-                                <div class="row text-center">
-                                    <div class="col">
+                                <div class="row pt-2 text-center">
+                                    <div class="col fs-0-9">
                                         이용이 끝나셨나요?<br>
                                         체크아웃을 진행하시겠습니까?
                                     </div>
@@ -647,7 +647,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div id=checkOutSuccess class="row d-none">
+                        <div id=checkOutSuccess class="row d-none pt-2">
                             <div class="col">
                                 <div class="row text-center">
                                     <div class="col">
@@ -655,7 +655,7 @@
                                     </div>
                                 </div>
                                 <div class="row text-center">
-                                    <div class="col">
+                                    <div class="col fs-0-9">
                                         체크 아웃 완료! <br>
                                         공부 하느라 수고했어~~!
                                     </div>
@@ -750,10 +750,23 @@
 
             const studyTimeHours = document.getElementById('studyTimeHours');
             const nickname = document.getElementById("nickname");
+            const level = document.getElementById('level');
 
             studyTimeHours.innerText = formattedTime(item)
             nickname.innerText = item.nickname;
-            
+            console.log(item)
+            if(item.level_id == 2){
+                level.innerText = '플레이어';
+            }
+
+            if(item.level_id == 3){
+                level.innerText = '프로';
+            }
+
+            if(item.level_id == 4){
+                level.innerText = '마스터';
+            }
+
         }
 
         // 회원 누적 공부시간 포맷터
@@ -910,7 +923,6 @@
             // 경도
             const y = result.y;
             
-
             const xy = {'x': parseFloat(x) , 'y' : parseFloat(y)};
 
             return xy;
@@ -931,9 +943,6 @@
                 formatAddress.push(formattedAddress(element));
             }
 
-
-            // console.log(address);
-        
             // 좌표 가져오기기
             const targetLocation = [];
             for (let index = 0; index < formatAddress.length; index++) {
@@ -964,9 +973,6 @@
                     checkInCafeInfo = e;  // e 전체를 할당
                 }
             }
-
-
-            
 
             console.log(`카페아이디 : ${studycafeId}   카페이름 : ${checkInCafeInfo.cafeInfo.name}`)    
             console.log(`현재 위치: ${latitude}, ${longitude}`);
@@ -1068,7 +1074,6 @@
         // 공부 시간 셋팅
         function updateStudyTime(){
             const studyTime = document.getElementById('studyTime');
-
             studyTime.innerText = calculateStudyTime();
         }
 
@@ -1081,35 +1086,50 @@
             checkOutModal.show();
         }
 
-        // 체크아웃 
-        function checkOutProcess(){
+        // 체크아웃 프로세스 실행
+        async function checkOutProcess(){
             const totaltime = calculateStudyTime(); 
             const hours = parseInt( totaltime.substring(0,2));
             const minutes = totaltime.substring(3,5);
             const decimalTime = hours + (minutes / 60);
             const roundedTime = decimalTime.toFixed(2);
+            let point = 0;  
+
+            if(hours == 0){
+                point = minutes / 30 * 10;
+            }else{
+                point = (hours * 2) * 10;
+                point = point + (minutes / 30 * 10);
+            }
+
             console.log(totaltime);
             console.log(hours);
             console.log(minutes);
             console.log(decimalTime);
             console.log(roundedTime);
+            console.log("포인트 " + parseInt(point))
 
-            fetch(`/api/staff/checkOut`,{
+            await callCheckOut(roundedTime, parseInt(point))            
+        }
+
+        // 체크아웃 진행(fetch)
+        async function callCheckOut(roundedTime,point){
+            const r = await fetch(`/api/staff/checkOut`,{
                 method:"PUT",
                 headers:{
                     "Content-Type" : "application/x-www-form-urlencoded"
                 },
-                body:`exitTime=${roundedTime}`
+                body:`exitTime=${roundedTime}&point=${point}`
             })
-            .then(r => r.json())
-            .then(response => {
-                const item = response.result;
-                const kiloCheckIn = document.getElementById('kiloCheckIn');
-                const kiloCheckOut = document.getElementById('kiloCheckOut');
-                const studyTimeContainer = document.getElementById('studyTimeContainer');
-                const checkOutSelect = document.getElementById("checkOutSelect");
-                const checkOutSuccess = document.getElementById("checkOutSuccess");
-            
+            const response = await r.json();
+        
+            const item = response.result;
+            const kiloCheckIn = document.getElementById('kiloCheckIn');
+            const kiloCheckOut = document.getElementById('kiloCheckOut');
+            const studyTimeContainer = document.getElementById('studyTimeContainer');
+            const checkOutSelect = document.getElementById("checkOutSelect");
+            const checkOutSuccess = document.getElementById("checkOutSuccess");
+        
             if(item == 'success'){
                 clearInterval(intervalId);
                 kiloCheckIn.classList.remove("d-none");
@@ -1118,10 +1138,10 @@
                 checkOutSelect.classList.add('d-none');
                 checkOutSuccess.classList.remove('d-none');
                 checkOutModal.show();
-                getUserInfo();
+                await getUserInfo();
                 
-                }
-            })
+            }
+            
         }
 
         

@@ -15,6 +15,7 @@ import com.ja.kilometer.home.service.HomeService;
 import com.ja.kilometer.jwm.dto.RestResponseDto;
 import com.ja.kilometer.kdy.dto.AttendanceLogDto;
 import com.ja.kilometer.kdy.dto.UserDto;
+import com.ja.kilometer.kdy.dto.UserPointDto;
 import com.ja.kilometer.lhr.dto.StaffDto;
 import com.ja.kilometer.lhr.service.StaffService;
 import com.ja.kilometer.psh.dto.StudyCafeAdminDto;
@@ -48,12 +49,14 @@ public class RestStaffController {
     public RestResponseDto getUserInfo(HttpSession session){
         RestResponseDto responseDto = new RestResponseDto();
         UserDto userInfo = (UserDto)session.getAttribute("userInfo");
+        
         if(userInfo != null){
             userInfo.setAccount_name(null);
             userInfo.setPassword(null);
             responseDto.add("userInfo",userInfo);
 
         }
+
         return responseDto;
     }
     
@@ -177,19 +180,28 @@ public class RestStaffController {
         return respnoseDto;
     }
 
+    /**
+     * 체크아웃 (퇴실 체크) 
+     * @param session
+     * @param exitTime
+     * @return
+     */
     @PutMapping("checkOut")
-    public RestResponseDto checkOut(HttpSession session, @RequestParam("exitTime")double exitTime){
+    public RestResponseDto checkOut(HttpSession session, 
+                                    @RequestParam("exitTime")double exitTime, 
+                                    @RequestParam("point")int point){
         RestResponseDto responseDto = new RestResponseDto();
         UserDto userInfo = getSessionUserInfo(session);
         int result = staffService.exitTimeUpdate(userInfo.getId(),exitTime);
+        staffService.createPoint(userInfo.getId(), point);
         if(result == 1){
             responseDto.setResult("success");
             responseDto.setMessage("퇴실완료");
         }else{
             responseDto.setResult("fail");
             responseDto.setMessage("퇴실실패");
-
         }
+
         return responseDto;
     }
 

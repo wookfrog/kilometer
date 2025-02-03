@@ -3,9 +3,7 @@ package com.ja.kilometer.kakao.controller;
 import java.io.IOException;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -15,7 +13,6 @@ import com.ja.kilometer.jwm.dto.RestResponseDto;
 import com.ja.kilometer.kakao.dto.KakaoApproveResponseDto;
 import com.ja.kilometer.kakao.dto.KakaoResponseDto;
 import com.ja.kilometer.kakao.dto.KakaopayRequestDto;
-import com.ja.kilometer.kakao.service.KakaoMapService;
 import com.ja.kilometer.kakao.service.KakaoPayService;
 
 import jakarta.servlet.http.HttpServletResponse;
@@ -26,8 +23,7 @@ public class RestKakaoController {
 
     @Autowired
     private KakaoPayService kakaoPayService;
-    @Autowired
-    private KakaoMapService kakaoMapService;
+
     /**
      * 카카오페이 준비
      * 정상 요청이면 url 넘겨 받음
