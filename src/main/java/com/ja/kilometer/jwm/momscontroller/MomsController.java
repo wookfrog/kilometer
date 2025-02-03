@@ -141,7 +141,9 @@ public class MomsController {
     }
 
     @RequestMapping("childrenSelectPage")
-    public String childrenSelectPage(  ){
+    public String childrenSelectPage( HttpSession session , Model model){
+        ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
+        model.addAttribute("parentUserInfo", parentUserDto);
 
         return "jwm/moms/childrenSelectPage";
     }

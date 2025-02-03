@@ -192,13 +192,16 @@
 
                 // console.log(userId);
                 // console.log(response.data.isCheckIn); 
+                const checkInBadge= document.getElementById("checkInBadge");
                 if(response.data.isCheckIn != null){
-                    document.getElementById("checkInBadge").innerText = '입실중';
+                    checkInBadge.innerText = '입실중';
+                    checkInBadge.style.backgroundColor="#6F14DC";
+
                     entryTime = new Date(response.data.isCheckIn.entry_time);
                     updateTime();
 
                 }else{
-                    document.getElementById("checkInBadge").innerText = '미입실';
+                    checkInBadge.innerText = '미입실';
 
 
                 }
