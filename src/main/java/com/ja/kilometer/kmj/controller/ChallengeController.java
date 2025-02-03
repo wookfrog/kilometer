@@ -47,7 +47,7 @@ public class ChallengeController {
         Map<String, Object> data = challengeService.getChallengeList(0, challenge_type, user_id, orderBy);
 
         // 최소 인원 미달 챌린지 폭파
-        challengeService.dropEmptyChallenge();
+        // challengeService.dropEmptyChallenge();
 
         model.addAttribute("userInfo", userInfo);
         model.addAttribute("challengeList", data.get("challengeList"));

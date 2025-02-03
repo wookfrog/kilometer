@@ -119,7 +119,7 @@ public interface ChallengeSqlMapper {
   public void updatePlayerStatusToQuit(@Param("user_id") int user_id, @Param("challenge_id") int challenge_id);
 
   // 최소 인원 미달 사용자 포인트 반환
-//   public void refundEntryPointsForCancelledChallenges();
+ public void refundEntryPointsForCancelledChallenges();
 
   // 최소 인원 미달 참가자정보 삭제
   public void purgeInvalidChallengeEntries();
