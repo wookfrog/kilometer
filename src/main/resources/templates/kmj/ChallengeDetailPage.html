@@ -201,6 +201,12 @@
             overflow-x: hidden;
             /* 좌우 스크롤 불가 */
         }
+
+        .join .x-btn {
+            position: absolute;
+            top: 10px; /* 위에서 10px */
+            right: 10px; /* 오른쪽에서 10px */
+        }
     </style>
 
     <script>
@@ -225,47 +231,6 @@
             document.getElementById('participantModal').style.display = 'none';
         }
 
-        function cancelParticipation(button) {
-            let challenge_id = button.getAttribute("data-challenge-id");
-
-            if (!confirm("정말 참가 취소하시겠습니까?")) {
-                return;
-            }
-
-            fetch("/api/challenge/cancelAll", {
-                method: 'POST',
-                headers: {
-                    "Content-Type": "application/x-www-form-urlencoded"
-                },
-                body: "challenge_id=" + encodeURIComponent(challenge_id)
-            })
-                .then(response => response.json()) // 서버에서 JSON 응답 받음
-                .then(data => {
-                    console.log("[DEBUG] 서버 응답 데이터:", data); // 서버 응답 확인
-
-                    if (data.result === "success") {
-                        alert("챌린지 참가가 취소되었습니다."); // 성공 메시지 출력
-
-                        // 챌린지 삭제 여부 확인 후 이동 처리
-                        if (data.data && typeof data.data.challengeDeleted !== "undefined") {
-                            if (data.data.challengeDeleted) {
-                                console.log("[DEBUG] 챌린지가 삭제됨 → 메인 페이지로 이동");
-                                window.location.href = "/challenge/mainPage"; // 챌린지 목록 페이지로 이동
-                            } else {
-                                console.log("[DEBUG] 챌린지가 남아 있음 → 새로고침");
-                                window.location.reload(); // 챌린지가 남아 있다면 현재 페이지 새로고침
-                            }
-                        } else {
-                            console.error("[ERROR] challengeDeleted 값이 응답에 없음! 데이터:", data);
-                            window.location.reload(); // 예외처리로 안전하게 새로고침
-                        }
-                    } else {
-                        alert(data.reason); // 실패 시, 이유 출력
-                    }
-                })
-                .catch(error => console.error("[ERROR] 참가 취소 중 오류 발생:", error));
-        }
-
         function joinChallenge() {
             let challenge_id = document.querySelector(".join-btn").getAttribute("data-challenge-id");
 
@@ -276,21 +241,62 @@
                 },
                 body: "challenge_id=" + encodeURIComponent(challenge_id)
             })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.result == "SUCCESS") {
-                        alert("챌린지 참가 완료");
-                        location.reload();
+            .then(response => response.json())
+            .then(data => {
+                if (data.result == "SUCCESS") {
+                    alert("챌린지 참가 완료");
+                    location.reload();
+                } else {
+                    alert(data.reason);
+                }
+            })
+        }
+
+        function cancelParticipation(button) {
+            let challenge_id = button.getAttribute("data-challenge-id");
+
+            if (!confirm("정말 개설을 취소하시겠습니까?")) {
+                return;
+            }
+
+            fetch("/api/challenge/cancelAll", {
+                method: 'POST',
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: "challenge_id=" + encodeURIComponent(challenge_id)
+            })
+            .then(response => response.json()) // 서버에서 JSON 응답 받음
+            .then(data => {
+                console.log("[DEBUG] 서버 응답 데이터:", data); // 서버 응답 확인
+
+                if (data.result === "success") {
+                    alert("챌린지 개설이 취소되었습니다."); // 성공 메시지 출력
+
+                    // 챌린지 삭제 여부 확인 후 이동 처리
+                    if (data.data && typeof data.data.challengeDeleted !== "undefined") {
+                        if (data.data.challengeDeleted) {
+                            console.log("[DEBUG] 챌린지가 삭제됨 → 메인 페이지로 이동");
+                            window.location.href = "/challenge/mainPage"; // 챌린지 목록 페이지로 이동
+                        } else {
+                            console.log("[DEBUG] 챌린지가 남아 있음 → 새로고침");
+                            window.location.reload(); // 챌린지가 남아 있다면 현재 페이지 새로고침
+                        }
                     } else {
-                        alert(data.reason);
+                        console.error("[ERROR] challengeDeleted 값이 응답에 없음! 데이터:", data);
+                        window.location.reload(); // 예외처리로 안전하게 새로고침
                     }
-                })
+                } else {
+                    alert(data.reason); // 실패 시, 이유 출력
+                }
+            })
+            .catch(error => console.error("[ERROR] 개설 취소 중 오류 발생:", error));
         }
 
         function withdrawParticipation(button) {
             let challenge_id = button.getAttribute("data-challenge-id");
 
-            if (!confirm("정말 참가 취소하시겠습니까?")) {
+            if (!confirm("정말 참가를 취소하시겠습니까?")) {
                 return;
             }
 
@@ -301,15 +307,15 @@
                 },
                 body: "challenge_id=" + encodeURIComponent(challenge_id)
             })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.result === "success") {
-                        alert("챌린지 참가가 취소되었습니다.");
-                        window.location.reload(); // 취소 성공 시 새로고침
-                    } else {
-                        alert(data.reason);
-                    }
-                })
+            .then(response => response.json())
+            .then(data => {
+                if (data.result === "success") {
+                    alert("챌린지 참가가 취소되었습니다.");
+                    window.location.reload(); // 취소 성공 시 새로고침
+                } else {
+                    alert(data.reason);
+                }
+            })
         }
 
 
@@ -377,7 +383,10 @@
             <button class="player-count-btn" onclick="openParticipantModal()"
                 th:text="'참가자 ' + ${participantCount} + '명'">
             </button>
-            <button class="player-cancel-btn" onclick="openModal()" th:attr="data-challenge-id=${challengeDto.id}">
+            <button class="player-cancel-btn" th:if="${isOwner}" onclick="openModal()" th:attr="data-challenge-id=${challengeDto.id}">
+                개설 취소
+            </button>
+            <button class="player-cancel-btn" th:unless="${isOwner}" onclick="openModal()" th:attr="data-challenge-id=${challengeDto.id}">
                 참가 취소
             </button>
         </div>
@@ -391,7 +400,7 @@
                 </div>
                 <div class="cancel-modal-footer">
                     <button class="cancel-btn" onclick="closeModal()">취소</button>
-                    <button class="confirm-btn" th:if="${isOwner}" onclick="withdrawParticipation(this)"
+                    <button class="confirm-btn" th:if="${isOwner}" onclick="cancelParticipation(this)"
                         th:attr="data-challenge-id=${challengeDto.id}">
                         확인
                     </button>
@@ -437,7 +446,8 @@
                     </div>
                 </div>
                 <!-- 참가 이전 템플릿 : 보유 포인트 충분하면 -->
-                <div th:unless="${currentPoint lt challengeDto.entry_points}">
+                <div th:unless="${currentPoint lt challengeDto.entry_points}" class="join">
+                    <button onclick="closeModal()" class="x-btn">&times;</button>
                     <div class="modal-header">
                         <span class="fs-0-8">챌린지에 참여하시겠습니까?</span>
                     </div>
@@ -517,7 +527,9 @@
 
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
-            </script>
+        </script>
+
+        
 </body>
 
 </html>

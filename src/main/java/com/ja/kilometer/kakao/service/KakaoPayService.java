@@ -82,26 +82,13 @@ public class KakaoPayService {
         requestBody.put("partner_order_id", partner_order_id);
         requestBody.put("partner_user_id", partner_user_id);
         requestBody.put("pg_token", pgToken);
+        
         HttpEntity<Map<String,Object>> requestEntity = new HttpEntity<>(requestBody, this.getHeaders()); 
-        System.out.println();
-        System.out.println();
-        System.out.println();
-        System.out.println(requestEntity);
-        System.out.println();
-        System.out.println();
-        System.out.println();
 
         kakaoApprove = restTemplate.postForObject(
             KAKAO_PAY_APPROVE_URL, 
             requestEntity,
             KakaoApproveResponseDto.class);
-        System.out.println();
-        System.out.println();
-        System.out.println();
-        System.out.println(kakaoApprove);
-        System.out.println();
-        System.out.println();
-        System.out.println();
 
         return kakaoApprove;
 

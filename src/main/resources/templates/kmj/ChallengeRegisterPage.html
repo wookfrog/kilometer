@@ -81,8 +81,9 @@
             text-align: center; /* 텍스트 중앙 정렬 */
         }
 
-        .date-confirm-btn:hover {
-            background-color: #6C25DE; /* 호버 상태 */
+        .date-confirm-btn.active {
+            background-color: #6C25DE;
+            cursor: pointer;
         }
 
         .period-input {
@@ -344,11 +345,20 @@
 
             // 이미지 등록
             document.getElementById('challenge_image_url').addEventListener('change', (event) => {
-                const file = event.target.files[0]; // 파일 가져오기
+                const maxFiles = 1; // 업로드 1장으로 제한
+                const files = event.target.files; // 파일 가져오기
+
+                if(files.length > maxFiles) {
+                    alert(`이미지는 최대 1장까지만 업로드할 수 있습니다.`);
+                    event.target.value = "";
+                    return;
+                }
+
+                const file = files[0];
                 if (file) {
                     const reader = new FileReader(); // FileReader 객체 생성
                     reader.onload = () => {
-                        const preview = document.getElementById('challenge_image_url_preview'); // 미리보기 태그 선택
+                        const preview = document.getElementById('challenge_image_url_preview'); // 미리보기
                         preview.src = reader.result; // 파일 데이터를 이미지 src로 설정
                         preview.style.display = 'block'; // 이미지 표시
                     };
@@ -377,8 +387,19 @@
                 document.getElementById('dateModalContainer').style.display = 'flex'; // 모달 열기
             };
             
-            // 모달 숨기기기
+            // 모달 숨기기
             window.closeDatePicker = function () {
+                const confirmBtn = document.querySelector('.date-confirm-btn');
+                confirmBtn.classList.remove('active');
+
+                // 입력된 날짜 초기화
+                document.getElementById('start_date').value = '';
+                document.getElementById('end_date').value = '';
+                document.getElementById('period').value = '';
+                document.getElementById('start_date_hidden').value = '';
+                document.getElementById('end_date_hidden').value = '';
+
+                // 모달 닫기
                 document.getElementById('dateModalContainer').style.display = 'none';
             };
 
@@ -386,6 +407,7 @@
             window.confirmPeriod = function () {
                 const startDate = document.getElementById('start_date').value;
                 const endDate = document.getElementById('end_date').value;
+                const confirmBtn = document.querySelector('.date-confirm-btn');
 
                 if (!startDate || !endDate) {
                     alert('시작일과 종료일을 모두 선택해주세요.');
@@ -412,7 +434,17 @@
                 document.getElementById('start_date_hidden').value = startDate;
                 document.getElementById('end_date_hidden').value = formattedEndDateTime;
                 document.getElementById('dateModalContainer').style.display = 'none'; // 모달 닫기
+
+                // 버튼 스타일 변경 (클래스 추가)
+                confirmBtn.classList.add('active');
             };
+
+            // 종료일 선택 시 버튼 활성화
+            document.getElementById('end_date').addEventListener('change', function () {
+                const confirmBtn = document.querySelector('.date-confirm-btn');
+                confirmBtn.classList.add('active');
+            });
+            
 
             // 챌린지 타입 초기화
             let currentInputContainer = null;
@@ -663,7 +695,7 @@
                             style="width: 100%; max-width: 300px; display: none; object-fit: contain;" />
                     </div>
                     <!-- 파일 업로드 -->
-                    <input type="file" id="challenge_image_url" name="challenge_image_url" class="form-control mt-2" multiple accept="image/*"/>
+                    <input type="file" id="challenge_image_url" name="challenge_image_url" class="form-control mt-2" accept="image/*"/>
                     <button type="submit" class="challenge-open-btn">개설하기</button>
                 </form>
             </div>

@@ -88,4 +88,9 @@
         WHERE scp.study_cafe_id = #{study_cafe_id} AND scp.is_deleted = "false"
     </select>
 
+    <!-- 요금제 ID로 요금제 조회 -->
+    <select id="getProductById" resultType="com.ja.kilometer.psh.dto.StudyCafeProductDto">
+        SELECT * FROM study_cafe_product WHERE id = #{productId}
+    </select>
+
 </mapper>

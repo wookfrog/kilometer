@@ -99,21 +99,29 @@ public class ReservationService {
         return list;
     }
 
-    public List<StudyRoomDto> studyRoomList(int cafeId){
+    public List<Map<String,Object>> studyRoomList(int cafeId){
+
+        List<Map<String,Object>> list = new ArrayList<>();
         
 
         List<StudyRoomDto> studyRoomList = reservationMapper.studyRoomList(cafeId);
         
+        
 
-        // for(StudyRoomDto studyRoomDto : studyRoomList){
+        for(StudyRoomDto studyRoomDto : studyRoomList){
 
-        //     Map<String,Object> map = new HashMap<>();
-        //     map.put("studyRoomDto", studyRoomDto);
+            List<RoomAmenities> RoomAmenities = reservationMapper.roomAmenitiesInfo(studyRoomDto.getId()); 
 
-        //     list.add(map);
-        // }
+            System.out.println(RoomAmenities);
+            Map<String,Object> map = new HashMap<>();
+            map.put("studyRoomDto", studyRoomDto);
+            map.put("RoomAmenities", RoomAmenities);
 
-        return studyRoomList;
+
+            list.add(map);
+        }
+
+        return list;
     }
 
     //유저용 스터디룸 리스트

@@ -55,4 +55,10 @@ public class UserController {
       model.addAttribute("cafe_info", cafe_info);
       return "psh/viewCafeDetailPage";
   }
+
+  // 리뷰 전체보기 페이지
+  @RequestMapping("allReviewsPage")
+  public String allReviewsPage() {
+    return "psh/allReviewsPage";
+  }
 }

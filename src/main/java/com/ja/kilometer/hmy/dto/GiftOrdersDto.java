@@ -9,8 +9,10 @@ public class GiftOrdersDto {
     private int id;
 	private int product_id;
 	private int category_id;
-	private int student_id;
+	private int user_id;
 	private int barcode_id;
+	private int quantity;
+	private int total_price;
 	private String status;
 	private Date created_at;
 }

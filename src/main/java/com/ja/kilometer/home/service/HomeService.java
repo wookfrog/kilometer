@@ -1,5 +1,7 @@
 package com.ja.kilometer.home.service;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -28,7 +30,7 @@ public class HomeService {
     }
 
     // 유효한 스터디 카페 결제 정보 가져오기
-    public StudyCafeDto findValidStudyCafesByUserId(int userId){
+    public List<StudyCafeDto> findValidStudyCafesByUserId(int userId){
     return homeMapper.findValidStudyCafesByUserId(userId);
     }
 }

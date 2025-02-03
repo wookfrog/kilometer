@@ -6,18 +6,21 @@ import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.ja.kilometer.home.mapper.HomeMapper;
 import com.ja.kilometer.kdy.dto.AttendanceLogDto;
 import com.ja.kilometer.kdy.dto.UserDto;
+import com.ja.kilometer.kdy.dto.UserPointDto;
 import com.ja.kilometer.lhr.dto.StaffDto;
 import com.ja.kilometer.lhr.mapper.StaffMapper;
 import com.ja.kilometer.psh.dto.StudyCafeAdminDto;
-import com.ja.kilometer.psh.dto.StudyCafeDto;
 
 @Service
 public class StaffService {
 
     @Autowired
     StaffMapper staffMapper;
+    @Autowired
+    HomeMapper homeMapper;
 
     /**
      * 회원 로그인 확인
@@ -55,6 +58,22 @@ public class StaffService {
     public int exitTimeUpdate(int userId, double exitTime){
         AttendanceLogDto attendanceLogDto = staffMapper.ischeckIn(userId);
         staffMapper.totalTimeUpdate(userId,exitTime);
+        UserDto userDto = homeMapper.findById(userId);
+        double totalHours = userDto.getTotal_hours();
+        int level = userDto.getLevel_id();
+
+        if((totalHours < 500 && totalHours >= 50) && level != 2){
+            staffMapper.updateLevel(userId, 2);
+        }
+
+        if((totalHours < 1500 && totalHours >= 500) && level != 3){
+            staffMapper.updateLevel(userId, 3);
+        }
+
+        if(totalHours >= 1500 && level != 4){
+            staffMapper.updateLevel(userId, 4);
+        }
+
         return staffMapper.exitTimeUpdate(attendanceLogDto.getId(), exitTime);
     }
 
@@ -110,6 +129,18 @@ public class StaffService {
     public boolean isNickname(String nickname){
         return staffMapper.isNickname(nickname) == 0 ? true : false;
 
+    }
+    
+    /**
+     * 포인트 추가
+     * @param params
+     */
+    public void createPoint(int userId, int point){
+        UserPointDto userPointDto = new UserPointDto();
+        userPointDto.setUser_id(userId);
+        userPointDto.setPlus_point(point);
+        userPointDto.setType_id(1);
+        staffMapper.createPoint(userPointDto);
     }
 
     

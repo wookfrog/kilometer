@@ -53,7 +53,13 @@ public class ReservatationController {
     @RequestMapping("roomPage")
     public String roomPage(Model model, HttpSession session) {
 
+
         StudyCafeAdminDto studyCafeAdminDto = (StudyCafeAdminDto) session.getAttribute("studyCafeAdminInfo");
+
+        if(studyCafeAdminDto == null){
+            return "redirect:/cafe/loginPage";
+        }
+
         int cafeId = studyCafeAdminDto.getStudy_cafe_id();
 
         model.addAttribute("roomList", reservationService.studyRoomList(cafeId));

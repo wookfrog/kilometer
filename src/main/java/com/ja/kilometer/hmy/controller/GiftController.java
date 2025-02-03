@@ -11,9 +11,13 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.ja.kilometer.hmy.dto.GiftOrdersDto;
 import com.ja.kilometer.hmy.dto.GiftProductDto;
 import com.ja.kilometer.hmy.service.GiftService;
+import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.util.AppUtil;
+
+import jakarta.servlet.http.HttpSession;
 
 @Controller
 @RequestMapping("gift")
@@ -61,5 +65,59 @@ public class GiftController {
 
         return "redirect:/gift/giftListPage";
     }
+
+    @RequestMapping("giftOrderPage")
+    public String giftOrderPage(HttpSession session, Model model, @RequestParam("id") int id){
+
+        GiftProductDto giftProductDto = giftService.findGiftProduct(id);
+        UserDto userInfo = (UserDto)session.getAttribute("userInfo");
+        String formattedPrice = String.format("%,d", giftProductDto.getPrice());
+
+        model.addAttribute("giftProductDto", giftProductDto);
+        model.addAttribute("userInfo", userInfo);
+        model.addAttribute("formattedPrice", formattedPrice);
+
+        return "hmy/giftOrderPage";
+    }
+
+    @RequestMapping("giftOrderProcess")
+    public String giftOrderProcess(HttpSession session, GiftOrdersDto giftOrdersDto){
+       
+        UserDto userInfo = (UserDto)session.getAttribute("userInfo");
+        
+        int userPk = userInfo.getId();
+        giftOrdersDto.setUser_id(userPk);
+
+        giftService.giftOrderProcess(giftOrdersDto);
+
+        return "redirect:/gift/giftOrderCompletePage?user_id=" + userPk;
+    }
+
+    @RequestMapping("giftOrderListPage")
+    public String giftOrderListPage(Model model){
+
+        List<Map<String, Object>> list = giftService.giftOrderList();
+
+        model.addAttribute("list", list);
+
+        return "hmy/giftOrderListPage";
+    }
+
+    @RequestMapping("giftOrderCompletePage")
+    public String giftOrderCompletePage(HttpSession session, Model model, @RequestParam("user_id") int user_id){
+
+        Map<String, Object> result = giftService.findLastOrder(user_id);
+        UserDto userInfo = (UserDto)session.getAttribute("userInfo");
+
+        model.addAttribute("giftOrdersDto", result.get("giftOrdersDto"));
+        model.addAttribute("giftProductDto", result.get("giftProductDto"));
+        model.addAttribute("userInfo", userInfo);
+        model.addAttribute("formattedPrice", result.get("formattedPrice"));
+        model.addAttribute("userPointDto", result.get("userPointDto"));
+        model.addAttribute("formattedTotalPrice", result.get("formattedTotalPrice"));
+
+        return "hmy/giftOrderCompletePage";
+}
+
 
 }

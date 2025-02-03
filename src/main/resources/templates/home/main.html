@@ -56,6 +56,12 @@
             display: inline-block !important;
         
         }
+        .top-button:hover{
+            background-color: #F9F6FD !important;
+            color:#804FDE !important;
+            border: 1px solid #804FDE !important;
+        }
+        
         .touch-btn{
             padding-top: 0.1rem;
             padding-bottom: 0.1rem;
@@ -154,7 +160,7 @@
         <div class="row py-2 bg-maint-img"></div>
         <div class="row bg-maint-img position-relative">
             <div class="col align-self-end mb-4">
-                <div class="row">
+                <div class="row d-none">
                     <div class="col ms-2 fs-0-7">
                         위도 : <span id="latitude"></span><br>
                         경도 : <span id="longitude"></span><br>
@@ -163,22 +169,22 @@
                 </div>
                 <div class="row">
                     <div class="col ms-2 mb-1">
-                        <span class="py-1 px-2 text-white text-center bg-secondary rounded-3 fs-0-7" style="background-color: #804FDE !important;">뉴비</span>
+                        <span id="level" class="py-1 px-2 text-white text-center bg-secondary rounded-3 fs-0-7" style="background-color: #804FDE !important;">뉴비</span>
                     </div>
                 </div>
                 <div class="row mb-2">
                     <div class="col ms-2">
-                        <span class="text-white text-804FDE fw-bold fs-0-9" >별명입니다.</span>
+                        <span id="nickname" class="text-white text-804FDE fw-bold fs-0-8 ms-1" ></span>
                     </div>
                 </div>
                 <div class="row mb-2">
                     <div class="col ms-2 text-804FDE fw-bold">
-                        <span class="text-white text-804FDE fw-bold fs-1-3">00h 00m</span><span class="ms-2">기록</span> 
+                        <span id="studyTimeHours" class="text-white text-804FDE fw-bold fs-1-2 ms-1"></span> 
                         <i class="bi bi-arrow-right fw-bold bg-body-secondary px-1 rounded-5 ms-2"></i>
                     </div>
                 </div>
             </div>
-            <div class="col-5 align-self-end ms-auto text-end mb-4">
+            <div class="col-5 align-self-end ms-auto text-end mb-4 me-2">
                 <img class="img-fluid" src="/public/image/home/레오_v3.png" style="height: 15vh;" alt="">
             </div>
         </div>
@@ -566,14 +572,14 @@
         </div>
         <div id="popover-content" class="row d-none">
             <div class="col fs-0-6">
-                공부왕 꿈나무 : 총 공부시간이 높은 킬로(학생)<br>
-                다 큰 공부왕 : 총 공부시간이 높은 킬로(성인)<br>
-                라이징 스타 : 전 주 대비 공부시간 급상승 킬로<br>
-                챌린지 달려 : 챌린지로 포인트를 많이 쌓은 킬로<br>
-                브루주아 : 포인트를 제일 많이 모은 킬로<br>
-                FLEX : 기프티콘 구매 포인트가 많은 킬로<br>
-                리스펙 : 리스펙 가장 많이 받은 킬로<br>
-                중.꺽.출 : 연속출석일이 가장 높은 킬로
+                <b>공부왕 꿈나무</b> : 총 공부시간이 높은 킬로(학생)<br>
+                <b>다 큰 공부왕</b> : 총 공부시간이 높은 킬로(성인)<br>
+                <b>라이징 스타</b> : 전 주 대비 공부시간 급상승 킬로<br>
+                <b>챌린지 달려</b> : 챌린지로 포인트를 많이 쌓은 킬로<br>
+                <b>브루주아</b> : 포인트를 제일 많이 모은 킬로<br>
+                <b>FLEX</b> : 기프티콘 구매 포인트가 많은 킬로<br>
+                <b>리스펙</b> : 리스펙 가장 많이 받은 킬로<br>
+                <b>중.꺽.출</b> : 연속출석일이 가장 높은 킬로
             </div>
 
         </div>
@@ -624,9 +630,10 @@
                     <div class="modal-body">
                         <div id="checkOutSelect" class="row d-none">
                             <div class="col">
-                                <div class="row">
-                                    <div class="col">
-                                        체크아웃 할꺼야??? 
+                                <div class="row pt-2 text-center">
+                                    <div class="col fs-0-9">
+                                        이용이 끝나셨나요?<br>
+                                        체크아웃을 진행하시겠습니까?
                                     </div>
                                 </div>
                                 <div class="row px-3 pt-3">
@@ -640,17 +647,17 @@
                                 </div>
                             </div>
                         </div>
-                        <div id=checkOutSuccess class="row d-none">
+                        <div id=checkOutSuccess class="row d-none pt-2">
                             <div class="col">
-                                <div class="row">
+                                <div class="row text-center">
                                     <div class="col">
                                         😎
                                     </div>
                                 </div>
-                                <div class="row">
-                                    <div class="col">
+                                <div class="row text-center">
+                                    <div class="col fs-0-9">
                                         체크 아웃 완료! <br>
-                                        공부 하느라 수고~~
+                                        공부 하느라 수고했어~~!
                                     </div>
                                 </div>
                                 <div class="row px-3 pt-3">
@@ -669,33 +676,34 @@
 
         <div th:replace="~{home/common/nav::userBottomNav}"></div>
         
-       
+        
     </div>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <script>
         let checkinModal = bootstrap.Modal.getOrCreateInstance(document.getElementById('checkinModal'));
         let checkOutModal = bootstrap.Modal.getOrCreateInstance(document.getElementById('checkOutModal'));
+        let popover = bootstrap.Popover.getOrCreateInstance('#example',{html:true});
+        let popoverTimeoutDuration = 5000;
+        let popoverTimeout;
+        let userInfo = null;
 
         window.addEventListener('DOMContentLoaded',async ()=>{
+            await getUserInfo();
             await ischeckIn();
             getLocation();
-            getUserInfo();
         })
 
         // document.addEventListener("DOMContentLoaded", function () {
         //     var carouselElement = document.querySelector("#reportCarousel");
         //     var carousel = new bootstrap.Carousel(carouselElement, {
-        //         touch: true
-        //     });
-        // });
-
-        document.addEventListener('DOMContentLoaded', function () {
-            // 1. Popover 인스턴스 생성 또는 가져오기
+            //         touch: true
+            //     });
+            // });
             
-            const popover = bootstrap.Popover.getOrCreateInstance('#example',{html:true});
-            let popoverTimeoutDuration = 5000;
-            let popoverTimeout;
+            document.addEventListener('DOMContentLoaded', function () {
+                // 1. Popover 인스턴스 생성 또는 가져오기
+            
 
             // 2. 버튼 클릭 시 Popover 내용 변경
             document.getElementById('example').addEventListener('click', function () {
@@ -729,20 +737,47 @@
             });
         });
 
-        let userInfo = null;
-        function getUserInfo(){
-            fetch(`/api/staff/getUserInfo`)
-            .then(r => r.json())
-            .then(response => {
-                const item = response.data.userInfo;
-                if(item == null){
-                    return location.href = '/home/login';
-                }
+        // 유저 정보 가져오기
+        async function getUserInfo(){
+            const r = await fetch(`/api/staff/getUserInfo`)
+            const response = await r.json();
+            
+            const item = response.data.userInfo;
+            
+            if(item == null){
+                return location.href = '/home/login';
+            }
 
-                userInfo = item;
-                console.log(userInfo);
-                
-            })
+            const studyTimeHours = document.getElementById('studyTimeHours');
+            const nickname = document.getElementById("nickname");
+            const level = document.getElementById('level');
+
+            studyTimeHours.innerText = formattedTime(item)
+            nickname.innerText = item.nickname;
+            console.log(item)
+            if(item.level_id == 2){
+                level.innerText = '플레이어';
+            }
+
+            if(item.level_id == 3){
+                level.innerText = '프로';
+            }
+
+            if(item.level_id == 4){
+                level.innerText = '마스터';
+            }
+
+        }
+
+        // 회원 누적 공부시간 포맷터
+        function formattedTime(item){
+            const h = Math.floor(item.total_hours);
+            const m = Math.round((item.total_hours-h) * 60);
+
+            // 00h00m 형식식
+            const formattedHours = String(h).padStart(2,'0');
+            const formattedMinutes = String(m).padStart(2,'0');
+            return `${formattedHours}h ${formattedMinutes}m  기록`;
         }
 
 
@@ -844,18 +879,22 @@
             .then(response => {
                 const data = response;
                 if(data.result == 'success'){
-                    console.log(data.message);
+                    // console.log(data.message);
                     const cafeInfo = data.data.cafeInfo;
                     console.log(cafeInfo)
-                    const address = cafeInfo.city + ' ' + cafeInfo.district + ' ' + cafeInfo.neighborhood + ' ' + cafeInfo.detail_address;
-                    studycafeId = cafeInfo.id;
-                    console.log(address);
-                    checkProximity(address);
+                    // studycafeId = cafeInfo.id;
+                    // console.log(address);
+                    checkProximity(cafeInfo);
                 }else{
                     console.log(data.message);
                 }
                 
             })
+        }
+        // 주소 포멧멧
+        function formattedAddress(cafeInfo){
+            const formattAddress = cafeInfo.city + ' ' + cafeInfo.district + ' ' + cafeInfo.neighborhood + ' ' + cafeInfo.detail_address;
+            return formattAddress;
         }
 
         // Haversine 공식: 두 지점 간 거리 계산 (단위: 미터)
@@ -884,10 +923,9 @@
             // 경도
             const y = result.y;
             
-            console.log(result.x);
-            console.log(result.y);
+            const xy = {'x': parseFloat(x) , 'y' : parseFloat(y)};
 
-            return result;
+            return xy;
             
         }
        
@@ -897,49 +935,88 @@
             const checkinText = document.getElementById('checkinText');
             const checkInFail = document.getElementById('checkInFail');
             const checkInSuccess = document.getElementById('checkInSuccess');
-            try {
-                const targetLocation = await getCoordinates(address);
 
-                const distance = getDistance(
-                    latitude, longitude,
-                    targetLocation.y, targetLocation.x
-                );
+            // 주소 형식 변환
+            const formatAddress = [];
+            for (let index = 0; index < address.length; index++) {
+                const element = address[index];
+                formatAddress.push(formattedAddress(element));
+            }
 
-                console.log(distance);
+            // 좌표 가져오기기
+            const targetLocation = [];
+            for (let index = 0; index < formatAddress.length; index++) {
+                const e = formatAddress[index];
+                const cafe = {
+                    "location": await getCoordinates(e),
+                    "cafeInfo": address[index]
+                };
+                targetLocation.push(cafe);
+            }
 
-                console.log(`현재 위치: ${latitude}, ${longitude}`);
-                console.log(`목적지 위치: ${targetLocation.y}, ${targetLocation.x}`);
-                console.log(`두 지점 간 거리: ${distance.toFixed(2)}m`);
+            
+            // console.log("=======좌표값======");
+            // console.log(targetLocation);
+            // console.log(address)
+            // console.log("===================");
 
-                if (distance <= 20) {
-                    console.log("✅ 10m 이내에 있음");
-                    checkinText.innerText = "✅ 체크인 완료! 즐거운 공부 시간 보내세요. 📚✨";
-                    checkInSuccess.classList.remove('d-none');
-                    checkInFail.classList.add('d-none');
-                    checkinModal.show();
-                    await checkin();
-                } else {
-                    console.log("❌ 10m 밖에 있음");
-                    checkinText.innerText = `❌ 현재 위치가 스터디 카페에서 너무 멀어요.\n 체크인은 카페 근처에서만 가능합니다.`;
-                    checkInSuccess.classList.add('d-none');
-                    checkInFail.classList.remove('d-none');
-                    checkinModal.show();
+            let minDistance = Infinity;
+            let checkInCafeInfo = null;
+            // 좌표값으로 거리 계산
+            for (const e of targetLocation) {
+                const distance = getDistance(latitude, longitude, e.location.y, e.location.x);
+                console.log("거리 >>>>>>>>>>>>>>> " + distance);
+
+                if (distance < minDistance) {
+                    minDistance = distance;
+                    studycafeId = e.cafeInfo.id;  // e의 cafeInfo.id로 변경
+                    checkInCafeInfo = e;  // e 전체를 할당
                 }
-            } catch (error) {
-                console.error("오류 발생:", error.message);
+            }
+
+            console.log(`카페아이디 : ${studycafeId}   카페이름 : ${checkInCafeInfo.cafeInfo.name}`)    
+            console.log(`현재 위치: ${latitude}, ${longitude}`);
+            console.log(`목적지 위치: ${checkInCafeInfo.location.y}, ${checkInCafeInfo.location.x}`);
+            console.log(`두 지점 간 거리: ${minDistance.toFixed(2)}m`);
+            
+            if (minDistance <= 15) {
+                console.log('✅ 15m 범위 내에 있음!!')
+                checkinText.innerText = "✅ 체크인 완료! 즐거운 공부 시간 보내세요. 📚✨";
+                checkInSuccess.classList.remove('d-none');
+                checkInFail.classList.add('d-none');
+                checkinModal.show();
+                await checkin();
+                await dNoneProcess();
+            } else {
+                console.log('❌ 15m 범위 밖에 있음!!')
+                checkinText.innerText = `❌ 현재 위치가 스터디 카페에서 너무 멀어요.\n 체크인은 카페 근처에서만 가능합니다.`;
+                checkInSuccess.classList.add('d-none');
+                checkInFail.classList.remove('d-none');
+                checkinModal.show();
             }
         }
-
+        
         // 체크인 등록 (데이터베이스 저장)
         async function checkin(){
             const r = await fetch(`/api/staff/checkin`,{
-                                method : "POST",
-                                headers : {
-                                    "Content-Type" : "application/x-www-form-urlencoded"
-                                },
-                                body : `studyCafeId=${studycafeId}`
-                            });
-            const response = r.json();
+                method : "POST",
+                headers : {
+                    "Content-Type" : "application/x-www-form-urlencoded"
+                },
+                body : `studyCafeId=${studycafeId}`
+            });
+            const response = await r.json();
+            
+            const kiloCheckIn = document.getElementById('kiloCheckIn');
+            const kiloCheckOut = document.getElementById('kiloCheckOut');
+            const studyTimeContainer = document.getElementById('studyTimeContainer');
+            
+            kiloCheckIn.classList.add("d-none");
+            kiloCheckOut.classList.remove("d-none");
+            studyTimeContainer.classList.remove("d-none");
+            entryTime = new Date();
+            updateStudyTime();
+            intervalId = setInterval(updateStudyTime,1000);
         }
 
         // (다시 체크인) 버튼 이벤트
@@ -971,7 +1048,7 @@
                 kiloCheckIn.classList.add('d-none');
                 kiloCheckOut.classList.remove('d-none');
                 studyTimeContainer.classList.remove('d-none');
-                entryTime=data.isCheckIn.entry_time;
+                entryTime = data.isCheckIn.entry_time;
                 updateStudyTime();
                 intervalId = setInterval(updateStudyTime,1000);
                 
@@ -997,10 +1074,10 @@
         // 공부 시간 셋팅
         function updateStudyTime(){
             const studyTime = document.getElementById('studyTime');
-
             studyTime.innerText = calculateStudyTime();
         }
 
+        // 체크아웃 모달
         function checkOut(){
             const checkOutSelect = document.getElementById("checkOutSelect");
             const checkOutSuccess = document.getElementById("checkOutSuccess");
@@ -1008,35 +1085,51 @@
             checkOutSuccess.classList.add('d-none');
             checkOutModal.show();
         }
-        // 체크아웃 
-        function checkOutProcess(){
+
+        // 체크아웃 프로세스 실행
+        async function checkOutProcess(){
             const totaltime = calculateStudyTime(); 
             const hours = parseInt( totaltime.substring(0,2));
             const minutes = totaltime.substring(3,5);
             const decimalTime = hours + (minutes / 60);
             const roundedTime = decimalTime.toFixed(2);
+            let point = 0;  
+
+            if(hours == 0){
+                point = minutes / 30 * 10;
+            }else{
+                point = (hours * 2) * 10;
+                point = point + (minutes / 30 * 10);
+            }
+
             console.log(totaltime);
             console.log(hours);
             console.log(minutes);
             console.log(decimalTime);
             console.log(roundedTime);
+            console.log("포인트 " + parseInt(point))
 
-            fetch(`/api/staff/checkOut`,{
+            await callCheckOut(roundedTime, parseInt(point))            
+        }
+
+        // 체크아웃 진행(fetch)
+        async function callCheckOut(roundedTime,point){
+            const r = await fetch(`/api/staff/checkOut`,{
                 method:"PUT",
                 headers:{
                     "Content-Type" : "application/x-www-form-urlencoded"
                 },
-                body:`exitTime=${roundedTime}`
+                body:`exitTime=${roundedTime}&point=${point}`
             })
-            .then(r => r.json())
-            .then(response => {
-                const item = response.result;
-                const kiloCheckIn = document.getElementById('kiloCheckIn');
-                const kiloCheckOut = document.getElementById('kiloCheckOut');
-                const studyTimeContainer = document.getElementById('studyTimeContainer');
-                const checkOutSelect = document.getElementById("checkOutSelect");
-                const checkOutSuccess = document.getElementById("checkOutSuccess");
-            
+            const response = await r.json();
+        
+            const item = response.result;
+            const kiloCheckIn = document.getElementById('kiloCheckIn');
+            const kiloCheckOut = document.getElementById('kiloCheckOut');
+            const studyTimeContainer = document.getElementById('studyTimeContainer');
+            const checkOutSelect = document.getElementById("checkOutSelect");
+            const checkOutSuccess = document.getElementById("checkOutSuccess");
+        
             if(item == 'success'){
                 clearInterval(intervalId);
                 kiloCheckIn.classList.remove("d-none");
@@ -1045,9 +1138,10 @@
                 checkOutSelect.classList.add('d-none');
                 checkOutSuccess.classList.remove('d-none');
                 checkOutModal.show();
+                await getUserInfo();
                 
-                }
-            })
+            }
+            
         }
 
         
