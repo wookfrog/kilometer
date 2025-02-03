@@ -132,7 +132,6 @@
         .gradient-border {
             position: relative;
             /* border-radius: 10px; */
-            padding: 10px; /* 내부 여백 */
             background-color: white !important;
         }
 
@@ -217,27 +216,31 @@
                                 </div>
                             </div>
                         </div>
-                        <div id="studyTimeContainer" class="row py-3 gradient-border rounded-4 d-none">
-                            <div class="col-auto fs-0-7 align-self-center"> 
-                                <span class="py-1 fw-bold px-2 rounded-3" style="background-color: #CEFFD9; color: #3EC07E;">공부중</span>
-                            </div>
-                            <div class="col-auto p-0 align-self-center fs-0-8">
-                                <span class="py-1 px-4 rounded-3 position-relative" style="background-color: #804FDE;">
-                                    <i class="bi bi-lightning-charge-fill position-absolute top-50 start-50 translate-middle text-white"></i>
-                                </span>
-                            </div>
-                            <div class="col text-center align-self-center">
-                                <span id="studyTime" class="fw-bold">00:00:00</span>
+                        <div id="studyTimeContainer" class="row d-none">
+                            <div class="col gradient-border rounded-4">
+                                <div class="row">
+                                    <div class="col-auto py-3 fs-0-7 align-self-center"> 
+                                        <span class="py-1 fw-bold px-2 rounded-3" style="background-color: #CEFFD9; color: #3EC07E;">공부중</span>
+                                    </div>
+                                    <div class="col-auto p-0 align-self-center fs-0-8">
+                                        <span class="py-1 px-4 rounded-3 position-relative" style="background-color: #804FDE;">
+                                            <i class="bi bi-lightning-charge-fill position-absolute top-50 start-50 translate-middle text-white"></i>
+                                        </span>
+                                    </div>
+                                    <div class="col text-center align-self-center">
+                                        <span id="studyTime" class="fw-bold">00:00:00</span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="row mt-2 d-none" id="kiloCheckIn">
+                        <div class="row mt-2 p-0 d-none" id="kiloCheckIn">
                             <div class="col p-0 d-grid">
                                 <button id="kiloCheckOutBtn" onclick="checkIn()" class="btn kilo-btn py-3 fs-0-9 fw-bold rounded-4">킬로존 체크인</button>
                             </div>
                         </div>
-                        <div class="row mt-2 d-none" id="kiloCheckOut">
+                        <div class="row mt-2 p-0 d-none" id="kiloCheckOut">
                             <div class="col p-0 d-grid">
-                                <button id="kiloCheckOutBtn" onclick="checkOut()" class="btn kilo-btn py-3 fs-0-9 fw-bold rounded-4">킬로존 체크아웃</button>
+                                <button id="kiloCheckOutBtn" onclick="checkOut()" class="btn kilo-btn py-3 px-5 fs-0-9 fw-bold rounded-4">킬로존 체크아웃</button>
                             </div>
                         </div>
                         <!-- 우리동네 빌보드 start -->
@@ -581,7 +584,6 @@
                 <b>리스펙</b> : 리스펙 가장 많이 받은 킬로<br>
                 <b>중.꺽.출</b> : 연속출석일이 가장 높은 킬로
             </div>
-
         </div>
 
         <div id="checkinModal" class="modal fade" tabindex="-1" aria-labelledby="exampleModalLabel">
@@ -1102,11 +1104,11 @@
                 point = point + (minutes / 30 * 10);
             }
 
-            console.log(totaltime);
-            console.log(hours);
-            console.log(minutes);
-            console.log(decimalTime);
-            console.log(roundedTime);
+            // console.log(totaltime);
+            // console.log(hours);
+            // console.log(minutes);
+            // console.log(decimalTime);
+            // console.log(roundedTime);
             console.log("포인트 " + parseInt(point))
 
             await callCheckOut(roundedTime, parseInt(point))            
