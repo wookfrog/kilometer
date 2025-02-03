@@ -17,27 +17,18 @@
         background-color: #f5f6fa;
       }
 
-      /* 헤더(그라데이션) */
-      header {
-        position: relative;
+      /* 헤더 스타일 */
+      .header-row {
         background: linear-gradient(90deg, #6c63ff, #5b56d6);
-        padding: 0.75rem 1rem;
         color: #fff;
       }
-      header .back-button {
-        position: absolute;
-        top: 50%;
-        left: 1rem;
-        transform: translateY(-50%);
-        font-size: 1.5rem;
+      .header-row i {
         color: #fff;
-        text-decoration: none;
-      }
-      header h5 {
-        margin: 0;
         font-size: 1.2rem;
-        font-weight: 600;
+      }
+      .header-title {
         text-align: center;
+        font-size: 1.2rem;
       }
 
       /* 본문 */
@@ -102,12 +93,16 @@
 
   <body>
     <!-- 헤더 -->
-    <header>
-      <a class="back-button" href="/user/cafeListPage">
-        <i class="bi bi-arrow-left"></i>
-      </a>
-      <h5>후기 (6,748)</h5>
-    </header>
+    <div class="container-fluid centered-mv p-0">
+      <!-- 헤더 -->
+      <div class="row header-row m-0" style="padding: 0.8rem">
+        <a href="/user/cafeListPage" class="col-1 d-flex align-items-center justify-content-center">
+          <i class="bi bi-arrow-left"></i>
+        </a>
+        <div class="col d-flex align-items-center justify-content-center header-title">후기 (6,748)</div>
+        <div class="col-1"></div>
+      </div>
+    </div>
 
     <!-- 본문 -->
     <main>
