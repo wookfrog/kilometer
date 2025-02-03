@@ -81,4 +81,9 @@ public interface ReservationMapper {
 
     public void realDeleteStudyRoom(@Param("studyRoomId") int studyRoomId, @Param("studyCafeId")int studyCafeId);
 
+    //부가시설 정보 하나씩
+
+    public List<RoomAmenities> roomAmenitiesInfo(int room_id);
+
+
 }

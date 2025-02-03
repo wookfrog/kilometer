@@ -210,6 +210,10 @@
         DELETE FROM room_reservation WHERE id = #{id};
     </delete>
 
+    <select id="roomAmenitiesInfo" resultType="com.ja.kilometer.kim.dto.RoomAmenities">    
+        SELECT * FROM room_amenities ra WHERE room_id = #{room_id};
+    </select>
+
 
 
 
