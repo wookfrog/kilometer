@@ -73,10 +73,13 @@ public class AdminController {
         UserDto userDto = (UserDto) session.getAttribute("userInfo");
 
         List<StudyCafeProductDto> productList = adminService.getProducts(id);
+        
 
-        model.addAttribute("roomList", reservationService.studyRoomUserList(id));
+        // model.addAttribute("roomList", reservationService.studyRoomUserList(id));
         model.addAttribute("cafeInfo", cafeInfo);
         model.addAttribute("productList", productList);
+        model.addAttribute("ilminRoomList", reservationService.studyRoomList(id));
+        System.out.println(productList);
         return "psh/viewCafeDetailPage";
     }
 
