@@ -47,14 +47,24 @@ public interface MomsSqlMapper {
     public void updateMomChanceReadStateN(int id);
 
 
-    public List<Map<String,Object>> weekAttendanceLog(String date);
+    public List<Map<String,Object>> weekAttendanceLog( @Param("user_id") int user_id , @Param("date") String date );
 
-    public  List<Map<String,Object>> monthAttendanceLog(@Param("year") String year , @Param("month") String month);
+    public  List<Map<String,Object>> monthAttendanceLog(@Param("user_id") int user_id , @Param("year") String year , @Param("month") String month);
 
-    public List<Map<String,Object>> yearAttendanceLog(@Param("year") String year);
+    public List<Map<String,Object>> yearAttendanceLog(@Param("user_id") int user_id , @Param("year") String year);
 
     public List<parentAlramDto> findAlramByParentId(int parent_user_id);
 
     public void insertParentAlram(parentAlramDto parentAlramDto);
+
+    public List<MomChanceDto> selectMomChanceHistory(@Param("parent_children_id") int parent_children_id , @Param("intervalMonth") int intervalMonth,@Param("orderBy") int orderBy);
+
+    public AttendanceLogDto isCheckInByUserId(int user_id);
+
+    public ParentChildrenDto getParentChildrenDtoByParentIdandUserId(@Param("parent_id") int parent_id, @Param("user_id") int user_id);
+
+    public void deleteParentChildrenById(@Param("firstId")int firstId);
+    public void changeFirstChild(@Param("firstId") int firstId , @Param("id") int id);
+    public void deleteUpdateAfterInsert(ParentChildrenDto parentChildrenDto);
 
 }

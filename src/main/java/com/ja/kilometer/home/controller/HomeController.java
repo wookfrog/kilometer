@@ -55,10 +55,17 @@ public class HomeController {
     public String myPage(){
         return"kdy/myPage";
     }
-    // @RequestMapping("/home/sidebar")
-    // public String aaaa(){
-    //     return "home/common/sidebar";
-    // }
+
+    @RequestMapping("/user/nicknameUpdate")
+    public String nicknameUpate(){
+        return "kdy/nicknameUpdate";
+    }
+    
+    @RequestMapping("/user/logout")
+    public String logout(HttpSession session){
+        session.invalidate();
+        return "redirect:/home/login";
+    }
     
     
 

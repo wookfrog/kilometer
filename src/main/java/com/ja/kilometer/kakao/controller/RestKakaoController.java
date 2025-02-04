@@ -23,7 +23,7 @@ public class RestKakaoController {
 
     @Autowired
     private KakaoPayService kakaoPayService;
-    
+
     /**
      * 카카오페이 준비
      * 정상 요청이면 url 넘겨 받음
@@ -45,6 +45,13 @@ public class RestKakaoController {
     public void sucess(@RequestParam("pg_token")String pgToken, Model model, HttpServletResponse response){
         KakaoApproveResponseDto approveResponseDto = kakaoPayService.KakaoPayApprove(pgToken);
         System.out.println(approveResponseDto);
+        if(approveResponseDto.getItem_code().equals("1")){
+            
+        }
+
+        if(approveResponseDto.getItem_code().equals("2")){
+
+        }
     }
 
 
@@ -57,4 +64,5 @@ public class RestKakaoController {
     public void cancel(HttpServletResponse response) throws IOException{
         response.sendRedirect("/kakao/kakaopay/cancel");
     }
+    
 }

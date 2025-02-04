@@ -97,10 +97,13 @@ public class RestMomsController {
     }
 
     @RequestMapping("weekAttendanceLog")
-    public RestResponseDto weekAttendanceLog(@RequestParam("weeknum") String param){
+    public RestResponseDto weekAttendanceLog(HttpSession session , @RequestParam("weeknum") String param){
         RestResponseDto responseDto = new RestResponseDto();
         responseDto.setResult("success");
-        responseDto.add("weekAttendanceLog", momsService.AttendanceLog(param));
+        ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
+        
+
+        responseDto.add("weekAttendanceLog", momsService.AttendanceLog(parentUserDto.getId(), param));
 
 
 
@@ -108,10 +111,11 @@ public class RestMomsController {
     }
 
     @RequestMapping("monthAttendanceLog")
-    public RestResponseDto monthAttendanceLog(@RequestParam("year") String year , @RequestParam("month") String month){
+    public RestResponseDto monthAttendanceLog(HttpSession session, @RequestParam("year") String year , @RequestParam("month") String month){
         RestResponseDto responseDto = new RestResponseDto();
         responseDto.setResult("success");
-        responseDto.add("monthAttendanceLog", momsService.monthAttendanceLog(year, month));
+        ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
+        responseDto.add("monthAttendanceLog", momsService.monthAttendanceLog(parentUserDto.getId(), year, month));
         
         
         
@@ -121,13 +125,49 @@ public class RestMomsController {
     }
 
     @RequestMapping("yearAttendanceLog")
-    public RestResponseDto yearAttendanceLog(@RequestParam("year") String year){
+    public RestResponseDto yearAttendanceLog(HttpSession session, @RequestParam("year") String year){
         RestResponseDto responseDto = new RestResponseDto();
         responseDto.setResult("success");
-        responseDto.add("yearAttendanceLog", momsService.yearAttendanceLog(year));
+        ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
+        responseDto.add("yearAttendanceLog", momsService.yearAttendanceLog(parentUserDto.getId(), year));
         
         return responseDto;
     }
+
+    
+    @RequestMapping("getMomchanceHistroyList")
+    public RestResponseDto getMomchanceHistroyList(HttpSession session ,@RequestParam("intervalMonth") int intervalMonth , @RequestParam("orderBy") int orderBy){
+        RestResponseDto responseDto = new RestResponseDto();
+        responseDto.setResult("success");
+        ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
+
+        responseDto.add("momchanceHistory",  momsService.selectMomChanceHistory(parentUserDto.getId() , intervalMonth , orderBy));
+
+        return responseDto;
+    }
+
+    @RequestMapping("isCheckIn")
+    public RestResponseDto isCheckIn(@RequestParam("user_id")int user_id){
+        RestResponseDto responseDto = new RestResponseDto();
+        responseDto.setResult("success");
+
+        responseDto.add("isCheckIn",  momsService.isCheckInByUserId(user_id));
+
+        return responseDto;
+    }
+
+    @RequestMapping("firstChildUpdate")
+    public RestResponseDto firstChildUpdate(HttpSession session,@RequestParam("user_id") int user_id){
+        RestResponseDto responseDto = new RestResponseDto();
+        responseDto.setResult("success");
+        ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
+        momsService.changeFirstChild(parentUserDto.getId(), user_id);
+
+        return responseDto;
+    }
+
+
+
 
 
 }

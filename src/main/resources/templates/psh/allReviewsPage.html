@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 부트스트랩 CSS & 아이콘 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <title>후기 전체보기</title>
+
+    <style>
+      /* 전역 리셋 */
+      html,
+      body {
+        overflow-x: hidden;
+        background-color: #f5f6fa;
+      }
+
+      /* 헤더 스타일 */
+      .header-row {
+        background: linear-gradient(90deg, #6c63ff, #5b56d6);
+        color: #fff;
+      }
+      .header-row i {
+        color: #fff;
+        font-size: 1.2rem;
+      }
+      .header-title {
+        text-align: center;
+        font-size: 1.2rem;
+      }
+
+      /* 본문 */
+      main {
+        padding: 1rem;
+      }
+
+      /* 평점, 후기수 */
+      .review-title {
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: #333;
+        margin-bottom: 0.5rem;
+      }
+      .rating-display {
+        text-align: center;
+        font-size: 2rem;
+        font-weight: bold;
+        color: #ffca28;
+      }
+      .rating-display i {
+        margin-right: 0.25rem;
+      }
+
+      /* 후기 카드 */
+      .review-page-container {
+        margin-top: 1rem;
+      }
+      .review-card {
+        background-color: #fff;
+        border: none;
+        border-radius: 12px;
+        margin-bottom: 1rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+        transition: background-color 0.2s, transform 0.2s;
+      }
+      .review-card:hover {
+        background-color: #fafafa;
+        transform: translateY(-2px);
+      }
+
+      /* 별점, 작성자, 날짜, 내용 */
+      .review-card .stars i {
+        color: #ffd600;
+      }
+      .review-card .author-info {
+        font-size: 0.8rem;
+        color: #6c757d;
+      }
+      .review-card .review-date {
+        font-size: 0.75rem;
+        color: #adb5bd;
+      }
+      .review-card .review-content {
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+        color: #333;
+        line-height: 1.4;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- 헤더 -->
+    <div class="container-fluid centered-mv p-0">
+      <!-- 헤더 -->
+      <div class="row header-row m-0" style="padding: 0.8rem">
+        <a href="/user/cafeListPage" class="col-1 d-flex align-items-center justify-content-center">
+          <i class="bi bi-arrow-left"></i>
+        </a>
+        <div class="col d-flex align-items-center justify-content-center header-title">후기 (6,748)</div>
+        <div class="col-1"></div>
+      </div>
+    </div>
+
+    <!-- 본문 -->
+    <main>
+      <!-- 카페 평점 -->
+      <div class="container">
+        <div class="row mt-3">
+          <div class="col review-title">카페 평점</div>
+        </div>
+        <div class="row">
+          <div class="col rating-display"><i class="bi bi-star-fill"></i>4.3</div>
+        </div>
+
+        <div class="row mt-4">
+          <div class="col review-title">카페 리뷰</div>
+        </div>
+      </div>
+
+      <!-- 후기 리스트 -->
+      <div class="container review-page-container">
+        <div class="row">
+          <!-- th:each="review : ${reviewList}" -->
+          <div class="col-12">
+            <div class="card review-card p-3">
+              <div class="row mb-2">
+                <div class="col">
+                  <div class="stars">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+                  <div class="author-info">NightStar96</div>
+                </div>
+                <div class="col text-end review-date">2019.05.02</div>
+              </div>
+              <div class="row">
+                <div class="col review-content">정말 깨끗하게 잘 쉬고 갑니다!</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 후기 카드 2 -->
+          <div class="col-12">
+            <div class="card review-card p-3">
+              <div class="row mb-2">
+                <div class="col">
+                  <div class="stars">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+                  <div class="author-info">Tester123</div>
+                </div>
+                <div class="col text-end review-date">2020.10.10</div>
+              </div>
+              <div class="row">
+                <div class="col review-content">분위기도 좋고 시설도 깔끔해서 만족했습니다.</div>
+              </div>
+            </div>
+          </div>
+          <!-- 추가 후기 카드들... -->
+        </div>
+      </div>
+    </main>
+
+    <!-- 부트스트랩 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.ja.kilometer.jwm.dto.RestResponseDto;
+import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.kim.dto.RoomImageDto;
 import com.ja.kilometer.kim.dto.RoomReservationDto;
 import com.ja.kilometer.kim.dto.StudyRoomDto;
@@ -74,7 +75,7 @@ public class RestReservationController {
         RestResponseDto restResponseDto = new RestResponseDto();
         restResponseDto.setResult("success");
         restResponseDto.add("list", reservationService.findReservationStudyroomList(startDate, endDate, roomType, studyCafeAdminDto.getStudy_cafe_id()));
-        System.out.println(reservationService.findReservationStudyroomList(startDate, endDate, roomType, studyCafeAdminDto.getStudy_cafe_id()));
+        System.out.println("reservationservice" + reservationService.findReservationStudyroomList(startDate, endDate, roomType, studyCafeAdminDto.getStudy_cafe_id()));
         return restResponseDto;
     }
 
@@ -85,6 +86,7 @@ public class RestReservationController {
         restResponseDto.add("studyRoomDto", reservationService.findByStudyRoomId(id));
         System.out.println(">>>>>>>" +  reservationService.findByStudyRoomId(id));
         restResponseDto.add("ImageDto", reservationService.findImageByStudyRoomid(id));
+        restResponseDto.add("studyCafeDto", reservationService.findImageByStudyRoomid(id));
 
         return restResponseDto;
     }
@@ -99,25 +101,37 @@ public class RestReservationController {
         HttpSession session
     ) {
 
+
         RestResponseDto responseDto = new RestResponseDto();
 
-        studyroomDto.setImage_link(AppUtil.saveImage(roomMainImage));
+        
+        
+        if(roomMainImage != null){
+            
+            studyroomDto.setImage_link(AppUtil.saveImage(roomMainImage));
 
 
-       List<RoomImageDto> roomImageDtoList = new ArrayList<>();
+            
+        }
+        List<RoomImageDto> roomImageDtoList = new ArrayList<>();
+        
+        if(roomDetailImages != null){
+            
+            for(MultipartFile uploadFile : roomDetailImages){
+                if(uploadFile.isEmpty()){
+                    continue;
+                }
+                
+                
+                // DB작업용 Dto 생성
+                RoomImageDto roomImageDto = new RoomImageDto();
+                roomImageDto.setLocation(AppUtil.saveImage(uploadFile));
+                roomImageDtoList.add(roomImageDto);
+            }
+        }
+
 
        //파일 처리 구간
-       for(MultipartFile uploadFile : roomDetailImages){
-           if(uploadFile.isEmpty()){
-               continue;
-           }
-           
-           
-           // DB작업용 Dto 생성
-           RoomImageDto roomImageDto = new RoomImageDto();
-           roomImageDto.setLocation(AppUtil.saveImage(uploadFile));
-           roomImageDtoList.add(roomImageDto);
-       }
 
        StudyCafeAdminDto studyCafeAdminDto = (StudyCafeAdminDto) session.getAttribute("studyCafeAdminInfo");
         int cafeId = studyCafeAdminDto.getStudy_cafe_id();
@@ -134,6 +148,14 @@ public class RestReservationController {
     public RestResponseDto studyRoomDeleteProcess(@RequestParam("id")int id , HttpSession session){
         RestResponseDto responseDto = new RestResponseDto();
         reservationService.deleteStudyRoom(id);
+        responseDto.setResult("success");
+        return responseDto;
+    }
+
+    @RequestMapping("studyRoomDelete")
+    public RestResponseDto studyRoomDelete(@RequestParam("studyRoomId") int studyRoomId , @RequestParam("studyCafeId") int studyCafeId, HttpSession session){
+        RestResponseDto responseDto = new RestResponseDto();
+        reservationService.deleteByStudyRoom(studyRoomId, studyCafeId);
         responseDto.setResult("success");
         return responseDto;
     }
@@ -166,6 +188,29 @@ public class RestReservationController {
         
         return responseDto;
     }
+
+
+    @RequestMapping("studyRoomAllHistory")
+    public RestResponseDto studyRoomAllHistory(@RequestParam(name = "id", required = false) String id, HttpSession session) {
+    UserDto userDto = (UserDto) session.getAttribute("userInfo");
+
+    RestResponseDto responseDto = new RestResponseDto();
+    Map<String, Object> historyData = reservationService.studyRoomAllHistory(userDto, id);
+    System.out.println("studyRoomAllHistory data: " + historyData); // 로그 추가
+    responseDto.add("studyRoomAllHistory", historyData);
+    responseDto.setResult("success");
+    return responseDto;
+}
+
+    @RequestMapping("deleteReservation")
+    public RestResponseDto deleteReservation(@RequestParam(name = "id", required = false) int id, HttpSession session) {
+        UserDto userDto = (UserDto) session.getAttribute("userInfo");
+        RestResponseDto responseDto = new RestResponseDto();
+        reservationService.deleteReservation(id);
+        responseDto.setResult("success");
+        return responseDto;
+    }
+    
 
 
     

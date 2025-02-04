@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ja.kilometer.jwm.usermapper.JWMUserSqlMapper">
+
+    <select id="getParentConnectionList" resultType="map">
+        SELECT pu.* ,pc.id as parent_children_id , pc.accept_state FROM parent_children pc inner join parent_user pu on pc.parent_id = pu.id where user_id = #{user_id}
+        order by pc.accept_state
+    </select>
+
+    <update id="acceptConnection">
+        update parent_children  set accept_state ='y' where id = #{id};
+    </update>
+    <delete id="rejectConnection">
+        DELETE from parent_children where id =#{id}
+    </delete>
+
+
+</mapper>

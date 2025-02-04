@@ -18,6 +18,30 @@
         WHERE   p.email = #{email}
     </select>
 
+    <select id="findValidStudyCafesByUserId" resultType="com.ja.kilometer.psh.dto.StudyCafeDto">
+        <![CDATA[
+            SELECT 		sc.id,
+                        sc.name,
+                        sc.contact,
+                        sc.city,
+                        sc.district,
+                        sc.neighborhood,
+                        sc.detail_address,
+                        sc.main_image,
+                        sc.is_room_exist,
+                        sc.created_at,
+                        sc.is_deleted
+            FROM 		study_cafe_payment scp
+            INNER JOIN 	study_cafe_product scp2 ON scp2.id = scp.product_id
+            INNER JOIN  study_cafe sc  on sc.id = scp2.study_cafe_id 
+            WHERE 		scp.user_id = #{userId}
+            AND CASE 
+                WHEN	scp2.product_type = '30일권' THEN DATE_ADD(scp.payment_date, INTERVAL 30 DAY) 
+                WHEN 	scp2.product_type = '7일권' THEN DATE_ADD(scp.payment_date, INTERVAL 7 DAY) 
+                WHEN 	scp2.product_type = '일일권' THEN DATE_ADD(scp.payment_date, INTERVAL 1 DAY) 
+            END >= CURRENT_DATE()
+        ]]>
+    </select>
 
     
     

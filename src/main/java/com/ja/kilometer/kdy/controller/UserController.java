@@ -51,8 +51,14 @@ public class UserController {
   // 스터디 카페 상세 페이지
   @RequestMapping("viewCafeDetailPage/{id}")
   public String viewCafeDetailPage(@PathVariable("id") int id, Model model) {
-      Map<String, Object> cafeInfo = adminService.getCafeAndAdminInfo(id);
-      model.addAttribute("cafeInfo", cafeInfo);
+      Map<String, Object> cafe_info = adminService.getCafeAndAdminInfo(id);
+      model.addAttribute("cafe_info", cafe_info);
       return "psh/viewCafeDetailPage";
+  }
+
+  // 리뷰 전체보기 페이지
+  @RequestMapping("allReviewsPage")
+  public String allReviewsPage() {
+    return "psh/allReviewsPage";
   }
 }

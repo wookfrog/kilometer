@@ -6,12 +6,14 @@ import java.util.Map;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
+import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.kim.dto.AmenitiesDto;
 import com.ja.kilometer.kim.dto.RoomAmenities;
 import com.ja.kilometer.kim.dto.RoomImageDto;
 import com.ja.kilometer.kim.dto.RoomReservationDto;
 import com.ja.kilometer.kim.dto.RoomReservationTimeDto;
 import com.ja.kilometer.kim.dto.StudyRoomDto;
+import com.ja.kilometer.psh.dto.StudyCafeDto;
 
 @Mapper
 public interface ReservationMapper {
@@ -56,6 +58,32 @@ public interface ReservationMapper {
     public List<RoomReservationTimeDto> alreadyReservation(RoomReservationDto roomReservationDto);
 
     public List<Map<String,Object>> countTime (@Param("startDate") String startDate, @Param("studyroomId") int studyroomId , @Param("endDate") String endDate);
+
+    public List<RoomReservationTimeDto> reservationInfo();
+
+    //룸 정보 하나씩
+    public RoomReservationDto roomReservation(int id);
+
+    public UserDto findByUserId(int id);
+
+    public List<RoomReservationTimeDto> reservationTime(int reservation_id);
+
+    public List<RoomReservationDto> userReservationList(int userId);
+
+    public List<RoomReservationDto> userReservationListByDate(@Param("user_id") int userId, @Param("id") String id);
+
+    public List<RoomReservationTimeDto> reservationTimeList(int id);
+
+    //스터디카페 정보 하나씩
+    public StudyCafeDto studyCafeIdfromId(int id);
+
+    public void deleteReservation(int id);
+
+    public void realDeleteStudyRoom(@Param("studyRoomId") int studyRoomId, @Param("studyCafeId")int studyCafeId);
+
+    //부가시설 정보 하나씩
+
+    public List<RoomAmenities> roomAmenitiesInfo(int room_id);
 
 
 }

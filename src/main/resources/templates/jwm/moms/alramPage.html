@@ -120,8 +120,12 @@
 
                 let sendAt = document.getElementById("sendAt").innerText;
                 const givenTime = new Date(sendAt);
+                
                 const currentTime = new Date();
-                if(givenTime.getDay == currentTime.getDay){
+
+                
+
+                if(`${givenTime.getFullYear()}.${givenTime.getMonth()+1}.${givenTime.getDate()}` ==`${currentTime.getFullYear()}.${currentTime.getMonth()+1}.${currentTime.getDate()}`){
                     const innerTime = parseInt(currentTime.getHours()) - parseInt(givenTime.getHours()) ;
                     console.log(parseInt(currentTime.getHours()));
                     console.log(parseInt(givenTime.getHours()));

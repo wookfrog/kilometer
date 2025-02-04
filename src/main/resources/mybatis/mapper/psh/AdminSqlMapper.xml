@@ -22,6 +22,7 @@
         WHERE sc.id = #{id}
     </select>
 
+    <!-- 스터디 카페 정보 조회 --> 
     <select id="getAllCafes" resultType="map">
         SELECT 
             id,
@@ -36,6 +37,7 @@
         WHERE is_deleted = 'false'
     </select>
 
+    <!-- 스터디카페 정보 수정 -->
     <update id="updateCafeInfo">
       UPDATE study_cafe
       SET name = #{cafeName},
@@ -48,9 +50,47 @@
       WHERE id = #{id}
     </update>
 
+    <!-- 상세 이미지 등록 -->
     <insert id="insertDetailImage">
       INSERT INTO study_cafe_image (study_cafe_id, detail_image)
       VALUES (#{studyCafeId}, #{imagePath})
     </insert>
+
+    <!-- 요금제 등록 -->
+    <insert id="insertProduct">
+        INSERT INTO study_cafe_product (study_cafe_id, product_type, product_description, product_price, available_slots)
+        VALUES (#{study_cafe_id}, #{product_type}, #{product_description}, #{product_price}, #{available_slots})
+    </insert>
+
+    <!-- 요금제 업데이트 -->
+    <update id="updateProduct">
+        UPDATE study_cafe_product 
+        SET 
+            product_type = #{product_type},
+            product_description = #{product_description},
+            product_price = #{product_price},
+            available_slots = #{available_slots},
+            updated_at = now()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 요금제 삭제 -->
+    <update id="deleteProduct">
+        UPDATE study_cafe_product 
+        SET 
+            is_deleted = "true"
+        WHERE id = #{id}
+    </update>
+
+    <!-- 스터디카페 번호로 요금제 조회 -->
+    <select id="getProductsByCafeId" resultType="com.ja.kilometer.psh.dto.StudyCafeProductDto">
+        SELECT * FROM study_cafe_product scp 
+        WHERE scp.study_cafe_id = #{study_cafe_id} AND scp.is_deleted = "false"
+    </select>
+
+    <!-- 요금제 ID로 요금제 조회 -->
+    <select id="getProductById" resultType="com.ja.kilometer.psh.dto.StudyCafeProductDto">
+        SELECT * FROM study_cafe_product WHERE id = #{productId}
+    </select>
 
 </mapper>

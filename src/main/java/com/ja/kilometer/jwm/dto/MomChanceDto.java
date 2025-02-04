@@ -14,5 +14,6 @@ public class MomChanceDto {
     private int period;
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private Date acceptance_date;
+    private int send_point;
     private Date created_at;
 }

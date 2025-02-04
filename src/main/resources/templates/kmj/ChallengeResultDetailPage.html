@@ -109,50 +109,165 @@
             font-weight: 400;
         }
 
+        .daily-hours-box{
+            background: #fff;
+            border-radius: 0.8rem;
+            box-shadow: 0rem 0.25rem 0.5rem rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            margin: 10px; /* 상하 간격 및 중앙 정렬 */
+            max-width: 85%; /* 박스 최대 너비 */
+            text-align: center; /* 내부 텍스트 중앙 정렬 */
+        }
+
+        #daily-chart {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px; /* 동그라미 간격 */
+        }
+
+        .circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border: none;
+            background: rgb(231, 231, 231);
+            position: relative;
+        }
+
+        .circle.active {
+            background-color: #6C25DE;
+            color: white;
+        }
+
+        .check-icon {
+            font-size: 20px;
+            color: rgb(225, 255, 0); /* 노란색 체크 */
+            position: absolute;
+            font-weight: bold;
+        }
+
+        /* 모달 배경 */
+        .give-up-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        /* 모달 콘텐츠 */
+        .modal-content {
+            background: #fff;
+            width: 90%;
+            max-width: 21.875rem;
+            border-radius: 0.938rem;
+            padding: 1.25rem 0.625rem 1.25rem 0.625rem;
+            box-shadow: 0 0.25rem 0.375rem rgba(0, 0, 0, 0.1);
+        }
+
+        .custom-modal-body {
+            display: flex;
+            justify-content: center;
+            /* 가로 중앙 정렬 */
+            align-items: center;
+            /* 세로 중앙 정렬 */
+            text-align: center;
+            /* 텍스트 정렬 */
+            height: 3.75rem;
+            /* 본문 높이 조정 */
+        }
+
+        /* 모달 헤더 */
+        .modal-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            margin-bottom: 0.625rem;
+        }
+
+        /* 모달 버튼 */
+        .cancel-modal-footer {
+            display: flex;
+            justify-content: center;
+            gap: 0.625rem;
+            padding-top: 0.625rem;
+            /* 위쪽 여백 */
+        }
+
+        .cancel-btn,
+        .confirm-btn {
+            padding: 0.625rem 1.25rem;
+            border: none;
+            border-radius: 0.938rem;
+            width: 9.375rem;
+            /* 버튼의 고정된 너비 */
+            height: 3.125rem;
+            /* 버튼의 고정된 높이 */
+            cursor: pointer;
+        }
+
+        .cancel-btn {
+            background: rgb(235, 233, 233);
+            color: #333;
+        }
+
+        .confirm-btn {
+            background: #6F14DC;
+            color: #fff;
+        }
+
+    
     </style>
+
+    <script src="/kmj/js/chart.js"></script>
 
 
     <script>
-        
-        document.addEventListener("DOMContentLoaded", function () {
-            var options = {
-                series: [70.2], // 진행률 설정
-                chart: {
-                    type: 'radialBar', // 차트 유형: 원형 진행률 바
-                    offsetY: -10, // 차트 수직 위치
-                    sparkline: { enabled: true } // 외곽선 숨김
+
+        function openModal() {
+            document.getElementById('cancelModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('cancelModal').style.display = 'none';
+        }
+
+        function giveUpChallenge(button) {
+            let challenge_id = button.getAttribute("data-challenge-id");
+
+            if(!confirm("정말 챌린지를 포기하시겠습니까?")) {
+                return;
+            }
+            
+            fetch("/api/challenge/giveUp", {
+                method: 'POST',
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
                 },
-                plotOptions: {
-                    radialBar: {
-                        hollow: {
-                            size: '70%' // 진행률 굵기 설정 (값이 작을수록 두껍게)
-                        },
-                        startAngle: -90, // 12시 방향에서 시작
-                        endAngle: 90, // 6시 방향에서 끝
-                        track: {
-                            background: "#e7e7e7", // 배경 색상
-                            strokeWidth: '70%' // 배경 굵기 설정
-                        },
-                        dataLabels: {
-                            name: {
-                                show: false //레이블명 비활성화
-                            },
-                            value: {
-                                show: false // 진행률 숨기기
-                            }
-                        }
-                    }
-                },
-                fill: {
-                    colors: ['#6C25DE'] // 단일 색상
+                body: "challenge_id=" + encodeURIComponent(challenge_id)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.result == "success") {
+                    alert("챌린지 포기가 완료되었습니다.");
+                    window.location.href = "/challenge/myPage";
+                } else {
+                    alert(data.reason);
                 }
-            };
-
-            // ApexCharts 초기화 및 렌더링
-            var chart = new ApexCharts(document.querySelector("#chart"), options);
-            chart.render();
-        });
-
+            })
+        }
 
 
     </script>
@@ -163,21 +278,49 @@
 
             <div class="row" style="position: relative;">
                 <div class="col">
-                    <button class="detail-back-btn" type="button">
+                    <button class="detail-back-btn" type="button" onclick="history.back()">
                         <i class="bi bi-chevron-left"></i>
                     </button>
-                    <button class="btn btn-danger give-up-btn" type="button">포기</button>
+                    <button 
+                        class="btn btn-danger give-up-btn" 
+                        type="button"
+                        onclick="openModal()">
+                        포기
+                    </button>
                 </div>
-                <img src="/kmj/image/test1.jpg" style="padding: 0%; width: 100%; height: 18.75rem;">
+                <img 
+                    th:src="${challengeInfo.challenge_image_url}" 
+                    style="padding: 0%; width: 100%; height: 18.75rem;">
                 <div class="col overlay">
                     <button type="button" class="detail-type-btn">
                         <i class="bi bi-calendar-check-fill" style="padding: 0.063rem;"></i>
-                        총 5시간
+                        <span 
+                            th:if="${challengeInfo.challenge_type == 'daily'}" 
+                            th:text="'매일 ' + ${challengeInfo.daily_target_hours} + '시간'">
+                        </span>
+                        <span 
+                            th:if="${challengeInfo.challenge_type == 'total'}" 
+                            th:text="'총 ' + ${challengeInfo.total_target_hours} + '시간'">
+                        </span>
                     </button>
-                    <button class="detail-point-btn">참가비 100K</button>
-                    <div class="row mt-3" style="padding-left: 0.313; padding-right: 0.313;">
-                        <div class="col-12 fw-bold fs-1-0" style="height: 1.75rem; color: white;">글 제목임다</div>
-                        <div class="col-12 fw-normal fs-0-7" style="color: white; height: 1.75rem;">2025.07.22 (월) - 2025.05.19 (일)</div>
+                    <button 
+                        class="detail-point-btn"
+                        th:text="'참가비 ' + ${challengeInfo.entry_points} + ' P'">
+                    </button>
+                    <div 
+                        class="row mt-3" 
+                        style="padding-left: 0.313; padding-right: 0.313;">
+                        <div 
+                            class="col-12 fw-bold fs-1-0" 
+                            style="height: 1.75rem; color: white;"
+                            th:text="${challengeInfo.challenge_title}">
+                        </div>
+                        <div 
+                            class="col-12 fw-normal fs-0-7" 
+                            style="color: white; height: 1.75rem;"
+                            th:text="|${#dates.format(challengeInfo.start_date, 'yyyy.MM.dd (E)')}
+                                     - ${#dates.format(challengeInfo.end_date, 'yyyy.MM.dd (E)')}|">
+                        </div>
                     </div>
                 </div>
                 <div class="col info-overlay">
@@ -191,7 +334,7 @@
                             <div>평균 공부시간</div>
                         </div>
                         <div class="col-4 text-end-column">
-                            <div>200 P</div>
+                            <div th:text="${challengeInfo.total_points} + ' P'"></div>
                             <div>00h 00m</div>
                         </div>
                     </div>
@@ -201,47 +344,98 @@
             <div class="row mt-3">
                 <div class="col d-flex flex-column align-items-center">
                     <button class="player-view">
-                        <span>참가자 nn명</span>
+                        <span th:text="'참가자 ' + ${challengeInfo.participant_count} + '명'"></span>
                         <i class="bi bi-chevron-down" style="color: gray;"></i>
                     </button>
                     <button class="progress-achieve-view mt-3">
-                        <span>예상 100% </span>
-                        <span>66명</span>
-                        <span class="col-6 text-end">1,000 P</span>
+                        <span class="col-4">예상 100% </span>
+                        <span th:text="${#lists.size(participantsProgress.?[total_success_rate >= 99.9])} + '명'"></span>
+                        <span class="col-5 text-end" th:text="${totalAchievedPoints} + ' P'"></span>
                     </button>
                     <button class="progress-fail-view mt-3">
-                        <span>예상 100% 미만</span>
-                        <span>3명</span>
-                        <span class="col-6 text-end">300 P</span>
+                        <span class="col-4">예상 100% 미만</span>
+                        <span th:text="${#lists.size(participantsProgress.?[total_success_rate &lt; 99.9])} + '명'"></span>
+                        <span class="col-5 text-end" th:text="${totalFailedPoints} + ' P'"></span>
                     </button>
                 </div>
             </div>
 
             <!-- 총 공부시간 템플릿 total_target_hours -->
-            <div class="row mt-3 d-flex justify-content-center">
+            <div 
+                class="row mt-3 d-flex justify-content-center"
+                th:if="${challengeInfo.challenge_type == 'total'}">
                 <div class="col total-hours-box">
-                    <div class="col text-center fs-0-8 fw-bold">달성률 70.2%</div>
-                    <div id="chart"></div>
-                    <div class="col fs-1-2 fw-bold" style="color: #6C25DE;">21h 12m</div>
-                    <div class="col text-center fs-0-6 fw-bold">총 30시간</div>
+                    <div id="progressData"
+                        th:attr="data-total-success-rate=${myProgress != null and myProgress['total_success_rate'] != null ? myProgress['total_success_rate'] : 0}"
+                        class="col text-center fs-0-8 fw-bold" 
+                        th:text="${myProgress != null and myProgress['total_success_rate'] != null ? 
+                                '달성률 ' + (myProgress['total_success_rate'] % 1 == 0 ? 
+                                #numbers.formatInteger(myProgress['total_success_rate']) : 
+                                #numbers.formatDecimal(myProgress['total_success_rate'], 1, 1)) + '%' 
+                                : '달성률 0%'}">
+                    </div>
+                    <div id="total-chart"></div>
+                <div 
+                    class="col fs-1-2 fw-bold" 
+                    style="color: #6C25DE;" 
+                    th:text="${#numbers.formatInteger(T(java.lang.Math).floor(myProgress['total_time']), 2) + 'h ' + 
+                              #numbers.formatInteger(T(java.lang.Math).round((myProgress['total_time'] % 1) * 60), 2) + 'm'}">
+                </div> 
+                    <div 
+                        class="col text-center fs-0-6 fw-bold"
+                        th:text="'총 ' + ${challengeInfo.total_target_hours} + '시간'">
+                    </div>
                 </div>
             </div>
             
             <!-- 하루 공부시간 템플릿 daily_target_hours -->
-            <!-- <div class="row mt-3 d-flex justify-content-center">
+            <div 
+                class="row mt-3 d-flex justify-content-center"
+                th:if="${challengeInfo.challenge_type == 'daily'}">
                 <div class="col daily-hours-box">
-                    <div class="col text-center fs-0-8 fw-bold">달성률 80%</div>
-                    <div></div>
+                    <div id="progressData"
+                        data-total-success-rate="${myProgress != null and myProgress['total_success_rate'] != null 
+                                                ? myProgress['total_success_rate'] : 0}"
+                        class="col text-center fs-0-8 fw-bold mb-3"
+                        th:text="'달성률 ' + ${#numbers.formatInteger(myProgress != null and myProgress['total_success_rate'] != null 
+                                ? myProgress['total_success_rate'] : 0, 0)} + '%'">
+                    </div>
+                    <div id="daily-chart-wrapper">
+                        <div id="daily-chart" class="d-flex flex-wrap justify-content-center mt-2"></div>
+                    </div>
                 </div>
-            </div> -->
+            </div>
 
-
-            <div class="row mt-2 d-flex justify-content-center">
+            <div 
+                class="row mt-2 d-flex justify-content-center"
+                th:if="${challengeInfo.challenge_status == '완료'}">
                 <button class="result-btn">결과</button>
             </div>
         </div>
 
+        <!-- 포기하면 열리는 모달 -->
+        <div class="give-up-modal" id="cancelModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <span class="fs-1-1">챌린지 포기</span>
+                </div>
+                <div class="fs-0-9 custom-modal-body" id="modalMessage">
+                    <span>참가 포인트 환불 불가</span>
+                </div>
+                <div class="cancel-modal-footer">
+                    <button class="cancel-btn" onclick="closeModal()">취소</button>
+                    <button 
+                        class="confirm-btn" 
+                        onclick="giveUpChallenge(this)"
+                        th:attr="data-challenge-id=${challengeInfo.id}">
+                        포기
+                    </button>
+                </div>
+            </div>
+        </div>
 
+        <!-- 밑 공간 주기 -->
+        <div class="row p-2"></div>
 
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"

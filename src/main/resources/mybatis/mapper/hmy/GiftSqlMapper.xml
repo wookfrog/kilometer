@@ -50,6 +50,80 @@
         WHERE id = #{id}
     </update>
 
+    <select id="findGiftProduct" resultType="com.ja.kilometer.hmy.dto.GiftProductDto">
+        SELECT * FROM gift_product
+        WHERE id = #{id}
+    </select>
+
+    <insert id="orderGiftProduct">
+        INSERT INTO gift_orders (
+            product_id,
+            user_id,
+            barcode_id,
+            quantity,
+            total_price
+            )
+        VALUES (
+            #{product_id},
+            #{user_id},
+            1,
+            #{quantity},
+            #{total_price}
+            )
+    </insert>
+
+    <select id="giftOrderList">
+        SELECT * FROM gift_orders
+        ORDER BY id DESC
+    </select>
+
+    <update id="cancelGiftOrder">
+        UPDATE gift_orders 
+        SET status = '취소완료'
+        WHERE id = #{id}        
+    </update>
+
+    <select id="findLastOrder">
+        SELECT * FROM gift_orders
+        WHERE user_id = #{user_id}
+        ORDER BY id DESC
+        LIMIT 1;
+    </select>
+
+    <insert id="minusPoint">
+        INSERT INTO user_point (
+            user_id,
+            type_id,
+            plus_point,
+            minus_point,
+            current_point,
+            total_point,
+            reson 
+        )
+        VALUES (
+            #{user_id},
+            5,
+            0,
+            #{minus_point},
+            #{current_point},
+            #{total_point},
+            '기프티콘 구매 차감'
+        )
+    </insert>
+
+    <select id="findUserPoint">
+        SELECT * FROM user_point
+        WHERE user_id = #{user_id}
+        ORDER BY id DESC
+        LIMIT 1;
+    </select>
+
+    <select id="findCategoryProductList" resultType="com.ja.kilometer.hmy.dto.GiftProductDto">
+        SELECT * FROM gift_product
+        WHERE category_id = #{category_id}
+    </select>
+
+
     
     
 </mapper>

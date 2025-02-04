@@ -62,7 +62,19 @@ public class MomsService {
         }
         map.put("userDto", momsSqlMapper.findUserById(user_id)) ;
         map.put("todayUserInfo", momsSqlMapper.todayUserInfo(parent_id));
-        map.put("totalDuration", momsSqlMapper.userTotalDuration(user_id));
+        Double totalduration = momsSqlMapper.userTotalDuration(user_id);
+        // System.out.println(totalduration);
+        int hour = (int)Math.floor(totalduration) ;
+        Long minute =Math.round((totalduration - hour)* 60);
+        // System.out.println(minute);
+        // System.out.println(momsSqlMapper.findUserById(user_id).getCreated_at());
+        // System.out.println(totalduration);
+     
+        
+        map.put("totalHour", String.format("%02d", hour));
+        map.put("totalMinute", String.format("%02d", minute));
+
+
 
         return map;
     }
@@ -109,19 +121,29 @@ public class MomsService {
         momsSqlMapper.updateMomChanceReadStateN(id);
    }
 
-   public List<Map<String,Object>> AttendanceLog(String weeknum){
-       List<Map<String,Object>> list  = new ArrayList<>();
 
-        for (Map<String, Object> map : momsSqlMapper.weekAttendanceLog(weeknum)) {
-            String entryHourMinuite =(String) map.get("entry_time");
+
+
+   public List<Map<String,Object>> AttendanceLog(int parent_id,String weeknum){
+       List<Map<String,Object>> list  = new ArrayList<>();
+       
+
+        for (Map<String, Object> map : momsSqlMapper.weekAttendanceLog(momsSqlMapper.findParentChildrenFirstUserId(parent_id),weeknum)) {
+
+            
+            String entryHourMinuite =(String) map.get("first_entry_time");
 
             map.put("entrytime_hourMin", entryHourMinuite.substring(0, 5));
 
-            String exitHourMinuite =(String) map.get("exit_time");
+            String exitHourMinuite =(String) map.get("last_exit_time");
             map.put("exittime_hourMin", exitHourMinuite.substring(0, 5));
 
             list.add(map);
         }
+
+        
+
+
 
         return list;
    }
@@ -132,12 +154,12 @@ public class MomsService {
 
 
 
-   public List<Map<String,Object>> monthAttendanceLog(String year , String month){
+   public List<Map<String,Object>> monthAttendanceLog(int parent_id , String year , String month){
 
         List<Map<String,Object>> list  = new ArrayList<>();
 
         
-        for (Map<String, Object> map : momsSqlMapper.monthAttendanceLog(year, month)) {
+        for (Map<String, Object> map : momsSqlMapper.monthAttendanceLog(momsSqlMapper.findParentChildrenFirstUserId(parent_id),year, month)) {
             if (map.get("avg_entrytime") == null) {
                 map.put("avg_entrytime_hourMin", "00:00");
             }else{
@@ -162,15 +184,15 @@ public class MomsService {
    }
 
 
-   public List<Map<String,Object>> yearAttendanceLog(String year){
+   public List<Map<String,Object>> yearAttendanceLog(int parent_id ,String year){
         List<Map<String,Object>> list  = new ArrayList<>();
 
-        for (Map<String, Object> map : momsSqlMapper.yearAttendanceLog(year)) {
+        for (Map<String, Object> map : momsSqlMapper.yearAttendanceLog(momsSqlMapper.findParentChildrenFirstUserId(parent_id),year)) {
             if (map.get("avg_entrytime") == null) {
                 map.put("avg_entrytime_hourMin", "00:00");
             }else{
-                String entryHourMinuite =(String) map.get("avg_entrytime");
-                map.put("avg_entrytime_hourMin", entryHourMinuite.substring(0, 5));
+                Time entryHourMinuite =(Time) map.get("avg_entrytime");
+                map.put("avg_entrytime_hourMin", entryHourMinuite.toString().substring(0, 5));
                 
             }
             
@@ -178,8 +200,8 @@ public class MomsService {
                 map.put("avg_exittime_hourMin", "00:00");
             }else{
 
-                String exitHourMinuite =(String) map.get("avg_exittime");
-                map.put("avg_exittime_hourMin", exitHourMinuite.substring(0, 5));
+                Time exitHourMinuite =(Time) map.get("avg_exittime");
+                map.put("avg_exittime_hourMin", exitHourMinuite.toString().substring(0, 5));
             }
             list.add(map);
 
@@ -197,7 +219,7 @@ public class MomsService {
             
 
 
-            System.out.println(send_at);
+            // System.out.println(send_at);
             map.put("parentAlramDto", parentAlramDto);
             map.put("send_at", send_at);
 
@@ -209,10 +231,38 @@ public class MomsService {
         return result;  
    }
 
+    public List<MomChanceDto> selectMomChanceHistory(int parent_id , int intervalMonth , int orderBy){
+        int firstUserId = momsSqlMapper.findParentChildrenFirstUserId(parent_id);
+        ParentChildrenDto parentChildrenDto = new ParentChildrenDto();
+        parentChildrenDto.setParent_id(parent_id);
+        parentChildrenDto.setUser_id(firstUserId);
+        int parent_children_id = momsSqlMapper.findParentChildrenIdByParentIdAndUserId(parentChildrenDto);
+
+        return momsSqlMapper.selectMomChanceHistory(parent_children_id , intervalMonth , orderBy);
+
+   }
+
+   public AttendanceLogDto isCheckInByUserId(int user_id){
+
+        return momsSqlMapper.isCheckInByUserId(user_id) ;
+   }
+
+
+   public void changeFirstChild(int parent_id , int user_id){
+        int firstUserId = momsSqlMapper.findParentChildrenFirstUserId(parent_id);
+        int changeUserId = user_id;
+        ParentChildrenDto firstParentChildrenDto = momsSqlMapper.getParentChildrenDtoByParentIdandUserId(parent_id, firstUserId);
+        ParentChildrenDto otherParentChildrenDto = momsSqlMapper.getParentChildrenDtoByParentIdandUserId(parent_id, user_id);
+        int firstId = firstParentChildrenDto.getId();
+        int chageId = otherParentChildrenDto.getId();
+        momsSqlMapper.deleteParentChildrenById(firstId);
+        momsSqlMapper.changeFirstChild(firstId, chageId);
+        firstParentChildrenDto.setId(chageId);
+        momsSqlMapper.deleteUpdateAfterInsert(firstParentChildrenDto);
 
 
 
-
+   }
 
 
 

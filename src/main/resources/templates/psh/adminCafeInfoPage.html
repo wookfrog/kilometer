@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Bootstrap, 아이콘, 기존 CSS 불러오기 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" th:href="@{/public/css/home/home.css}" />
+    <style>
+      body {
+        background-color: #f8f9fa;
+      }
+      /* 공통 카드 커스텀 스타일 */
+      .card-custom {
+        border-radius: 16px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      .btn-custom {
+        background-color: #6c63ff;
+        color: white;
+        border: none;
+      }
+      .btn-custom:hover {
+        background-color: #574acc;
+      }
+      /* "스터디 카페 정보" 섹션에 대한 새 스타일 */
+      .info-container {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 2rem;
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+      }
+      .info-title {
+        color: #333;
+        font-weight: 700;
+        font-size: 28px;
+        margin-bottom: 1.5rem;
+        text-align: center;
+      }
+      .info-row {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 1rem;
+      }
+      .info-icon {
+        font-size: 1.3rem;
+        margin-right: 0.5rem;
+        color: #6c63ff;
+      }
+      .info-label {
+        font-weight: 600;
+        color: #444;
+        min-width: 120px;
+      }
+      .info-value {
+        font-size: 1rem;
+        color: #666;
+        margin-left: 0.5rem;
+      }
+      .info-divider {
+        margin: 1.5rem 0;
+        height: 1px;
+        background-color: #e9ecef;
+      }
+      .image-preview {
+        max-width: 100%;
+        height: auto;
+        margin-top: 0.5rem;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+      }
+      .image-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .price-tag {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #6c63ff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid">
+      <!-- 상단 네비게이션 -->
+      <div th:replace="~{home/common/nav::studyCafeTopbar}"></div>
+      <div class="row">
+        <!-- 사이드바 -->
+        <div th:replace="~{home/common/nav::studyCafeSidebar}"></div>
+        <div class="col">
+          <div class="row mx-1">
+            <!-- 스터디 카페 정보 섹션 시작 -->
+            <div class="col-lg-8">
+              <div class="info-container my-4">
+                <h2 class="info-title">스터디 카페 정보</h2>
+
+                <!-- 이름 -->
+                <div class="info-row">
+                  <i class="bi bi-building info-icon"></i>
+                  <span class="info-label">카페 이름</span>
+                  <span class="info-value" th:text="${adminInfo.get('cafe_name')}"></span>
+                </div>
+
+                <!-- 연락처 -->
+                <div class="info-row">
+                  <i class="bi bi-telephone info-icon"></i>
+                  <span class="info-label">연락처</span>
+                  <span class="info-value" th:text="${adminInfo.get('cafe_contact')}"></span>
+                </div>
+
+                <!-- 주소 -->
+                <div class="info-row">
+                  <i class="bi bi-geo-alt info-icon"></i>
+                  <span class="info-label">주소</span>
+                  <span class="info-value" th:text="${adminInfo.get('city')} + ' ' + ${adminInfo.get('district')} + ' ' + ${adminInfo.get('neighborhood')} + ' ' + ${adminInfo.get('detail_address')}"></span>
+                </div>
+
+                <!-- 구분선 -->
+                <div class="info-divider"></div>
+
+                <!-- 메인 이미지 -->
+                <div class="mb-3">
+                  <span class="info-label"> <i class="bi bi-image"></i> 메인 이미지 </span>
+                  <div>
+                    <img th:src="@{'/uploads/main/' + ${adminInfo.get('main_image')}}" alt="메인 이미지" class="image-preview" th:if="${adminInfo.get('main_image') != null}" />
+                    <div th:if="${adminInfo.get('main_image') == null}">이미지가 없습니다</div>
+                  </div>
+                </div>
+
+                <!-- 상세 이미지 -->
+                <div class="mb-3">
+                  <span class="info-label"> <i class="bi bi-images"></i> 상세 이미지 </span>
+                  <div class="image-container">
+                    <div th:each="image : ${adminInfo.get('detail_image_list')}">
+                      <img th:src="@{'/uploads/detail/' + ${image}}" class="image-preview" th:if="${image != null}" />
+                    </div>
+                    <div th:if="${adminInfo.get('detail_image_list') == null || adminInfo.get('detail_image_list').size() == 0}">이미지가 없습니다</div>
+                  </div>
+                </div>
+
+                <!-- 구분선 -->
+                <div class="info-divider"></div>
+
+                <!-- 관리자 이메일 -->
+                <div class="info-row">
+                  <i class="bi bi-envelope info-icon"></i>
+                  <span class="info-label">관리자 이메일</span>
+                  <span class="info-value" th:text="${adminInfo.get('admin_email')}"></span>
+                </div>
+                <!-- 관리자 휴대폰 번호 -->
+                <div class="info-row mb-4">
+                  <i class="bi bi-phone info-icon"></i>
+                  <span class="info-label">관리자 번호</span>
+                  <span class="info-value" th:text="${adminInfo.get('admin_phone')}"></span>
+                </div>
+
+                <!-- 정보 변경 버튼 -->
+                <div class="d-grid">
+                  <a href="/cafe/adminChangeInfoPage" class="btn btn-outline-dark"> 정보 변경 </a>
+                </div>
+              </div>
+            </div>
+            <!-- 스터디 카페 정보 섹션 끝 -->
+
+            <!-- 요금제 섹션 시작 -->
+            <div class="col-lg-4">
+              <!-- 요금제 추가 버튼 -->
+              <div class="row my-4">
+                <div class="col text-center d-grid">
+                  <button class="btn btn-custom" data-bs-toggle="modal" data-bs-target="#addProductModal"><i class="bi bi-plus"></i> 요금제 추가</button>
+                </div>
+              </div>
+              <!-- 요금제 카드 -->
+              <div class="row g-4 d-grid">
+                <!-- 반복될 카드 -->
+                <div class="col" th:each="product : ${productList}">
+                  <div class="card card-custom h-100">
+                    <div class="card-body">
+                      <h5 class="card-title" th:text="${product.product_type}">일일권</h5>
+                      <h6 class="price-tag" th:text="${product.product_price} + '원'"></h6>
+                      <p class="card-text" th:text="${product.product_description}">하루 동안 자유롭게 이용 가능</p>
+                      <strong> 남은 좌석: <span th:text="${product.available_slots}"></span>개 </strong>
+                      <div class="text-end mt-3">
+                        <button onclick="updateProduct()" class="btn btn-sm btn-outline-dark" data-bs-toggle="modal" data-bs-target="#editProductModal">수정</button>
+                        <button class="btn btn-sm btn-dark">삭제</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- 반복 끝 -->
+              </div>
+            </div>
+            <!-- 요금제 섹션 끝 -->
+          </div>
+        </div>
+      </div>
+      <!-- 요금제 추가 모달 -->
+      <div class="modal fade" id="addProductModal" tabindex="-1" aria-labelledby="addProductModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="addProductModalLabel">요금제 추가</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <form action="/cafe/admin/addProduct" method="post">
+                <div class="mb-3">
+                  <label for="productType" class="form-label">상품 타입</label>
+                  <select class="form-select" id="productType" name="productType">
+                    <option value="일일권">일일권</option>
+                    <option value="7일권">7일권</option>
+                    <option value="30일권">30일권</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label for="productPrice" class="form-label">상품 가격</label>
+                  <input type="number" class="form-control" id="productPrice" name="productPrice" />
+                </div>
+                <div class="mb-3">
+                  <label for="availableSlots" class="form-label">이용 가능 좌석 수</label>
+                  <input type="number" class="form-control" id="availableSlots" name="availableSlots" />
+                </div>
+                <div class="mb-3">
+                  <label for="productDescription" class="form-label">설명</label>
+                  <textarea class="form-control" id="productDescription" name="productDescription" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-custom">저장</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 요금제 수정 모달 -->
+      <div class="modal fade" id="editProductModal" tabindex="-1" aria-labelledby="editProductModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="editProductModalLabel">요금제 수정</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <form>
+                <div class="mb-3">
+                  <label for="editProductType" class="form-label">상품 타입</label>
+                  <select class="form-select" id="editProductType">
+                    <option value="일일권">일일권</option>
+                    <option value="7일권">7일권</option>
+                    <option value="30일권">30일권</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label for="editProductPrice" class="form-label">상품 가격</label>
+                  <input type="number" class="form-control" id="editProductPrice" />
+                </div>
+                <div class="mb-3">
+                  <label for="editAvailableSlots" class="form-label">이용 가능 좌석 수</label>
+                  <input type="number" class="form-control" id="editAvailableSlots" />
+                </div>
+                <div class="mb-3">
+                  <label for="editProductDescription" class="form-label">설명</label>
+                  <textarea class="form-control" id="editProductDescription" rows="3"></textarea>
+                </div>
+                <button onclick="updateProduct()" type="submit" class="btn btn-custom">저장</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS 스크립트 -->
+    <script>
+      function getProducts() {
+        fetch('/cafe/admin/getProducts')
+          .then((response) => response.json())
+          .then((data) => {
+            // 데이터 처리 로직 (페이지 로드시)
+            console.log(data.data);
+          });
+      }
+
+      function updateProduct() {
+        fetch('/cafe/admin/updateProduct', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            productType: document.getElementById('editProductType').value,
+            productPrice: document.getElementById('editProductPrice').value,
+            availableSlots: document.getElementById('editAvailableSlots').value,
+            productDescription: document.getElementById('editProductDescription').value,
+          }),
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            console.log(data);
+          });
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        getProducts();
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
