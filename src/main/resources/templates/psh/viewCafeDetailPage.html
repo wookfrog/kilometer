@@ -561,7 +561,8 @@
             <!-- 요금제 내용 -->
             <div class="p-3">
               <div class="row mb-3" th:each="product : ${productList}">
-                <div class="col">
+                
+              <div class="col">
                   <div class="card">
                     <div class="card-body d-grid">
                       <p class="card-title fw-semibold" style="font-size: 1.3em" th:text="${product.product_type}"></p>
@@ -586,37 +587,66 @@
              <div class="row">
               <div class="col pt-3 pb-2">
                 <h6  class="ms-3">스터디룸</h6>
-                <div class="col" th:if="${roomList == null or #lists.isEmpty(roomList)}">
+                <div class="col" th:if="${ilminRoomList == null or #lists.isEmpty(ilminRoomList)}">
                   <h6 class="mb-1 pt-2">* 해당 스터디카페에는 스터디룸이 없습니다.</h6>
                 </div>
               </div>
              </div>
-              <div class="row px-3" th:each="list : ${roomList}">
+              <div class="row px-3" th:each="list : ${ilminRoomList}">
                 <div class="col border-top">
                     <div class="row mt-3">
-                        <div class="col" th:if="list != null">
-                            <h6 class="mb-1" th:text="${list.study_room_name}"></h6>
+                        <div class="col-auto">
+                          <h6 class="mb-1" th:text="${list.studyRoomDto.study_room_name}"></h6>
+                        </div>
+                        <div class="col-auto me-auto fs-0-8 p-0">
+                          <span class="badge bg-danger text-white fw-bold text-danger py-1" th:if="${list.studyRoomDto.room_status == '1'}">
+                            공사중</span>
+                          <span class="badge bg-danger text-white fw-bold text-danger py-1" th:if="${list.studyRoomDto.room_status == '2'}">인테리어중</span>
+                          <span class="badge bg-danger text-white fw-bold text-danger py-1" th:if="${list.studyRoomDto.room_status == '3'}">청소중</span>
+                          <span class="badge bg-success text-white fw-bold py-1" th:if="${list.studyRoomDto.room_status == '4'}">사용가능</span><br>
+                        </div>
+                        </div>
+                        <div class="row">
+                          <div class="col-8 mt-3" style="font-size: small;">
+                            <strong>수용인원</strong>
+                            <p class="mb-1" th:if="${list.studyRoomDto.room_type == '1'}">2-4인실</p>
+                            <p class="mb-1" th:if="${list.studyRoomDto.room_type == '2'}">4-6인실</p>
+                            <p class="mb-1" th:if="${list.studyRoomDto.room_type == '3'}">8인실 이상</p>
+                            <div class="row mb-0">
+                              <strong>편의시설</strong>
+                              <div class="col-auto fs-1-3 px-2 ms-1 mt-1" th:each="amenities : ${list.RoomAmenities}">
+                                <span class="text-primary" 
+                                th:if="${amenities.amenities_id == 1}"> <i class="bi bi-wifi"></i><br>
+                                <span style="font-size: 0.6rem;">WI-FI</span>
+                              </span>
+                              <span class="text-primary" 
+                              th:if="${amenities.amenities_id == 2}"><i class="bi bi-snow"></i><br>
+                              <span style="font-size: 0.6rem;">냉난방</span>
+                              </span>
+                              <span class="text-primary"
+                              th:if="${amenities.amenities_id == 3}"><i class="bi bi-easel"></i><br>
+                              <span style="font-size: 0.6rem;">칠판</span>
+                              </span>
+                              <span class="text-primary"
+                              th:if="${amenities.amenities_id == 4}"><i class="bi bi-projector"></i><br>
+                              <span style="font-size: 0.6rem;">프로젝터</span>
+                              </span>
+                              <span class="text-primary"
+                              th:if="${amenities.amenities_id == 5}"><i class="bi bi-tv"></i><br>
+                              <span style="font-size: 0.6rem;" class="ms-1">TV</span>
+                              </span>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="col-4 mb-2">
+                            <img th:src="|/images/${list.studyRoomDto.image_link}|"  class="img-fluid rounded" style="height: 15vh; width: 22vh; object-fit: cover; margin-top: -3vh;" />
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-8" style="font-size: small;">
-                            <p class="mb-1" th:if="${list.room_type == '1'}">2-4인실</p>
-                            <p class="mb-1" th:if="${list.room_type == '2'}">4-6인실</p>
-                            <p class="mb-1" th:if="${list.room_type == '3'}">8인실 이상</p>
-                            <span class="text-success fw-bold text-danger" th:if="${list.room_status == '1'}">* 공사중 / 예약불가</span>
-                            <span class="text-success fw-bold text-danger" th:if="${list.room_status == '2'}">* 인테리어중 / 예약불가</span>
-                            <span class="text-success fw-bold text-danger" th:if="${list.room_status == '3'}">* 청소중 / 예약불가 </span>
-                            <span class="text-success fw-bold" th:if="${list.room_status == '4'}">사용가능</span>
-                        </div>
-                        <div class="col-4 mb-2">
-                            <img th:src="|/images/${list.image_link}|"  class="img-fluid rounded" style="height: 15vh; width: 22vh; object-fit: cover; margin-top: -3vh;" />
-                        </div>
-                    </div>
-                    <div class="row ">
-                        <div class="col d-grid my-3"  th:if="${list.room_status == '4'}">
-                            <button th:if="${session.userInfo != null}" class="btn btn-secondary fw-bold fs-6" id="openButton" th:onclick="openButton([[${list.id}]])" style="background-color: #804fde; color: #ffffff; border-color: #dee2e6;" type="button">예약하기</button>
-                            <p th:if="${session.userInfo == null}" class="fw-bold">로그인 후 예약 가능합니다.</p>
-                                <!-- Reservation Form -->
+                        <div class="col d-grid my-3">
+                            <button th:if="${session.userInfo != null && list.studyRoomDto.room_status == '4'}" class="btn btn-secondary fw-bold fs-6" id="openButton" th:onclick="openButton([[${list.studyRoomDto.id}]])" style="background-color: #804fde; color: #ffffff; border-color: #dee2e6;">예약하기</button>
+                            <button th:if="${session.userInfo == null || session.userInfo != null && list.studyRoomDto.room_status != '4'}" class="btn btn-secondary fw-bold fs-6" disabled>예약불가</button>
+                            <p th:if="${session.userInfo == null && list.studyRoomDto.room_status == '4'}" class="fw-bolder">* 로그인 후 예약 가능합니다.</p>
                           </div>  
                      </div>
                 </div>
@@ -1104,6 +1134,9 @@
               if (cellDate < now) {
                 dayCell.style.cssText = "color:#dee2e6; position: relative;";
                 dayCell.style.pointerEvents = 'none';
+                
+                 // 지난 날짜라면 토요일과 일요일 스타일 제거
+                dayCell.classList.remove("sunday", "saturday");
               }
 
               calendarBox.appendChild(dayCell);

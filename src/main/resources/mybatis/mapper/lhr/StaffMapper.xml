@@ -96,8 +96,8 @@
 
     <!-- 포인트 추가 -->
     <insert id="createPoint">
-        INSERT INTO user_point (user_id, type_id, plus_point, current_point, total_point, reson)
-        SELECT      #{user_id}, #{type_id}, #{plus_point}, #{plus_point},  COALESCE(MAX(total_point), 0) + #{plus_point},'공부시간'
+        INSERT INTO user_point (user_id, type_id, plus_point, minus_point, current_point, total_point, reson)
+        SELECT      #{user_id}, #{type_id}, #{plus_point}, 0, #{plus_point},  COALESCE(MAX(total_point), 0) + #{plus_point},'공부시간'
         FROM        user_point
         WHERE       user_id = #{user_id};
     </insert>

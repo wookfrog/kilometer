@@ -23,4 +23,5 @@ public interface GiftSqlMapper {
     public GiftOrdersDto findLastOrder(int user_id);
     public void minusPoint(UserPointDto userPointDto);
     public UserPointDto findUserPoint(int id);
+    public List<GiftProductDto> findCategoryProductList(int id);
 }

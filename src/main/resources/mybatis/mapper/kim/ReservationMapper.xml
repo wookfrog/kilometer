@@ -32,7 +32,7 @@
 
     <!--스터디룸 별 등록 순 뽑기-->
     <select id="studyRoomUserList" resultType="com.ja.kilometer.kim.dto.StudyRoomDto">
-       SELECT * FROM study_room WHERE study_cafe_id = #{study_cafe_id} and is_delete = 'false';
+       SELECT * FROM study_room WHERE study_cafe_id = #{study_cafe_id} and is_delete = 'false' ORDER BY room_status DESC ;
     </select>
 
     <!--삭제-->

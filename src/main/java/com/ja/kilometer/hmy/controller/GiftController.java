@@ -117,7 +117,13 @@ public class GiftController {
         model.addAttribute("formattedTotalPrice", result.get("formattedTotalPrice"));
 
         return "hmy/giftOrderCompletePage";
-}
+    }
+
+    @RequestMapping("userOrderListPage")
+    public String userOrderListPage(){
+
+        return "hmy/userOrderListPage";
+    }
 
 
 }

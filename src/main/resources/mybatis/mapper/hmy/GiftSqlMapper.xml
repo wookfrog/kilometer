@@ -118,6 +118,11 @@
         LIMIT 1;
     </select>
 
+    <select id="findCategoryProductList" resultType="com.ja.kilometer.hmy.dto.GiftProductDto">
+        SELECT * FROM gift_product
+        WHERE category_id = #{category_id}
+    </select>
+
 
     
     
