@@ -141,4 +141,29 @@ public class GiftService {
         UserPointDto userPointDto = giftSqlMapper.findUserPoint(id);
         return userPointDto;
     }
+
+    public List<Map<String, Object>> findByCategoryProductList(int id){
+
+        List<Map<String, Object>> result = new ArrayList<>();
+
+        List<GiftProductDto> giftProductList = giftSqlMapper.findCategoryProductList(id);
+
+        for(GiftProductDto giftProductDto : giftProductList){
+            GiftCategoryDto giftCategoryDto = giftSqlMapper.findCategoryId(id);
+
+            giftProductDto.setCategory_id(giftCategoryDto.getId());
+
+            Map<String, Object> map = new HashMap<>();
+
+            map.put("giftProductDto", giftProductDto);
+            map.put("giftCategoryDto", giftCategoryDto);
+
+            String formattedPrice = String.format("%,d", giftProductDto.getPrice());
+            map.put("formattedPrice", formattedPrice);
+
+            result.add(map);
+        }
+
+        return result;
+    }
 }
