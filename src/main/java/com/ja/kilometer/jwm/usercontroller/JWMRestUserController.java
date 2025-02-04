@@ -1,0 +1,47 @@
+package com.ja.kilometer.jwm.usercontroller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.ja.kilometer.jwm.dto.RestResponseDto;
+import com.ja.kilometer.jwm.userservice.JWMUserService;
+import com.ja.kilometer.kdy.dto.UserDto;
+
+import jakarta.servlet.http.HttpSession;
+
+@RestController
+@RequestMapping("api/user")
+public class JWMRestUserController {
+
+    @Autowired
+    private JWMUserService jwmUserService;
+
+
+    @RequestMapping("parentConnectionList")
+    public RestResponseDto parentConnectionList(HttpSession session ){
+        RestResponseDto response = new RestResponseDto();
+        response.setResult("success");
+
+         UserDto userInfo = (UserDto)session.getAttribute("userInfo");
+         response.add("parentConnectList", jwmUserService.getParentConnectionList(userInfo.getId()));
+
+        return response;
+    }
+
+    @RequestMapping("confirmConnection")
+    public RestResponseDto acceptConnection(@RequestParam("parent_children_id") int parent_children_id, @RequestParam("yesOrNo") String yesOrNo){
+        RestResponseDto response = new RestResponseDto();
+        response.setResult("success");
+        if(yesOrNo.equals("y"))jwmUserService.connnectionYes(parent_children_id);
+        if(yesOrNo.equals("n"))jwmUserService.connnectionNo(parent_children_id);
+        
+
+        return response;
+    }
+
+
+
+
+}

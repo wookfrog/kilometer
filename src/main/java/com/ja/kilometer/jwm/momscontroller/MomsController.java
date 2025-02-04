@@ -60,6 +60,7 @@ public class MomsController {
     @RequestMapping("loginProcess")
     public String loginProcess(Model model,HttpSession session ,@RequestParam("email") String email , @RequestParam(value =  "register_sns" , required = false) String register_sns){
         ParentUserDto parentUserDto = momsService.findParentUserByEmail(email);
+
         if(parentUserDto == null){
 
             return "jwm/moms/simpleRegistration";
@@ -77,7 +78,11 @@ public class MomsController {
     
     
     @RequestMapping("simpleRegistration")
-    public String simpleRegistration(ParentUserDto parentUserDto){
+    public String simpleRegistration(HttpSession session, ParentUserDto parentUserDto){
+        String kakaoEmail =(String)session.getAttribute("kakaoUser") ;
+        System.out.println(kakaoEmail);
+        System.out.println(parentUserDto);
+
         
         return "jwm/moms/simpleRegistration";
     }

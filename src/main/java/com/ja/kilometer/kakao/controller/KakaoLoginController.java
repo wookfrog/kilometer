@@ -1,6 +1,7 @@
 package com.ja.kilometer.kakao.controller;
 
 import java.io.IOException;
+import java.net.URLEncoder;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -8,6 +9,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.ja.kilometer.home.service.HomeService;
 import com.ja.kilometer.jwm.dto.ParentUserDto;
@@ -47,7 +49,7 @@ public class KakaoLoginController {
    
     @GetMapping("callback")
     public void callback(@RequestParam("code") String code, HttpSession session,
-    HttpServletResponse servletResponse) throws IOException{
+    HttpServletResponse servletResponse, RedirectAttributes redirectAttributes) throws IOException{
         String accessToken = kakaoService.getAccessTokenFromKakao(code);
         KakaoUserInfoResponseDto kakaoUserInfoResponseDto = kakaoService.getKakaoUserInfo(accessToken);
         System.out.println();
@@ -69,14 +71,18 @@ public class KakaoLoginController {
 
         
 
-        handleUserType(type, email, servletResponse, session);
+        handleUserType(type, email, servletResponse, session,redirectAttributes );
     }
     
-    private void handleUserType(String type, String email, HttpServletResponse servletResponse, HttpSession session) throws IOException {
+    private void handleUserType(String type, String email, HttpServletResponse servletResponse, HttpSession session , RedirectAttributes redirectAttributes) throws IOException {
+        
         if (type.equals("parent")) {
             ParentUserDto parentUserDto = homeService.getParentUserInfo(email);
             if (parentUserDto == null) {
-                servletResponse.sendRedirect("/moms/simpleRegistration");
+                String kakao = "카카오";
+                // redirectAttributes.addAttribute("", session.getAttribute("kakoUser"));
+                String momsLoginProcessUrl ="/moms/loginProcess?email="+email+"&register_sns="+URLEncoder.encode(kakao,"UTF-8") ; 
+                servletResponse.sendRedirect(momsLoginProcessUrl);
             } else {
                 servletResponse.sendRedirect("/moms/mainPage");
             }
