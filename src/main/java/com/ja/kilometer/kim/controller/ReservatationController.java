@@ -104,7 +104,7 @@ public class ReservatationController {
     }
 
     @RequestMapping("reservationComplete")
-    public String reservationComplete(Model model , @RequestParam("id")int reservationId){
+    public String reservationComplete(Model model , @RequestParam("id")int reservationId, @RequestParam(value = "cafeid", required = false, defaultValue = "0")int cafeid){
     Map<String, Object> reservationInfo = reservationService.reservationInfo(reservationId);
 
         // 날짜를 포맷팅
@@ -116,6 +116,7 @@ public class ReservatationController {
             // 포맷된 날짜를 Model에 추가
             model.addAttribute("formattedDate", formattedDate);
             model.addAttribute("reservationInfo", reservationInfo);
+            model.addAttribute("cafeid", cafeid);  // 추가
         
         return "kim/reservationComplete";
     }

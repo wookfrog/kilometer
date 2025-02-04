@@ -243,10 +243,16 @@ public class ReservationService {
 
         List<RoomReservationTimeDto> list = reservationMapper.reservationTime(roomReservationDto.getId());
 
+        StudyCafeDto studyCafeDto = reservationMapper.studyCafeIdfromId(studyRoomDto.getStudy_cafe_id());
+        System.out.println(">>>>>>>" +  studyCafeDto);
+
+
+
         map.put("roomReservationDto", roomReservationDto);
         map.put("studyRoomDto", studyRoomDto);
         map.put("userDto", userDto);
         map.put("list", list);
+        map.put("studyCafeDto", studyCafeDto);
 
 
         return map;
