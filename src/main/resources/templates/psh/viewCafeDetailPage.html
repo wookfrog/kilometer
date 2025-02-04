@@ -1134,6 +1134,9 @@
               if (cellDate < now) {
                 dayCell.style.cssText = "color:#dee2e6; position: relative;";
                 dayCell.style.pointerEvents = 'none';
+                
+                 // 지난 날짜라면 토요일과 일요일 스타일 제거
+                dayCell.classList.remove("sunday", "saturday");
               }
 
               calendarBox.appendChild(dayCell);
