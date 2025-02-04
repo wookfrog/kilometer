@@ -599,9 +599,10 @@
                           <h6 class="mb-1" th:text="${list.studyRoomDto.study_room_name}"></h6>
                         </div>
                         <div class="col-auto me-auto fs-0-8 p-0">
-                          <span class="badge bg-danger text-white fw-bold text-danger py-1" th:if="${list.studyRoomDto.room_status == '1'}">* 공사중</span>
-                          <span class="badge bg-danger text-white fw-bold text-danger py-1" th:if="${list.studyRoomDto.room_status == '2'}">* 인테리어중</span>
-                          <span class="badge bg-danger text-white fw-bold text-danger py-1" th:if="${list.studyRoomDto.room_status == '3'}">* 청소중</span>
+                          <span class="badge bg-danger text-white fw-bold text-danger py-1" th:if="${list.studyRoomDto.room_status == '1'}">
+                            공사중</span>
+                          <span class="badge bg-danger text-white fw-bold text-danger py-1" th:if="${list.studyRoomDto.room_status == '2'}">인테리어중</span>
+                          <span class="badge bg-danger text-white fw-bold text-danger py-1" th:if="${list.studyRoomDto.room_status == '3'}">청소중</span>
                           <span class="badge bg-success text-white fw-bold py-1" th:if="${list.studyRoomDto.room_status == '4'}">사용가능</span><br>
                         </div>
                         </div>
@@ -613,18 +614,27 @@
                             <p class="mb-1" th:if="${list.studyRoomDto.room_type == '3'}">8인실 이상</p>
                             <div class="row mb-0">
                               <strong>편의시설</strong>
-                              <div class="col-auto fs-1-3 pb-2" th:each="amenities : ${list.RoomAmenities}">
+                              <div class="col-auto fs-1-3 px-2 ms-1 mt-1" th:each="amenities : ${list.RoomAmenities}">
                                 <span class="text-primary" 
-                                th:if="${amenities.amenities_id == 1}"> <i class="bi bi-wifi"></i>
+                                th:if="${amenities.amenities_id == 1}"> <i class="bi bi-wifi"></i><br>
+                                <span style="font-size: 0.6rem;">WI-FI</span>
                               </span>
                               <span class="text-primary" 
-                              th:if="${amenities.amenities_id == 2}"><i class="bi bi-snow"></i></span>
+                              th:if="${amenities.amenities_id == 2}"><i class="bi bi-snow"></i><br>
+                              <span style="font-size: 0.6rem;">냉난방</span>
+                              </span>
                               <span class="text-primary"
-                              th:if="${amenities.amenities_id == 3}"><i class="bi bi-easel"></i></span>
+                              th:if="${amenities.amenities_id == 3}"><i class="bi bi-easel"></i><br>
+                              <span style="font-size: 0.6rem;">칠판</span>
+                              </span>
                               <span class="text-primary"
-                              th:if="${amenities.amenities_id == 4}"><i class="bi bi-projector"></i></span>
+                              th:if="${amenities.amenities_id == 4}"><i class="bi bi-projector"></i><br>
+                              <span style="font-size: 0.6rem;">프로젝터</span>
+                              </span>
                               <span class="text-primary"
-                              th:if="${amenities.amenities_id == 5}"><i class="bi bi-tv"></i></span>
+                              th:if="${amenities.amenities_id == 5}"><i class="bi bi-tv"></i><br>
+                              <span style="font-size: 0.6rem;" class="ms-1">TV</span>
+                              </span>
                             </div>
                             </div>
                         </div>
@@ -635,7 +645,8 @@
                     <div class="row">
                         <div class="col d-grid my-3">
                             <button th:if="${session.userInfo != null && list.studyRoomDto.room_status == '4'}" class="btn btn-secondary fw-bold fs-6" id="openButton" th:onclick="openButton([[${list.studyRoomDto.id}]])" style="background-color: #804fde; color: #ffffff; border-color: #dee2e6;">예약하기</button>
-                            <p th:if="${session.userInfo == null}" class="fw-bold">로그인 후 예약 가능합니다.</p>
+                            <button th:if="${session.userInfo == null || session.userInfo != null && list.studyRoomDto.room_status != '4'}" class="btn btn-secondary fw-bold fs-6" disabled>예약불가</button>
+                            <p th:if="${session.userInfo == null && list.studyRoomDto.room_status == '4'}" class="fw-bolder">* 로그인 후 예약 가능합니다.</p>
                           </div>  
                      </div>
                 </div>
