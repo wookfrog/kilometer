@@ -104,7 +104,7 @@ public class ReservationService {
         List<Map<String,Object>> list = new ArrayList<>();
         
 
-        List<StudyRoomDto> studyRoomList = reservationMapper.studyRoomList(cafeId);
+        List<StudyRoomDto> studyRoomList = reservationMapper.studyRoomUserList(cafeId);
         
         
 
@@ -112,7 +112,6 @@ public class ReservationService {
 
             List<RoomAmenities> RoomAmenities = reservationMapper.roomAmenitiesInfo(studyRoomDto.getId()); 
 
-            System.out.println(RoomAmenities);
             Map<String,Object> map = new HashMap<>();
             map.put("studyRoomDto", studyRoomDto);
             map.put("RoomAmenities", RoomAmenities);
