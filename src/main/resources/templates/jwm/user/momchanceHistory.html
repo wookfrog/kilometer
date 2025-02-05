@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- 모바일 최적화 -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+        <link rel="stylesheet" href="/public/css/home/home.css">
+        <link rel="stylesheet" href="/public/css/jwm/user.css">
+        <style>
+
+            @font-face {
+                font-family: 'LAB디지털';
+                src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-07@1.0/LAB디지털.woff') format('woff');
+                font-weight: normal;
+                font-style: normal;
+              }
+              .clock{ font-family: 'LAB디지털'; }
+            .purplecolor {
+                color: #6F14DC;
+            }
+            body {
+                
+                height: 100%;
+            }
+            .svg-container {
+                display: inline-block;
+                position: relative;
+                width: 100%;
+                padding-bottom: 100%; /* 높이를 너비의 50%로 설정 (2:1 비율) */
+                vertical-align: middle;
+                overflow: hidden;
+            }
+            .svg-container svg {
+                display: inline-block;
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+            }
+
+           
+        </style>
+    </head>
+    <body>
+        <div class="container-fluid" style="background: linear-gradient(#b8a9fe, #ccb8ff, #eacefe, #fff);">
+            <div class="row sticky-top py-3 " style="background-color: #fff;">
+                <div class="col text-start">
+                    <div class="row">
+                        <div class="col-1">
+                            <span class="text-start"><i onclick="history.back()" class="fw-bold bi bi-chevron-left"></i></span>
+                        </div>
+                        <div class="col-10 text-center">
+                            <span class="text-center">맘 찬스</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3" >
+                <div class="col">
+                    <div class="svg-container">
+                        <svg viewBox="-10 0 200 160" preserveAspectRatio="xMidYMid meet">
+                            <rect width="100" height="8" fill="#bfa5ee" rx="5" x="55"/>
+
+                            <!-- <rect width="80" height="8" fill="#a07ae7" rx="5" x="55"/> -->
+
+                            <rect width="129" height="8" fill="#bfa5ee" rx="5" x="25" y="41"/>
+                            <rect width="129" height="8" fill="#bfa5ee" rx="5" x="25" y="82"/>
+                            <rect width="129" height="8" fill="#bfa5ee"   rx="5" x="25" y="123" />
+                            <path d="M150 4 C180 4, 180 45, 150 45" fill="none" stroke="#bfa5ee" stroke-linecap="round" stroke-width="8"/>
+                            <path d="M150 86 C180 86, 180 127, 150 127" fill="none" stroke="#bfa5ee" stroke-linecap="round" stroke-width="8"/>
+                            <path d="M30 45 C0 45, 0 86, 30 86" fill="none" stroke="#bfa5ee" stroke-linecap="round" stroke-width="8"/>
+                            <circle cx="59" cy="4" r="4" fill="#a07ae7"/>
+                            <!-- <polyline 
+                                points="57 0, 59 2, 61 -2" 
+                                fill="none" 
+                                stroke="#fdd92d" 
+                                stroke-width="1.5"
+                                class=""
+                            /> -->
+                            <text x="59" y="20" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7" class="">체크인</text>
+
+                            <circle cx="120" cy="4" r="4" fill="#a07ae7"/>
+                            <!-- <polyline 
+                                points="118 0, 120 2, 122 -2" 
+                                fill="none" 
+                                stroke="#fdd92d" 
+                                stroke-width="1.5"
+                                class=""
+                            /> -->
+                            <text x="120" y="20" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7">1h</text>
+                            <circle cx="149" cy="45" r="4" fill="#a07ae7"/>
+                            <text x="149" y="61" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7">2h</text>
+                            <circle cx="90" cy="45" r="4" fill="#a07ae7"/>
+                            <text x="90" y="61" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7">3h</text>
+                            <circle cx="29" cy="45" r="4" fill="#a07ae7"/>
+                            <text x="29" y="61" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7">4h</text>
+                            <circle cx="59" cy="86" r="4" fill="#a07ae7"/>
+                            <text x="59" y="102" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7">5h</text>
+                            <circle cx="120" cy="86" r="4" fill="#a07ae7"/>
+                            <text x="120" y="102" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7">6h</text>
+                            <circle cx="149" cy="127" r="4" fill="#a07ae7"/>
+                            <text x="149" y="143" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7">7h</text>
+                            <circle cx="90" cy="127" r="4" fill="#a07ae7"/>
+                            <text x="90" y="143" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7">8h</text>
+                            <circle cx="29" cy="127" r="4" fill="#a07ae7"/>
+                            <text x="29" y="143" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7">9h</text>
+                            
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="row">
+                <div class="col mx-1">
+                    <img src="/public/image/home/ad_banner1.png" class="d-block w-100 rounded-4" alt="...">
+                </div>
+            </div>
+
+            <div class="row mt-3 ">
+                <div class="col ms-1 fs-07 " style="font-weight: 500;">
+                    받을 수 있는 밀리볼 <span class="purplecolor">10개</span>,체크인 시 1개 지급!
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col text-start mx-1 fw-bold  d-grid">
+                    <div class="clock">
+                        <h1 id="time" class="" style="font-size: 2.5rem !important;" >00:00:00</h1>
+                    </div>
+                      <button id="go" class="d-none">GO</button>
+                </div>
+
+            </div>
+
+            
+            <div class="card pt-3 pb-3  mx-1 border border-0 rounded-4" style="background-color: #f9f6fd; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
+                <div class="row">
+                    <div class="col-2 ">
+                        <img src="/kmj/image/coin.png" class="img-fluid personheight  ms-3 mt-1"  alt="">
+                    </div>
+                    <div class="col-5">
+                        <div class="row">
+                            <input type="hidden" class="parentChildrenId">
+                            <div class="col fs-08 fw-400 name" >
+                                이름
+                            </div>
+                        </div>
+                        <div class="row mt-1">
+                            <div class="col fs-08 fw-400 phoneNum">
+                                010-1234-5678
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-2 ms-3 mt-2 invisible btn  btn-sm fs-08  cardbtn align-center-center "  ></div>
+                    <div onclick="confirmConnection('n')" class="col-2 ms-1 mt-2 btn  btn-sm fs-08  cardbtn align-center-center redred" >삭제</div>
+                    
+                </div>
+               
+            </div>
+
+
+
+
+            <div class="row ">
+                <div class="col-4 my-auto text-secondary fs-07 mx-1">
+                    <span id="selectedIntervalMonth">이번달</span>
+                    <span>ㆍ</span>
+                    <span id="selectedOrderBy">최신순</span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col">
+
+                    
+                </div>
+            </div>
+            
+
+
+
+
+            <div class="row mt-5 d-none" id="historyEmptyTemplate">
+                <div class="col d-flex justify-content-center align-items-center">
+                    <img src="/public/image/home/emptyfile.jpg" class="img-fluid" style="height: 5em;" alt="">
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col" id="historyListBox"></div>
+            </div>
+            <div class="d-none" id="momchaneHistoryTemplate">
+                <div class="row mx-2 mt-2 momchanceHistoryList">
+                    <div class="col border-0 rounded-3 py-3" style="background-color: #e9ecef87;">
+                        <div class="row">
+                            <div class="col" style="font-size: 0.9rem;">
+                                맘 찬스 x <span class="boosterNum">5</span> | <span class="receivePoint">0</span>p
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col text-secondary" style="font-size: 0.7rem;">
+                                <span class="acceptanceDate">2025.01.24</span> - <span class="acceptanceDatePlusPeriod">2025.01.24</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script type="text/javascript" src="https://static.nid.naver.com/js/naverLogin_implicit-1.0.3.js" charset="utf-8"></script>
+        <script type="text/javascript" src="http://code.jquery.com/jquery-1.11.3.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+        <script>
+            let intervalMonth = 0;
+            let orderBy = 0;
+
+            function findMomchanceHistroy() {
+                document.getElementById("selectedIntervalMonth").innerText = selectedIntervalMonth;
+                document.getElementById("selectedOrderBy").innerText = selectedOrderBy;
+
+                if (selectedIntervalMonth == '이번달') intervalMonth = 0;
+                if (selectedIntervalMonth == '1개월') intervalMonth = 1;
+                if (selectedIntervalMonth == '3개월') intervalMonth = 3;
+
+                if (selectedOrderBy == '최신순') orderBy = 0;
+                if (selectedOrderBy == '과거순') orderBy = 1;
+            }
+
+            window.addEventListener("DOMContentLoaded", () => {
+                // findMomchanceHistroy();
+            });
+        </script>
+    </body>
+</html>

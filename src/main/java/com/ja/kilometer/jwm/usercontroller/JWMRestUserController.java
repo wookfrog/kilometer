@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.ja.kilometer.jwm.dto.ParentUserDto;
 import com.ja.kilometer.jwm.dto.RestResponseDto;
 import com.ja.kilometer.jwm.userservice.JWMUserService;
 import com.ja.kilometer.kdy.dto.UserDto;
@@ -40,6 +41,17 @@ public class JWMRestUserController {
 
         return response;
     }
+
+    // @RequestMapping("getMomchanceHistroyList")
+    // public RestResponseDto getMomchanceHistroyList(HttpSession session ,@RequestParam("intervalMonth") int intervalMonth , @RequestParam("orderBy") int orderBy){
+    //     RestResponseDto responseDto = new RestResponseDto();
+    //     responseDto.setResult("success");
+    //     UserDto userInfo = (UserDto)session.getAttribute("userInfo");
+
+    //     responseDto.add("momchanceHistory",  momsService.selectMomChanceHistory(parentUserDto.getId() , intervalMonth , orderBy));
+
+    //     return responseDto;
+    // }
 
 
 

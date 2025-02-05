@@ -24,6 +24,11 @@ public class JWMUserController {
         return "jwm/user/parentConnection";
     }
     
+    @RequestMapping("momchanceHistory")
+    public String momchanceHistory(){
+        
+        return "jwm/user/momchanceHistory";
+    }
 
 
 }
