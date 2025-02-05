@@ -122,14 +122,18 @@ public class ReservatationController {
     }
 
     @RequestMapping("studyRoomHistory")
-    public String studyRoomHistory(HttpSession session, Model model,@RequestParam(name = "date", required = false) String date){
+    public String studyRoomHistory(HttpSession session, Model model,@RequestParam(name = "date", required = false) String date, @RequestParam(name = "id", required = false)int id){
 
         UserDto userDto = (UserDto) session.getAttribute("userInfo");
         if(userDto == null){
             return "redirect:/home/login";
         }
 
-        model.addAttribute("roomHistory", reservationService.studyRoomHistory(userDto,date));
+        // Map<String, Object> reservationInfo = reservationService.reservationInfo(id);
+        System.out.println(userDto);
+
+        model.addAttribute("roomHistory", reservationService.studyRoomHistory(userDto,date,id));
+        // model.addAttribute("reservationInfo", reservationInfo);
 
         return "kim/studyRoomHistory";
     }

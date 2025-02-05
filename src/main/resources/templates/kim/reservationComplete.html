@@ -142,7 +142,7 @@
                     <div class="col border mb-2 p-2" style="background-color: #fff; border-radius: 10px;">
                         <span class="text-start m-0 ms-2 fw-bolder">NO.</span>
                         <span class="fw-bolder" th:text="${reservationInfo.roomReservationDto.id}"></span>
-                        <p class="border-bottom pb-3 mt-1 fs-5 text-start m-0 fw-bolder ms-2">
+                        <p class="border-bottom pb-2 mt-1 fs-5 text-start m-0 fw-bolder mx-2 ">
                             <a th:href="@{/cafe/viewCafeDetailPage/{id}(id=${reservationInfo.studyCafeDto.id})}" class="text-decoration-none" th:text="${reservationInfo.studyCafeDto.name}"></a>
                         </p>
                         <div class="text-start mt-2 ms-2">
@@ -154,7 +154,7 @@
                             </span>
                             <div class="row">
                                 <div class="col pb-4">
-                                    <a th:href="@{/studyroom/studyRoomHistory}" type="button" class="btn btn-middle border d-flex align-items-center justify-content-center mt-3 me-1 text-center"><i class="bi bi-calendar2-check me-2" style="color: #6F14DC;"></i><span class="text-secondary">예약내역</span></a>
+                                    <a th:href="@{/studyroom/studyRoomHistory?(id=${session.userInfo.id})}" type="button" class="btn btn-middle border d-flex align-items-center justify-content-center mt-3 me-1 text-center"><i class="bi bi-calendar2-check me-2" style="color: #6F14DC;"></i><span class="text-secondary">예약내역</span></a>
                                 </div>
                             </div>
                         </div>
@@ -163,8 +163,8 @@
                 
                 <div class="row mt-1 px-2">
                     <div class="col border" style="background-color: #fff; border-radius: 10px;">
-                        <div class="row">
-                            <div class="col mt-2 border-bottom ms-3 me-3 pb-2 pt-3 text-start" style="font-size: 1.0rem;">
+                        <div class="row px-3">
+                            <div class="col mt-2 border-bottom  p-0 pb-2 pt-3 text-start" style="font-size: 1.0rem;">
                                 <span>" </span><span class="fw-bold badge bg-custom-purple fs-0-9" th:text="${reservationInfo.userDto.nickname}"></span><span> "</span> <span class="fw-bold">님께 알립니다 !</span>
                             </div>
                         </div>

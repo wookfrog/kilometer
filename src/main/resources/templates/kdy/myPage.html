@@ -158,7 +158,7 @@
             <!-- 마이페이지 메뉴 start -->
             <div class="row">
                 <div class="col">
-                    <a class="link_none row py-4 border-bottom" href="/studyroom/studyRoomHistory">
+                    <a class="link_none row py-4 border-bottom" th:href="@{/studyroom/studyRoomHistory(id=${userInfo.id})}">
                         <div class="col fs-0-9 fw-bold-5">
                             스터디룸 예약내역
                         </div>

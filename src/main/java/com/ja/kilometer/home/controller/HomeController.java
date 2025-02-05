@@ -1,6 +1,7 @@
 package com.ja.kilometer.home.controller;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.security.SecurityProperties.User;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -52,7 +53,10 @@ public class HomeController {
     }
 
     @RequestMapping("/user/myPage")
-    public String myPage(){
+    public String myPage(HttpSession session, Model model){
+        UserDto userDto = (UserDto) session.getAttribute("userInfo");
+        model.addAttribute("userInfo", userDto);
+        
         return"kdy/myPage";
     }
 
