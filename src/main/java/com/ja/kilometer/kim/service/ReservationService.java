@@ -334,4 +334,15 @@ public class ReservationService {
     public void deleteReservation(int id) {
         reservationMapper.deleteReservation(id);
     }
+
+    public StudyCafeDto studyCafeDto(int id){
+        
+        RoomReservationDto roomReservationDto = reservationMapper.roomReservation(id);
+
+        StudyCafeDto studyCafeDto = reservationMapper.studyCafeAddress(roomReservationDto.getStudyroom_id());
+        
+
+        return studyCafeDto;
+    } 
+
 }
