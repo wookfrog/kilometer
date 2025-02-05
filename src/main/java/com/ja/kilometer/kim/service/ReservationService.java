@@ -243,17 +243,23 @@ public class ReservationService {
 
         List<RoomReservationTimeDto> list = reservationMapper.reservationTime(roomReservationDto.getId());
 
+        StudyCafeDto studyCafeDto = reservationMapper.studyCafeIdfromId(studyRoomDto.getStudy_cafe_id());
+        System.out.println(">>>>>>>" +  studyCafeDto);
+
+
+
         map.put("roomReservationDto", roomReservationDto);
         map.put("studyRoomDto", studyRoomDto);
         map.put("userDto", userDto);
         map.put("list", list);
+        map.put("studyCafeDto", studyCafeDto);
 
 
         return map;
     }
 
 
-    public Map<String, Object> studyRoomHistory(UserDto userDto, String date) {
+    public Map<String, Object> studyRoomHistory(UserDto userDto, String date, int id) {
         Map<String, Object> map = new HashMap<>();
 
         List<RoomReservationDto> userReservationList;
@@ -276,7 +282,7 @@ public class ReservationService {
         });
     
         UserDto userInfo = reservationMapper.findByUserId(userDto.getId());
-        // RoomReservationDto roomReservationDto = reservationMapper.roomReservation(userInfo.getId());
+        RoomReservationDto roomReservationDto = reservationMapper.roomReservation(id);
         // StudyRoomDto studyRoomDto = reservationMapper.findByStudyRoomId(roomReservationDto.getStudyroom_id());
         // List<RoomReservationTimeDto> list = reservationMapper.reservationTime(roomReservationDto.getId());
     
@@ -328,4 +334,15 @@ public class ReservationService {
     public void deleteReservation(int id) {
         reservationMapper.deleteReservation(id);
     }
+
+    public StudyCafeDto studyCafeDto(int id){
+        
+        RoomReservationDto roomReservationDto = reservationMapper.roomReservation(id);
+
+        StudyCafeDto studyCafeDto = reservationMapper.studyCafeAddress(roomReservationDto.getStudyroom_id());
+        
+
+        return studyCafeDto;
+    } 
+
 }
