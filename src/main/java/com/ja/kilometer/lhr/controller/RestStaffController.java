@@ -15,7 +15,6 @@ import com.ja.kilometer.home.service.HomeService;
 import com.ja.kilometer.jwm.dto.RestResponseDto;
 import com.ja.kilometer.kdy.dto.AttendanceLogDto;
 import com.ja.kilometer.kdy.dto.UserDto;
-import com.ja.kilometer.kdy.dto.UserPointDto;
 import com.ja.kilometer.lhr.dto.StaffDto;
 import com.ja.kilometer.lhr.service.StaffService;
 import com.ja.kilometer.psh.dto.StudyCafeAdminDto;
@@ -54,7 +53,7 @@ public class RestStaffController {
             userInfo.setAccount_name(null);
             userInfo.setPassword(null);
             responseDto.add("userInfo",userInfo);
-
+            responseDto.add("kiloReport", homeService.getKiloReportInfo(userInfo.getId()));
         }
 
         return responseDto;
@@ -89,7 +88,7 @@ public class RestStaffController {
     @RequestMapping("nicknameCheck")
     public RestResponseDto nicknameCheck(@RequestParam("nickname")String nickname){
         RestResponseDto responseDto = new RestResponseDto();
-        boolean isNickname = staffService.isNickname(nickname);
+        boolean isNickname = homeService.isNickname(nickname);
         if(isNickname == true){
             responseDto.setResult("success");
             responseDto.setReason("사용할 수 있는 닉네임이에요.");
@@ -150,7 +149,7 @@ public class RestStaffController {
         RestResponseDto responseDto = new RestResponseDto();
         UserDto userInfo = (UserDto)session.getAttribute("userInfo");
 
-        staffService.registerCheckIn(userInfo.getId(), studyCafeId);
+        homeService.registerCheckIn(userInfo.getId(), studyCafeId);
 
         return responseDto;
     }
@@ -164,7 +163,7 @@ public class RestStaffController {
     public RestResponseDto isCheckIn(HttpSession session){
         RestResponseDto respnoseDto = new RestResponseDto();
         UserDto userInfo = (UserDto)session.getAttribute("userInfo");
-        AttendanceLogDto attendanceLogDto = staffService.ischeckIn(userInfo.getId());
+        AttendanceLogDto attendanceLogDto = homeService.ischeckIn(userInfo.getId());
         
         if(attendanceLogDto != null){
             respnoseDto.add("isCheckIn", attendanceLogDto);
@@ -192,8 +191,8 @@ public class RestStaffController {
                                     @RequestParam("point")int point){
         RestResponseDto responseDto = new RestResponseDto();
         UserDto userInfo = getSessionUserInfo(session);
-        int result = staffService.exitTimeUpdate(userInfo.getId(),exitTime);
-        staffService.createPoint(userInfo.getId(), point);
+        int result = homeService.exitTimeUpdate(userInfo.getId(),exitTime);
+        homeService.createPoint(userInfo.getId(), point);
         if(result == 1){
             responseDto.setResult("success");
             responseDto.setMessage("퇴실완료");
@@ -202,6 +201,15 @@ public class RestStaffController {
             responseDto.setMessage("퇴실실패");
         }
 
+        return responseDto;
+    }
+
+    @GetMapping("getCheckinInfo")
+    public RestResponseDto getCheckinInfo(HttpSession session){
+        RestResponseDto responseDto = new RestResponseDto();
+        UserDto userInfo = getSessionUserInfo(session);
+        responseDto.add("checkinInfo", homeService.getCheckinInfo(userInfo.getId()));
+        responseDto.setResult("sucess");
         return responseDto;
     }
 
