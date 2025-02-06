@@ -77,4 +77,8 @@ public class HomeController {
         return "lhr/janusTest";
     }
 
+    @RequestMapping("/user/checkInList")
+    public String checkInList(){
+        return "kdy/checkInList";
+    }
 }

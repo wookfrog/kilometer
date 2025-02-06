@@ -155,6 +155,15 @@
                             <div class="row">
                                 <div class="col pb-4">
                                     <a th:href="@{/studyroom/studyRoomHistory?(id=${session.userInfo.id})}" type="button" class="btn btn-middle border d-flex align-items-center justify-content-center mt-3 me-1 text-center"><i class="bi bi-calendar2-check me-2" style="color: #6F14DC;"></i><span class="text-secondary">예약내역</span></a>
+                                    <span type="button" 
+                                        class="btn btn-middle border d-flex align-items-center justify-content-center mt-1 me-1 text-center cancel-reservation-btn" 
+                                        style="background-color: #ebedf0;" 
+                                        data-bs-toggle="modal" 
+                                        data-bs-target="#confirmCancelModal"
+                                        th:data-reservation-id="${reservationInfo.roomReservationDto.id}"
+                                        th:data-user-id="${reservationInfo.userDto.id}">
+                                    <span class="text-secondary">예약취소</span>
+                                    </span>
                                 </div>
                             </div>
                         </div>
@@ -277,6 +286,25 @@
         </div>
         <div th:replace="~{home/common/nav::userBottomNav}"></div>
     </div>
+
+    <!-- 예약 취소 확인 모달 -->
+    <div class="modal fade" id="confirmCancelModal" tabindex="-1" aria-labelledby="confirmCancelModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="confirmCancelModalLabel">예약 취소</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              정말 해당예약을 취소하시겠습니까?
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-danger" id="confirmCancelButton">확인</button>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
+            </div>
+          </div>
+        </div>
+    </div>
        
       <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
         <!-- Kakao Maps API 스크립트 -->
@@ -359,6 +387,40 @@
             studyCafeDto().then(data => {
                 studyCafeAddressContact.innerHTML = `<span class="ps-2">${data.telephone}</span>`;
             });
+
+            // 예약 세부 내역을 모달에 넣고 모달을 표시하는 함수
+        //  var reservationDate = event.target.innerText;
+        document.addEventListener("DOMContentLoaded", function () {
+        let selectedReservationId = null;
+        // document.addEventListener("click", (event) => {
+        //     let userInfo = event.target.getAttribute("data-user-id");
+        //     console.log(userInfo);
+        // });
+
+        // 예약 취소 버튼 클릭 시 모달에 ID 저장
+        document.querySelectorAll(".cancel-reservation-btn").forEach(btn => {
+            btn.addEventListener("click", function () {
+                selectedReservationId = this.getAttribute("data-reservation-id");
+                userId = this.getAttribute("data-user-id");
+                console.log(userId);
+            });
+        });
+
+        // "확인" 버튼 클릭 시 서버에 취소 요청 전송
+        document.getElementById("confirmCancelButton").addEventListener("click", function () {
+            if (selectedReservationId) {
+                fetch(`/api/studyroom/deleteReservation?id=${selectedReservationId}`, { method: "DELETE" })
+                .then(response => response.json())
+                .then(data => {
+                    alert("예약이 취소되었습니다.");
+                    location.href =  `/studyroom/studyRoomHistory?id=${userId}`;
+                })
+                .catch(error => console.error("예약 취소 오류:", error));
+            } else {
+                alert("취소할 예약을 선택해주세요.");
+            }
+        });
+    });
 
             </script>
   </body>
