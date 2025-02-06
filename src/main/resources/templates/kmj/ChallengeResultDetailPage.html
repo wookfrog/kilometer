@@ -284,7 +284,8 @@
                     <button 
                         class="btn btn-danger give-up-btn" 
                         type="button"
-                        onclick="openModal()">
+                        onclick="openModal()"
+                        th:if="${!isUserCompleted}">
                         포기
                     </button>
                 </div>
@@ -367,13 +368,13 @@
                 <div class="col total-hours-box">
                     <div id="progressData"
                         th:attr="data-total-success-rate=${myProgress != null and myProgress['total_success_rate'] != null ? myProgress['total_success_rate'] : 0}"
-                        class="col text-center fs-0-8 fw-bold" 
-                        th:text="${myProgress != null and myProgress['total_success_rate'] != null ? 
+                        class="col text-center fs-0-8 fw-bold" th:text="${myProgress != null and myProgress['total_success_rate'] != null ? 
                                 '달성률 ' + (myProgress['total_success_rate'] % 1 == 0 ? 
-                                #numbers.formatInteger(myProgress['total_success_rate']) : 
+                                #numbers.formatInteger(T(java.lang.Math).floor(myProgress['total_success_rate']), 0) : 
                                 #numbers.formatDecimal(myProgress['total_success_rate'], 1, 1)) + '%' 
                                 : '달성률 0%'}">
                     </div>
+
                     <div id="total-chart"></div>
                 <div 
                     class="col fs-1-2 fw-bold" 

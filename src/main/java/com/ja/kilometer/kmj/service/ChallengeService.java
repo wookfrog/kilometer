@@ -165,7 +165,43 @@ public class ChallengeService {
     // 2. 완료된 챌린지 리스트
     List<Map<String, Object>> completedChallenges = challengeSqlMapper.getCompletedChallenges(id, user_id);
 
-    // 3. 상태별 URL 추가 (모든 완료된 챌린지는 동일한 URL 패턴 사용)
+    // 3. 보상 지급 로직
+    for (Map<String, Object> challenge : completedChallenges) {
+      int challenge_id = (int) challenge.get("id");
+
+      // 3-1. 챌린지 기본 정보 가져오기 (entry_points 확인)
+      ChallengeDto challengeDto = challengeSqlMapper.findChallengeById(challenge_id);
+      int entryPoints = challengeDto.getEntry_points(); // 참가비(entry_points)
+
+      // 3-2. 참가자들의 달성률 가져오기
+      List<Map<String, Object>> participantsProgress = challengeSqlMapper.calculateParticipantsProgress(challenge_id);
+
+      // 3-3. 100% 달성자 및 미달성자 구분
+      int totalFailedPoints = 0; // 100% 미만 유저들의 entry_points 합산
+      int completedCount = 0; // 100% 달성자 수
+
+      for (Map<String, Object> participant : participantsProgress) {
+        BigDecimal successRate = new BigDecimal(participant.get("total_success_rate").toString());
+        String playerStatus = participant.get("player_status") != null ? participant.get("player_status").toString()
+            : "";
+        int userEntryPoints = (int) participant.get("entry_points");
+
+        if (successRate.compareTo(new BigDecimal("99.9")) >= 0 && "완료".equals(playerStatus)) {
+          completedCount++;
+        } else {
+          totalFailedPoints += userEntryPoints; // 100% 미만 유저들의 entry_points 합산
+        }
+      }
+
+      // 3-4. 100% 달성자가 있을 경우만 보상 지급
+      if (completedCount > 0) {
+        int rewardPerWinner = totalFailedPoints / completedCount; // 실패한 참가자들의 포인트를 100% 달성자들에게 분배
+        challengeSqlMapper.grantChallengeRewards(challenge_id, entryPoints, rewardPerWinner);
+        challengeSqlMapper.updateParticipantRewardPoints(challenge_id, rewardPerWinner);
+      }
+    }
+
+    // 4. 상태별 URL 추가 (모든 완료된 챌린지는 동일한 URL 패턴 사용)
     for (Map<String, Object> challenge : completedChallenges) {
       int challenge_id = (int) challenge.get("id");
       challenge.put("detailUrl", "/challenge/resultDetailPage?challenge_id=" + challenge_id);
@@ -207,7 +243,7 @@ public class ChallengeService {
   }
 
   // 글 상세보기
-  public Map<String, Object> getChallengeDetails(int challenge_id) {
+  public Map<String, Object> getChallengeDetails(int challenge_id, int user_id) {
     Map<String, Object> result = new HashMap<>();
 
     // 챌린지 정보 가져오기
@@ -245,7 +281,7 @@ public class ChallengeService {
     ChallengeImageDto challengeImageDto = challengeSqlMapper.imageByChallengeId(challenge_id);
 
     // 유저의 가용 포인트
-    int currentPoint = challengeSqlMapper.getUserCurrentPoint(challengeDto.getUser_id());
+    int currentPoint = challengeSqlMapper.getUserCurrentPoint(user_id);
 
     result.put("challengeDto", challengeDto);
     result.put("participantCount", participantCount);
@@ -290,9 +326,14 @@ public class ChallengeService {
     return "챌린지 참가되었습니다.";
   }
 
-  // 사용자 = 챌린지 참가 여부
+  // 사용자 = 참가중인가
   public boolean isUserParticipating(int challenge_id, int user_id) {
     return challengeSqlMapper.isUserParticipating(challenge_id, user_id) > 0;
+  }
+
+  // 사용자 = 완료했는가
+  public boolean isUserCompleted(int challenge_id, int user_id) {
+    return challengeSqlMapper.isUserCompleted(challenge_id, user_id) > 0;
   }
 
   public Map<String, Object> getResultDetail(int challenge_id, int user_id) {
@@ -368,7 +409,9 @@ public class ChallengeService {
     int totalAchievedPoints = participantsProgress.stream()
         .filter(participant -> {
           BigDecimal successRate = new BigDecimal(participant.get("total_success_rate").toString());
-          return successRate.compareTo(new BigDecimal("99.9")) >= 0; // 99.9 이상이면 100%로 간주
+          String playerStatus = participant.get("player_status") != null ? participant.get("player_status").toString()
+              : "";
+          return successRate.compareTo(new BigDecimal("99.9")) >= 0 && !"취소".equals(playerStatus); // 99.9 이상이면 100%로 간주
         })
         .mapToInt(participant -> (int) participant.get("entry_points")) // entry_points 합산
         .sum();
@@ -377,7 +420,9 @@ public class ChallengeService {
     int totalFailedPoints = participantsProgress.stream()
         .filter(participant -> {
           BigDecimal successRate = new BigDecimal(participant.get("total_success_rate").toString());
-          return successRate.compareTo(new BigDecimal("99.9")) < 0; // 99.9 미만이면 100% 미만으로 간주
+          String playerStatus = participant.get("player_status") != null ? participant.get("player_status").toString()
+              : "";
+          return successRate.compareTo(new BigDecimal("99.9")) < 0 || "포기".equals(playerStatus); // 99.9 미만이면 100% 미만으로 간주
         })
         .mapToInt(participant -> (int) participant.get("entry_points")) // entry_points 합산
         .sum();

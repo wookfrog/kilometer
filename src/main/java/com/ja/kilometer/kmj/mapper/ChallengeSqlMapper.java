@@ -45,8 +45,11 @@ public interface ChallengeSqlMapper {
   // 특정 챌린지의 참가자 정보 가져오기
   public List<ChallengePlayerDto> findParticipantsByChallengeId(int challenge_id);
 
-  // 사용자 = 챌린지 참가 여부
+  // 사용자 = 참가중인가
   public int isUserParticipating(@Param("challenge_id") int challenge_id, @Param("user_id") int user_id);
+  
+  // 사용자 = 완료했는가
+  public int isUserCompleted(@Param("challenge_id") int challenge_id, @Param("user_id") int user_id);
 
   // 참가중인 사람들 정보 + nickname
   public List<Map<String, Object>> selectParticipantsInfo(int challenge_id);
@@ -127,7 +130,21 @@ public interface ChallengeSqlMapper {
   // 최소 인원 미달 챌린지이미지 삭제
   public void purgeStaleChallengeImages();
 
- // 최소 인원 미달 챌린지 삭제
+  // 최소 인원 미달 챌린지 삭제
   public void purgeStaleChallenges();
 
+ // 달성률 100미만 참가자의 참가비 총합 +  100% 달성자 1인당 보상 포인트 조회
+ public Map<String, Object> getTotalLostEntryPoints(int challenge_id);
+
+ // 달성률 100 참가자수
+ public Map<String, Object> getCompletedParticipantsCount(@Param("challenge_id") int challenge_id, @Param("user_id") int user_id);
+
+ // 보상 지급
+ public void grantChallengeRewards(@Param("challenge_id") int challenge_id, @Param("entry_points") int entry_points, @Param("reward_points") int reward_points);
+
+ // 유저의 보상 포인트 업데이트
+ public void updateParticipantRewardPoints(@Param("challenge_id") int challenge_id, @Param("reward_points") int reward_points);
+
+ // 완료된 챌린지 참가자 조회
+ public List<ChallengePlayerDto> getCompletedUsers(int challenge_id); 
 }
