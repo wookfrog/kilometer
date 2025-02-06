@@ -15,4 +15,17 @@
     </delete>
 
 
+    <select id="getConnectedParentChildrenIdList" resultType="com.ja.kilometer.jwm.dto.ParentChildrenDto" >
+        SELECT * FROM parent_children pc WHERE user_id = #{user_id} and accept_state = 'y'
+    </select>
+
+    <select id="findReceivedMomchance" resultType="map">
+        SELECT * FROM mom_chance mc WHERE parent_children_id = #{parent_children_id} and acceptance_date IS NULL;
+    </select>
+
+    <select id="getParentInfoByParentUserId" resultType="map">
+        SELECT * FROM parent_children pc inner join parent_user pu  on pc.parent_id  = pu.id where pc.id= #{parent_user_id} ;
+    </select>
+
+
 </mapper>

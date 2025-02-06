@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- 모바일 최적화 -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+        <link rel="stylesheet" href="/public/css/home/home.css">
+        <link rel="stylesheet" href="/public/css/jwm/user.css">
+        <style>
+
+            @font-face {
+                font-family: 'LAB디지털';
+                src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-07@1.0/LAB디지털.woff') format('woff');
+                font-weight: normal;
+                font-style: normal;
+              }
+              .clock{ font-family: 'LAB디지털'; }
+            .purplecolor {
+                color: #6F14DC;
+            }
+            body {
+                
+                height: 100%;
+            }
+            .svg-container {
+                display: inline-block;
+                position: relative;
+                width: 100%;
+                padding-bottom: 100%; /* 높이를 너비의 50%로 설정 (2:1 비율) */
+                vertical-align: middle;
+                overflow: hidden;
+            }
+            .svg-container svg {
+                display: inline-block;
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+            }
+            .text-bg-light {
+                color: #6F14DC !important;
+                background-color: RGBA(var(--bs-light-rgb), var(--bs-bg-opacity, 1)) !important;
+            }
+
+           
+        </style>
+    </head>
+    <body>
+        <div class="container-fluid" style="background: linear-gradient(#b8a9fe, #ccb8ff, #eacefe, #fff);">
+            <div class="row sticky-top py-3 " style="background-color: #fff;">
+                <div class="col text-start">
+                    <div class="row">
+                        <div class="col-1">
+                            <span class="text-start"><i onclick="history.back()" class="fw-bold bi bi-chevron-left"></i></span>
+                        </div>
+                        <div class="col-10 text-center">
+                            <span class="text-center">맘 찬스</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="momchanceConfirm" class="row mt-3 d-none">
+                <div class="col">
+
+                    <div  class="card py-2  mx-1 border border-0 rounded-3" style="background-color: #6F14DC; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
+                        <div class="row">
+                            <div class="col-1 ms-4 align-center-center">
+                                <span class="badge text-bg-light fs-07 purplecolor">요청</span>
+
+                            </div>
+                            <div class="col fs-07 text-white fw-400 my-auto py-1">
+                                <span th:text="${session.userInfo.name}">제원모</span>님을 위한 맘 찬스가 도착했어요!
+                            </div>
+                            <div class="col-2 text-center fs-07 text-white my-auto">
+                                >
+                            </div>
+                            
+                        </div>
+                       
+                    </div>
+
+                   
+
+                </div>
+            </div>
+
+            <div class="offcanvas offcanvas-bottom rounded-top-4" tabindex="0" id="thirdoffcanvas" aria-labelledby="offcanvasBottomLabel" style="height: 60vh;">
+                                                
+                <div class="offcanvas-body small">
+                    <div class="row mt-2">
+                        <div class="col text-center mx-auto">
+                            <img src="/public/image/home/momchancebungae.jpg" class="img-fluid " style="height: 2.5rem;" alt="">
+                        </div>
+                    </div>
+
+                    <div class="row mt-3">
+                        <div class="col fw-bold fs-5 text-center" >
+                            맘 찬스가 도착했어요!
+                        </div>
+                    </div>
+                   
+
+
+                    <div class="row mt-5 mx-1">
+                        <div class="col me-auto text-start text-secondary" style=" font-size: 0.8rem;">보호자</div>
+                        <div class="col ms-auto text-end text-body parentName fw-400"  style="font-size: 0.8rem;" >제원모</div>
+                    </div>
+                    <div class="row mt-3 mx-1">
+                        <div class="col me-auto text-start text-secondary" style=" font-size: 0.8rem;">기간</div>
+                        <div class="col ms-auto text-end text-body fw-400" id="period" style="font-size: 0.8rem;">2일</div>
+                        
+                    </div>
+                    <div class="row mt-3 mx-1">
+                        <div class="col me-auto text-start text-secondary " style=" font-size: 0.8rem;">요청 일시</div>
+                        <div class="col ms-auto text-end text-body fw-400 momchanceCreatedAt"  style="font-size: 0.8rem;">2025.02.06 09:44</div>
+                        
+                    </div>
+
+                    <div class="row mt-3">
+                        <div class="col">
+                            <div  class="border-0 py-3 form-control text-center "  style="background-color: #e9ecef87; color: #6F14DC;" >
+                                <span><img src="/public/image/home/momchancebadge.jpg" class="img-fluid align-middle" style="height: 2rem;" alt=""></span>
+                                <!-- <span class="fw-bold  "  ><i class="bi bi-x fw-bold  align-middle mt-3" style="font-size: 2rem;font-weight: bolder;"></i></span> -->
+                                <span class="fw-bold fs-3 align-top"  >x</span>
+                                <span id="sendPoint" class="align-bottom fs-3 fw-bold" >5</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row fixed-bottom mx-2">
+                        <div class="col-6 d-grid ">
+                            <button  type="submit" class="btn fw-bold  py-2 mb-3 me-0 rounded-3"  
+                            style="background-color: #f7f5fe; color: #6F14DC; font-size: 0.9rem; "
+                            id="cancelBtn"
+                             >거절하기</button>
+                        </div>
+                        <div class="col-6 d-grid">
+                            <button  type="submit" class="btn fw-bold  py-2 mb-3 ms-0 rounded-3"  
+                            id="sendMomChance"
+                            style="background-color: #6F14DC; color: #fff; font-size: 0.9rem;"
+                            >수락하기</button>
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+
+              </div>
+
+
+
+            <div class="row mt-2" >
+                <div class="col">
+                    <div class="svg-container">
+                        <svg viewBox="-10 0 200 160" preserveAspectRatio="xMidYMid meet">
+                            <rect width="100" height="8" fill="#bfa5ee" rx="5" x="55"/>
+
+                            <!-- <rect width="80" height="8" fill="#a07ae7" rx="5" x="55"/> -->
+
+                            <rect width="129" height="8" fill="#bfa5ee" rx="5" x="25" y="41"/>
+                            <rect width="129" height="8" fill="#bfa5ee" rx="5" x="25" y="82"/>
+                            <rect width="129" height="8" fill="#bfa5ee"   rx="5" x="25" y="123" />
+                            <path d="M150 4 C180 4, 180 45, 150 45" fill="none" stroke="#bfa5ee" stroke-linecap="round" stroke-width="8"/>
+                            <path d="M150 86 C180 86, 180 127, 150 127" fill="none" stroke="#bfa5ee" stroke-linecap="round" stroke-width="8"/>
+                            <path d="M30 45 C0 45, 0 86, 30 86" fill="none" stroke="#bfa5ee" stroke-linecap="round" stroke-width="8"/>
+                            <circle cx="59" cy="4" r="4" fill="#a07ae7"/>
+                            <!-- <polyline 
+                                points="57 0, 59 2, 61 -2" 
+                                fill="none" 
+                                stroke="#fdd92d" 
+                                stroke-width="1.5"
+                                class=""
+                            /> -->
+                            <text x="59" y="20" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7" class="">체크인</text>
+
+                            <circle cx="120" cy="4" r="4" fill="#a07ae7"/>
+                            <!-- <polyline 
+                                points="118 0, 120 2, 122 -2" 
+                                fill="none" 
+                                stroke="#fdd92d" 
+                                stroke-width="1.5"
+                                class=""
+                            /> -->
+                            <text x="120" y="20" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7">1h</text>
+                            <circle cx="149" cy="45" r="4" fill="#a07ae7"/>
+                            <text x="149" y="61" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7">2h</text>
+                            <circle cx="90" cy="45" r="4" fill="#a07ae7"/>
+                            <text x="90" y="61" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7">3h</text>
+                            <circle cx="29" cy="45" r="4" fill="#a07ae7"/>
+                            <text x="29" y="61" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7">4h</text>
+                            <circle cx="59" cy="86" r="4" fill="#a07ae7"/>
+                            <text x="59" y="102" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7">5h</text>
+                            <circle cx="120" cy="86" r="4" fill="#a07ae7"/>
+                            <text x="120" y="102" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7">6h</text>
+                            <circle cx="149" cy="127" r="4" fill="#a07ae7"/>
+                            <text x="149" y="143" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7">7h</text>
+                            <circle cx="90" cy="127" r="4" fill="#a07ae7"/>
+                            <text x="90" y="143" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7">8h</text>
+                            <circle cx="29" cy="127" r="4" fill="#a07ae7"/>
+                            <text x="29" y="143" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7">9h</text>
+                            
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="row">
+                <div class="col mx-1">
+                    <img src="/public/image/home/ad_banner1.png" class="d-block w-100 rounded-4" alt="...">
+                </div>
+            </div>
+
+            <div class="row mt-3 ">
+                <div class="col ms-1 fs-07 " style="font-weight: 500;">
+                    받을 수 있는 밀리볼 <span class="purplecolor">10개</span>,체크인 시 1개 지급!
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col text-start mx-1 fw-bold  d-grid">
+                    <div class="clock">
+                        <h1 id="time" class="" style="font-size: 2.5rem !important;" >00:00:00</h1>
+                    </div>
+                      <button id="go" class="d-none">GO</button>
+                </div>
+
+            </div>
+
+            <div class="row mt-2">
+                <div class="col">
+
+                    <div class="card pt-3 pb-3  mx-1 border border-0 rounded-4" style="background-color: #f9f6fd; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
+                        <div class="row">
+                            <div class="col-2 ">
+                                <img src="/public/image/home/momchancebungae.jpg" class="img-fluid personheight  ms-3 "  alt="">
+                            </div>
+                            <div class="col-7 fs-08 fw-400 name my-auto">
+                                맘 찬스 적립 포인트
+                               
+                            </div>
+                            <div class="col purplecolor fw-bold my-auto">
+                                1000P
+                            </div>
+                            
+                        </div>
+                       
+                    </div>
+
+
+                </div>
+            </div>
+            
+            
+
+
+
+
+            
+
+            <div class="row">
+                <div class="col">
+
+                    
+                </div>
+            </div>
+            
+
+
+
+
+            <div class="row mt-5 d-none" id="historyEmptyTemplate">
+                <div class="col d-flex justify-content-center align-items-center">
+                    <img src="/public/image/home/emptyfile.jpg" class="img-fluid" style="height: 5em;" alt="">
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col" id="historyListBox"></div>
+            </div>
+            <div class="d-none" id="momchaneHistoryTemplate">
+                <div class="row mx-2 mt-2 momchanceHistoryList">
+                    <div class="col border-0 rounded-3 py-3" style="background-color: #e9ecef87;">
+                        <div class="row">
+                            <div class="col" style="font-size: 0.9rem;">
+                                맘 찬스 x <span class="boosterNum">5</span> | <span class="receivePoint">0</span>p
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col text-secondary" style="font-size: 0.7rem;">
+                                <span class="acceptanceDate">2025.01.24</span> - <span class="acceptanceDatePlusPeriod">2025.01.24</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script type="text/javascript" src="https://static.nid.naver.com/js/naverLogin_implicit-1.0.3.js" charset="utf-8"></script>
+        <script type="text/javascript" src="http://code.jquery.com/jquery-1.11.3.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+        <script>
+            
+            let parent_children_id ;
+
+            const thirdoffcanvas = new bootstrap.Offcanvas(document.getElementById('thirdoffcanvas'));
+            document.getElementById("momchanceConfirm").addEventListener('click',()=>{
+                thirdoffcanvas.show();
+            })
+
+
+            
+
+            function isRecievedMomchance(){
+
+                fetch(`/api/user/findMomchance`)
+                .then(r=>r.json())
+                .then(response=>{
+                    
+                    if(response.data.isReceivedMomchance != null) {
+                        document.getElementById("momchanceConfirm").classList.remove('d-none');
+                        parent_children_id = response.data.isReceivedMomchance.parent_children_id;
+                        const offcanvas = document.getElementById('thirdoffcanvas');
+                        offcanvas.querySelector("#period").innerText=response.data.isReceivedMomchance.period+"일";
+                        const date = new Date(response.data.isReceivedMomchance.created_at);
+
+
+                        const formattedDate = date.getFullYear() + '.' + 
+                                            String(date.getMonth() + 1).padStart(2, '0') + '.' + 
+                                            String(date.getDate()).padStart(2, '0') + ' ' + 
+                                            String(date.getHours()).padStart(2, '0') + ':' + 
+                                            String(date.getMinutes()).padStart(2, '0');
+
+                        offcanvas.querySelector(".momchanceCreatedAt").innerText= formattedDate;
+                        offcanvas.querySelector("#sendPoint").innerText= response.data.isReceivedMomchance.booster;
+                        // console.log(parent_children_id);
+                        getParentInfo(parent_children_id);
+                    }
+                })
+            }
+
+            function getParentInfo(param){
+
+                fetch(`/api/user/getParentInfoByParentUserId?parentChildrenId=${param}`)
+                .then(r=>r.json())
+                .then(response=>{
+                    const offcanvas = document.getElementById('thirdoffcanvas');
+                    offcanvas.querySelector(".parentName").innerText=response.data.parentInfo.name;
+                    
+                    
+
+                })
+
+                
+
+            }
+
+
+
+
+
+
+
+
+
+
+
+
+
+            window.addEventListener("DOMContentLoaded", () => {
+                isRecievedMomchance();
+            });
+        </script>
+    </body>
+</html>

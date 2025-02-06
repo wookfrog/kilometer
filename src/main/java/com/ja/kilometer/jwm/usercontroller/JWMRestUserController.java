@@ -41,6 +41,30 @@ public class JWMRestUserController {
 
         return response;
     }
+    @RequestMapping("findMomchance")
+    public RestResponseDto findMomchance(HttpSession session){
+        RestResponseDto response = new RestResponseDto();
+        response.setResult("success");
+        UserDto userInfo = (UserDto)session.getAttribute("userInfo");
+        response.add("isReceivedMomchance",  jwmUserService.findReceivedMomchance(userInfo.getId()));
+        
+
+        return response;
+    }
+
+    @RequestMapping("getParentInfoByParentUserId")
+    public RestResponseDto getParentInfoByParentUserId(@RequestParam("parentChildrenId") int parent_children_id){
+        RestResponseDto response = new RestResponseDto();
+        response.setResult("success");
+        response.add("parentInfo",  jwmUserService.getParentInfoByParentUserId(parent_children_id));
+        
+
+        return response;
+    }
+
+
+
+
 
     // @RequestMapping("getMomchanceHistroyList")
     // public RestResponseDto getMomchanceHistroyList(HttpSession session ,@RequestParam("intervalMonth") int intervalMonth , @RequestParam("orderBy") int orderBy){
