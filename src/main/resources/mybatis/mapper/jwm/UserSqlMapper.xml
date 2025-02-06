@@ -27,5 +27,25 @@
         SELECT * FROM parent_children pc inner join parent_user pu  on pc.parent_id  = pu.id where pc.id= #{parent_user_id} ;
     </select>
 
+    <select id="getPreviousDuration" resultType="double">
+        SELECT sum(duration) FROM user_attendance_log WHERE user_id =#{user_id} and date = CURDATE() and exit_time is not null ;
+    </select>
+
+
+
+    <update id="acceptMomchance">
+        update mom_chance set acceptance_date = CURDATE() where id =#{id} 
+    </update>
+
+    <delete id="rejectMomchance">
+        DELETE FROM mom_chance WHERE id = #{id}
+    </delete>
+
+    <select id="findAcceptMomchance" resultType="map">
+        SELECT * FROM mom_chance mc WHERE parent_children_id =#{parent_children_id} and CURDATE() BETWEEN acceptance_date and DATE_ADD(acceptance_date,INTERVAL period-1 day) 
+    </select>
+
+
+
 
 </mapper>

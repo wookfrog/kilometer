@@ -51,6 +51,33 @@ public class JWMUserService {
         return jwmUserSqlMapper.getParentInfoByParentUserId(parent_children_id);
     }
 
+    public Double getPreviousDuration(int user_id){
+
+        return jwmUserSqlMapper.getPreviousDuration(user_id);
+    }
+
+
+    public void acceptMomchance(int momchanceId){
+        jwmUserSqlMapper.acceptMomchance(momchanceId);
+    }
+
+
+    public void rejectMomchance(int momchanceId){
+        jwmUserSqlMapper.rejectMomchance(momchanceId);
+    }
+
+    public Map<String,Object> findAcceptMomchance(int user_id){
+        for(ParentChildrenDto parentChildrenDto : jwmUserSqlMapper.getConnectedParentChildrenIdList(user_id)){
+            // System.out.println(parentChildrenDto);
+            Map<String,Object> map = jwmUserSqlMapper.findAcceptMomchance(parentChildrenDto.getId()) ;
+            if(map != null){
+                // System.out.println(map);
+                return map;
+            }
+        }
+
+        return null;
+    }
 
 
 

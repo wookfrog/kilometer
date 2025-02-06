@@ -18,7 +18,7 @@
               .clock{ font-family: 'LAB디지털'; }
 
 
-              
+
             .purplecolor {
                 color: #6F14DC;
             }
@@ -135,14 +135,12 @@
 
                     <div class="row fixed-bottom mx-2">
                         <div class="col-6 d-grid ">
-                            <button  type="submit" class="btn fw-bold  py-2 mb-3 me-0 rounded-3"  
+                            <button onclick="momchanceAcceptOrReject(-1)" type="submit" class="btn fw-bold  py-2 mb-3 me-0 rounded-3"  
                             style="background-color: #f7f5fe; color: #6F14DC; font-size: 0.9rem; "
-                            id="cancelBtn"
                              >거절하기</button>
                         </div>
                         <div class="col-6 d-grid">
-                            <button  type="submit" class="btn fw-bold  py-2 mb-3 ms-0 rounded-3"  
-                            id="sendMomChance"
+                            <button onclick="momchanceAcceptOrReject(1)" type="submit" class="btn fw-bold  py-2 mb-3 ms-0 rounded-3"  
                             style="background-color: #6F14DC; color: #fff; font-size: 0.9rem;"
                             >수락하기</button>
                         </div>
@@ -162,50 +160,58 @@
                     <div class="svg-container">
                         <svg viewBox="-10 0 200 160" preserveAspectRatio="xMidYMid meet">
                             <rect width="100" height="8" fill="#bfa5ee" rx="5" x="55"/>
-
-                            <!-- <rect width="80" height="8" fill="#a07ae7" rx="5" x="55"/> -->
-
                             <rect width="129" height="8" fill="#bfa5ee" rx="5" x="25" y="41"/>
                             <rect width="129" height="8" fill="#bfa5ee" rx="5" x="25" y="82"/>
                             <rect width="129" height="8" fill="#bfa5ee"   rx="5" x="25" y="123" />
                             <path d="M150 4 C180 4, 180 45, 150 45" fill="none" stroke="#bfa5ee" stroke-linecap="round" stroke-width="8"/>
                             <path d="M150 86 C180 86, 180 127, 150 127" fill="none" stroke="#bfa5ee" stroke-linecap="round" stroke-width="8"/>
                             <path d="M30 45 C0 45, 0 86, 30 86" fill="none" stroke="#bfa5ee" stroke-linecap="round" stroke-width="8"/>
-                            <circle cx="59" cy="4" r="4" fill="#a07ae7"/>
-                            <!-- <polyline 
-                                points="57 0, 59 2, 61 -2" 
-                                fill="none" 
-                                stroke="#fdd92d" 
-                                stroke-width="1.5"
-                                class=""
-                            /> -->
-                            <text x="59" y="20" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7" class="">체크인</text>
 
+                            <circle cx="59" cy="4" r="4" fill="#a07ae7"/>
+                            <text x="59" y="20" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7" id="0h">체크인</text>
                             <circle cx="120" cy="4" r="4" fill="#a07ae7"/>
-                            <!-- <polyline 
-                                points="118 0, 120 2, 122 -2" 
-                                fill="none" 
-                                stroke="#fdd92d" 
-                                stroke-width="1.5"
-                                class=""
-                            /> -->
-                            <text x="120" y="20" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7">1h</text>
+                            <text x="120" y="20" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7" id="1h">1h</text>
                             <circle cx="149" cy="45" r="4" fill="#a07ae7"/>
-                            <text x="149" y="61" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7">2h</text>
+                            <text x="149" y="61" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7" id="2h">2h</text>
                             <circle cx="90" cy="45" r="4" fill="#a07ae7"/>
-                            <text x="90" y="61" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7">3h</text>
+                            <text x="90" y="61" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7" id="3h">3h</text>
                             <circle cx="29" cy="45" r="4" fill="#a07ae7"/>
-                            <text x="29" y="61" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7">4h</text>
+                            <text x="29" y="61" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7" id="4h">4h</text>
                             <circle cx="59" cy="86" r="4" fill="#a07ae7"/>
-                            <text x="59" y="102" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7">5h</text>
+                            <text x="59" y="102" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7" id="5h">5h</text>
                             <circle cx="120" cy="86" r="4" fill="#a07ae7"/>
-                            <text x="120" y="102" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7">6h</text>
+                            <text x="120" y="102" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7" id="6h">6h</text>
                             <circle cx="149" cy="127" r="4" fill="#a07ae7"/>
-                            <text x="149" y="143" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7">7h</text>
+                            <text x="149" y="143" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7" id="7h">7h</text>
                             <circle cx="90" cy="127" r="4" fill="#a07ae7"/>
-                            <text x="90" y="143" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7">8h</text>
+                            <text x="90" y="143" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7" id="8h">8h</text>
                             <circle cx="29" cy="127" r="4" fill="#a07ae7"/>
-                            <text x="29" y="143" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7">9h</text>
+                            <text x="29" y="143" text-anchor="middle" font-size="8" font-weight="bold" fill="#a07ae7" id="9h">9h</text>
+
+
+                            <!-- 체크인-1h -->
+                            <rect  width="70" height="8" fill="#a07ae7" rx="5" x="55" class="d-none 0-1 " id="1"/>
+                            <!-- 1h-2h -->
+                            <rect width="40" height="8" fill="#a07ae7" rx="5" x="115" class="d-none 1-2" id="2"/>
+                            <path d="M150 4 C180 4, 180 45, 150 45" fill="none" stroke="#a07ae7" stroke-linecap="round" stroke-width="8" class="d-none 1-2" id="3"/>
+                            <!-- 2h-3h -->
+                            <rect width="67" height="8" fill="#a07ae7" rx="5" x="87" y="41" class="d-none 2-3" id="4"/>
+                            <!-- 3h-4h -->
+                            <rect width="70" height="8" fill="#a07ae7" rx="5" x="25" y="41" class="d-none 3-4" id="5"/>
+                            <!-- 4h-5h -->
+                            <rect width="70" height="8" fill="#a07ae7" rx="5" x="25" y="82" class="d-none 4-5" id="6"/>
+                            <path d="M30 45 C0 45, 0 86, 30 86" fill="none" stroke="#a07ae7" stroke-linecap="round" stroke-width="8" class="d-none 4-5" id="7"/>
+                            <!-- 5h-6h -->
+                            <rect width="70" height="8" fill="#a07ae7" rx="5" x="55" y="82" class="d-none 5-6" id="8"/>
+                            <!-- 6h-7h -->
+                            <rect width="40" height="8" fill="#a07ae7" rx="5" x="115" y="82" class="d-none 6-7" id="9"/>
+                            <path d="M150 86 C180 86, 180 127, 150 127" fill="none" stroke="#a07ae7" stroke-linecap="round" stroke-width="8" class="d-none 6-7" id="10"/>
+                            <!-- 7h-8h -->
+                            <rect width="67" height="8" fill="#a07ae7" rx="5" x="87" y="123" class="d-none 7-8" id="11"/>
+                            <!-- 8h-9h -->
+                            <rect width="67" height="8" fill="#a07ae7" rx="5" x="25" y="123" class="d-none 8-9" id="12"/>
+
+                           
                             
                         </svg>
                     </div>
@@ -247,7 +253,7 @@
                                 맘 찬스 적립 포인트
                                
                             </div>
-                            <div class="col purplecolor fw-bold my-auto">
+                            <div class="col purplecolor fw-bold my-auto earnPoint">
                                 1000P
                             </div>
                             
@@ -326,6 +332,8 @@
         <script>
             
             let parent_children_id ;
+            let momchanceId;
+            
 
             const thirdoffcanvas = new bootstrap.Offcanvas(document.getElementById('thirdoffcanvas'));
             document.getElementById("momchanceConfirm").addEventListener('click',()=>{
@@ -343,6 +351,7 @@
                     
                     if(response.data.isReceivedMomchance != null) {
                         document.getElementById("momchanceConfirm").classList.remove('d-none');
+                        momchanceId = response.data.isReceivedMomchance.id;
                         parent_children_id = response.data.isReceivedMomchance.parent_children_id;
                         const offcanvas = document.getElementById('thirdoffcanvas');
                         offcanvas.querySelector("#period").innerText=response.data.isReceivedMomchance.period+"일";
@@ -388,20 +397,10 @@
                 
                 const data = response.data;
                 
-                // const kiloCheckIn = document.getElementById("kiloCheckIn");
-                // const kiloCheckOut = document.getElementById("kiloCheckOut");
-                // const studyTimeContainer = document.getElementById('studyTimeContainer');
-                // if(response.result == 'fail'){
-                //     console.log(data);
-                //     kiloCheckIn.classList.remove('d-none');
-                //     kiloCheckOut.classList.add('d-none');
-                // }
+              
 
                 if(response.result == 'success'){
-                    // console.log(data);
-                    // kiloCheckIn.classList.add('d-none');
-                    // kiloCheckOut.classList.remove('d-none');
-                    // studyTimeContainer.classList.remove('d-none');
+                   
                     entryTime = data.isCheckIn.entry_time;
                     updateStudyTime();
                     intervalId = setInterval(updateStudyTime,1000);
@@ -414,28 +413,142 @@
             function calculateStudyTime(){
                 const checkInTime = new Date(Date.parse(entryTime));
                 const currentTime = new Date();
-                // console.log("체크인 시간 >>>> "+checkInTime);
-                // console.log("현재 시간 >>>>> "+currentTime);
+              
                 const elapsedMilliseconds = currentTime - checkInTime;
 
                 const elapsedSeconds = Math.floor(elapsedMilliseconds / 1000 );   // 경과 초
                 const hours = String(Math.floor(elapsedSeconds / 3600)).padStart(2,'0');  // 경과 시간
                 const minutes = String(Math.floor((elapsedSeconds % 3600) / 60)).padStart(2,'0');    // 남은 분?
                 const seconds = String(elapsedSeconds % 60).padStart(2, '0'); // 초
+
+                
+
+
                 return `${hours}:${minutes}:${seconds}`
             }
 
+            let todayTotalStudy ;
+            let currentRect;
+            let currentText;
             // 공부 시간 셋팅
             function updateStudyTime(){
                 const studyTime = document.getElementById('time');
-                studyTime.innerText = calculateStudyTime();
+                let time = calculateStudyTime();
+                if(preHour > 0){
+                    const splithour= time.split(":")[0];
+                    const splitminute= time.split(":")[1];
+                    const splitsecond= time.split(":")[2];
+                    const plusPrehour = Number(splithour)+ Number(preHour);
+                    // console.log(plusPrehour);
+                    let plusHour = plusPrehour.toString().padStart(2 , '0');
+                    time = plusHour +":" + splitminute +":"+ splitsecond;
+                }
+
+                if(preMinute > 0){
+                    // console.log(time);
+                    const splithour= time.split(":")[0];
+                    const splitminute= time.split(":")[1];
+                    const splitsecond= time.split(":")[2];
+                    const plusPreMinute = Number(splitminute)+ Number(preMinute);
+                    let plusMinute = plusPreMinute.toString().padStart(2 , '0');
+                    time = splithour +":" + plusMinute +":"+ splitsecond;
+                }
+                
+                studyTime.innerText = time;
+                const splithour= time.split(":")[0];
+                for(let i =0 ; i < 9; i++){
+                    if(Number(splithour) == i ){
+                        const rect = document.getElementsByClassName(`d-none ${i-1}-${i}`);
+                        currentText = i;
+                        for(e of rect){
+
+                            currentRect = e.id;
+                        }
+                        // rect.classList.remove("d-none")
+                    }
+
+                }
+                progress();
+                
+                
             }
 
 
 
+            let preHour;
+            let preMinute;
+
+            function preDuration(){
+                fetch(`/api/user/getPreviousDuration`)
+                .then(r=>r.json())
+                .then(response=>{
+                    if(response.result == 'success'){
+                        const preduration = response.data.previousDuration;
+    
+                        const hour = Math.floor(preduration).toString().padStart(2 ,'0');
+                        const minute = Math.round((preduration - hour)*60, 2).toString().padStart(2 ,'0');
+                        // console.log(hour);
+                        // console.log(minute);
+                        preHour = hour;
+                        preMinute = minute;
+
+                    }
+                    
+
+                })
+
+
+            }
+
+            function momchanceAcceptOrReject(param){
+
+                fetch(`/api/user/momchanceAcceptOrReject?acceptOrReject=${param}&momchanceId=${momchanceId}`)
+                .then(r=>r.json())
+                .then(response=>{
+                    thirdoffcanvas.hide();
+                    document.getElementById("momchanceConfirm").classList.add('d-none');
+                    findAcceptMomchance();
+
+                })
 
 
 
+            }
+
+
+            let momchanceBooster;
+            function findAcceptMomchance(){
+
+                fetch(`/api/user/findAcceptMomchance`)
+                .then(r=>r.json())
+                .then(response=>{
+                    if(response.data.acceptMomchance != null){
+                        momchanceBooster = response.data.acceptMomchance.booster;
+                        ischeckIn();
+                        preDuration();
+                        
+                    }
+                    
+
+                })
+
+            }
+
+
+
+            function progress(){
+                // console.log(currentRect);
+                for(let i= currentRect ; i > 0 ; i--){
+                    // console.log(document.getElementById(`${i}`).id) 
+                    document.getElementById(`${i}`).classList.remove('d-none');
+                }
+                for(let i = currentText; i > 0; i--){
+                    document.getElementById(`${i}h`).innerHTML="완료";
+                }
+                document.querySelector(".earnPoint").innerText=((500*Number( momchanceBooster))*currentText)+"p";
+                
+
+            }
 
 
 
@@ -444,8 +557,10 @@
 
 
             window.addEventListener("DOMContentLoaded", () => {
-                // isRecievedMomchance();
-                ischeckIn();
+                isRecievedMomchance();
+                findAcceptMomchance();
+                
+                
             });
         </script>
     </body>

@@ -1,5 +1,7 @@
 package com.ja.kilometer.jwm.usercontroller;
 
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -61,6 +63,53 @@ public class JWMRestUserController {
 
         return response;
     }
+
+    @RequestMapping("getPreviousDuration")
+    public RestResponseDto getPreviousDuration(HttpSession session){
+        RestResponseDto response = new RestResponseDto();
+        UserDto userInfo = (UserDto)session.getAttribute("userInfo");
+        Double preduration = jwmUserService.getPreviousDuration(userInfo.getId());
+        if(preduration != null){
+            response.setResult("success");
+            response.add("previousDuration", preduration );
+
+        }else{
+            response.setResult("fail");
+        }
+        
+
+        return response;
+    } 
+
+    @RequestMapping("momchanceAcceptOrReject")
+    public RestResponseDto momchanceAcceptOrReject(@RequestParam("acceptOrReject") int acceptOrReject , @RequestParam("momchanceId") int momchanceId){
+        RestResponseDto response = new RestResponseDto();
+        response.setResult("success");
+
+        if(acceptOrReject == 1)jwmUserService.acceptMomchance(momchanceId);
+        if(acceptOrReject == -1)jwmUserService.rejectMomchance(momchanceId);
+        
+
+
+        return response;
+    }
+    @RequestMapping("findAcceptMomchance")
+    public RestResponseDto findAcceptMomchance(HttpSession session){
+        UserDto userInfo = (UserDto)session.getAttribute("userInfo");
+        RestResponseDto response = new RestResponseDto();
+        Map<String,Object> map = jwmUserService.findAcceptMomchance(userInfo.getId());
+        if(map != null){
+            response.setResult("success");
+            response.add("acceptMomchance", map);
+        }else{
+            response.add("acceptMomchance", null);
+
+        }
+        
+        return response;
+    }
+
+    
 
 
 

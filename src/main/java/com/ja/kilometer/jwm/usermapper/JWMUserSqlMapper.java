@@ -21,6 +21,12 @@ public interface JWMUserSqlMapper {
 
     public Map<String,Object> getParentInfoByParentUserId(int parent_children_id);
 
+    public Double getPreviousDuration(int user_id);
+
+    public void acceptMomchance(int momchanceId);
+    public void rejectMomchance(int momchanceId);
+    
+    public Map<String,Object> findAcceptMomchance(int parent_children_id);
 
 
 
