@@ -61,4 +61,9 @@ public class UserController {
   public String allReviewsPage() {
     return "psh/allReviewsPage";
   }
+  
+  @RequestMapping("pointAndLevelPage")
+  public String pointAndLevelPage(){
+    return "kdy/showPointPage";
+  }
 }

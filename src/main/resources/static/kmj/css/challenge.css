@@ -38,13 +38,13 @@
 }
 
 .image-container {
-position: relative;
-display: block;
-padding: 0;
-border-radius: 0.4rem; /* 이미지 둥근 모서리 */
-overflow: hidden; /* 모서리 밖 요소 숨기기 */
-width: 7.3rem; /* 이미지 크기 조정 */
-height: 7.2rem;
+    position: relative;
+    display: block;
+    padding: 0;
+    border-radius: 0.4rem; /* 이미지 둥근 모서리 */
+    overflow: hidden; /* 모서리 밖 요소 숨기기 */
+    width: 7.3rem; /* 이미지 크기 조정 */
+    height: 7.2rem;
 }
 
 .image-container img {
@@ -93,28 +93,23 @@ height: 7.2rem;
 }
 
 .plus-btn {
-    position: fixed;
-    bottom: 5.5rem; /* 화면 아래쪽에서 떨어짐 */
-    right: 0.8rem;
     background: none;
     border: none;
     font-size: 2.8rem !important;
+    width: 2.8rem; /* 버튼 크기를 아이콘 크기와 맞춤 */
+    max-width: 600px !important;
     z-index: 10; /* 다른 요소 위에 표시 */
+    padding: 0;
 }
 
 .plus-btn i {
-    background: linear-gradient(45deg, #6F14DC, #FF8C00); /* 그라데이션 색상 */
+    background: #6F14DC; /* 그라데이션 색상 */
     background-clip: text; /* 표준 속성 */
-    -webkit-background-clip: text; /* 웹킷 호환 */
     color: transparent; /* 표준 속성 */
-    -webkit-text-fill-color: transparent; /* 웹킷 호환 */
-    display: inline-block; /* 레이아웃 조정 */
+    font-size: 2.8rem;
 }
 
 .mypage-btn{
-    position: fixed;
-    bottom: 10rem; /* 화면 아래쪽에서 떨어짐 */
-    right: 1.2rem; /* 화면 오른쪽에서 떨어짐 */
     background-color: white;
     border: none;
     color: #fff;
@@ -127,18 +122,9 @@ height: 7.2rem;
     padding: 0; /* 불필요한 여백 제거 */
 }
 
-.mypage-btn i {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 1;
-} 
-
 .mypage-btn-text{
     position: absolute;
-    top: 50%;
-    left: 50%;
+    top: 50% !important;
     transform: translate(-50%, -50%);
     font-size: 1rem !important; /* 텍스트 크기 */
     font-weight: normal;
@@ -387,14 +373,13 @@ height: 7.2rem;
 }
 
 .bottom-fix {
-    position: fixed; /* 화면 하단 고정 */
-    bottom: 0; /* 하단 위치 */
+    /* position: fixed; 화면 하단 고정 */
+    /* bottom: 0; 하단 위치 */
     width: 100%; /* 가로 전체를 채움 */
     z-index: 10; /* 다른 요소 위로 표시 */
     display: flex; /* 버튼을 한 줄로 배치 */
     justify-content: center; /* 수평 중앙 정렬 */
-    align-items: center; /* 수직 중앙 정렬 */
-    padding: 0.625rem 1.25rem 1.875rem 0rem; /* 상하 간격 추가 */
+    padding: 0rem 0rem 1.875rem 0rem; /* 아래 간격 추가 */
     background-color: #ffffff; /* 선택 사항: 배경색 설정 */
     overflow: hidden; /* 스크롤 방지 */
 }
@@ -407,7 +392,7 @@ height: 7.2rem;
     background-color: #f3eafd;
     color: #6F14DC;
     border: #6F14DC;
-    margin-right: 0.625rem;
+    /* margin-right: 0.625rem; */
 }
 .player-cancel-btn{
     font-size: 1rem !important;

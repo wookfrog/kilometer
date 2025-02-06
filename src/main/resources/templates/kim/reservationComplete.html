@@ -10,19 +10,24 @@
     <style>
         .purple-bg {
           background-color: #ebedf0 !important;
-          height: 100vh; 
-          display: flex; /* Flexbox 사용 */
-            align-items: center; /* 수직 정렬 */
-            justify-content: center; /* 수평 정렬 */
+          /* height: 100vh;  */
+          /* display: flex; /* Flexbox 사용 */
+            /* align-items: center; 수직 정렬 */
+            /* justify-content: center; 수평 정렬 */
         }
         .purple-purple {
-          background-color: #907ea8 !important;
+          background-color: #6F14DC !important;
+          margin-bottom: 0 !important; /* 여백 제거 */
         }
+
+        .col.border {
+    margin-top: 0 !important; /* 여백 제거 */
+}
         #confirmationText{
             position: fixed;
             top: -100%;
             left: 0;
-            width: 100%;
+            width: 100%; 
             height: 10vh;
             background-color: #fff;
             transition:  top 0.5s ease-in-out;
@@ -43,18 +48,10 @@
             
         }
 
-        html, body {
-            margin: 0;
-            padding: 0;
-            height: 100%;
-            overflow: hidden; /* 스크롤 방지 */
-        }
 
         .container {
-            margin-top: 2em;
-            margin-bottom: 4.3em;
-            height: calc(100% - 2.3em - 4.3em); /* 전체 화면에서 여백을 제외한 높이 설정 */
-            overflow: hidden; /* 내부 콘텐츠에 스크롤 방지 */
+            /* height: calc(100% - 2.3em - 0em); 전체 화면에서 여백을 제외한 높이 설정 */
+            overflow: auto; 
         }
 
         /* 네비게이션 바 배경색과 텍스트 색상 변경 */
@@ -69,6 +66,58 @@
             color: gray !important;           /* 링크 호버 색상 회색 */
         }
 
+        .bg-custom-purple {
+            background-color: #6f42c1 !important; /* Bootstrap 보라색 계열 */
+            color: white !important; /* 글자색을 흰색으로 */
+        }
+
+        .reservation-time {
+    background-color: #f3e8ff; /* 연한 보라색 */
+    padding: 3px 8px;
+    border-radius: 5px;
+    color: #6F14DC; /* 포인트 색상 */
+}
+
+.custom-btn {
+       
+        display: flex;
+        justify-content: space-between; /* 왼쪽-오른쪽 정렬 */
+        padding-top: 14px !important;
+        padding-bottom: 14px !important;
+        align-items: center; /* 세로 중앙 정렬 */
+        background-color: white !important; /* 버튼 배경색 */
+        color: black !important; /* 글자색 */
+        border: 1px solid rgba(0, 0, 0, 0.1); /* 연한 테두리 */
+        border-radius: 8px; /* 둥근 모서리 */
+        font-weight: bold; /* 글씨 강조 */
+    }
+
+    .accordion {
+        max-width: 800px !important;
+        margin: 0 auto;
+    }
+
+    .accordion-item {
+        border-radius: 10px !important;
+        overflow: hidden;
+        margin-bottom: 10px;
+        border: 1px solid #ddd;
+    }
+    .accordion-button {
+        border-radius: 10px !important;
+        background-color: white !important;
+        box-shadow: none !important;
+        outline: none !important;
+    }
+    .accordion-button:focus {
+        box-shadow: none !important;
+        outline: none !important;
+    }
+    .accordion-body {
+        border-radius: 10px;
+    }
+    
+
         
 
         
@@ -76,118 +125,241 @@
     </style>
   </head>
   <body>
-    <div class="container-fluid container-mv container">
+    <div class="container-fluid shadow-sm container-mv ">
         <div class="row">
-          <div class="col text-center border-bottom pb-3" style="font-size: large; font-weight: initial;height: 7vh;">
+          <div class="col text-center border-bottom pb-1 mt-3" style="font-size: large; font-weight: initial;height: 6vh;">
             <a style="color: black" href="/home/main"><i class="bi bi-houses me-2"></i></a> <span>킬로미터</span>
           </div>
         </div>
-        <div class="row purple-bg container-mv" style="height: 96%;">
-            <div class="col d-flex fs-3">
-                <div id="confirmationText" class="purple-purple fw-bolder" style="margin-top: 10vh;width: 100vw !important; border-bottom-left-radius: 10%;border-bottom-right-radius: 10%; justify-content: center;align-content: center;" ><i class="bi bi-check2-square"></i> 예약 확정!</div>
-            </div>
-            <div class="row">
-                <div class="col text-center border me-4 mt-2 mb-5" style="background-color: #fff; border-radius: 50px;">
-                    <p class="border-bottom pb-3 mt-3 fs-5 fw-bolder" th:text="${reservationInfo.studyRoomDto.study_room_name}"></p>
-                    <span style="color: gray;">예약날짜 :</span><span class="ms-2 pb-1 mt-1 fw-bolder" th:text="${formattedDate}"></span>
-                    <div class="row mt-2 ms-2 me-2">
-                        <div class="col-auto p-0 ms-4" style="color: gray;">예약시간 :</div>
-                        <div class="col-auto p-0 ms-2" th:each="list : ${reservationInfo.list}">
-                            <span class="pb-1 fw-bolder" th:text="${list.reservation_time}"></span><span class=" fw-bolder">시</span>
-                        </div>
-                        <a th:href="@{/studyroom/studyRoomHistory}" type="button" class="btn btn-sm border ms-1 me-3 p-1 mt-3 text-center"><i class="bi bi-calendar2-check me-2"></i></i>예약내역 상세보기</a>
+        <div class="row purple-bg" style="min-height: 100vh;">
+            <div class="col  mt-2">
+                <div class="row">
+                    <div class="col">
+                        <div class="purple-purple fw-bolder text-white fs-3" style=" height: 7vh; border-bottom-left-radius: 5%;border-bottom-right-radius: 5%; justify-content: center;align-content: center;" ><span class="ms-2"><i class="bi bi-check2-square"></i></span><span class="ms-2 fw-bolder" style="color: #fff;">예약 확정</span></div>
                     </div>
-                    <div class="row">
-                        <div class="col mt-3 border-top ms-3 me-3 pt-3">
-                            <span>" </span><span class="fw-bold ms-1 me-1 fs-4" th:text="${reservationInfo.userDto.nickname}"></span><span> "</span> <span class="fw-bold" style="font-size: 0.9rem;">님께 알립니다 !</span>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col mt-4 mb-4" style="font-size: 0.9rem;">
-                            - 예약공간이 공실일 경우 10분 전부터 입실 가능합니다:) 
-                            <br>
-                            <br>
-                            - 회의, 강의, 스터디, 세미나 모임을 위한 공간입니다. 용도에 맞게 예약해주세요.
-                            <br>
-                            <br>
-                            - 스터디룸은 월단위 예약이 별도로 없습니다. 시간단위로 예약 가능하니 정확하게 이용 원하시는 날짜, 시간으로 예약해주세요.
+                </div>
+                <div class="row px-2">
+                    <div class="col border mb-2 p-2" style="background-color: #fff; border-radius: 10px;">
+                        <span class="text-start m-0 ms-2 fw-bolder">NO.</span>
+                        <span class="fw-bolder" th:text="${reservationInfo.roomReservationDto.id}"></span>
+                        <p class="border-bottom pb-2 mt-1 fs-5 text-start m-0 fw-bolder mx-2 ">
+                            <a th:href="@{/cafe/viewCafeDetailPage/{id}(id=${reservationInfo.studyCafeDto.id})}" class="text-decoration-none" th:text="${reservationInfo.studyCafeDto.name}"></a>
+                        </p>
+                        <div class="text-start mt-2 ms-2">
+                            <span style="color: gray; display: inline-block;" class="text-start m-0 mt-1 fs-0-8">스터디룸 </span><span class="ms-4 pb-1 mt-1 fw-bolder" th:text="${reservationInfo.studyRoomDto.study_room_name}"></span><br>
+                            <span style="color: gray; display: inline-block;" class="mt-1 fs-0-8">예약날짜 </span><span class="ms-4 pb-1 mt-1 fw-bolder" th:text="${formattedDate}"></span><br>
+                            <span style="color: gray; display: inline-block;" class="text-start m-0 mt-1 fs-0-8">예약시간 </span>
+                            <span class="p-0 ms-1" th:each="list : ${reservationInfo.list}">
+                                <span class="pb-1 fw-bolder ms-3" th:text="${list.reservation_time}"></span><span class="fw-bolder">:00시</span>
+                            </span>
+                            <div class="row">
+                                <div class="col pb-4">
+                                    <a th:href="@{/studyroom/studyRoomHistory?(id=${session.userInfo.id})}" type="button" class="btn btn-middle border d-flex align-items-center justify-content-center mt-3 me-1 text-center"><i class="bi bi-calendar2-check me-2" style="color: #6F14DC;"></i><span class="text-secondary">예약내역</span></a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-        <div class="row fixed-bottom text-center container-mv user-bottomnav mb-1">
-            <div class="col">
-                <div class="row px-3 pb-2 mt-2">
-                    <div class="col">
-                        <a class="link_none nav-item" href="/home/main">
-                            <div class="row fs-1-5">
-                                <div class="col">
-                                    <i class="bi bi-house" style="color: darkgray;"></i>
+                
+                <div class="row mt-1 px-2">
+                    <div class="col border" style="background-color: #fff; border-radius: 10px;">
+                        <div class="row px-3">
+                            <div class="col mt-2 border-bottom  p-0 pb-2 pt-3 text-start" style="font-size: 1.0rem;">
+                                <span>" </span><span class="fw-bold badge bg-custom-purple fs-0-9" th:text="${reservationInfo.userDto.nickname}"></span><span> "</span> <span class="fw-bold">님께 알립니다 !</span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col mt-3 mb-4 text-start" style="font-size: 0.8rem;">
+                                <div class="row">
+                                    <div class="col text-start ms-2">
+                                        - 예약공간이 공실일 경우 10분 전부터 입실 가능
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col mt-2 text-start ms-2">
+                                        - 용도에 맞지않는 행위 시 퇴실 조치
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col mt-2 text-start ms-2">
+                                        - 스터디룸은 월단위 별도 예약 x
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col mt-2 text-start ms-2">
+                                        - 이용 원하시는 날짜, 시간으로 예약해주세요.
+                                    </div>
                                 </div>
                             </div>
-                            <div class="row fs-0-7">
-                                <div class="col"  style="color: darkgray;">홈</div>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col">
-                        <a class="link_none nav-item" href="#" style="color: darkgray;">
-                            <div class="row fs-1-5">
-                                <div class="col">
-                                    <i class="bi bi-chat-dots" style="color: darkgray;"></i>
-                                </div>
-                            </div>
-                            <div class="row fs-0-7">
-                                <div class="col"  style="color: darkgray;">킬로토크</div>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col">
-                        <a class="link_none nav-item" href="/challenge/mainPage" style="color: darkgray;">
-                            <div class="row fs-1-5">
-                                <div class="col">
-                                    <i class="bi bi-flag" style="color: blacdarkgrayk;"></i>
-                                </div>
-                            </div>
-                            <div class="row fs-0-7">
-                                <div class="col"  style="color: darkgray;">챌린지</div>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col">
-                        <a class="link_none nav-item" href="/user/myPage" style="color: black;">
-                            <div class="row fs-1-5">
-                                <div class="col">
-                                    <i class="bi bi-person" style="color: darkgray;"></i>
-                                </div>
-                            </div>
-                            <div class="row fs-0-7">
-                                <div class="col"  style="color: darkgray;">마이</div>
-                            </div>
-                        </a>
+                        </div>
                     </div>
                 </div>
+                <div class="row px-2">
+                    <div class="col p-0">
+                        <div class="accordion" id="mapAccordion">
+                            <!-- 첫 번째 아코디언 아이템 -->
+                            <div class="accordion-item mt-2 mb-2">
+                                <h2 class="accordion-header" id="headingOne">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                        <span class="fw-bold">오시는 길</span>
+                                    </button>
+                                </h2>
+                                <div id="collapseOne" class="accordion-collapse collapse border-top" aria-labelledby="headingOne">
+                                    <div class="accordion-body">
+                                        <div class="row">
+                                            <div class="col text-center">
+                                                <div id="map1" style="height: 500px;"></div>
+
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col fw-bold mt-3" id="studyCafeAddressName">
+                                                
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col ms-4 mt-1" id="studyCafeAddressDetailName">
+                                                
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col fw-bolder mt-2">
+                                                <i class="bi bi-telephone-fill text-secondary"></i> <span class="ps-1">문의번호</span>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col ms-3 mt-1" id="studyCafeAddressContact">
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- 세 번째 아코디언 아이템 -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingThree">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                        <span class="fw-bold">예약자 정보</span>
+                                    </button>
+                                </h2>
+                                <div id="collapseThree" class="accordion-collapse collapse border-top" aria-labelledby="headingThree">
+                                    <div class="accordion-body fs-0-9">
+                                        <div class="row">
+                                            <div class="col mt-1">
+                                                <span class="text-secondary me-3">예약자</span><span th:text="${reservationInfo.userDto.name}"></span>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col mt-1">
+                                                <span class="text-secondary me-3">연락처</span><span th:text="${reservationInfo.userDto.phone}"></span>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col mt-1">
+                                                <span class="text-secondary me-3">이메일</span><span th:text="${reservationInfo.userDto.email}"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row py-5">
+
+                </div>
+                <div class="row py-5">
+
+                </div>
             </div>
+            
         </div>
+        <div th:replace="~{home/common/nav::userBottomNav}"></div>
     </div>
-    <!-- <div th:replace="~{home/common/nav::userBottomNav}"></div> -->
+       
       <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-      <script>
-        document.addEventListener("DOMContentLoaded",()=>{
-            const confirmationText = document.getElementById("confirmationText");
+        <!-- Kakao Maps API 스크립트 -->
+        <script type="text/javascript" src="//dapi.kakao.com/v2/maps/sdk.js?appkey=5fc3ddce96acbc8d29ced7d741b2b26c&libraries=services"></script>
+        <script>
+            document.addEventListener("DOMContentLoaded", async function () {
 
-            setTimeout(() => {
-                confirmationText.classList.add('show')
-            }, 0);
+           
+                
+                var isMapLoaded = { map1: false};
+                
+                function loadMap(mapId , address , name) {
+                    if (isMapLoaded[mapId]) return;
+                    
+                    var container = document.getElementById(mapId);
+                    var options = {
+                        center: new kakao.maps.LatLng(37.497941, 127.030180),
+                        level: 3
+                    };
+                    
+                    var map = new kakao.maps.Map(container, options);
+                    var geocoder = new kakao.maps.services.Geocoder();
+                    
+                    geocoder.addressSearch(address, function(result, status) {
+                        if (status === kakao.maps.services.Status.OK) {
+                            var coords = new kakao.maps.LatLng(result[0].y, result[0].x);
+                            var marker = new kakao.maps.Marker({
+                                map: map,
+                                position: coords
+                            });
+                            var infowindow = new kakao.maps.InfoWindow({
+                                content: '<div style="width:150px; padding:5px; text-align:center !important;">' + name + '</div>'
+                            });
+                            infowindow.open(map, marker);
+                            map.setCenter(coords);
+                        }
+                    });
+                    
+                    isMapLoaded[mapId] = true;
+                }
+                
+                document.getElementById("collapseOne").addEventListener("shown.bs.collapse", async function () {
+                    const result =  await studyCafeDto();
+                    loadMap("map1", result.result, result.name);
+                });
+            });
+            
+        
+        async function studyCafeDto(){
+            const urlParams = new URLSearchParams(window.location.search);
+            const id = urlParams.get("id");
+            const r = await fetch(`/api/studyroom/studyCafeDto?id=${id}`)
+            const response = await r.json()
+        
+            const address = response.data.studyCafeDto; // 🔹 API에서 가져온 주소값
+             console.log("📌 받아온 주소:", address);
+              // 📌 주소 문자열 만들기
+            const result = `${address.city} ${address.district} ${address.neighborhood} ${address.detail_address}`
+            const telephone = `${address.contact}`
+            console.log(telephone); 
 
-            setTimeout(() => {
-                confirmationText.classList.remove('show');
-                confirmationText.classList.add('hide');
-            }, 5000);
 
-        })
+            // 📌 최종 데이터 생성
+            const data = {
+                "result" : result,
+                "name" : address.name,
+                "telephone" : address.contact
+            }
+            return data;
+    }
 
-        </script>
+            // 📌 데이터를 가져와서 HTML에 넣기
+            studyCafeDto().then(data => {
+                studyCafeAddressName.innerHTML = `<i class="bi bi-geo-alt-fill text-secondary"></i> <span class="ps-1">${data.name}</span>`;
+            });
+            // 📌 데이터를 가져와서 HTML에 넣기
+            studyCafeDto().then(data => {
+                studyCafeAddressDetailName.innerHTML = `${data.result}`;
+            });
+            studyCafeDto().then(data => {
+                studyCafeAddressContact.innerHTML = `<span class="ps-2">${data.telephone}</span>`;
+            });
+
+            </script>
   </body>
 </html>
