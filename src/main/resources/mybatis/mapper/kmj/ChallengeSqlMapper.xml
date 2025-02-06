@@ -176,6 +176,7 @@
       LEFT JOIN challenge_image ci ON c.id = ci.challenge_id 
       WHERE u.id = #{id}
       AND c.challenge_status = '완료'
+      AND cp.player_status = '완료'
       GROUP BY c.id, ci.challenge_image_url, u.nickname, cp.progress, cp.player_status, cp.reward_points
     ) AS userChallenges
     ORDER BY id DESC
@@ -242,6 +243,7 @@
     SELECT 
       ual.user_id,
       cp.challenge_id,
+      cp.player_status,
       CASE 
         WHEN c.challenge_type = 'daily' THEN (
           SELECT COUNT(*) 
@@ -294,7 +296,7 @@
     WHERE cp.challenge_id = #{challenge_id}
       AND ual.date BETWEEN c.start_date AND LEAST(NOW(), c.end_date)
     GROUP BY 
-      ual.user_id, cp.challenge_id, c.start_date, c.end_date, c.challenge_type, c.total_target_hours, c.daily_target_hours, c.entry_points;
+      ual.user_id, cp.challenge_id, cp.player_status, c.start_date, c.end_date, c.challenge_type, c.total_target_hours, c.daily_target_hours, c.entry_points;
   </select>
 
   <!-- 유저의 달성률 -->
@@ -699,5 +701,11 @@
     AND player_status = '완료'
   </select>
 
+  <!-- 보상을 받은 참가자가 있는가 -->
+  <select id="getParticipantRewardPoints" parameterType="int" resultType="Integer">
+    SELECT COUNT(*) 
+    FROM challenge_player 
+    WHERE challenge_id = #{challenge_id} AND reward_points &gt; 0
+  </select>
 
 </mapper>

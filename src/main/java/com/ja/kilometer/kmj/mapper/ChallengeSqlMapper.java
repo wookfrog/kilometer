@@ -147,4 +147,7 @@ public interface ChallengeSqlMapper {
 
  // 완료된 챌린지 참가자 조회
  public List<ChallengePlayerDto> getCompletedUsers(int challenge_id); 
+
+ // 보상을 받은 참가자가 있는가
+ public int getParticipantRewardPoints(int challenge_id);
 }

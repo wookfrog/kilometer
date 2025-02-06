@@ -195,6 +195,12 @@ public class ChallengeService {
 
       // 3-4. 100% 달성자가 있을 경우만 보상 지급
       if (completedCount > 0) {
+        // 이미 지급된 보상인지 체크
+        Integer existingReward = challengeSqlMapper.getParticipantRewardPoints(challenge_id);
+        if (existingReward != null && existingReward > 0) {
+          continue;
+        }
+
         int rewardPerWinner = totalFailedPoints / completedCount; // 실패한 참가자들의 포인트를 100% 달성자들에게 분배
         challengeSqlMapper.grantChallengeRewards(challenge_id, entryPoints, rewardPerWinner);
         challengeSqlMapper.updateParticipantRewardPoints(challenge_id, rewardPerWinner);
