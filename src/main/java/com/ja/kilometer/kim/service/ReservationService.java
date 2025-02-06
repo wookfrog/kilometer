@@ -345,4 +345,10 @@ public class ReservationService {
         return studyCafeDto;
     } 
 
+
+    public int reservationCount(int user_id){
+
+        return reservationMapper.reservationCount(user_id);
+    }
+
 }

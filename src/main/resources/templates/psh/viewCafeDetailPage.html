@@ -588,7 +588,7 @@
               <div class="col pt-3 pb-2">
                 <h6  class="ms-3">스터디룸</h6>
                 <div class="col" th:if="${ilminRoomList == null or #lists.isEmpty(ilminRoomList)}">
-                  <h6 class="mb-1 pt-2">* 해당 스터디카페에는 스터디룸이 없습니다.</h6>
+                  <h6 class="mb-1 pt-2 ms-3">* 해당 스터디카페에는 스터디룸이 없습니다.</h6>
                 </div>
               </div>
              </div>
@@ -709,7 +709,7 @@
                     <span class="fs-0-7 text-secondary">* 이용시간은 최대 3시간까지 가능합니다.</span></label>
                   <div class="time-slot-buttons d-flex flex-nowrap gap-2 overflow-x-auto">
                     
-                    <button type="button" class="btn-test time-slot-btn" data-time="09:00">09:00</button>
+                    <button type="button" class="btn-test time-slot-btn" data-time="9:00">9:00</button>
                     <button type="button" class="btn-test time-slot-btn" data-time="10:00">10:00</button>
                     <button type="button" class="btn-test time-slot-btn" data-time="11:00">11:00</button>
                     <button type="button" class="btn-test time-slot-btn" data-time="12:00">12:00</button>
@@ -1172,49 +1172,28 @@
                     });
         });
           
-          function alreadyReservation( date){
-            // console.log(date);
-            fetch(`/api/studyroom/alreadyReservation?studyroom_id=${roomKey}&date=${date}`,{
-            }) 
+        function alreadyReservation(date) {
+        fetch(`/api/studyroom/alreadyReservation?studyroom_id=${roomKey}&date=${date}`)
             .then((r) => r.json())
             .then((response) => {
-                
-              // 예약된 시간 목록
-              // const reservedTimes = data.reservedTimes;
+                const reservedTimes = response.data.reservedTimes;
 
-              // 예약된 시간 목록
-              const reservedTimes = response.data.reservedTimes;
+                const timeSlotButtons = document.querySelectorAll('.time-slot-btn');
 
-              // 모든 시간 버튼 가져오기
-              const timeSlotButtons = document.querySelectorAll('.time-slot-btn');
+                timeSlotButtons.forEach((button) => {
+                    let buttonTime = button.getAttribute('data-time'); 
+                    buttonTime = buttonTime.split(':')[0]; // 시(hour)만 추출
 
-              // 각 버튼에 대해 예약 여부 처리
-              timeSlotButtons.forEach((button) => {
-
-                let buttonTime = button.getAttribute('data-time'); // 버튼의 시간 값 가져오기
-
-                buttonTime = buttonTime.split(':')[0]; // ":"로 분리해서 시(hour)만 추출
-                const hour = buttonTime; // ":"로 분리해서 시(hour)만 추출
-                console.log(`Extracted hour: ${hour}`);
-
-                // 예약된 시간과 비교
-                reservedTimes.forEach((reservedTime) => {
-                  console.log(reservedTime.reservation_time);
-                  if (buttonTime === reservedTime.reservation_time) {
-                    // button.disabled = true; // 예약된 시간이면 비활성화
-                    // button.style.pointerEvents = 'none'
-                    // button.classList.add('btn-test'); // 비활성화 스타일 추가
-                    // console.log(`Button with time ${buttonTime} has been disabled.`);
-
-                    button.style.cssText = "background:#e9ecef; color:#abb4bd; position: relative;";
-                    button.style.pointerEvents = 'none';
-                  }
+                    reservedTimes.forEach((reservedTime) => {
+                        console.log(`Comparing: buttonTime (${buttonTime}) === reservedTime.reservation_time (${reservedTime.reservation_time})`);
+                        if (String(buttonTime) === String(reservedTime.reservation_time)) {
+                            button.disabled = true;
+                            button.style.pointerEvents = 'none';
+                            button.classList.add('btn-test');
+                            button.style.cssText = "background:#e9ecef; color:#abb4bd; position: relative;";
+                        }
+                    });
                 });
-
-                
-              });
-
-              
             });
           };
                 // console.log(response);

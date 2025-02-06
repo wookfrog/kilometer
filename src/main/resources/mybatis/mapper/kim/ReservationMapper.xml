@@ -222,6 +222,11 @@
     </select>
 
 
+    <select id="reservationCount" resultType="int">
+        SELECT COUNT(*) FROM room_reservation rr 
+        WHERE user_id = #{user_id}
+        AND DATE > NOW(); 
+    </select>
 
 
     
