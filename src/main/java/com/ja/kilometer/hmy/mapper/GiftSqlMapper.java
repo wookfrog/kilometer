@@ -1,8 +1,10 @@
 package com.ja.kilometer.hmy.mapper;
 
 import java.util.List;
+import java.util.Map;
 
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 import com.ja.kilometer.hmy.dto.GiftCategoryDto;
 import com.ja.kilometer.hmy.dto.GiftOrdersDto;
@@ -18,10 +20,15 @@ public interface GiftSqlMapper {
     public void updateGiftProduct(GiftProductDto giftProductDto);
     public GiftProductDto findGiftProduct(int id);
     public void orderGiftProduct(GiftOrdersDto giftOrdersDto);
-    public List<GiftOrdersDto> giftOrderList();
+    public List<GiftOrdersDto> giftOrderList(@Param("category_id") int category_id, @Param("status") String status);
     public void cancelGiftOrder(int id);
     public GiftOrdersDto findLastOrder(int user_id);
     public void minusPoint(UserPointDto userPointDto);
     public UserPointDto findUserPoint(int id);
-    public List<GiftProductDto> findCategoryProductList(int id);
+    public List<GiftProductDto> findCategoryProductList(@Param("category_id") int category_id, @Param("status") String status);
+    public void updateGiftProductQuantity(Map<String, Object> params);
+    public int checkQuantity(int id);
+    public GiftOrdersDto findOrderById(int id);
+    public List<GiftOrdersDto> findByUserOrder(int user_id);
+    public void requestCancleByOrder(@Param("id") int id, @Param("user_id") int user_id);
 }

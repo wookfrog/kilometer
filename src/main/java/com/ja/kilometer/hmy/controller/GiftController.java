@@ -31,7 +31,7 @@ public class GiftController {
 
         List<Map<String, Object>> list = giftService.giftProductList();
 
-        model.addAttribute("list", list);
+        // model.addAttribute("list", list);
 
         return "hmy/giftListPage";
     }
@@ -94,11 +94,11 @@ public class GiftController {
     }
 
     @RequestMapping("giftOrderListPage")
-    public String giftOrderListPage(Model model){
+    public String giftOrderListPage(){
 
-        List<Map<String, Object>> list = giftService.giftOrderList();
+        // List<Map<String, Object>> list = giftService.giftOrderList(id, order_status);
 
-        model.addAttribute("list", list);
+        // model.addAttribute("list", list);
 
         return "hmy/giftOrderListPage";
     }
