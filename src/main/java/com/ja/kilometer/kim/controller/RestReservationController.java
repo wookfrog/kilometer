@@ -18,6 +18,7 @@ import com.ja.kilometer.kim.dto.RoomReservationDto;
 import com.ja.kilometer.kim.dto.StudyRoomDto;
 import com.ja.kilometer.kim.service.ReservationService;
 import com.ja.kilometer.psh.dto.StudyCafeAdminDto;
+import com.ja.kilometer.psh.dto.StudyCafeDto;
 import com.ja.kilometer.util.AppUtil;
 
 import jakarta.servlet.http.HttpSession;
@@ -209,7 +210,18 @@ public class RestReservationController {
         reservationService.deleteReservation(id);
         responseDto.setResult("success");
         return responseDto;
+    
     }
+
+    @RequestMapping("studyCafeDto")
+    public RestResponseDto studyCafeDto(@RequestParam(name = "id", required = false)int id) {
+        RestResponseDto responseDto = new RestResponseDto();
+        StudyCafeDto studyCafeDto = reservationService.studyCafeDto(id);
+        responseDto.add("studyCafeDto", studyCafeDto);
+        responseDto.setResult("success");
+        return responseDto;
+    }
+
     
 
 

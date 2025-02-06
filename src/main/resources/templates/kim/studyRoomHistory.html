@@ -41,7 +41,7 @@
       <!-- 상단 네비바 start -->
       <div class="row py-2 fixed-top container-mv mx-auto border-bottom pb-3" style="background-color: white;">
         <div class="col ms-2 fs-1-3 mt-1">
-          <i class="bi bi-arrow-left" onclick="history.back()" style="cursor: pointer;"></i><span class="ms-2 mb-2 fw-bolder" style="font-size: 1rem;">스터디룸 예약내역</span>
+          <a class="text-black" href="/user/myPage" ><i class="bi bi-arrow-left" style="cursor: pointer;"></i></a><span class="ms-2 mb-2 fw-bolder" style="font-size: 1rem;">스터디룸 예약내역</span>
         </div>
         <div class="col-auto ms-auto fs-1-3 mt-1">
             <i class="bi bi-gear me-4"></i>
@@ -66,8 +66,9 @@
                  <p class="mb-0">일정을 클릭하시면</p>
                  <p class="mb-0">상세정보를 보실 수 있습니다.</p>
                   
-                  <div onclick="reservationDetail(event)" class="row mt-2"  th:if="${list.dateFormatted > #dates.format(#dates.createNow(), 'MM-dd')}" th:each="list : ${roomHistory.userReservationList}">
-                    <div class="col">
+                 <div class="row mt-2"  th:if="${list.dateFormatted > #dates.format(#dates.createNow(), 'MM-dd')}" th:each="list : ${roomHistory.userReservationList}">
+                   <div class="col">
+                      <a th:href="@{/studyroom/reservationComplete(id=${list.id})}" class="text-white">
                       <p class="fw-bolder">
                         <span class="d-inline-block px-4 py-2" 
                         style="font-size: 0.9rem; background-color: rgba(255, 255, 255, 0.1);  border-radius: 10px;" 
@@ -77,6 +78,7 @@
                       </p>
                     </div>
                   </div>
+                </a>
               </div>
               
             </div>
@@ -133,76 +135,76 @@
         //  var reservationDate = event.target.innerText;
         let selectedReservationId = null; // 취소할 예약 ID 저장
 
-        function reservationDetail(event) {
+      //   function reservationDetail(event) {
 
-          // let clickedDate = event.target.getAttribute("data-date-type1");
-          selectedReservationId = event.target.getAttribute("data-id"); // 선택한 예약 ID 저장
-          let clickedId = event.target.getAttribute("data-id");
-          let clickedDate = event.target.innerText;
+      //     // let clickedDate = event.target.getAttribute("data-date-type1");
+      //     selectedReservationId = event.target.getAttribute("data-id"); // 선택한 예약 ID 저장
+      //     let clickedId = event.target.getAttribute("data-id");
+      //     let clickedDate = event.target.innerText;
 
-          fetch(`/api/studyroom/studyRoomAllHistory?id=${clickedId}`)
-          .then((r) => r.json())
-          .then((response) => {
-          console.log("Server response:", response);
-          const history = response.data.studyRoomAllHistory;
+      //     fetch(`/api/studyroom/studyRoomAllHistory?id=${clickedId}`)
+      //     .then((r) => r.json())
+      //     .then((response) => {
+      //     console.log("Server response:", response);
+      //     const history = response.data.studyRoomAllHistory;
 
-          console.log("History data:", JSON.stringify(history, null, 2));
+      //     console.log("History data:", JSON.stringify(history, null, 2));
 
-          if (!history) {
-            console.error("Invalid history data:", history);
-            return;
-          }
+      //     if (!history) {
+      //       console.error("Invalid history data:", history);
+      //       return;
+      //     }
 
-          document.getElementById('reservationModalLabel').innerText = `* ${clickedDate} 예약 내역`;
+      //     document.getElementById('reservationModalLabel').innerText = `* ${clickedDate} 예약 내역`;
 
-          let reservationDetails = `
-            <p>- 스터디 카페: ${history.studyCafeDto?.name || "정보 없음"}</p>
-            <p>- 스터디 룸: ${history.studyRoomDto?.study_room_name || "정보 없음"}</p>
-            <p>- 예약 날짜: ${clickedDate}</p>
-            <p>- 예약 시간: ${history.list?.map(item => item.reservation_time + '시').join(', ') || "정보 없음"}</p>
-            <p >- 예약 상태: ${history.roomReservationDto?.status || "정보 없음"}</p>
-          `;
+      //     let reservationDetails = `
+      //       <p>- 스터디 카페: ${history.studyCafeDto?.name || "정보 없음"}</p>
+      //       <p>- 스터디 룸: ${history.studyRoomDto?.study_room_name || "정보 없음"}</p>
+      //       <p>- 예약 날짜: ${clickedDate}</p>
+      //       <p>- 예약 시간: ${history.list?.map(item => item.reservation_time + '시').join(', ') || "정보 없음"}</p>
+      //       <p >- 예약 상태: ${history.roomReservationDto?.status || "정보 없음"}</p>
+      //     `;
 
-          document.getElementById("reservationDetails").innerHTML = reservationDetails;
+      //     document.getElementById("reservationDetails").innerHTML = reservationDetails;
 
-          const myModal = new bootstrap.Modal(document.getElementById('reservationModal'));
-          myModal.show();
-        })
-        .catch(error => {
-          console.error("Error fetching reservation details:", error);
-        });
+      //     const myModal = new bootstrap.Modal(document.getElementById('reservationModal'));
+      //     myModal.show();
+      //   })
+      //   .catch(error => {
+      //     console.error("Error fetching reservation details:", error);
+      //   });
 
-         // 기존 이벤트 리스너 제거 후 다시 추가
-        const cancelButton = document.querySelector(".btn-danger");
-        const confirmCancelButton = document.getElementById("confirmCancelButton");
+      //    // 기존 이벤트 리스너 제거 후 다시 추가
+      //   const cancelButton = document.querySelector(".btn-danger");
+      //   const confirmCancelButton = document.getElementById("confirmCancelButton");
 
-        cancelButton.replaceWith(cancelButton.cloneNode(true)); // 기존 버튼을 복제하여 교체
-        confirmCancelButton.replaceWith(confirmCancelButton.cloneNode(true)); // 기존 버튼을 복제하여 교체
+      //   cancelButton.replaceWith(cancelButton.cloneNode(true)); // 기존 버튼을 복제하여 교체
+      //   confirmCancelButton.replaceWith(confirmCancelButton.cloneNode(true)); // 기존 버튼을 복제하여 교체
 
-        document.querySelector(".btn-danger").addEventListener("click", function () {
-          if (selectedReservationId) {
-            const confirmModal = new bootstrap.Modal(document.getElementById("confirmCancelModal"));
-            confirmModal.show();
-          } else {
-            alert("취소할 예약을 선택해주세요.");
-          }
-        });
+      //   document.querySelector(".btn-danger").addEventListener("click", function () {
+      //     if (selectedReservationId) {
+      //       const confirmModal = new bootstrap.Modal(document.getElementById("confirmCancelModal"));
+      //       confirmModal.show();
+      //     } else {
+      //       alert("취소할 예약을 선택해주세요.");
+      //     }
+      //   });
 
-        // "확인" 버튼 클릭 시 실제 취소 로직 실행
-        document.getElementById("confirmCancelButton").addEventListener("click", function () {
-          if (selectedReservationId) {
-            fetch(`/api/studyroom/deleteReservation?id=${selectedReservationId}`, { method: "DELETE" })
-              .then(response => response.json())
-              .then(data => {
-                alert("예약이 취소되었습니다.");
-                location.reload(); // 페이지 새로고침
-              })
-              .catch(error => console.error("예약 취소 오류:", error));
-          } else {
-            alert("취소할 예약을 선택해주세요.");
-          }
-        });
-      }
+      //   // "확인" 버튼 클릭 시 실제 취소 로직 실행
+      //   document.getElementById("confirmCancelButton").addEventListener("click", function () {
+      //     if (selectedReservationId) {
+      //       fetch(`/api/studyroom/deleteReservation?id=${selectedReservationId}`, { method: "DELETE" })
+      //         .then(response => response.json())
+      //         .then(data => {
+      //           alert("예약이 취소되었습니다.");
+      //           location.reload(); // 페이지 새로고침
+      //         })
+      //         .catch(error => console.error("예약 취소 오류:", error));
+      //     } else {
+      //       alert("취소할 예약을 선택해주세요.");
+      //     }
+      //   });
+      // }
       </script>
   </body>
 </html>
