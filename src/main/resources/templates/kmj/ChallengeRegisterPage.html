@@ -37,6 +37,11 @@
             text-align: center;
         }
 
+        .date-modal-header{
+            display: flex; 
+            justify-content: space-between; align-items: center;
+        }
+
         /* 입력 필드 통합 스타일 */
         .date-input-combined {
             position: relative; /* 부모 컨테이너의 기준을 설정 */
@@ -283,6 +288,13 @@
             height: 3rem;
             margin-top: 2rem;
             margin-bottom: 2rem;
+        }
+
+        .date-close-btn {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
         }
 
 
@@ -701,15 +713,17 @@
             </div>
             <!-- 날짜 선택 모달 -->
             <div id="dateModalContainer" class="date-modal-container">
-                <div id="datePickerModal" class="date-picke-modal">
-                    <div class="col-12 text-start fw-normal fs-0-7" style="color: gray; height: 1.5rem;">기간</div>
+                <div id="datePickerModal" class="date-picke-modal fixed-bottom mx-auto">
+                    <div class="date-modal-header mb-2">
+                        <div class="fw-normal fs-0-7" style="color: gray;">기간</div>
+                        <button onclick="closeDatePicker()" class="date-close-btn">&times;</button>
+                    </div>
                     <div class="date-input-combined">
                         <input type="date" id="start_date" name="start_date" />
                         <span class="date-input-separator">-</span>
                         <input type="date" id="end_date" name="end_date" />
                     </div>
                     <button class="date-confirm-btn" onclick="confirmPeriod()">적용</button>
-                    <button onclick="closeDatePicker()">취소</button>
                 </div>
             </div>
         </div>

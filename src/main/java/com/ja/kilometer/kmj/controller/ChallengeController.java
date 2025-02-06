@@ -46,9 +46,6 @@ public class ChallengeController {
         Integer user_id = userInfo.getId();
         Map<String, Object> data = challengeService.getChallengeList(0, challenge_type, user_id, orderBy);
 
-        // 최소 인원 미달 챌린지 폭파
-        // challengeService.dropEmptyChallenge();
-
         model.addAttribute("userInfo", userInfo);
         model.addAttribute("challengeList", data.get("challengeList"));
         model.addAttribute("challengeCount", data.get("challengeCount"));
@@ -68,7 +65,7 @@ public class ChallengeController {
     public String myPage(HttpSession session, Model model) {
         // 1. 세션에서 로그인 사용자 정보 가져오기
         UserDto userInfo = (UserDto) session.getAttribute("userInfo");
-
+        
         if (userInfo == null) {
             // 세션이 만료된 경우 로그인 페이지로 리다이렉트
             return "redirect:/home/login";
@@ -83,7 +80,7 @@ public class ChallengeController {
         Map<String, Object> completedData = challengeService.getUserAndCompletedChallenges(user_id, user_id);
         Map<String, Object> challengeSummary = challengeService.getChallengeSummary(user_id);
 
-        // 3. model 데이터 추가
+        // model 데이터 추가
         model.addAttribute("userInfo", userInfo);
         model.addAttribute("inProgressChallenges", inProgressData.get("userChallenges")); // 유저 관련 챌린지
         model.addAttribute("activeChallenges", inProgressData.get("activeChallenges")); // 대기중/참여중 챌린지
@@ -107,7 +104,7 @@ public class ChallengeController {
         }
 
         // 2. 글 상세정보, 참가자 수, 참가자 정보 가져오기
-        Map<String, Object> challengeDetails = challengeService.getChallengeDetails(challenge_id);
+        Map<String, Object> challengeDetails = challengeService.getChallengeDetails(challenge_id, userInfo.getId());
 
         // 3. 사용자 참가 여부
         boolean isParticipating = challengeService.isUserParticipating(challenge_id, userInfo.getId());
@@ -136,6 +133,9 @@ public class ChallengeController {
             return "redirect:/home/login";
         }
 
+        // 사용자 완료 여부
+        boolean isUserCompleted = challengeService.isUserCompleted(challenge_id, userInfo.getId());
+
         Map<String, Object> resultDetail = challengeService.getResultDetail(challenge_id, userInfo.getId());
 
         model.addAttribute("challengeInfo", resultDetail.get("challengeInfo"));
@@ -145,6 +145,7 @@ public class ChallengeController {
         model.addAttribute("totalAchievedPoints", resultDetail.get("totalAchievedPoints")); // 100% 달성자 합계
         model.addAttribute("totalFailedPoints", resultDetail.get("totalFailedPoints")); // 100% 미만 합계
         model.addAttribute("processedDates", resultDetail.get("processedDates")); // 날짜별 출석 시간
+        model.addAttribute("isUserCompleted", isUserCompleted);
 
         return "kmj/ChallengeResultDetailPage";
     }
