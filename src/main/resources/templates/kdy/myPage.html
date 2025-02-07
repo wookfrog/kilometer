@@ -11,8 +11,8 @@
   <style>
     .poinMall-btn {
     --bs-btn-color: #fff;
-    --bs-btn-bg: #804FDE;
-    --bs-btn-border-color: #804FDE;
+    --bs-btn-bg: #6F14DC;
+    --bs-btn-border-color: #6F14DC;
     --bs-btn-hover-color: #fff;
     --bs-btn-hover-bg: #6f44be;
     --bs-btn-hover-border-color: #6f44be;
@@ -25,12 +25,19 @@
     }
 
     .time-btn{
-        border: 1px solid #804FDE;
+        border: 1px solid #6F14DC;
 
     }
     .fw-bold-5{
         font-weight: 500 !important;
     }
+/* 
+    .gradient-text {
+    background: linear-gradient(90deg, #ff7e5f, #feb47b) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+} */
+
   </style>
   <body>
     <div class="container-fluid container-mv shadow-sm">
@@ -97,7 +104,7 @@
             <!-- 체크인,내글, 구매내역 아이콘 start -->
             <div class="row mt-1 pb-3 px-2 text-center">
                 <div class="col">
-                    <a class="link_none" href="">
+                    <a class="link_none" href="/user/checkInList">
                         <div class="row">
                             <div class="col fs-1-8">
                                 <i class="bi bi-person-badge"></i>
@@ -125,7 +132,7 @@
                     </a>
                 </div>
                 <div class="col">
-                    <a class="link_none" href="/gift/userOrderListPage">
+                    <a class="link_none" th:href="@{/gift/userOrderListPage(user_id=${session.userInfo.id})}">
                         <div class="row">
                             <div class="col fs-1-8">
                                 <i class="bi bi-wallet2"></i>
@@ -175,9 +182,17 @@
                             <i class="bi bi-chevron-right"></i>
                         </div>
                     </a>
-                    <a class="link_none row pb-4 border-bottom" href="./momchanceHistory">
+                    <a class="link_none row pb-4" href="./momchance">
                         <div class="col fs-0-9 fw-bold-5">
                             맘 찬스
+                        </div>
+                        <div class="col-auto ms-auto">
+                            <i class="bi bi-chevron-right"></i>
+                        </div>
+                    </a>
+                    <a class="link_none row pb-4 border-bottom" href="./momchanceHistory">
+                        <div class="col fs-0-9 fw-bold-5">
+                            맘 찬스 내역
                         </div>
                         <div class="col-auto ms-auto">
                             <i class="bi bi-chevron-right"></i>

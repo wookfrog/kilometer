@@ -70,7 +70,6 @@ public class AdminController {
     @RequestMapping("viewCafeDetailPage/{id}")
     public String viewCafeDetailPage(@PathVariable("id") int id, Model model, HttpSession session) {
         Map<String, Object> cafeInfo = adminService.getCafeAndAdminInfo(id);
-        UserDto userDto = (UserDto) session.getAttribute("userInfo");
 
         List<StudyCafeProductDto> productList = adminService.getProducts(id);
         
@@ -83,19 +82,37 @@ public class AdminController {
         return "psh/viewCafeDetailPage";
     }
 
-    // 리뷰 전체보기 페이지
-    @RequestMapping("allReviewsPage")
-    public String allReviewsPage() {
+    @RequestMapping("allReviewsPage/{studyCafeId}")
+    public String allReviewsPage(@PathVariable("studyCafeId") int studyCafeId, Model model) {
+        List<Map<String, Object>> reviewList = adminService.getReviewsByCafeId(studyCafeId);
+        model.addAttribute("reviewList", reviewList);
         return "psh/allReviewsPage";
     }
 
     @RequestMapping("paymentPage/{productId}")
-    public String paymentPage(@PathVariable("productId") int productId, Model model) {
+    public String paymentPage(@PathVariable("productId") int productId, Model model, HttpSession session) {
+        Map<String, Object> productAndCafeInfo = adminService.getProductAndCafeInfoByProductId(productId);
         StudyCafeProductDto product = adminService.getProductById(productId);
+
+        UserDto userInfo = (UserDto) session.getAttribute("userInfo");
+
         model.addAttribute("productName", product.getProduct_description());
         model.addAttribute("productPrice", product.getProduct_price());
         model.addAttribute("productId", productId);
+        model.addAttribute("productAndCafeInfo", productAndCafeInfo);
+        model.addAttribute("userInfo", userInfo);
         return "psh/paymentPage";
+    }
+
+    @RequestMapping("purchaseProduct/{productId}")
+    public String purchaseProduct(@PathVariable("productId") int productId, Model model) {
+        boolean success = adminService.purchaseProduct(productId);
+        if (success) {
+            model.addAttribute("message", "Purchase successful!");
+        } else {
+            model.addAttribute("message", "Purchase failed. No available slots.");
+        }
+        return "redirect:/cafe/paymentPage/" + productId;
     }
 
     @PostMapping("/admin/updateInfo")

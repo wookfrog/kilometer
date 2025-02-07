@@ -75,4 +75,15 @@ public class RestAdminController {
         return responseDto;
     }
 
+    // 상품 and 카페 정보
+    @GetMapping("getProductAndCafeInfoByProductId")
+    public RestResponseDto getProductAndCafeInfoByProductId(int product_id, HttpSession session) {
+        RestResponseDto responseDto = new RestResponseDto();
+        responseDto.setResult("success");
+        responseDto.add("productAndCafeInfo", adminService.getProductAndCafeInfoByProductId(product_id));
+        responseDto.add("userInfo", session.getAttribute("userInfo"));
+
+        return responseDto;
+    }
+
 }

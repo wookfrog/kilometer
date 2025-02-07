@@ -55,6 +55,8 @@ public class MomsService {
 
     public Map<String,Object> userInfoMap(int parent_id){
         Integer user_id = momsSqlMapper.findParentChildrenFirstUserId(parent_id);
+        // System.out.println(user_id);
+        // System.out.println("=================================================================");
         Map<String,Object> map = new HashMap<>();
         if(user_id == null){
             map.put("userDto", null);
@@ -103,7 +105,11 @@ public class MomsService {
    }
 
    public MomChanceDto notReceivedMomChance(int parent_id){
-        int firstUserId = momsSqlMapper.findParentChildrenFirstUserId(parent_id);
+
+        Integer firstUserId = momsSqlMapper.findParentChildrenFirstUserId(parent_id);
+        if(firstUserId == null){
+            return null;
+        }
         ParentChildrenDto parentChildrenDto = new ParentChildrenDto();
         parentChildrenDto.setParent_id(parent_id);
         parentChildrenDto.setUser_id(firstUserId);

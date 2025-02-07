@@ -11,7 +11,8 @@
             content,
             title_image,
             quantity,
-            price
+            price,
+            expiry
             )
         VALUES(
             #{staff_id},
@@ -21,7 +22,8 @@
             #{content},
             #{title_image},
             #{quantity},
-            #{price}
+            #{price},
+            #{expiry}
         )
     </insert>
 
@@ -46,6 +48,7 @@
             name = #{name},
             quantity  = #{quantity},
             price = #{price},
+            expiry = #{expiry},
             status = #{status}
         WHERE id = #{id}
     </update>
@@ -59,22 +62,30 @@
         INSERT INTO gift_orders (
             product_id,
             user_id,
+            category_id,
             barcode_id,
-            quantity,
+            order_quantity,
             total_price
             )
         VALUES (
             #{product_id},
             #{user_id},
+            #{category_id},
             1,
-            #{quantity},
+            #{order_quantity},
             #{total_price}
             )
     </insert>
 
-    <select id="giftOrderList">
+    <select id="giftOrderList" resultType="com.ja.kilometer.hmy.dto.GiftOrdersDto">
         SELECT * FROM gift_orders
-        ORDER BY id DESC
+        WHERE 1 = 1
+        <if test="category_id != 0">
+            AND category_id = #{category_id}
+        </if>
+        <if test="status != 'null'">
+            AND status = #{status}
+        </if>
     </select>
 
     <update id="cancelGiftOrder">
@@ -120,8 +131,45 @@
 
     <select id="findCategoryProductList" resultType="com.ja.kilometer.hmy.dto.GiftProductDto">
         SELECT * FROM gift_product
-        WHERE category_id = #{category_id}
+        WHERE 1 = 1
+        <if test="category_id != 0">
+            AND category_id = #{category_id}
+        </if>
+        <if test="status != 'null'">
+            AND status = #{status}
+        </if>
+        ORDER BY id DESC
+        
     </select>
+
+    <update id="updateGiftProductQuantity">
+        UPDATE gift_product
+        SET quantity = quantity - #{order_quantity}
+        WHERE id = #{product_id} AND quantity &gt;= #{order_quantity}
+    </update>
+
+    <select id="checkQuantity">
+        SELECT quantity FROM gift_product
+        WHERE id = #{id}
+    </select>
+
+    <select id="findOrderById">
+        SELECT * FROM gift_orders
+        WHERE id = #{id};
+    </select>
+
+    <select id="findByUserOrder">
+        SELECT * FROM gift_orders
+        WHERE user_id = #{user_id}
+        ORDER BY id DESC
+    </select>
+
+    <update id="requestCancleByOrder">
+        UPDATE gift_orders
+        SET status = '취소요청'
+        WHERE id = #{id} AND user_id = #{user_id}
+    </update>
+
 
 
     

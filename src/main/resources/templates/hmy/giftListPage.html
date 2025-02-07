@@ -59,24 +59,26 @@
                       카테고리
                     </a>
                     <ul class="dropdown-menu">
-                      <li><a class="dropdown-item" href="#">카페</a></li>
-                      <li><a class="dropdown-item" href="#">편의점</a></li>
-                      <li><a class="dropdown-item" href="#">음식점</a></li>
-                      <li><a class="dropdown-item" href="#">쇼핑</a></li>
-                      <li><a class="dropdown-item" href="#">문화</a></li>
+                      <li><a onclick="productList(0, ``)" id="first" class="dropdown-item" href="#">전체</a></li>
+                      <li><a onclick="productList(1, ``)" class="dropdown-item" href="#">카페</a></li>
+                      <li><a onclick="productList(2, ``)" class="dropdown-item" href="#">편의점</a></li>
+                      <li><a onclick="productList(3, ``)" class="dropdown-item" href="#">음식점</a></li>
+                      <li><a onclick="productList(4, ``)" class="dropdown-item" href="#">쇼핑</a></li>
+                      <li><a onclick="productList(5, ``)" class="dropdown-item" href="#">문화</a></li>
                     </ul>
                   </li>
                   <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                      판매상태
+                        판매상태
                     </a>
                     <ul class="dropdown-menu">
-                      <li><a class="dropdown-item" href="#">판매중</a></li>
-                      <li><a class="dropdown-item" href="#">판매중지</a></li>
-                      <li><hr class="dropdown-divider"></li>
-                      <li><a class="dropdown-item" href="#">품절</a></li>
+                        <li><a onclick="productList(0, '판매중')" id="status" class="dropdown-item" href="#">판매중</a></li>
+                        <li><a onclick="productList(0, '판매중지')" class="dropdown-item" href="#">판매중지</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a onclick="productList(0, '품절')" class="dropdown-item" href="#">품절</a></li>
                     </ul>
-                  </li>
+                </li>
+                
                 </ul>
                 
                 <form class="d-flex" role="search">
@@ -105,24 +107,26 @@
             <div class="col">가격</div>
             <div class="col">판매상태</div>
           </div>
+          
           <div class="row border-bottom mb-2"></div>
-          <!-- 상품 리스트 -->
-          <div class="container">
-            <div class="row text-center d-flex align-items-center border-bottom mb-2" th:each="gift : ${list}">
-                <div class="col mb-2">
-                    <img th:src="${gift.giftProductDto.title_image}" style="width: 3em; height: 3em;" class="img-fluid" alt="상품 이미지" />
-                </div>
-                <div class="col-3">
-                    <!-- 상품명을 누르면 모달 실행 -->
-                    <button type="button" class="btn btn-link text-dark text-decoration-none" data-bs-toggle="modal" data-bs-target="#viewGiftModal" 
-                        th:attr="data-id=${gift.giftProductDto.id},data-sendPrice=${gift.giftProductDto.price}, data-name=${gift.giftProductDto.name}, data-image=${gift.giftProductDto.title_image}, data-brand=${gift.giftProductDto.brand}, data-category=${gift.giftCategoryDto.category_name}, data-quantity=${gift.giftProductDto.quantity}, data-price=${gift.formattedPrice}, data-status=${gift.giftProductDto.status}"
-                        th:text="${gift.giftProductDto.name}"></button>
-                </div>
-                <div class="col" th:text="${gift.giftProductDto.brand}"></div>
-                <div class="col" th:text="${gift.giftCategoryDto.category_name}"></div>
-                <div class="col" th:text="${gift.giftProductDto.quantity}"></div>
-                <div class="col" th:text="${gift.formattedPrice} + P"></div>
-                <div class="col" th:text="${gift.giftProductDto.status}"></div>
+          <div id="box"></div>
+          </div>
+
+          <!-- 리스트 템플릿 -->
+          <div class="d-none" id="productListTemplate">
+            <div class="row text-center align-items-center listWrapper border-bottom">
+              <input type="hidden" class="id">
+              <div class="col">
+                <img style="width: 3em; height: 3em;" class="img-fluid title_image" alt="상품 이미지" />
+              </div>
+              <div class="col-3">
+                <button onclick="productDetail()" type="button" class="btn btn-link text-dark text-decoration-none name" data-bs-toggle="modal" data-bs-target="#viewGiftModal"></button>
+              </div>
+              <div class="col brand"></div>
+              <div class="col category"></div>
+              <div class="col quantity"></div>
+              <div class="col price"></div>
+              <div class="col status"></div>
             </div>
           </div>
 
@@ -218,15 +222,15 @@
                       <h5 id="modalGiftName" class="mt-3"></h5>
                   </div>
                   <p><strong>브랜드:</strong> <span id="modalGiftBrand"></span></p>
-                  <p><strong>카테고리:</strong> <span id="modalGiftCategory"></span></p>
                   <p><strong>수량:</strong> <span id="modalGiftQuantity"></span></p>
                   <p><strong>가격:</strong> <span id="modalGiftPrice"></span></p>
+                  <p><strong>유효기간:</strong> <span id="modalGiftExpiry"></span></p>
                   <p><strong>상태:</strong> <span id="modalGiftStatus"></span></p>
                   <input id="modalGiftId" type="hidden" value="">
               </div>
               <div class="modal-footer">
-                  <button type="button" class="btn btn-primary" id="editButton">수정</button>
-                  <button type="button" onclick="deleteGiftProduct(event)" class="btn btn-danger" id="deleteButton">삭제</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="editButton">수정</button>
+                  <button type="button" onclick="deleteGiftProduct(event)" class="btn btn-danger btn-sm" id="deleteButton">삭제</button>
               </div>
           </div>
       </div>
@@ -255,6 +259,10 @@
                           <input class="form-control" type="text" value="" id="editGiftSendPrice" name="price">
                       </div>
                       <div class="mb-3">
+                          <label for="editGiftExpiry" class="form-label">유효기간</label>
+                          <input class="form-control" type="text" value="" id="editGiftExpiry" name="expiry">
+                      </div>
+                      <div class="mb-3">
                         <label for="editGiftStatus" class="form-label">판매상태</label>
                         <select class="form-select" id="editGiftStatus" name="status">
                           <option value="판매중">판매중</option>
@@ -271,71 +279,110 @@
     </div>
 
     <script>
-      // 모달에 데이터 동적 주입
-      document.getElementById('viewGiftModal').addEventListener('show.bs.modal', function (event) {
-          const button = event.relatedTarget; // 버튼을 클릭한 엘리먼트
-          
-          // 데이터 추출
-          const id = button.getAttribute('data-id');
-          const name = button.getAttribute('data-name');
-          const image = button.getAttribute('data-image');
-          const brand = button.getAttribute('data-brand');
-          const category = button.getAttribute('data-category');
-          const quantity = button.getAttribute('data-quantity');
-          const price = button.getAttribute('data-price');
-          const sendPrice = button.getAttribute('data-sendPrice');
 
-          const status = button.getAttribute('data-status');
+    function productList(category_id, status) {
+      status = status || null;
+        fetch(`/api/gift/findByCategoryProduct?category_id=${category_id}&status=${status}`)
+            .then(r => r.json())
+            .then(response => {
+                const box = document.getElementById("box");
+                box.innerHTML = '';
 
-          // 모달에 데이터 설정
-          document.getElementById('modalGiftImage').src = image;
-          document.getElementById('modalGiftName').textContent = name;
-          document.getElementById('modalGiftBrand').textContent = brand;
-          document.getElementById('modalGiftCategory').textContent = category;
-          document.getElementById('modalGiftQuantity').textContent = quantity;
-          document.getElementById('modalGiftPrice').textContent = price;
-          document.getElementById('modalGiftStatus').textContent = status;
-          document.getElementById('modalGiftId').value = id;
+                console.log(response);
 
-          // 수정 버튼 클릭 시 수정 모달 표시
-          document.getElementById('editButton').onclick = function () {
-              const editModal = document.getElementById('editGiftModal');
-              editModal.classList.remove('d-none');
-              const bsEditModal = new bootstrap.Modal(editModal);
-              bsEditModal.show();
-              
-              // 수정 모달 데이터 채우기
-              document.getElementById('editGiftName').value = name;
-              console.log(document.getElementById('editGiftName').value);
-              document.getElementById('editGiftQuantity').value = quantity;
-              console.log(document.getElementById('editGiftQuantity').value);
-              document.getElementById('editGiftSendPrice').value = sendPrice;
-              document.getElementById('editGiftId').value = id;
-              document.getElementById('editGiftStatus').value = status;
-          };
+                response.data.findByCategoryProduct.forEach(e => {
+                    const wrapper = document.querySelector("#productListTemplate .listWrapper").cloneNode(true);
 
-          // 삭제 버튼 클릭 시 삭제 처리
-          document.getElementById('deleteButton').onclick = function () {
-              if (confirm('정말로 삭제하시겠습니까?')) {
-                  // 삭제 처리 로직 (예: AJAX 요청)
-                  
-                    const giftId = document.getElementById('modalGiftId').value;
+                    wrapper.querySelector(".id").value = e.giftProductDto.id;
+                    wrapper.querySelector(".title_image").src = e.giftProductDto.title_image;
+                    wrapper.querySelector(".brand").innerText = e.giftProductDto.brand;
+                    wrapper.querySelector(".name").innerText = e.giftProductDto.name;
+                    wrapper.querySelector(".category").innerText = e.giftCategoryDto.category_name;
+                    const price = Number(e.giftProductDto.price).toLocaleString();
+                    wrapper.querySelector(".price").innerText = price + "P";
+                    wrapper.querySelector(".quantity").innerText = e.giftProductDto.quantity;
+                    wrapper.querySelector(".status").innerText = e.giftProductDto.status;
 
-                    fetch(`/api/gift/deleteGiftProduct?id=${giftId}`)
+                    box.appendChild(wrapper);
+                });
+
+                // 새롭게 추가된 리스트에도 이벤트 리스너를 부여
+                attachListWrapperEvent();
+            });
+    }
+
+    // 상품 상세 정보 모달 이벤트 리스너 설정 함수
+    function attachListWrapperEvent() {
+        document.querySelectorAll('.listWrapper').forEach(wrapper => {
+            wrapper.addEventListener('click', function (event) {
+                const target = event.target;
+                const wrapper = target.closest(".listWrapper");
+                if (!wrapper) return; // 안전 검사
+
+                const productId = wrapper.querySelector(".id").value;
+
+                fetch(`/api/gift/productDetail?id=${productId}`)
                     .then(r => r.json())
                     .then(response => {
-                      console.log("deleteId = " + giftId);
-                      location.href="/gift/giftListPage";
-                      return;
-                    })
-                  
-                  alert(`${name} 삭제 완료!`);
-                  // 모달 닫기
-                  const bsModal = bootstrap.Modal.getInstance(document.getElementById('viewGiftModal'));
-                  bsModal.hide();
-              }
-          };
-      });
+                        const data = response.data.productDetail;
+
+                        document.getElementById("modalGiftImage").src = data.title_image;
+                        document.getElementById("modalGiftName").innerText = data.name;
+                        document.getElementById("modalGiftBrand").innerText = data.brand;
+                        document.getElementById("modalGiftQuantity").innerText = data.quantity;
+                        document.getElementById("modalGiftPrice").innerText = data.price;
+                        document.getElementById("modalGiftExpiry").innerText = data.expiry;
+                        document.getElementById("modalGiftStatus").innerText = data.status;
+                        document.getElementById("modalGiftId").value = data.id;
+
+                        // 수정 버튼 클릭 시 수정 모달 표시
+                        document.getElementById('editButton').onclick = function () {
+                            const editModalElement = document.getElementById('editGiftModal');
+                            const editModal = new bootstrap.Modal(editModalElement);
+                            editModalElement.classList.remove('d-none');
+                            editModal.show();
+
+                            document.getElementById('editGiftName').value = data.name;
+                            document.getElementById('editGiftQuantity').value = data.quantity;
+                            document.getElementById('editGiftSendPrice').value = data.price;
+                            document.getElementById('editGiftId').value = productId;
+                            document.getElementById('editGiftStatus').value = data.status;
+                            document.getElementById('editGiftExpiry').value = data.expiry;
+                        };
+
+                        // 삭제 버튼 클릭 시 삭제 처리
+                        document.getElementById('deleteButton').onclick = function () {
+                            if (confirm(`"${data.name}"을(를) 정말로 삭제하시겠습니까?`)) {
+                                const giftId = document.getElementById('modalGiftId').value;
+
+                                fetch(`/api/gift/deleteGiftProduct?id=${giftId}`)
+                                    .then(r => r.json())
+                                    .then(() => {
+                                        console.log("삭제된 ID:", giftId);
+                                        alert("삭제 완료되었습니다.");
+                                        location.href = "/gift/giftListPage";
+                                    });
+                            }
+                        };
+
+                        // 모달 표시
+                        const viewGiftModalElement = document.getElementById('viewGiftModal');
+                        const viewGiftModal = new bootstrap.Modal(viewGiftModalElement);
+                        viewGiftModal.show();
+                    });
+                });
+            });
+        }
+
+        // 페이지 로드 시 기본 상품 목록 로드 및 이벤트 리스너 부착
+        document.addEventListener('DOMContentLoaded', function () {
+            document.getElementById("first").click(); // 기본 카테고리 선택 트리거
+        });
+
+
+      window.addEventListener("DOMContentLoaded",()=>{
+            document.getElementById("first").click();
+        })
     </script>
 
     <!-- Bootstrap 스크립트 -->

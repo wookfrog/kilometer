@@ -196,6 +196,7 @@
                 if(response.data.isCheckIn != null){
                     checkInBadge.innerText = '입실중';
                     checkInBadge.style.backgroundColor="#6F14DC";
+                    checkInBadge.classList.add('text-white');
 
                     entryTime = new Date(response.data.isCheckIn.entry_time);
                     updateTime();

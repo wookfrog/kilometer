@@ -104,9 +104,11 @@ public class ReservatationController {
     }
 
     @RequestMapping("reservationComplete")
-    public String reservationComplete(Model model , @RequestParam("id")int reservationId, @RequestParam(value = "cafeid", required = false, defaultValue = "0")int cafeid){
+    public String reservationComplete(Model model , @RequestParam("id")int reservationId, @RequestParam(value = "cafeid", required = false, defaultValue = "0")int cafeid , HttpSession session){
     Map<String, Object> reservationInfo = reservationService.reservationInfo(reservationId);
 
+    UserDto userDto = (UserDto) session.getAttribute("userInfo");
+    
         // 날짜를 포맷팅
             Date date = ((RoomReservationDto) reservationInfo.get("roomReservationDto")).getDate();
             LocalDate localDate = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();

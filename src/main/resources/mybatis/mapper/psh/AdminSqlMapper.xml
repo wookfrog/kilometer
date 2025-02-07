@@ -93,4 +93,42 @@
         SELECT * FROM study_cafe_product WHERE id = #{productId}
     </select>
 
+    <select id="getProductAndCafeInfoByProductId" resultType="map">
+        SELECT 
+            sc.id AS study_cafe_id,
+            sc.name AS study_cafe_name,
+            sc.contact,
+            sc.city,
+            sc.district,
+            sc.neighborhood,
+            sc.detail_address,
+            sc.main_image,
+            sc.is_room_exist,
+            sc.is_deleted,
+            scp.id AS product_id,
+            scp.product_type,
+            scp.product_description,
+            scp.product_price,
+            scp.available_slots,
+            scp.created_at AS product_created_at,
+            scp.updated_at AS product_updated_at,
+            scp.is_deleted AS product_is_deleted
+        FROM study_cafe_product scp
+        JOIN study_cafe sc ON scp.study_cafe_id = sc.id
+        WHERE scp.id = #{id}
+    </select>
+
+    <update id="decreaseAvailableSlots">
+        UPDATE study_cafe_product
+        SET available_slots = available_slots - 1
+        WHERE id = #{productId} AND available_slots > 0
+    </update>
+
+    <!-- 리뷰 조회 -->
+    <select id="getREviewsByCafeId" resultType="map">
+        SELECT * FROM study_cafe_review scr 
+        INNER JOIN `user` u ON scr.user_id = u.id 
+        WHERE scr.study_cafe_id = #{study_cafe_id}
+    </select>
+    
 </mapper>

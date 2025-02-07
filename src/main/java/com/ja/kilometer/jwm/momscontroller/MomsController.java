@@ -60,6 +60,7 @@ public class MomsController {
     @RequestMapping("loginProcess")
     public String loginProcess(Model model,HttpSession session ,@RequestParam("email") String email , @RequestParam(value =  "register_sns" , required = false) String register_sns){
         ParentUserDto parentUserDto = momsService.findParentUserByEmail(email);
+        System.out.println(email);
 
         if(parentUserDto == null){
 
@@ -124,6 +125,7 @@ public class MomsController {
     public String momchancePage(HttpSession session , Model model){
         ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
         int parent_id = parentUserDto.getId();
+
         MomChanceDto momChanceDto = momsService.notReceivedMomChance(parent_id);
 
         if(momChanceDto != null){
