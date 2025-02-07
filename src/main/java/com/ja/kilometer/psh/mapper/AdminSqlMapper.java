@@ -20,6 +20,7 @@ public interface AdminSqlMapper {
                         @Param("contact") String contact, 
                         @Param("city") String city, 
                         @Param("district") String district, 
+
                         @Param("neighborhood") String neighborhood, 
                         @Param("detail_address") String detail_address, 
                         @Param("main_image") String main_image);
@@ -37,4 +38,7 @@ public interface AdminSqlMapper {
     void decreaseAvailableSlots(int productId);
 
     List<Map<String, Object>> getReviewsByCafeId(int study_cafe_id);
+    int getReviewCountByCafeId(int study_cafe_id);
+    Double getAverageRatingByCafeId(int study_cafe_id);
+
 }

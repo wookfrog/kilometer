@@ -385,13 +385,12 @@
                 <div class="row d-flex">
                   <div class="col align-items-center text-align-center">
                     <i class="bi bi-star-fill text-warning"></i>
-                    <span class="fw-semibold">4.3</span>
-                    <span style="font-size: 0.85em">&nbsp;(6,748)</span>
+                    <span class="fw-semibold" th:text="${ratingAvg}"></span>
+                    <span style="font-size: 0.85em" th:text="|(${reviewCount})|"></span>
                   </div>
                   <!-- 전체보기 링크 부분 -->
                   <div class="col text-end fw-semibold" style="font-size: 0.8em">
-                    <!-- cafeId 등 필요한 파라미터 추가 -->
-                    <a href="/cafe/allReviewsPage" class="text-decoration-none text-dark"> 전체보기<i class="bi bi-chevron-right"></i> </a>
+                    <a th:href="@{'/cafe/allReviewsPage/' + ${cafeInfo.get('id')}}" class="text-decoration-none text-dark"> 전체보기<i class="bi bi-chevron-right"></i> </a>
                   </div>
                 </div>
               </div>
@@ -587,8 +586,7 @@
                         <div class="fw-bold m-0" th:text="${product.product_type}" style="font-size: 1.2em"></div>
 
                         <!-- 남은 좌석 -->
-                        <span class="badge px-3 py-2 rounded-pill" th:if="${product.available_slots > 0}" style="background-color: #f0f0f5; color: #444; font-size: 0.9em"> 🪑 남은 좌석: <span th:text="${product.available_slots}"></span>석 </span>
-                        <span class="badge px-3 py-2 rounded-pill" th:if="${product.available_slots == 0}" style="background-color: #ff4d4d; color: white; font-size: 0.9em"> ❌ 매진 </span>
+                        <span class="badge px-3 py-2 rounded-pill" style="background-color: #f0f0f5; color: #444; font-size: 0.9em"> 🪑 남은 좌석: <span th:text="${product.available_slots}"></span>석 </span>
                       </div>
 
                       <!-- 설명 -->
@@ -600,11 +598,13 @@
 
                         <!-- 버튼 -->
                         <a
-                          th:href="@{/cafe/paymentPage/{productId}(productId=${product.id})}"
+                          th:href="${session.userInfo != null} ? 
+                        @{/cafe/paymentPage/{productId}(productId=${product.id})} : 
+                        @{/home/login}"
                           th:classappend="${product.available_slots == 0} ? 'disabled' : ''"
                           class="btn px-4 py-2 fw-semibold rounded-3"
                           th:style="${product.available_slots == 0} ? 'background-color: #b0b0b0; color: #fff;' : 'background-color: #804fde; color: white;'"
-                          th:text="${product.available_slots == 0} ? '구매 불가' : '구매하기'"
+                          th:text="${product.available_slots == 0} ? '매진' : '구매하기'"
                         >
                         </a>
                       </div>
@@ -804,7 +804,7 @@
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <script>
-        let modalInstance = bootstrap.Modal.getOrCreateInstance(document.getElementById('modal'));
+      let modalInstance = bootstrap.Modal.getOrCreateInstance(document.getElementById('modal'));
 
       document.addEventListener('DOMContentLoaded', function () {
         const studyCafeId = getStudyCafeId();
@@ -1233,7 +1233,6 @@
           });
       }
 
-
       function alreadyReservation(date) {
         fetch(`/api/studyroom/alreadyReservation?studyroom_id=${roomKey}&date=${date}`)
           .then((r) => r.json())
@@ -1258,12 +1257,6 @@
             });
           });
       }
-      // console.log(response);
-      // });
-      
-      
-
     </script>
-   
   </body>
 </html>

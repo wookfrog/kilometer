@@ -96,10 +96,10 @@
     <div class="container-fluid centered-mv p-0">
       <!-- 헤더 -->
       <div class="row header-row m-0" style="padding: 0.8rem">
-        <a href="/user/cafeListPage" class="col-1 d-flex align-items-center justify-content-center">
+        <a th:href="@{'/cafe/viewCafeDetailPage/' + ${study_cafe_id}}" class="col-1 d-flex align-items-center justify-content-center">
           <i class="bi bi-arrow-left"></i>
         </a>
-        <div class="col d-flex align-items-center justify-content-center header-title">후기 (6,748)</div>
+        <div class="col d-flex align-items-center justify-content-center header-title">후기 전체보기</div>
         <div class="col-1"></div>
       </div>
     </div>
@@ -112,7 +112,7 @@
           <div class="col review-title fw-semibold">카페 평점</div>
         </div>
         <div class="row">
-          <div class="col rating-display"><i class="bi bi-star-fill"></i>4.3</div>
+          <div class="col rating-display"><i class="bi bi-star-fill"></i><span th:text="${ratingAvg}"></span></div>
         </div>
 
         <div class="row mt-4">
@@ -130,7 +130,7 @@
                   <div class="stars">
                     <i class="bi bi-star-fill" th:each="i : ${#numbers.sequence(1, review.rating)}"></i>
                   </div>
-                  <div class="author-info" th:text="${review.author_name}"></div>
+                  <div class="author-info" th:text="${review.name}"></div>
                 </div>
                 <div class="col text-end review-date" th:text="${#dates.format(review.created_at, 'yyyy.MM.dd')}"></div>
               </div>
