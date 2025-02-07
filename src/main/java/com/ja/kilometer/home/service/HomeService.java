@@ -89,6 +89,7 @@ public class HomeService {
      */
     public int exitTimeUpdate(int userId, double exitTime){
         AttendanceLogDto attendanceLogDto = homeMapper.ischeckIn(userId);
+        System.out.println("퇴실 시간 >>>>> " + exitTime);
         homeMapper.totalTimeUpdate(userId,exitTime);
         UserDto userDto = homeMapper.findById(userId);
         double totalHours = userDto.getTotal_hours();
@@ -120,13 +121,23 @@ public class HomeService {
         return map;
     }
 
-
-    public List<Map<String,Object>> getCheckinInfo(int userId){
+    // 킬로 체크인 로그 가져오기
+    public List<Map<String,Object>> getCheckinList(int userId){
         List<Map<String,Object>> list = new ArrayList<>();
         List<AttendanceLogDto> attendanceLogDtos = homeMapper.getCheckinList(userId);
+        
         for(AttendanceLogDto dto : attendanceLogDtos){
+            Map<String, Object> map = new HashMap<>();
+
             int cafeId = dto.getUser_id();
+            StudyCafeDto cafeDto = homeMapper.getCafeInfo(cafeId);
+
+            map.put("attendanceLog", dto);
+            map.put("cafeInfo", cafeDto);
+
+            list.add(map);
         }
+
         return list;
     }
 }

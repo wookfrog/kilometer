@@ -52,7 +52,7 @@ public class RestStaffController {
         if(userInfo != null){
             userInfo.setAccount_name(null);
             userInfo.setPassword(null);
-            responseDto.add("userInfo",userInfo);
+            responseDto.add("userInfo",homeService.userInfoFindById(userInfo.getId()));
             responseDto.add("kiloReport", homeService.getKiloReportInfo(userInfo.getId()));
         }
 
@@ -204,15 +204,21 @@ public class RestStaffController {
         return responseDto;
     }
 
-    @GetMapping("getCheckinInfo")
+    /**
+     * 체크인 리스트 가져오기
+     * @param session
+     * @return
+     */
+    @GetMapping("getCheckinList")
     public RestResponseDto getCheckinInfo(HttpSession session){
         RestResponseDto responseDto = new RestResponseDto();
         UserDto userInfo = getSessionUserInfo(session);
-        responseDto.add("checkinInfo", homeService.getCheckinInfo(userInfo.getId()));
+        responseDto.add("checkinInfo", homeService.getCheckinList(userInfo.getId()));
         responseDto.setResult("sucess");
         return responseDto;
     }
 
+    
     private UserDto getSessionUserInfo(HttpSession session){
         return (UserDto)session.getAttribute("userInfo");
     }
