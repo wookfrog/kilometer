@@ -703,9 +703,9 @@
 
   <!-- 보상을 받은 참가자가 있는가 -->
   <select id="getParticipantRewardPoints" parameterType="int" resultType="Integer">
-    SELECT COUNT(*) 
+    SELECT SUM(reward_points)
     FROM challenge_player 
-    WHERE challenge_id = #{challenge_id} AND reward_points &gt; 0
+    WHERE challenge_id = #{challenge_id}
   </select>
 
 </mapper>
