@@ -214,7 +214,19 @@
         SELECT * FROM room_amenities ra WHERE room_id = #{room_id};
     </select>
 
+    <select id="studyCafeAddress" resultType="com.ja.kilometer.psh.dto.StudyCafeDto">
+        SELECT sc.id,sc.name,sc.contact,sc.city,sc.district,sc.neighborhood,sc.detail_address FROM study_cafe sc 
+        inner join study_room sr on
+        sr.study_cafe_id = sc.id 
+        where sr.id=#{id};
+    </select>
 
+
+    <select id="reservationCount" resultType="int">
+        SELECT COUNT(*) FROM room_reservation rr 
+        WHERE user_id = #{user_id}
+        AND DATE > NOW(); 
+    </select>
 
 
     

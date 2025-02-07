@@ -85,5 +85,9 @@ public interface ReservationMapper {
 
     public List<RoomAmenities> roomAmenitiesInfo(int room_id);
 
+    public StudyCafeDto studyCafeAddress(int id);
+
+    public int reservationCount(int user_id);
+
 
 }

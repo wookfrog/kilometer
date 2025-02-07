@@ -219,10 +219,6 @@
             document.getElementById('cancelModal').style.display = 'none';
         }
 
-        function redirectToPlayerList() {
-            window.location.href = "playerList";
-        }
-
         function openParticipantModal() {
             document.getElementById('participantModal').style.display = 'flex';
         }
@@ -378,8 +374,7 @@
         </div>
 
         <!-- 참가중일 때 템플릿 -->
-        <!-- redirectToPlayerList -->
-        <div class="bottom-fix" th:if="${isParticipating}">
+        <div class="fixed-bottom bottom-fix gap-3" th:if="${isParticipating}">
             <button class="player-count-btn" onclick="openParticipantModal()"
                 th:text="'참가자 ' + ${participantCount} + '명'">
             </button>
@@ -413,9 +408,9 @@
         </div>
 
         <!-- 참가 이전 템플릿 : -->
-        <div class="bottom-fix" th:if="!${isParticipating}">
-            <button class="player-count-btn" onclick="redirectToPlayerList()">
-                참가자 n명
+        <div class="fixed-bottom bottom-fix gap-3" th:if="!${isParticipating}">
+            <button class="player-count-btn" onclick="openParticipantModal()" 
+                th:text="'참가자 ' + ${participantCount} + '명'">
             </button>
             <button class="player-join-btn" onclick="openModal()" th:text="'참가 ' + ${challengeDto.entry_points} + ' P'">
             </button>

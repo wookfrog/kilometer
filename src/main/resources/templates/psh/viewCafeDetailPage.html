@@ -578,7 +578,7 @@
               <div class="col pt-3 pb-2">
                 <h6 class="ms-3">스터디룸</h6>
                 <div class="col" th:if="${ilminRoomList == null or #lists.isEmpty(ilminRoomList)}">
-                  <h6 class="mb-1 pt-2">* 해당 스터디카페에는 스터디룸이 없습니다.</h6>
+                  <h6 class="mb-1 pt-2 ms-3">* 해당 스터디카페에는 스터디룸이 없습니다.</h6>
                 </div>
               </div>
             </div>
@@ -698,7 +698,7 @@
                     <span class="fs-0-7 text-secondary">* 이용시간은 최대 3시간까지 가능합니다.</span></label
                   >
                   <div class="time-slot-buttons d-flex flex-nowrap gap-2 overflow-x-auto">
-                    <button type="button" class="btn-test time-slot-btn" data-time="09:00">09:00</button>
+                    <button type="button" class="btn-test time-slot-btn" data-time="9:00">9:00</button>
                     <button type="button" class="btn-test time-slot-btn" data-time="10:00">10:00</button>
                     <button type="button" class="btn-test time-slot-btn" data-time="11:00">11:00</button>
                     <button type="button" class="btn-test time-slot-btn" data-time="12:00">12:00</button>
@@ -902,7 +902,7 @@
             const cellDate = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
             const todayDate = new Date().toISOString().split('T')[0];
 
-            let dayCell = `<div class="col text-center py-2 border day-cell ${cellDate === todayDate ? 'bg-primary text-white' : ''}" 
+            let dayCell = `<div class="col text-center py-2 border day-cell ${cellDate === todayDate ? 'bg-primary text-white' : ''}"
                             onclick="selectDate('${cellDate}')">${day}</div>`;
 
             calendarBox.innerHTML += dayCell;
@@ -1181,9 +1181,126 @@
               });
             });
           });
+
       }
-      // console.log(response);
-      // });
+
+
+          const renderCalendar = (month, year) => {
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            calendarBox.innerHTML = '';
+            currentMonthLabel.textContent = `${year}년 ${month + 1}월`;
+
+            for (let i = 0; i < firstDay; i++) {
+              const emptyCell = document.createElement('div');
+              emptyCell.classList.add('col');
+              calendarBox.appendChild(emptyCell);
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+              const dayCell = document.createElement('div');
+              dayCell.classList.add('col', 'text-center', 'py-2', 'border', 'day-cell');
+              dayCell.setAttribute("onclick", `alreadyReservation('${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}')`);
+              dayCell.textContent = day;
+
+              const cellDate = new Date(year, month, day);
+              cellDate.setHours(0, 0, 0, 0);
+
+               // 요일별 색상 설정 (일요일: 빨간색, 토요일: 파란색)
+               if (cellDate.getDay() === 0) {
+                  dayCell.classList.add("sunday");
+              } else if (cellDate.getDay() === 6) {
+                  dayCell.classList.add("saturday");
+              }
+
+
+              dayCell.addEventListener('click', () => {
+                selectedDateInput.value = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+
+                document.querySelectorAll('.day-cell').forEach(cell => cell.classList.remove('bg-primary', 'text-white'));
+                dayCell.classList.add('bg-primary', 'text-white');
+
+                timeSlotButtons.forEach(button => {
+                  button.classList.remove('bg-primary', 'text-white');
+                  button.className = 'btn-test time-slot-btn';
+                });
+
+                selectedTimeInput.value = '';
+                updateTimeSlots();
+              });
+
+              if (cellDate.getTime() === now.setHours(0, 0, 0, 0)) {
+                dayCell.classList.add('bg-primary', 'text-white');
+              }
+
+              if (cellDate < now) {
+                dayCell.style.cssText = "color:#dee2e6; position: relative;";
+                dayCell.style.pointerEvents = 'none';
+
+                 // 지난 날짜라면 토요일과 일요일 스타일 제거
+                dayCell.classList.remove("sunday", "saturday");
+              }
+
+              calendarBox.appendChild(dayCell);
+            }
+          };
+
+          const today = new Date();
+          let currentMonth = today.getMonth();
+          let currentYear = today.getFullYear();
+
+          renderCalendar(currentMonth, currentYear);
+
+          updateTimeSlots();
+
+                    // 이전 달 이동
+                    document.getElementById('prevMonth').addEventListener('click', () => {
+                      currentMonth--;
+                      if (currentMonth < 0) {
+                        currentMonth = 11;
+                        currentYear--;
+                      }
+                      renderCalendar(currentMonth, currentYear);
+                    });
+
+                    // 다음 달 이동
+                    document.getElementById('nextMonth').addEventListener('click', () => {
+                      currentMonth++;
+                      if (currentMonth > 11) {
+                        currentMonth = 0;
+                        currentYear++;
+                      }
+                      renderCalendar(currentMonth, currentYear);
+                    });
+        });
+
+        function alreadyReservation(date) {
+        fetch(`/api/studyroom/alreadyReservation?studyroom_id=${roomKey}&date=${date}`)
+            .then((r) => r.json())
+            .then((response) => {
+                const reservedTimes = response.data.reservedTimes;
+
+                const timeSlotButtons = document.querySelectorAll('.time-slot-btn');
+
+                timeSlotButtons.forEach((button) => {
+                    let buttonTime = button.getAttribute('data-time');
+                    buttonTime = buttonTime.split(':')[0]; // 시(hour)만 추출
+
+                    reservedTimes.forEach((reservedTime) => {
+                        console.log(`Comparing: buttonTime (${buttonTime}) === reservedTime.reservation_time (${reservedTime.reservation_time})`);
+                        if (String(buttonTime) === String(reservedTime.reservation_time)) {
+                            button.disabled = true;
+                            button.style.pointerEvents = 'none';
+                            button.classList.add('btn-test');
+                            button.style.cssText = "background:#e9ecef; color:#abb4bd; position: relative;";
+                        }
+                    });
+                });
+            });
+          };
+                // console.log(response);
+            // });
     </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   </body>
