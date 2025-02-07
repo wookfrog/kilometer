@@ -33,4 +33,8 @@ public interface AdminSqlMapper {
     StudyCafeProductDto getProductById(int productId);
 
     Map<String, Object> getProductAndCafeInfoByProductId(int product_id);
+
+    void decreaseAvailableSlots(int productId);
+
+    List<Map<String, Object>> getReviewsByCafeId(int study_cafe_id);
 }

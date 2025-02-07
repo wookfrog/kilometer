@@ -223,7 +223,7 @@
           </div>
 
           <!-- 결제하기 버튼 -->
-          <a href="#" id="payButton" class="card border-0 mt-3" style="background-color: #804fde; text-decoration: none">
+          <a th:href="@{/cafe/purchaseProduct/{productId}(productId=${productId})}" id="payButton" class="card border-0 mt-3" style="background-color: #804fde; text-decoration: none">
             <div class="card-body" style="padding-top: 0.85em; padding-bottom: 0.85em">
               <div class="row">
                 <div class="col text-center fw-semibold" style="color: white; font-size: 1.1em">결제하기</div>

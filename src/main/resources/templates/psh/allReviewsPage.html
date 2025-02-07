@@ -107,66 +107,38 @@
     <!-- 본문 -->
     <main>
       <!-- 카페 평점 -->
-      <div class="container">
+      <div class="container px-0">
         <div class="row mt-3">
-          <div class="col review-title">카페 평점</div>
+          <div class="col review-title fw-semibold">카페 평점</div>
         </div>
         <div class="row">
           <div class="col rating-display"><i class="bi bi-star-fill"></i>4.3</div>
         </div>
 
         <div class="row mt-4">
-          <div class="col review-title">카페 리뷰</div>
+          <div class="col review-title fw-semibold">카페 리뷰</div>
         </div>
       </div>
 
       <!-- 후기 리스트 -->
-      <div class="container review-page-container">
-        <div class="row">
-          <!-- th:each="review : ${reviewList}" -->
+      <div class="container review-page-container px-0">
+        <div class="row" th:each="review : ${reviewList}">
           <div class="col-12">
             <div class="card review-card p-3">
               <div class="row mb-2">
                 <div class="col">
                   <div class="stars">
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill" th:each="i : ${#numbers.sequence(1, review.rating)}"></i>
                   </div>
-                  <div class="author-info">NightStar96</div>
+                  <div class="author-info" th:text="${review.author_name}"></div>
                 </div>
-                <div class="col text-end review-date">2019.05.02</div>
+                <div class="col text-end review-date" th:text="${#dates.format(review.created_at, 'yyyy.MM.dd')}"></div>
               </div>
               <div class="row">
-                <div class="col review-content">정말 깨끗하게 잘 쉬고 갑니다!</div>
+                <div class="col review-content" th:text="${review.review_content}"></div>
               </div>
             </div>
           </div>
-
-          <!-- 후기 카드 2 -->
-          <div class="col-12">
-            <div class="card review-card p-3">
-              <div class="row mb-2">
-                <div class="col">
-                  <div class="stars">
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                  </div>
-                  <div class="author-info">Tester123</div>
-                </div>
-                <div class="col text-end review-date">2020.10.10</div>
-              </div>
-              <div class="row">
-                <div class="col review-content">분위기도 좋고 시설도 깔끔해서 만족했습니다.</div>
-              </div>
-            </div>
-          </div>
-          <!-- 추가 후기 카드들... -->
         </div>
       </div>
     </main>
