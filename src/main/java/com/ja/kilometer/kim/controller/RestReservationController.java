@@ -222,6 +222,20 @@ public class RestReservationController {
         return responseDto;
     }
 
+    @RequestMapping("reservationCountThreeOut")
+    public RestResponseDto reservationCountThreeOut(HttpSession session) {
+        UserDto userDto = (UserDto) session.getAttribute("userInfo");
+
+        RestResponseDto responseDto = new RestResponseDto();
+        reservationService.reservationCount(userDto.getId());
+        responseDto.add("reservationCount", reservationService.reservationCount(userDto.getId()));
+        System.out.println("reservationCount >>> " + reservationService.reservationCount(userDto.getId()));
+        responseDto.setResult("success");
+        return responseDto;
+    }
+
+
+
     
 
 
