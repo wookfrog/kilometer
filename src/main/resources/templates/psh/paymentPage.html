@@ -3,103 +3,320 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>결제 페이지</title>
-
-    <!-- ✅ Bootstrap 및 아이콘 CDN -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" th:href="@{/public/css/home/home.css}" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-
     <style>
+      /* 전역 스타일 */
+      html,
       body {
-        background-color: #f5f6fa;
+        overflow-x: hidden;
+        background-color: RGB(244, 245, 247);
       }
-      .payment-container {
-        max-width: 500px;
-        margin: 2rem auto;
-        background-color: #fff;
-        padding: 2rem;
-        border-radius: 12px;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      /* 헤더 스타일 */
+      .header-row {
+        background-color: #804fde;
+        color: #fff;
       }
-      .payment-header {
+      .header-row i {
+        color: #fff;
+        font-size: 1.2rem;
+      }
+      .header-title {
         text-align: center;
-        margin-bottom: 1.5rem;
+        font-size: 1.2rem;
       }
-      .payment-header h2 {
-        margin: 0;
-        font-size: 1.6rem;
-        font-weight: 600;
+      /* 그 외 스타일 생략 (원래 코드 내용 복사) */
+      .offcanvas-custom {
+        height: auto !important;
+        border-top-left-radius: 16px;
+        border-top-right-radius: 16px;
       }
-      .payment-details {
-        padding: 1rem;
-        border-radius: 8px;
-        background: #f8f9fa;
-        margin-bottom: 1.5rem;
-      }
-      .payment-details p {
-        margin: 0.5rem 0;
+      .list-group-item {
         font-size: 1rem;
-        font-weight: 500;
-      }
-      .payment-details span {
-        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        border: none;
+        padding: 0.75rem 1rem;
         color: #333;
       }
-      .payment-button {
+      .list-group-item.active {
+        color: #6c63ff;
+        font-weight: bold;
+      }
+      #districtList {
+        max-height: 200px;
+        overflow-y: auto;
+      }
+      .image-preview {
+        max-width: 100%;
+        height: auto;
+        margin-top: 10px;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+      }
+      .image-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .nav-tabs {
+        border-bottom: 2px solid #dee2e6;
+      }
+      .nav-tabs .nav-link {
+        border: none;
+        border-bottom: 2px solid transparent;
+        color: #555;
+        font-weight: 600;
+        padding: 10px 20px;
+        transition: all 0.3s ease;
+        width: 100%;
         text-align: center;
       }
-      .payment-button button {
-        background-color: #6c63ff;
-        color: white;
-        border: none;
-        padding: 0.75rem 1.2rem;
-        font-size: 1rem;
-        border-radius: 8px;
+      .nav-tabs .nav-link:hover {
+        border-bottom: 2px solid #6c63ff;
+        color: #6c63ff;
+      }
+      .nav-tabs .nav-link.active {
+        border-bottom: 2px solid #6c63ff;
+        color: #6c63ff;
+      }
+      .tab-content {
+        border-top: none;
+        border-radius: 0 0 8px 8px;
+      }
+      .btn-text-right {
+        text-align: right;
+      }
+      #calendarBox {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 5px;
+      }
+      .day-cell {
+        height: 50px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        color: black;
+      }
+      .day-cell:hover {
+        background-color: #f0f0f0;
         cursor: pointer;
-        width: 100%;
-        transition: 0.3s;
       }
-      .payment-button button:hover {
-        background-color: #5b56d6;
+      .day-hell {
+        height: 2rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
       }
-      .payment-button button:disabled {
-        background-color: #ccc;
-        cursor: not-allowed;
+      .bg-primary {
+        --bs-bg-opacity: 1;
+        background-color: #6f42c1 !important;
+      }
+      .custom-btn-close {
+        width: 12px;
+        height: 12px;
+        padding: 2px;
+      }
+      .custom-btn-close::before {
+        font-size: 10px;
+      }
+      .btn-test {
+        border: 1px solid #dee2e6;
+        border-radius: 5px !important;
+        background-color: white;
+        padding: 5px 10px;
+        color: #333;
+      }
+      .sunday {
+        color: red !important;
+      }
+      .saturday {
+        color: blue !important;
       }
     </style>
   </head>
   <body>
-    <div class="payment-container">
-      <div class="payment-header">
-        <h2>결제 페이지</h2>
-      </div>
-
-      <div class="payment-details">
-        <p>📌 상품명: <span th:text="${productName != null ? productName : '정보 없음'}"></span></p>
-        <p>💰 가격: <span th:text="${productPrice != null ? productPrice : '정보 없음'}"></span> 원</p>
-      </div>
-
-      <div class="payment-button">
-        <form th:action="@{/payment/process}" method="post">
-          <input type="hidden" name="productId" th:value="${productId}" />
-          <button type="submit" id="paymentButton">결제하기</button>
-        </form>
+    <!-- 헤더 영역 -->
+    <div class="container-fluid centered-mv p-0">
+      <div class="row header-row m-0" style="padding: 0.8rem">
+        <a href="/user/cafeListPage" class="col-1 d-flex align-items-center justify-content-center">
+          <i class="bi bi-arrow-left"></i>
+        </a>
+        <div class="col d-flex align-items-center justify-content-center header-title">결제</div>
+        <div class="col-1"></div>
       </div>
     </div>
 
+    <!-- 본문 영역 -->
+    <div class="container-fluid centered-mv p-0">
+      <div class="row justify-content-center p-3">
+        <div class="col-md-8 fw-semibold" style="font-size: 1.2em">주문상품</div>
+      </div>
+      <div class="row px-3">
+        <div class="col">
+          <div class="card border-0">
+            <div class="card-body">
+              <p class="fw-semibold mb-1">
+                <span th:text="${productAndCafeInfo.study_cafe_name}"></span> /
+                <span th:text="${productAndCafeInfo.product_type}"></span>
+              </p>
+              <p th:text="${productAndCafeInfo.city} + ' ' + ${productAndCafeInfo.district} + ' ' + ${productAndCafeInfo.neighborhood} + ' ' + ${productAndCafeInfo.detail_address}" style="font-size: 0.8em"></p>
+              <p class="mb-0 fw-semibold" style="font-size: 0.85em">이용기간: 25.02.05 ~ 25.03.05</p>
+            </div>
+          </div>
+
+          <div class="card border-0 mt-3 py-1">
+            <div class="card-body">
+              <p class="fw-semibold mb-3">결제금액 확인</p>
+              <div class="row" style="font-size: 0.85em">
+                <div class="col">총 상품금액</div>
+                <div class="col text-end" th:text="${#numbers.formatInteger(productAndCafeInfo.product_price, 3, 'COMMA')} + '원'"></div>
+              </div>
+              <div class="row mt-2" style="font-size: 0.85em">
+                <div class="col">할인</div>
+                <div class="col text-end">0원</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card border-0 mt-3 py-1" style="background-color: #e1e0f9">
+            <div class="card-body">
+              <div class="row">
+                <div class="col">
+                  <span class="fw-semibold" style="color: #404047">총 주문금액</span>
+                </div>
+                <div class="col text-end fw-semibold">
+                  <span th:text="${#numbers.formatInteger(productAndCafeInfo.product_price, 3, 'COMMA')} + '원'" style="color: #804fde">150,000원</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card border-0 mt-3 py-1">
+            <div class="card-body">
+              <div class="row">
+                <div class="col" style="font-size: 0.9em">
+                  <!-- 동의 체크박스 -->
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="check-all" />
+                    <label class="form-check-label" for="check-all">
+                      <span class="fw-semibold">전체 동의</span>
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input chk" type="checkbox" value="" id="order-agree" />
+                    <label class="form-check-label" for="order-agree">(필수) 주문내용 확인 및 결제 동의</label>
+                  </div>
+                  <div class="form-check m-0">
+                    <input class="form-check-input chk" type="checkbox" value="" id="personal-info-agree" />
+                    <label class="form-check-label" for="personal-info-agree">(필수) 개인정보 제3자 제공 동의</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 결제하기 버튼 -->
+          <a href="#" id="payButton" class="card border-0 mt-3" style="background-color: #804fde; text-decoration: none">
+            <div class="card-body" style="padding-top: 0.85em; padding-bottom: 0.85em">
+              <div class="row">
+                <div class="col text-center fw-semibold" style="color: white; font-size: 1.1em">결제하기</div>
+              </div>
+            </div>
+          </a>
+
+          <!-- 서버에서 전달받은 결제 관련 데이터  -->
+          <input type="hidden" id="partnerOrderId" th:value="${productAndCafeInfo.product_id}" />
+          <input type="hidden" id="partnerUserId" th:value="${userInfo.id}" />
+          <input type="hidden" id="totalAmount" th:value="${productAndCafeInfo.product_price}" />
+        </div>
+      </div>
+      <div class="container-fluid centered-mv"></div>
+    </div>
+
+    <!-- JavaScript: 결제 API 호출 및 체크박스 처리 -->
     <script>
-      document.addEventListener('DOMContentLoaded', function () {
-        const productName = document.querySelector("span[th\\:text='${productName}']").innerText;
-        const productPrice = document.querySelector("span[th\\:text='${productPrice}']").innerText;
-        const paymentButton = document.getElementById('paymentButton');
+      // DOM이 완전히 로드된 후 실행
+      document.addEventListener('DOMContentLoaded', () => {
+        setupAgreementCheckboxes();
 
-        // 상품 정보가 없으면 결제 버튼 비활성화
-        if (!productName || productName === '정보 없음' || !productPrice || productPrice === '정보 없음') {
-          paymentButton.disabled = true;
-        }
+        // hidden input에서 결제 관련 데이터를 읽어옵니다.
+        const partnerOrderId = document.getElementById('partnerOrderId').value;
+        const partnerUserId = document.getElementById('partnerUserId').value;
+        const totalAmount = document.getElementById('totalAmount').value;
+
+        setupPaymentButton(partnerOrderId, partnerUserId, totalAmount);
       });
-    </script>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+      /**
+       * 체크박스 관련 이벤트 설정
+       */
+      function setupAgreementCheckboxes() {
+        const checkAll = document.getElementById('check-all');
+        const checkboxes = document.querySelectorAll('.chk');
+
+        // "전체 동의" 체크박스 클릭 시 모든 개별 체크박스의 상태를 동기화
+        const toggleAllCheckboxes = () => {
+          checkboxes.forEach((checkbox) => (checkbox.checked = checkAll.checked));
+        };
+
+        // 개별 체크박스 변경 시 "전체 동의" 체크박스 상태 업데이트
+        const updateCheckAll = () => {
+          checkAll.checked = Array.from(checkboxes).every((checkbox) => checkbox.checked);
+        };
+
+        checkAll.addEventListener('change', toggleAllCheckboxes);
+        checkboxes.forEach((checkbox) => checkbox.addEventListener('change', updateCheckAll));
+      }
+
+      /**
+       * 카카오페이 결제 버튼 설정
+       * @param {string} partnerOrderId - 주문 아이디
+       * @param {string} partnerUserId - 사용자 아이디
+       * @param {string} totalAmount - 결제 금액
+       */
+      const setupPaymentButton = (partnerOrderId, partnerUserId, totalAmount) => {
+        const payButton = document.getElementById('payButton');
+        payButton.addEventListener('click', (e) => {
+          e.preventDefault(); // 링크 기본 동작 방지
+
+          const data = {
+            partner_order_id: partnerOrderId,
+            partner_user_id: partnerUserId,
+            item_name: '아이템 이름',
+            item_code: '아이템 코드',
+            total_amount: totalAmount,
+          };
+
+          fetch(`/api/kakaoPay/Ready`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data),
+          })
+            .then((r) => r.json())
+            .then((response) => {
+              const kakaoPay = response.data.kakaoPay;
+              // User-Agent로 모바일/PC 구분
+              const userAgent = navigator.userAgent.toLowerCase();
+              const isMobile = /iphone|ipad|ipod|android|blackberry|webos|windows phone/i.test(userAgent);
+
+              if (isMobile) {
+                location.href = kakaoPay.next_redirect_mobile_url;
+              } else {
+                location.href = kakaoPay.next_redirect_pc_url;
+              }
+            });
+        });
+      };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   </body>
 </html>

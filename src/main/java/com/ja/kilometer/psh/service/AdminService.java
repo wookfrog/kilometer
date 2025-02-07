@@ -62,4 +62,7 @@ public class AdminService {
         return adminSqlMapper.getProductById(productId);
     }
 
+    public Map<String, Object> getProductAndCafeInfoByProductId(int product_id) {
+        return adminSqlMapper.getProductAndCafeInfoByProductId(product_id);
+    }
 }

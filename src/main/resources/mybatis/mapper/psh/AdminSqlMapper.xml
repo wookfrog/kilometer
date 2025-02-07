@@ -93,4 +93,28 @@
         SELECT * FROM study_cafe_product WHERE id = #{productId}
     </select>
 
+    <select id="getProductAndCafeInfoByProductId" resultType="map">
+        SELECT 
+            sc.id AS study_cafe_id,
+            sc.name AS study_cafe_name,
+            sc.contact,
+            sc.city,
+            sc.district,
+            sc.neighborhood,
+            sc.detail_address,
+            sc.main_image,
+            sc.is_room_exist,
+            sc.is_deleted,
+            scp.id AS product_id,
+            scp.product_type,
+            scp.product_description,
+            scp.product_price,
+            scp.available_slots,
+            scp.created_at AS product_created_at,
+            scp.updated_at AS product_updated_at,
+            scp.is_deleted AS product_is_deleted
+        FROM study_cafe_product scp
+        JOIN study_cafe sc ON scp.study_cafe_id = sc.id
+        WHERE scp.id = #{id}
+    </select>
 </mapper>

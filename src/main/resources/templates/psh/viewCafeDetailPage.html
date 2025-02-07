@@ -12,12 +12,12 @@
       html,
       body {
         overflow-x: hidden;
-        background-color: #f7f8fa; /* 밝은 배경색 */
+        background-color: RGB(244, 245, 247); /* 밝은 배경색 */
       }
 
       /* 헤더 스타일 */
       .header-row {
-        background: linear-gradient(90deg, #6c63ff, #5b56d6);
+        background: #804fde;
         color: #fff;
       }
       .header-row i {
@@ -50,7 +50,7 @@
 
       /* Active 상태 스타일 */
       .list-group-item.active {
-        color: #6c63ff;
+        color: #804fde;
         font-weight: bold;
       }
 
@@ -92,13 +92,13 @@
       }
 
       .nav-tabs .nav-link:hover {
-        border-bottom: 2px solid #6c63ff;
-        color: #6c63ff;
+        border-bottom: 2px solid #804fde;
+        color: #804fde;
       }
 
       .nav-tabs .nav-link.active {
-        border-bottom: 2px solid #6c63ff;
-        color: #6c63ff;
+        border-bottom: 2px solid #804fde;
+        color: #804fde;
       }
 
       .tab-content {
@@ -140,7 +140,7 @@
 
       .bg-primary {
         --bs-bg-opacity: 1;
-        background-color: #6f42c1 !important;
+        background-color: #804fde !important;
       }
 
       .custom-btn-close {
@@ -173,14 +173,7 @@
         min-width: 70%; /* 혹은 너무 작아지지 않도록 최소 너비 설정 */
       }
 
-
-
-
-
-
-
       /* 일민 css부분 */
-
 
       /* Offcanvas 스타일 */
       .offcanvas-custom {
@@ -203,7 +196,7 @@
 
       /* Active 상태 스타일 */
       .list-group-item.active {
-        color: #6c63ff;
+        color: #804fde;
         font-weight: bold;
       }
 
@@ -245,83 +238,81 @@
       }
 
       .nav-tabs .nav-link:hover {
-        border-bottom: 2px solid #6c63ff;
-        color: #6c63ff;
+        border-bottom: 2px solid #804fde;
+        color: #804fde;
       }
 
       .nav-tabs .nav-link.active {
-        border-bottom: 2px solid #6c63ff;
-        color: #6c63ff;
+        border-bottom: 2px solid #804fde;
+        color: #804fde;
       }
 
       .tab-content {
         border-top: none;
         border-radius: 0 0 8px 8px;
       }
-      .btn-text-right{
+      .btn-text-right {
         text-align: right;
-        }
+      }
 
-        #calendarBox {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr); /* 7일(일~토)을 한 행으로 설정 */
-    gap: 5px; /* 셀 간격 설정 */
-  }
+      #calendarBox {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr); /* 7일(일~토)을 한 행으로 설정 */
+        gap: 5px; /* 셀 간격 설정 */
+      }
 
-  .day-cell {
-    height: 50px; /* 날짜 셀 높이 */
-    display: flex;
-    justify-content: center; /* 내용 중앙 정렬 */
-    align-items: center; /* 내용 중앙 정렬 */
-    border: 1px solid #ddd; /* 셀 경계선 */
-    border-radius: 5px; /* 셀 모서리 둥글게 */
-    color: black;
-  }
+      .day-cell {
+        height: 50px; /* 날짜 셀 높이 */
+        display: flex;
+        justify-content: center; /* 내용 중앙 정렬 */
+        align-items: center; /* 내용 중앙 정렬 */
+        border: 1px solid #ddd; /* 셀 경계선 */
+        border-radius: 5px; /* 셀 모서리 둥글게 */
+        color: black;
+      }
 
-  .day-cell:hover {
-    background-color: #f0f0f0; /* 호버 시 색상 변화 */
-    cursor: pointer;
+      .day-cell:hover {
+        background-color: #f0f0f0; /* 호버 시 색상 변화 */
+        cursor: pointer;
+      }
 
-  }
+      .day-hell {
+        height: 2rem; /* 날짜 셀 높이 */
+        display: flex;
+        justify-content: center; /* 내용 중앙 정렬 */
+        align-items: center; /* 내용 중앙 정렬 */
+      }
 
-  .day-hell {
-    height: 2rem; /* 날짜 셀 높이 */
-    display: flex;
-    justify-content: center; /* 내용 중앙 정렬 */
-    align-items: center; /* 내용 중앙 정렬 */
-  }
-  
-  .bg-primary {
-    --bs-bg-opacity: 1;
-    background-color: #6f42c1 !important;
-}
+      .bg-primary {
+        --bs-bg-opacity: 1;
+        background-color: #804fde !important;
+      }
 
-.custom-btn-close {
-    width: 12px; /* 너비 조정 */
-    height: 12px; /* 높이 조정 */
-    padding: 2px; /* 내부 여백 */
-  }
+      .custom-btn-close {
+        width: 12px; /* 너비 조정 */
+        height: 12px; /* 높이 조정 */
+        padding: 2px; /* 내부 여백 */
+      }
 
-.custom-btn-close::before {
-    font-size: 10px; /* 아이콘 크기 */
-  }
+      .custom-btn-close::before {
+        font-size: 10px; /* 아이콘 크기 */
+      }
 
-.btn-test{
-  border: 1px solid #dee2e6;
-  border-radius: 5px !important;
-  background-color: white;
-  padding: 5px 10px 5px 10px;
-  color: #333;
-}
+      .btn-test {
+        border: 1px solid #dee2e6;
+        border-radius: 5px !important;
+        background-color: white;
+        padding: 5px 10px 5px 10px;
+        color: #333;
+      }
 
-.sunday {
-    color: red !important;
-}
+      .sunday {
+        color: red !important;
+      }
 
-.saturday {
-    color: blue !important;
-}
-
+      .saturday {
+        color: blue !important;
+      }
     </style>
   </head>
   <body>
@@ -561,14 +552,13 @@
             <!-- 요금제 내용 -->
             <div class="p-3">
               <div class="row mb-3" th:each="product : ${productList}">
-                
-              <div class="col">
+                <div class="col">
                   <div class="card">
                     <div class="card-body d-grid">
                       <p class="card-title fw-semibold" style="font-size: 1.3em" th:text="${product.product_type}"></p>
                       <p class="card-text" style="font-size: 0.9em" th:text="${product.product_description}"></p>
                       <p class="card-text text-end fw-semibold" style="font-size: 1.1em" th:text="${product.product_price} + '원'"></p>
-                      <a th:href="@{/cafe/paymentPage/{productId}(productId=${product.id})}" class="btn" style="background-color: #6c63ff; color: white">선택</a>
+                      <a th:href="@{/cafe/paymentPage/{productId}(productId=${product.id})}" class="btn" style="background-color: #804fde; color: white">선택</a>
                     </div>
                   </div>
                 </div>
@@ -584,78 +574,79 @@
           </div>
           <div class="tab-pane fade" id="studyroom" role="tabpanel" aria-labelledby="studyroom-tab">
             <!-- 스터디룸 내용 -->
-             <div class="row">
+            <div class="row">
               <div class="col pt-3 pb-2">
-                <h6  class="ms-3">스터디룸</h6>
+                <h6 class="ms-3">스터디룸</h6>
                 <div class="col" th:if="${ilminRoomList == null or #lists.isEmpty(ilminRoomList)}">
                   <h6 class="mb-1 pt-2">* 해당 스터디카페에는 스터디룸이 없습니다.</h6>
                 </div>
               </div>
-             </div>
-              <div class="row px-3" th:each="list : ${ilminRoomList}">
-                <div class="col border-top">
-                    <div class="row mt-3">
-                        <div class="col-auto">
-                          <h6 class="mb-1" th:text="${list.studyRoomDto.study_room_name}"></h6>
-                        </div>
-                        <div class="col-auto me-auto fs-0-8 p-0">
-                          <span class="badge bg-danger text-white fw-bold text-danger py-1" th:if="${list.studyRoomDto.room_status == '1'}">
-                            공사중</span>
-                          <span class="badge bg-danger text-white fw-bold text-danger py-1" th:if="${list.studyRoomDto.room_status == '2'}">인테리어중</span>
-                          <span class="badge bg-danger text-white fw-bold text-danger py-1" th:if="${list.studyRoomDto.room_status == '3'}">청소중</span>
-                          <span class="badge bg-success text-white fw-bold py-1" th:if="${list.studyRoomDto.room_status == '4'}">사용가능</span><br>
-                        </div>
-                        </div>
-                        <div class="row">
-                          <div class="col-8 mt-3" style="font-size: small;">
-                            <strong>수용인원</strong>
-                            <p class="mb-1" th:if="${list.studyRoomDto.room_type == '1'}">2-4인실</p>
-                            <p class="mb-1" th:if="${list.studyRoomDto.room_type == '2'}">4-6인실</p>
-                            <p class="mb-1" th:if="${list.studyRoomDto.room_type == '3'}">8인실 이상</p>
-                            <div class="row mb-0">
-                              <strong>편의시설</strong>
-                              <div class="col-auto fs-1-3 px-2 ms-1 mt-1" th:each="amenities : ${list.RoomAmenities}">
-                                <span class="text-primary" 
-                                th:if="${amenities.amenities_id == 1}"> <i class="bi bi-wifi"></i><br>
-                                <span style="font-size: 0.6rem;">WI-FI</span>
-                              </span>
-                              <span class="text-primary" 
-                              th:if="${amenities.amenities_id == 2}"><i class="bi bi-snow"></i><br>
-                              <span style="font-size: 0.6rem;">냉난방</span>
-                              </span>
-                              <span class="text-primary"
-                              th:if="${amenities.amenities_id == 3}"><i class="bi bi-easel"></i><br>
-                              <span style="font-size: 0.6rem;">칠판</span>
-                              </span>
-                              <span class="text-primary"
-                              th:if="${amenities.amenities_id == 4}"><i class="bi bi-projector"></i><br>
-                              <span style="font-size: 0.6rem;">프로젝터</span>
-                              </span>
-                              <span class="text-primary"
-                              th:if="${amenities.amenities_id == 5}"><i class="bi bi-tv"></i><br>
-                              <span style="font-size: 0.6rem;" class="ms-1">TV</span>
-                              </span>
-                            </div>
-                            </div>
-                        </div>
-                        <div class="col-4 mb-2">
-                            <img th:src="|/images/${list.studyRoomDto.image_link}|"  class="img-fluid rounded" style="height: 15vh; width: 22vh; object-fit: cover; margin-top: -3vh;" />
-                        </div>
+            </div>
+            <div class="row px-3" th:each="list : ${ilminRoomList}">
+              <div class="col border-top">
+                <div class="row mt-3">
+                  <div class="col-auto">
+                    <h6 class="mb-1" th:text="${list.studyRoomDto.study_room_name}"></h6>
+                  </div>
+                  <div class="col-auto me-auto fs-0-8 p-0">
+                    <span class="badge bg-danger text-white fw-bold text-danger py-1" th:if="${list.studyRoomDto.room_status == '1'}"> 공사중</span>
+                    <span class="badge bg-danger text-white fw-bold text-danger py-1" th:if="${list.studyRoomDto.room_status == '2'}">인테리어중</span>
+                    <span class="badge bg-danger text-white fw-bold text-danger py-1" th:if="${list.studyRoomDto.room_status == '3'}">청소중</span>
+                    <span class="badge bg-success text-white fw-bold py-1" th:if="${list.studyRoomDto.room_status == '4'}">사용가능</span><br />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-8 mt-3" style="font-size: small">
+                    <strong>수용인원</strong>
+                    <p class="mb-1" th:if="${list.studyRoomDto.room_type == '1'}">2-4인실</p>
+                    <p class="mb-1" th:if="${list.studyRoomDto.room_type == '2'}">4-6인실</p>
+                    <p class="mb-1" th:if="${list.studyRoomDto.room_type == '3'}">8인실 이상</p>
+                    <div class="row mb-0">
+                      <strong>편의시설</strong>
+                      <div class="col-auto fs-1-3 px-2 ms-1 mt-1" th:each="amenities : ${list.RoomAmenities}">
+                        <span class="text-primary" th:if="${amenities.amenities_id == 1}">
+                          <i class="bi bi-wifi"></i><br />
+                          <span style="font-size: 0.6rem">WI-FI</span>
+                        </span>
+                        <span class="text-primary" th:if="${amenities.amenities_id == 2}"
+                          ><i class="bi bi-snow"></i><br />
+                          <span style="font-size: 0.6rem">냉난방</span>
+                        </span>
+                        <span class="text-primary" th:if="${amenities.amenities_id == 3}"
+                          ><i class="bi bi-easel"></i><br />
+                          <span style="font-size: 0.6rem">칠판</span>
+                        </span>
+                        <span class="text-primary" th:if="${amenities.amenities_id == 4}"
+                          ><i class="bi bi-projector"></i><br />
+                          <span style="font-size: 0.6rem">프로젝터</span>
+                        </span>
+                        <span class="text-primary" th:if="${amenities.amenities_id == 5}"
+                          ><i class="bi bi-tv"></i><br />
+                          <span style="font-size: 0.6rem" class="ms-1">TV</span>
+                        </span>
+                      </div>
                     </div>
-                    <div class="row">
-                        <div class="col d-grid my-3">
-                            <button th:if="${session.userInfo != null && list.studyRoomDto.room_status == '4'}" class="btn btn-secondary fw-bold fs-6" id="openButton" th:onclick="openButton([[${list.studyRoomDto.id}]])" style="background-color: #804fde; color: #ffffff; border-color: #dee2e6;">예약하기</button>
-                            <button th:if="${session.userInfo == null && list.studyRoomDto.room_status != '4' || session.userInfo != null && list.studyRoomDto.room_status != '4'}" class="btn btn-secondary fw-bold fs-6" disabled>예약불가</button>
-                            <p th:if="${session.userInfo == null && list.studyRoomDto.room_status == '4'}" class="fw-bolder">* 로그인 후 예약 가능합니다.</p>
-                          </div>  
-                     </div>
+                  </div>
+                  <div class="col-4 mb-2">
+                    <img th:src="|/images/${list.studyRoomDto.image_link}|" class="img-fluid rounded" style="height: 15vh; width: 22vh; object-fit: cover; margin-top: -3vh" />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col d-grid my-3">
+                    <button th:if="${session.userInfo != null && list.studyRoomDto.room_status == '4'}" class="btn btn-secondary fw-bold fs-6" id="openButton" th:onclick="openButton([[${list.studyRoomDto.id}]])" style="background-color: #804fde; color: #ffffff; border-color: #dee2e6">
+                      예약하기
+                    </button>
+                    <button th:if="${session.userInfo == null && list.studyRoomDto.room_status != '4' || session.userInfo != null && list.studyRoomDto.room_status != '4'}" class="btn btn-secondary fw-bold fs-6" disabled>예약불가</button>
+                    <p th:if="${session.userInfo == null && list.studyRoomDto.room_status == '4'}" class="fw-bolder">* 로그인 후 예약 가능합니다.</p>
+                  </div>
                 </div>
               </div>
+            </div>
           </div>
         </div>
       </div>
       <!--오프캔버스 내용-->
-      <div class="offcanvas offcanvas-bottom rounded-top-4" tabindex="-1" id="offcanvasBottom" aria-labelledby="offcanvasBottomLabel" style="height: 80vh;">
+      <div class="offcanvas offcanvas-bottom rounded-top-4" tabindex="-1" id="offcanvasBottom" aria-labelledby="offcanvasBottomLabel" style="height: 80vh">
         <div class="offcanvas-body">
           <div class="row pb-2">
             <div class="col-auto ms-auto">
@@ -666,7 +657,6 @@
             </div>
             <div class="col-auto me-4">
               <button class="btn btn-outline-secondary btn-sm" id="nextMonth">&#8250;</button>
-              
             </div>
             <div class="col-auto">
               <button type="button" class="btn-close btn-sm custom-btn-close me-2" data-bs-dismiss="offcanvas" aria-label="Close"></button>
@@ -676,39 +666,38 @@
             <div class="col">
               <div class="calendar-grid">
                 <div class="row text-center px-2 border-bottom">
-                    <div class="col day-hell text-danger">일</div>
-                    <div class="col day-hell">월</div>
-                    <div class="col day-hell">화</div>
-                    <div class="col day-hell">수</div>
-                    <div class="col day-hell">목</div>
-                    <div class="col day-hell">금</div>
-                    <div class="col day-hell text-primary">토</div>
+                  <div class="col day-hell text-danger">일</div>
+                  <div class="col day-hell">월</div>
+                  <div class="col day-hell">화</div>
+                  <div class="col day-hell">수</div>
+                  <div class="col day-hell">목</div>
+                  <div class="col day-hell">금</div>
+                  <div class="col day-hell text-primary">토</div>
                 </div>
                 <div class="row mt-2" id="calendarDays"></div>
               </div>
             </div>
           </div>
-          
+
           <div class="row">
             <div class="col">
-              <div class="calender-container" id="calendarBox">
-
-              </div>
+              <div class="calender-container" id="calendarBox"></div>
             </div>
           </div>
           <div class="row">
             <div class="col">
               <!-- th:action="@{/studyroom/registerRoomProcess}"  -->
-            <form class="reservation-form mt-4 ms-1 me-1">
+              <form class="reservation-form mt-4 ms-1 me-1">
                 <div class="mb-3">
-                <label for="selectedDate" class="form-label">선택된 날짜</label>
-                <input type="text" class="form-control" id="selectedDate" placeholder="날짜를 선택해주세요."  readonly>
+                  <label for="selectedDate" class="form-label">선택된 날짜</label>
+                  <input type="text" class="form-control" id="selectedDate" placeholder="날짜를 선택해주세요." readonly />
                 </div>
                 <div class="mb-3">
-                  <label for="timeSlot" class="form-label">시간 선택 <br>
-                    <span class="fs-0-7 text-secondary">* 이용시간은 최대 3시간까지 가능합니다.</span></label>
+                  <label for="timeSlot" class="form-label"
+                    >시간 선택 <br />
+                    <span class="fs-0-7 text-secondary">* 이용시간은 최대 3시간까지 가능합니다.</span></label
+                  >
                   <div class="time-slot-buttons d-flex flex-nowrap gap-2 overflow-x-auto">
-                    
                     <button type="button" class="btn-test time-slot-btn" data-time="09:00">09:00</button>
                     <button type="button" class="btn-test time-slot-btn" data-time="10:00">10:00</button>
                     <button type="button" class="btn-test time-slot-btn" data-time="11:00">11:00</button>
@@ -729,14 +718,13 @@
                 <input type="hidden" id="selectedTime" name="selectedTime" />
                 <input type="hidden" id="checkInTime" name="checkInTime" />
                 <input type="hidden" id="checkOutTime" name="checkOutTime" />
-                <input type="hidden" id="alreadyReservedTimes" value="${reservedTimes}">
+                <input type="hidden" id="alreadyReservedTimes" value="${reservedTimes}" />
                 <button type="button" class="btn bg-primary w-100 text-white" data-bs-toggle="modal">예약하기</button>
-
-            </form>
+              </form>
             </div>
           </div>
         </div>
-    </div>
+      </div>
     </div>
     <!-- Modal -->
     <div class="modal fade" id="staticBackdrop" data-bs-backdrop="true" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" insert>
@@ -747,10 +735,10 @@
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body">
-            <form th:action="@{/studyroom/registerRoomProcess}" method="post"> 
+            <form th:action="@{/studyroom/registerRoomProcess}" method="post">
               <p>선택된 날짜: <span id="modalSelectedDate" name="date"></span></p>
               <p>선택된 시간: <span id="modalSelectedTime" name="selectedTime"></span>시</p>
-              <span class="fw-bold" style="color: red;">* 선택하신 날짜와 시간으로 확정하시겠습니까?</span>
+              <span class="fw-bold" style="color: red">* 선택하신 날짜와 시간으로 확정하시겠습니까?</span>
               <div class="row pt-2">
                 <div class="col-auto ms-auto">
                   <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">취소</button>
@@ -760,7 +748,7 @@
                   <input type="hidden" id="mDate" name="date" />
                 </div>
               </div>
-            </form>  
+            </form>
           </div>
         </div>
       </div>
@@ -929,299 +917,273 @@
         event.target.classList.add('bg-primary', 'text-white');
       }
 
-
-
-
-
-
-
-
-
-
       //일민 스터디룸 예약
       var roomKey = null;
-        // 캘린더 스크립트
-        // function reservationRoom() {
-        //   alert("assad");
-        // }
+      // 캘린더 스크립트
+      // function reservationRoom() {
+      //   alert("assad");
+      // }
 
-        document.querySelector('[data-bs-toggle="modal"]').addEventListener('click' , function(event){
-           // 선택된 날짜와 시간 값 가져오기
-            const selectedDate = document.getElementById('selectedDate').value;
-            const selectedTime = document.getElementById('selectedTime').value;
+      document.querySelector('[data-bs-toggle="modal"]').addEventListener('click', function (event) {
+        // 선택된 날짜와 시간 값 가져오기
+        const selectedDate = document.getElementById('selectedDate').value;
+        const selectedTime = document.getElementById('selectedTime').value;
 
-            // 날짜와 시간이 선택되지 않았을 경우 alert 띄우기
-            if (!selectedDate || !selectedTime) {
-              event.preventDefault(); // 버튼의 기본 동작(모달 열기) 막기
-              alert('날짜와 시간을 선택해주세요.');
-            }else{
-              const modalInstance = new bootstrap.Modal(document.getElementById('staticBackdrop'));
-              modalInstance.show();
+        // 날짜와 시간이 선택되지 않았을 경우 alert 띄우기
+        if (!selectedDate || !selectedTime) {
+          event.preventDefault(); // 버튼의 기본 동작(모달 열기) 막기
+          alert('날짜와 시간을 선택해주세요.');
+        } else {
+          const modalInstance = new bootstrap.Modal(document.getElementById('staticBackdrop'));
+          modalInstance.show();
+        }
+        // 만약 선택된 날짜와 시간이 있으면, 예약 진행 (예: 모달을 표시하거나 다른 동작 수행)
+        // 여기서 예약 작업을 추가할 수 있습니다.
+      });
 
-            }
-            // 만약 선택된 날짜와 시간이 있으면, 예약 진행 (예: 모달을 표시하거나 다른 동작 수행)
-             // 여기서 예약 작업을 추가할 수 있습니다.
+      const selectedDateInput = document.getElementById('selectedDate');
+      const selectedTimeInput = document.getElementById('selectedTime');
+      const timeSlotButtons = document.querySelectorAll('.time-slot-btn');
+      const modalSelectedDate = document.getElementById('modalSelectedDate');
+      const modalSelectedTime = document.getElementById('modalSelectedTime');
 
-        })
-        
-
-        const selectedDateInput = document.getElementById("selectedDate");
-        const selectedTimeInput = document.getElementById("selectedTime");
-        const timeSlotButtons = document.querySelectorAll(".time-slot-btn");
-        const modalSelectedDate = document.getElementById("modalSelectedDate");
-        const modalSelectedTime = document.getElementById("modalSelectedTime");
-
-        // 시간 선택 버튼 이벤트 리스너
-        timeSlotButtons.forEach((button) => {
-          button.addEventListener("click", (e) => {
-            const time = e.target.getAttribute("data-time");
-            selectedTimeInput.value = time;
-            timeSlotButtons.forEach((btn) => btn.classList.remove("active"));
-            e.target.classList.add("active");
-          });
+      // 시간 선택 버튼 이벤트 리스너
+      timeSlotButtons.forEach((button) => {
+        button.addEventListener('click', (e) => {
+          const time = e.target.getAttribute('data-time');
+          selectedTimeInput.value = time;
+          timeSlotButtons.forEach((btn) => btn.classList.remove('active'));
+          e.target.classList.add('active');
         });
+      });
 
-        // 모달 열릴 때 선택 값 업데이트
-        const reservationButton = document.querySelector(".btn.bg-primary");
-        reservationButton.addEventListener("click", () => {
-          const selectedDate = selectedDateInput.value || "날짜를 선택해주세요.";
-          const selectedTime = selectedTimeInput.value || "시간을 선택해주세요.";
-          const mDate = document.getElementById("mDate");
-          const mTime = document.getElementById("mTime");
-          mDate.value = selectedDate;
-          mTime.value = selectedTime;
-          // console.log(mDate.value);
-          // console.log(mTime.value);
+      // 모달 열릴 때 선택 값 업데이트
+      const reservationButton = document.querySelector('.btn.bg-primary');
+      reservationButton.addEventListener('click', () => {
+        const selectedDate = selectedDateInput.value || '날짜를 선택해주세요.';
+        const selectedTime = selectedTimeInput.value || '시간을 선택해주세요.';
+        const mDate = document.getElementById('mDate');
+        const mTime = document.getElementById('mTime');
+        mDate.value = selectedDate;
+        mTime.value = selectedTime;
+        // console.log(mDate.value);
+        // console.log(mTime.value);
 
-          modalSelectedDate.textContent = selectedDate;
-          modalSelectedTime.textContent = selectedTime;
-        });
+        modalSelectedDate.textContent = selectedDate;
+        modalSelectedTime.textContent = selectedTime;
+      });
 
-        function openButton(key) {
-          roomKey = key;
-          const room_id = document.getElementById("room_id");
-          room_id.value = roomKey;
-          const offcanvasElement = document.getElementById("offcanvasBottom");
+      function openButton(key) {
+        roomKey = key;
+        const room_id = document.getElementById('room_id');
+        room_id.value = roomKey;
+        const offcanvasElement = document.getElementById('offcanvasBottom');
 
-          // Offcanvas 인스턴스를 가져옴
-          let offcanvasInstance = bootstrap.Offcanvas.getInstance(offcanvasElement);
+        // Offcanvas 인스턴스를 가져옴
+        let offcanvasInstance = bootstrap.Offcanvas.getInstance(offcanvasElement);
 
-          // 인스턴스가 없으면 새로 초기화
-          if (!offcanvasInstance) {
-            offcanvasInstance = new bootstrap.Offcanvas(offcanvasElement);
-          }
-
-          // Offcanvas 열기
-          offcanvasInstance.show();
+        // 인스턴스가 없으면 새로 초기화
+        if (!offcanvasInstance) {
+          offcanvasInstance = new bootstrap.Offcanvas(offcanvasElement);
         }
 
+        // Offcanvas 열기
+        offcanvasInstance.show();
+      }
 
-        document.addEventListener('DOMContentLoaded', () => {
-          const calendarDays = document.getElementById('calendarDays');
-          const currentMonthLabel = document.getElementById('currentMonth');
-          const selectedDateInput = document.getElementById('selectedDate');
-          const calendarBox = document.getElementById('calendarBox');
-          const timeSlotButtons = document.querySelectorAll('.time-slot-btn');
-          const selectedTimeInput = document.getElementById('selectedTime');
-          const maxSelection = 3;
+      document.addEventListener('DOMContentLoaded', () => {
+        const calendarDays = document.getElementById('calendarDays');
+        const currentMonthLabel = document.getElementById('currentMonth');
+        const selectedDateInput = document.getElementById('selectedDate');
+        const calendarBox = document.getElementById('calendarBox');
+        const timeSlotButtons = document.querySelectorAll('.time-slot-btn');
+        const selectedTimeInput = document.getElementById('selectedTime');
+        const maxSelection = 3;
 
-          const now = new Date();
-          const currentHours = now.getHours();
+        const now = new Date();
+        const currentHours = now.getHours();
 
-          const updateTimeSlots = () => {
-            const selectedDate = new Date(selectedDateInput.value);
-            selectedDate.setHours(0, 0, 0, 0);
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
+        const updateTimeSlots = () => {
+          const selectedDate = new Date(selectedDateInput.value);
+          selectedDate.setHours(0, 0, 0, 0);
+          const today = new Date();
+          today.setHours(0, 0, 0, 0);
 
-            timeSlotButtons.forEach(button => {
-              const buttonTime = parseInt(button.dataset.time.split(':')[0], 10);
-              button.classList.remove('disabled');
-              button.style.pointerEvents = '';
-              button.style.backgroundColor = '';
-              button.style.color = '';
+          timeSlotButtons.forEach((button) => {
+            const buttonTime = parseInt(button.dataset.time.split(':')[0], 10);
+            button.classList.remove('disabled');
+            button.style.pointerEvents = '';
+            button.style.backgroundColor = '';
+            button.style.color = '';
 
-              if (selectedDate.getTime() === today.getTime() && buttonTime <= currentHours) {
-                button.classList.add('disabled');
-                button.style.pointerEvents = 'none';
-                button.style.backgroundColor = '#e9ecef';
-                button.style.color = '#adb5bd';
-              }
-            });
-          };
+            if (selectedDate.getTime() === today.getTime() && buttonTime <= currentHours) {
+              button.classList.add('disabled');
+              button.style.pointerEvents = 'none';
+              button.style.backgroundColor = '#e9ecef';
+              button.style.color = '#adb5bd';
+            }
+          });
+        };
 
-          timeSlotButtons.forEach(button => {
-            button.addEventListener('click', () => {
-              const selectedButtons = Array.from(document.querySelectorAll('.time-slot-btn.bg-primary'));
-              const isSelected = button.classList.contains('bg-primary');
-              
+        timeSlotButtons.forEach((button) => {
+          button.addEventListener('click', () => {
+            const selectedButtons = Array.from(document.querySelectorAll('.time-slot-btn.bg-primary'));
+            const isSelected = button.classList.contains('bg-primary');
 
+            if (isSelected) {
+              button.classList.remove('bg-primary', 'text-white');
+              button.className = 'btn-test time-slot-btn';
+            } else if (selectedButtons.length < maxSelection) {
+              button.classList.add('bg-primary', 'text-white');
+            } else {
+              alert(`이용시간은 최대 ${maxSelection}시간까지 가능합니다.`);
+              return;
+            }
 
-              if (isSelected) {
+            const selectedTimes = Array.from(document.querySelectorAll('.time-slot-btn.bg-primary'))
+              .map((btn) => parseInt(btn.dataset.time.split(':')[0], 10))
+              .sort((a, b) => a - b);
+
+            const isContinuous = selectedTimes.every((time, idx, arr) => idx === 0 || time - arr[idx - 1] === 1);
+
+            if (selectedTimes.length > maxSelection || !isContinuous) {
+              alert('이용시간은 최대 3시간까지 가능합니다.');
+              button.classList.remove('bg-primary', 'text-white');
+            }
+
+            selectedTimeInput.value = selectedTimes.join(',');
+          });
+        });
+
+        const renderCalendar = (month, year) => {
+          const firstDay = new Date(year, month, 1).getDay();
+          const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+          calendarBox.innerHTML = '';
+          currentMonthLabel.textContent = `${year}년 ${month + 1}월`;
+
+          for (let i = 0; i < firstDay; i++) {
+            const emptyCell = document.createElement('div');
+            emptyCell.classList.add('col');
+            calendarBox.appendChild(emptyCell);
+          }
+
+          for (let day = 1; day <= daysInMonth; day++) {
+            const dayCell = document.createElement('div');
+            dayCell.classList.add('col', 'text-center', 'py-2', 'border', 'day-cell');
+            dayCell.setAttribute('onclick', `alreadyReservation('${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}')`);
+            dayCell.textContent = day;
+
+            const cellDate = new Date(year, month, day);
+            cellDate.setHours(0, 0, 0, 0);
+
+            // 요일별 색상 설정 (일요일: 빨간색, 토요일: 파란색)
+            if (cellDate.getDay() === 0) {
+              dayCell.classList.add('sunday');
+            } else if (cellDate.getDay() === 6) {
+              dayCell.classList.add('saturday');
+            }
+
+            dayCell.addEventListener('click', () => {
+              selectedDateInput.value = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+
+              document.querySelectorAll('.day-cell').forEach((cell) => cell.classList.remove('bg-primary', 'text-white'));
+              dayCell.classList.add('bg-primary', 'text-white');
+
+              timeSlotButtons.forEach((button) => {
                 button.classList.remove('bg-primary', 'text-white');
                 button.className = 'btn-test time-slot-btn';
-              } else if (selectedButtons.length < maxSelection) {
-                button.classList.add('bg-primary', 'text-white');
-              } else {
-                alert(`이용시간은 최대 ${maxSelection}시간까지 가능합니다.`);
-                return;
-              }
+              });
 
-              const selectedTimes = Array.from(document.querySelectorAll('.time-slot-btn.bg-primary'))
-                .map(btn => parseInt(btn.dataset.time.split(':')[0], 10))
-                .sort((a, b) => a - b);
+              selectedTimeInput.value = '';
+              updateTimeSlots();
+            });
 
-              const isContinuous = selectedTimes.every((time, idx, arr) => idx === 0 || time - arr[idx - 1] === 1);
+            if (cellDate.getTime() === now.setHours(0, 0, 0, 0)) {
+              dayCell.classList.add('bg-primary', 'text-white');
+            }
 
-              if (selectedTimes.length > maxSelection || !isContinuous) {
-                alert('이용시간은 최대 3시간까지 가능합니다.');
-                button.classList.remove('bg-primary', 'text-white');
-              }
+            if (cellDate < now) {
+              dayCell.style.cssText = 'color:#dee2e6; position: relative;';
+              dayCell.style.pointerEvents = 'none';
 
-              selectedTimeInput.value = selectedTimes.join(',');
+              // 지난 날짜라면 토요일과 일요일 스타일 제거
+              dayCell.classList.remove('sunday', 'saturday');
+            }
+
+            calendarBox.appendChild(dayCell);
+          }
+        };
+
+        const today = new Date();
+        let currentMonth = today.getMonth();
+        let currentYear = today.getFullYear();
+
+        renderCalendar(currentMonth, currentYear);
+
+        updateTimeSlots();
+
+        // 이전 달 이동
+        document.getElementById('prevMonth').addEventListener('click', () => {
+          currentMonth--;
+          if (currentMonth < 0) {
+            currentMonth = 11;
+            currentYear--;
+          }
+          renderCalendar(currentMonth, currentYear);
+        });
+
+        // 다음 달 이동
+        document.getElementById('nextMonth').addEventListener('click', () => {
+          currentMonth++;
+          if (currentMonth > 11) {
+            currentMonth = 0;
+            currentYear++;
+          }
+          renderCalendar(currentMonth, currentYear);
+        });
+      });
+
+      function alreadyReservation(date) {
+        // console.log(date);
+        fetch(`/api/studyroom/alreadyReservation?studyroom_id=${roomKey}&date=${date}`, {})
+          .then((r) => r.json())
+          .then((response) => {
+            // 예약된 시간 목록
+            // const reservedTimes = data.reservedTimes;
+
+            // 예약된 시간 목록
+            const reservedTimes = response.data.reservedTimes;
+
+            // 모든 시간 버튼 가져오기
+            const timeSlotButtons = document.querySelectorAll('.time-slot-btn');
+
+            // 각 버튼에 대해 예약 여부 처리
+            timeSlotButtons.forEach((button) => {
+              let buttonTime = button.getAttribute('data-time'); // 버튼의 시간 값 가져오기
+
+              buttonTime = buttonTime.split(':')[0]; // ":"로 분리해서 시(hour)만 추출
+              const hour = buttonTime; // ":"로 분리해서 시(hour)만 추출
+              console.log(`Extracted hour: ${hour}`);
+
+              // 예약된 시간과 비교
+              reservedTimes.forEach((reservedTime) => {
+                console.log(reservedTime.reservation_time);
+                if (buttonTime === reservedTime.reservation_time) {
+                  // button.disabled = true; // 예약된 시간이면 비활성화
+                  // button.style.pointerEvents = 'none'
+                  // button.classList.add('btn-test'); // 비활성화 스타일 추가
+                  // console.log(`Button with time ${buttonTime} has been disabled.`);
+
+                  button.style.cssText = 'background:#e9ecef; color:#abb4bd; position: relative;';
+                  button.style.pointerEvents = 'none';
+                }
+              });
             });
           });
-
-          const renderCalendar = (month, year) => {
-            const firstDay = new Date(year, month, 1).getDay();
-            const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-            calendarBox.innerHTML = '';
-            currentMonthLabel.textContent = `${year}년 ${month + 1}월`;
-
-            for (let i = 0; i < firstDay; i++) {
-              const emptyCell = document.createElement('div');
-              emptyCell.classList.add('col');
-              calendarBox.appendChild(emptyCell);
-            }
-
-            for (let day = 1; day <= daysInMonth; day++) {
-              const dayCell = document.createElement('div');
-              dayCell.classList.add('col', 'text-center', 'py-2', 'border', 'day-cell');
-              dayCell.setAttribute("onclick", `alreadyReservation('${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}')`);
-              dayCell.textContent = day;
-
-              const cellDate = new Date(year, month, day);
-              cellDate.setHours(0, 0, 0, 0);
-
-               // 요일별 색상 설정 (일요일: 빨간색, 토요일: 파란색)
-               if (cellDate.getDay() === 0) {
-                  dayCell.classList.add("sunday");
-              } else if (cellDate.getDay() === 6) {
-                  dayCell.classList.add("saturday");
-              }
-  
-
-              dayCell.addEventListener('click', () => {
-                selectedDateInput.value = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-
-                document.querySelectorAll('.day-cell').forEach(cell => cell.classList.remove('bg-primary', 'text-white'));
-                dayCell.classList.add('bg-primary', 'text-white');
-
-                timeSlotButtons.forEach(button => {
-                  button.classList.remove('bg-primary', 'text-white');
-                  button.className = 'btn-test time-slot-btn';
-                });
-
-                selectedTimeInput.value = '';
-                updateTimeSlots();
-              });
-
-              if (cellDate.getTime() === now.setHours(0, 0, 0, 0)) {
-                dayCell.classList.add('bg-primary', 'text-white');
-              }
-
-              if (cellDate < now) {
-                dayCell.style.cssText = "color:#dee2e6; position: relative;";
-                dayCell.style.pointerEvents = 'none';
-
-                 // 지난 날짜라면 토요일과 일요일 스타일 제거
-                dayCell.classList.remove("sunday", "saturday");
-              }
-
-              calendarBox.appendChild(dayCell);
-            }
-          };
-
-          const today = new Date();
-          let currentMonth = today.getMonth();
-          let currentYear = today.getFullYear();
-
-          renderCalendar(currentMonth, currentYear);
-
-          updateTimeSlots();
-          
-                    // 이전 달 이동
-                    document.getElementById('prevMonth').addEventListener('click', () => {
-                      currentMonth--;
-                      if (currentMonth < 0) {
-                        currentMonth = 11;
-                        currentYear--;
-                      }
-                      renderCalendar(currentMonth, currentYear);
-                    });
-          
-                    // 다음 달 이동
-                    document.getElementById('nextMonth').addEventListener('click', () => {
-                      currentMonth++;
-                      if (currentMonth > 11) {
-                        currentMonth = 0;
-                        currentYear++;
-                      }
-                      renderCalendar(currentMonth, currentYear);
-                    });
-        });
-          
-          function alreadyReservation( date){
-            // console.log(date);
-            fetch(`/api/studyroom/alreadyReservation?studyroom_id=${roomKey}&date=${date}`,{
-            }) 
-            .then((r) => r.json())
-            .then((response) => {
-                
-              // 예약된 시간 목록
-              // const reservedTimes = data.reservedTimes;
-
-              // 예약된 시간 목록
-              const reservedTimes = response.data.reservedTimes;
-
-              // 모든 시간 버튼 가져오기
-              const timeSlotButtons = document.querySelectorAll('.time-slot-btn');
-
-              // 각 버튼에 대해 예약 여부 처리
-              timeSlotButtons.forEach((button) => {
-
-                let buttonTime = button.getAttribute('data-time'); // 버튼의 시간 값 가져오기
-
-                buttonTime = buttonTime.split(':')[0]; // ":"로 분리해서 시(hour)만 추출
-                const hour = buttonTime; // ":"로 분리해서 시(hour)만 추출
-                console.log(`Extracted hour: ${hour}`);
-
-                // 예약된 시간과 비교
-                reservedTimes.forEach((reservedTime) => {
-                  console.log(reservedTime.reservation_time);
-                  if (buttonTime === reservedTime.reservation_time) {
-                    // button.disabled = true; // 예약된 시간이면 비활성화
-                    // button.style.pointerEvents = 'none'
-                    // button.classList.add('btn-test'); // 비활성화 스타일 추가
-                    // console.log(`Button with time ${buttonTime} has been disabled.`);
-
-                    button.style.cssText = "background:#e9ecef; color:#abb4bd; position: relative;";
-                    button.style.pointerEvents = 'none';
-                  }
-                });
-
-                
-              });
-
-              
-            });
-          };
-                // console.log(response);
-            // });
-          
-  
-  
+      }
+      // console.log(response);
+      // });
     </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   </body>

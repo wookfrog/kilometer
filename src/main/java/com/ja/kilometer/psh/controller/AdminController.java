@@ -70,7 +70,6 @@ public class AdminController {
     @RequestMapping("viewCafeDetailPage/{id}")
     public String viewCafeDetailPage(@PathVariable("id") int id, Model model, HttpSession session) {
         Map<String, Object> cafeInfo = adminService.getCafeAndAdminInfo(id);
-        UserDto userDto = (UserDto) session.getAttribute("userInfo");
 
         List<StudyCafeProductDto> productList = adminService.getProducts(id);
         
@@ -90,11 +89,17 @@ public class AdminController {
     }
 
     @RequestMapping("paymentPage/{productId}")
-    public String paymentPage(@PathVariable("productId") int productId, Model model) {
+    public String paymentPage(@PathVariable("productId") int productId, Model model, HttpSession session) {
+        Map<String, Object> productAndCafeInfo = adminService.getProductAndCafeInfoByProductId(productId);
         StudyCafeProductDto product = adminService.getProductById(productId);
+
+        UserDto userInfo = (UserDto) session.getAttribute("userInfo");
+
         model.addAttribute("productName", product.getProduct_description());
         model.addAttribute("productPrice", product.getProduct_price());
         model.addAttribute("productId", productId);
+        model.addAttribute("productAndCafeInfo", productAndCafeInfo);
+        model.addAttribute("userInfo", userInfo);
         return "psh/paymentPage";
     }
 
