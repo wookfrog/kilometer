@@ -143,7 +143,7 @@ public class ChallengeService {
       if ("대기중".equals(challengeStatus)) {
         challenge.put("detailUrl", "/challenge/detailPage?challenge_id=" + challenge_id);
       } else if ("진행중".equals(challengeStatus)) {
-        challenge.put("detailUrl", "/challenge/resultDetailPage?challenge_id=" + challenge_id);
+        challenge.put("detailUrl", "/challenge/progress?challenge_id=" + challenge_id);
       }
     }
 
@@ -177,7 +177,7 @@ public class ChallengeService {
       List<Map<String, Object>> participantsProgress = challengeSqlMapper.calculateParticipantsProgress(challenge_id);
 
       // 3-3. 100% 달성자 및 미달성자 구분
-      int totalFailedPoints = 0; // 100% 미만 유저들의 entry_points 합산
+      int totalFailedPoints = 0; // 100% 미만 유저들의 entry_points 합계
       int completedCount = 0; // 100% 달성자 수
 
       for (Map<String, Object> participant : participantsProgress) {
@@ -189,7 +189,7 @@ public class ChallengeService {
         if (successRate.compareTo(new BigDecimal("99.9")) >= 0 && "완료".equals(playerStatus)) {
           completedCount++;
         } else {
-          totalFailedPoints += userEntryPoints; // 100% 미만 유저들의 entry_points 합산
+          totalFailedPoints += userEntryPoints; // 100% 미만 유저들의 entry_points 합계
         }
       }
 
@@ -210,7 +210,7 @@ public class ChallengeService {
     // 4. 상태별 URL 추가 (모든 완료된 챌린지는 동일한 URL 패턴 사용)
     for (Map<String, Object> challenge : completedChallenges) {
       int challenge_id = (int) challenge.get("id");
-      challenge.put("detailUrl", "/challenge/resultDetailPage?challenge_id=" + challenge_id);
+      challenge.put("detailUrl", "/challenge/progress?challenge_id=" + challenge_id);
     }
 
     // 결과 병합
