@@ -90,6 +90,7 @@ public class ReservationService {
             StudyRoomDto studyRoomDto = reservationMapper.findByStudyRoomId(roomReservationDto.getStudyroom_id());  
             map.put("studyroomDto", studyRoomDto);
             map.put("roomReservationDto", roomReservationDto);
+            System.out.println("roomReservationDto >>>> " + roomReservationDto);
             map.put("userDto", userDto);
 
             list.add(map);
@@ -333,6 +334,7 @@ public class ReservationService {
 
     public void deleteReservation(int id) {
         reservationMapper.deleteReservation(id);
+        reservationMapper.deleteTime(id);
     }
 
     public StudyCafeDto studyCafeDto(int id){
