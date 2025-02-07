@@ -70,32 +70,57 @@ public class AdminController {
     @RequestMapping("viewCafeDetailPage/{id}")
     public String viewCafeDetailPage(@PathVariable("id") int id, Model model, HttpSession session) {
         Map<String, Object> cafeInfo = adminService.getCafeAndAdminInfo(id);
-        UserDto userDto = (UserDto) session.getAttribute("userInfo");
-
         List<StudyCafeProductDto> productList = adminService.getProducts(id);
-        
+        Double ratingAvg = adminService.getAverageRatingByCafeId(id);
+        int reviewCount = adminService.getReviewCountByCafeId(id);
+        List<Map<String, Object>> reviewList = adminService.getReviewsByCafeId(id);
 
         // model.addAttribute("roomList", reservationService.studyRoomUserList(id));
         model.addAttribute("cafeInfo", cafeInfo);
         model.addAttribute("productList", productList);
         model.addAttribute("ilminRoomList", reservationService.studyRoomList(id));
-        System.out.println(productList);
+        model.addAttribute("reviewCount", reviewCount);
+        model.addAttribute("ratingAvg", ratingAvg);
+        model.addAttribute("reviewList", reviewList);
+
         return "psh/viewCafeDetailPage";
     }
 
-    // 리뷰 전체보기 페이지
-    @RequestMapping("allReviewsPage")
-    public String allReviewsPage() {
+    @RequestMapping("allReviewsPage/{study_cafe_id}")
+    public String allReviewsPage(@PathVariable("study_cafe_id") int study_cafe_id, Model model) {
+        List<Map<String, Object>> reviewList = adminService.getReviewsByCafeId(study_cafe_id);
+        Double ratingAvg = adminService.getAverageRatingByCafeId(study_cafe_id);
+        int reviewCount = adminService.getReviewCountByCafeId(study_cafe_id);
+
+        model.addAttribute("reviewCount", reviewCount);
+        model.addAttribute("ratingAvg", ratingAvg);
+        model.addAttribute("reviewList", reviewList);
         return "psh/allReviewsPage";
     }
 
     @RequestMapping("paymentPage/{productId}")
-    public String paymentPage(@PathVariable("productId") int productId, Model model) {
+    public String paymentPage(@PathVariable("productId") int productId, Model model, HttpSession session) {
+        Map<String, Object> productAndCafeInfo = adminService.getProductAndCafeInfoByProductId(productId);
         StudyCafeProductDto product = adminService.getProductById(productId);
+        UserDto userInfo = (UserDto) session.getAttribute("userInfo");
+
         model.addAttribute("productName", product.getProduct_description());
         model.addAttribute("productPrice", product.getProduct_price());
         model.addAttribute("productId", productId);
+        model.addAttribute("productAndCafeInfo", productAndCafeInfo);
+        model.addAttribute("userInfo", userInfo);
         return "psh/paymentPage";
+    }
+
+    @RequestMapping("purchaseProduct/{productId}")
+    public String purchaseProduct(@PathVariable("productId") int productId, Model model) {
+        boolean success = adminService.purchaseProduct(productId);
+        if (success) {
+            model.addAttribute("message", "Purchase successful!");
+        } else {
+            model.addAttribute("message", "Purchase failed. No available slots.");
+        }
+        return "redirect:/cafe/paymentPage/" + productId;
     }
 
     @PostMapping("/admin/updateInfo")

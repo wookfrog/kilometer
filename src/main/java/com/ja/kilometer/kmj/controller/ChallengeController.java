@@ -124,8 +124,8 @@ public class ChallengeController {
         return "kmj/ChallengeDetailPage";
     }
 
-    @RequestMapping("resultDetailPage")
-    public String resultDetailPage(HttpSession session, Model model, 
+    @RequestMapping("progress")
+    public String progressPage(HttpSession session, Model model, 
             @RequestParam("challenge_id") int challenge_id) {
 
         UserDto userInfo = (UserDto) session.getAttribute("userInfo");
@@ -147,12 +147,12 @@ public class ChallengeController {
         model.addAttribute("processedDates", resultDetail.get("processedDates")); // 날짜별 출석 시간
         model.addAttribute("isUserCompleted", isUserCompleted);
 
-        return "kmj/ChallengeResultDetailPage";
+        return "kmj/ChallengeProgressPage";
     }
 
-    @RequestMapping("resultPage")
-    public String resultPage() {
-        return "kmj/ChallengeResultPage";
+    @RequestMapping("summary")
+    public String summaryPage() {
+        return "kmj/ChallengeSummaryPage";
     }
 
     @RequestMapping("create")

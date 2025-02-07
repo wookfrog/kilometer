@@ -89,5 +89,7 @@ public interface ReservationMapper {
 
     public int reservationCount(int user_id);
 
+    public void deleteTime(int id);
+
 
 }

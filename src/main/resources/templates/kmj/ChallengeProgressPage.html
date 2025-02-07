@@ -73,8 +73,8 @@
             height: 150px;
             border-radius: 50%; /* 둥근 원형으로 설정 */
             background: conic-gradient(
-                #6f42c1 0% 75%, /* 진행된 부분 (0% ~ 75%) */
-                #e9ecef 75% 100% /* 남은 부분 (75% ~ 100%) */
+                #6f42c1 0% 75%, /* 진행된 부분 */
+                #e9ecef 75% 100% /* 남은 부분 */
             );
             display: flex;
             align-items: center;
@@ -121,10 +121,9 @@
 
         #daily-chart {
             display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
-            gap: 10px; /* 동그라미 간격 */
+            gap: 15px;
         }
 
         .circle {
@@ -137,7 +136,6 @@
             font-weight: bold;
             border: none;
             background: rgb(231, 231, 231);
-            position: relative;
         }
 
         .circle.active {
@@ -228,7 +226,22 @@
             color: #fff;
         }
 
-    
+        .row-container {
+            display: flex;
+            justify-content: flex-start;
+            gap: 15px; /* 각 요소 간 간격 */
+        }
+
+        .step-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .check-icon {
+            font-size: 16px;
+        }
+
     </style>
 
     <script src="/kmj/js/chart.js"></script>
@@ -368,7 +381,8 @@
                 <div class="col total-hours-box">
                     <div id="progressData"
                         th:attr="data-total-success-rate=${myProgress != null and myProgress['total_success_rate'] != null ? myProgress['total_success_rate'] : 0}"
-                        class="col text-center fs-0-8 fw-bold" th:text="${myProgress != null and myProgress['total_success_rate'] != null ? 
+                        class="col text-center fs-0-9 fw-bold" 
+                        th:text="${myProgress != null and myProgress['total_success_rate'] != null ? 
                                 '달성률 ' + (myProgress['total_success_rate'] % 1 == 0 ? 
                                 #numbers.formatInteger(T(java.lang.Math).floor(myProgress['total_success_rate']), 0) : 
                                 #numbers.formatDecimal(myProgress['total_success_rate'], 1, 1)) + '%' 
@@ -397,12 +411,12 @@
                     <div id="progressData"
                         data-total-success-rate="${myProgress != null and myProgress['total_success_rate'] != null 
                                                 ? myProgress['total_success_rate'] : 0}"
-                        class="col text-center fs-0-8 fw-bold mb-3"
+                        class="col text-center fs-0-9 fw-bold mb-3"
                         th:text="'달성률 ' + ${#numbers.formatInteger(myProgress != null and myProgress['total_success_rate'] != null 
                                 ? myProgress['total_success_rate'] : 0, 0)} + '%'">
                     </div>
                     <div id="daily-chart-wrapper">
-                        <div id="daily-chart" class="d-flex flex-wrap justify-content-center mt-2"></div>
+                        <div id="daily-chart" class="mt-2"></div>
                     </div>
                 </div>
             </div>
@@ -410,7 +424,11 @@
             <div 
                 class="row mt-2 d-flex justify-content-center"
                 th:if="${challengeInfo.challenge_status == '완료'}">
-                <button class="result-btn">결과</button>
+                <button 
+                    class="result-btn"
+                    onclick="location.href='./summary'">
+                    결과
+                </button>
             </div>
         </div>
 

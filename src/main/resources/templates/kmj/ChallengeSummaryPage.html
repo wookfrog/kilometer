@@ -26,7 +26,7 @@
         .result-point-box{
             border-radius: 0.5rem;
             background: rgb(239, 239, 239);
-            font-size: 0.6rem;
+            font-size: 0.8rem;
             padding: 0.5rem 0.5rem !important; /* 보더와 콘텐츠 간 최소 여백 */
             width: 90%;
             display: flex; /* 행 내부에서 동일 높이 유지 */
@@ -34,6 +34,17 @@
             justify-content: center; /* 가로 중앙 정렬 */
             color: gray;
             font-weight: 400;
+        }
+
+        .summary-btn{
+            font-size: 0.5rem !important;
+            font-weight: bold;
+            border-radius: 0.313rem;
+            background-color: rgba(188, 147, 255, 0.514);
+            color: #6F14DC;
+            border: #6F14DC;
+            height: 1.3rem;
+            width: auto;
         }
 
     </style>
@@ -45,32 +56,44 @@
 </head>
 
 <body>
-    <div class="container-fluid container-mv">
-
-        <div class="row d-flex align-items-center pt-3">
+    <div class="container-fluid container-mv" style="background-color: rgba(228, 228, 228, 0.742) !important;">
+        <!-- 상단 타이틀 -->
+        <div 
+            class="row d-flex align-items-center pt-3 pb-3" 
+            style="background-color: #fff;"
+            >
             <button class="my-back-btn" type="button">
-                <i class="col-1 text-start bi bi-chevron-left"></i>
+                <i class="col-1 text-start bi bi-chevron-left" onclick="history.back()"></i>
             </button>
             <span class="col fs-0-8 fw-medium text-center">
                 챌린지 결과
             </span>
             <div class="col-1"></div>
-        </div>
-        <div class="row mt-3">
-            <div class="col d-flex align-items-center gap-2" style="padding-left: 0.938rem; padding-right: 0.938rem;">
-                <button type="button" class="type-btn">
-                    <i class="bi bi-calendar-check-fill" style="padding: 0.063rem;"></i>
-                    총 5시간
-                </button>
-                <button class="point-btn">nnn명 참가</button>
-                <button class="point-btn">참가비 100K</button>
+            <div class="row mt-3" style="background-color: #fff;">
+                <div 
+                    class="col d-flex align-items-center gap-2" 
+                    style="padding-left: 1.1rem; padding-right: 0.938rem;"
+                    >
+                    <button type="button" class="summary-btn">
+                        <i class="bi bi-calendar-check-fill" style="padding: 0.063rem;"></i>
+                        총 5시간
+                    </button>
+                    <button class="point-btn">nnn명 참가</button>
+                    <button class="point-btn">참가비 100K</button>
+                </div>
             </div>
         </div>
-        <div class="row mt-2">
-            <div class="col-12 fw-bold fs-0-9" style="height: 1.5rem;">제목제목제목입니다</div>
-            <div class="col-12 fw-normal fs-0-6" style="color: gray; height: 1.75rem;">2025.07.22 (월) - 2025.05.19 (일)</div>
+        <!-- 본문 시작 -->
+        <div 
+            class="row" 
+            style="background-color: #fff; padding-left: 0.5rem;"
+            >
+            <div class="col-12 fw-bold fs-1-2" style="height: 1.9rem;">제목제목제목입니다</div>
+            <div class="col-12 fw-normal fs-0-7" style="color: gray; height: 1.75rem;">2025.07.22 (월) - 2025.05.19 (일)</div>
         </div>
-        <div class="row justify-content-center">
+        <div 
+            class="row justify-content-center pb-3"
+            style="background-color: #fff;">
             <div class="result-info-box">
                 <div class="col-1 icon-column">
                     <i class="bi bi-p-circle-fill fs-1-0" style="color: #6F14DC;"></i>
@@ -86,16 +109,23 @@
                 </div>
             </div>
         </div>
-        <div class="row mt-4">
-            <div class="col-12 fw-bold fs-0-8" style="height: 2rem;">닉네임닉네임 님의 결과</div>
-            <div class="col-12 fw-normal fs-0-7" style="height: 1.5rem;">달성률</div>
+        <!-- 유저의 결과 -->
+        <div 
+            class="row pt-3 pb-2 mt-2" 
+            style="background-color: #fff; padding-left: 0.5rem;"
+            >
+            <div class="col-12 fw-bold fs-1-0" style="height: 2rem;">닉네임닉네임 님의 결과</div>
+            <div class="col-12 fw-medium fs-0-9" style="height: 1.5rem;">달성률</div>
             <div class="col-12">
                 <div class="progress" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
                     <div class="progress-bar" style="width: 25%; background-color: #6C25DE; font-size: 0.6rem;">25%</div>
                 </div>
             </div>
         </div>
-        <div class="row mt-3 justify-content-center">
+        <div 
+            class="row pb-3 justify-content-center"
+            style="background-color: #fff;"
+            >
             <div class="result-point-box">
                 <div class="col-5 text-start">
                     <div>상금</div>
@@ -109,25 +139,52 @@
                 </div>
             </div>
         </div>
-        <div class="row mt-4">
-            <div class="col-12 fw-bold fs-0-8" style="height: 2rem;">전체 결과</div>
-            <div class="col-5 fw-medium fs-0-6" style="color: gray;">총 상금</div>
-            <div class="col-7 text-end fw-medium fs-0-6" style="color: black;">157,000 P</div>
+        <!-- 전체 결과 -->
+        <div 
+            class="row mt-2 pt-3" 
+            style="background-color: #fff; padding-left: 0.5rem;"
+            >
+            <div class="col-12 fw-bold fs-1-0" style="height: 2rem;">전체 결과</div>
+            <div class="col-5 fw-medium fs-0-9" style="height: 1.7rem;">총 상금</div>
+            <div class="col-7 text-end fw-medium fs-0-9" style="color: black; ">157,000 P</div>
+            <div class="row" style="border: lightgray solid 0.01rem"></div>
         </div>
-        <div class="row my-2" style="border: solid 0.01rem; border-color: lightgray;"></div>
-        <div class="row fs-0-6 fw-medium" style="color: gray;">
+
+        <div 
+            class="row pt-2 fs-0-8 fw-medium"
+            style="color: gray; background-color: #fff; padding-left: 0.5rem;">
+            <div class="col-12 text-start">100% 달성</div>
+            <div class="col-12 text-start">100% 미만 달성</div>
+        </div>
+        <div class="row">
+            <div class="col-12">nnn명</div>
+        </div>
+        <div 
+            class="row pt-2 fs-0-8 fw-medium"
+            style="color: gray; background-color: #fff; padding-left: 0.5rem;">
+            <div class="col-12 text-start">100% 달성</div>
+            <div class="col-12 text-start">99~0% 달성</div>
+        </div>
+        
+        <!-- <div 
+            class="row pt-2 pb-2 fs-0-8 fw-medium" 
+            style="color: gray; background-color: #fff; padding-left: 0.5rem;"
+            >
             <div class="col-5 text-start">100% 달성</div>
             <div class="col-7 text-end" style="color: black;">nnn명</div>
             <div class="col-5 text-start">100% 미만 달성</div>
             <div class="col-7 text-end" style="color: black;">nn명</div>
         </div>
-        <div class="row my-2" style="border: solid 0.01rem; border-color: lightgray;"></div>
-        <div class="row fs-0-6 fw-medium" style="color: gray;">
+        <div class="row" style="border: lightgray solid 0.01rem;"></div>
+        <div 
+            class="row pt-2 pb-2 fs-0-8 fw-medium" 
+            style="color: gray; background-color: #fff; padding-left: 0.5rem;"
+            >
             <div class="col-5 text-start">100% 달성</div>
             <div class="col-7 text-end" style="color: black;">1인당 137 P</div>
             <div class="col-5 text-start">99~0% 달성</div>
             <div class="col-7 text-end" style="color: black;">참가비 소멸</div>
-        </div>
+        </div> -->
     </div>
 
 
