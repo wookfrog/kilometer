@@ -135,22 +135,22 @@
             <div class="col  mt-2">
                 <div class="row">
                     <div class="col">
-                        <div class="purple-purple fw-bolder text-white fs-3" style=" height: 7vh; border-bottom-left-radius: 5%;border-bottom-right-radius: 5%; justify-content: center;align-content: center;" ><span class="ms-2"><i class="bi bi-check2-square"></i></span><span class="ms-2 fw-bolder" style="color: #fff;">예약 확정</span></div>
+                        <div class="purple-purple text-white fs-3" style=" height: 7vh; border-bottom-left-radius: 5%;border-bottom-right-radius: 5%; justify-content: center;align-content: center;" ><span class="ms-2"><i class="bi bi-check2-square"></i></span><span class="ms-2" style="color: #fff;">예약 확정</span></div>
                     </div>
                 </div>
                 <div class="row px-2">
                     <div class="col border mb-2 p-2" style="background-color: #fff; border-radius: 10px;">
                         <span class="text-start m-0 ms-2 fw-bolder">NO.</span>
                         <span class="fw-bolder" th:text="${reservationInfo.roomReservationDto.id}"></span>
-                        <p class="border-bottom pb-2 mt-1 fs-5 text-start m-0 fw-bolder mx-2 ">
+                        <p class="border-bottom pb-2 mt-1 fs-5 text-start m-0 fw-bold mx-2 ">
                             <a th:href="@{/cafe/viewCafeDetailPage/{id}(id=${reservationInfo.studyCafeDto.id})}" class="text-decoration-none" th:text="${reservationInfo.studyCafeDto.name}"></a>
                         </p>
                         <div class="text-start mt-2 ms-2">
-                            <span style="color: gray; display: inline-block;" class="text-start m-0 mt-1 fs-0-8">스터디룸 </span><span class="ms-4 pb-1 mt-1 fw-bolder" th:text="${reservationInfo.studyRoomDto.study_room_name}"></span><br>
-                            <span style="color: gray; display: inline-block;" class="mt-1 fs-0-8">예약날짜 </span><span class="ms-4 pb-1 mt-1 fw-bolder" th:text="${formattedDate}"></span><br>
+                            <span style="color: gray; display: inline-block;" class="text-start m-0 mt-1 fs-0-8">스터디룸 </span><span class="ms-4 pb-1 mt-1 fw-bolder fs-0-9" th:text="${reservationInfo.studyRoomDto.study_room_name}"></span><br>
+                            <span style="color: gray; display: inline-block;" class="mt-1 fs-0-8">예약날짜 </span><span class="ms-4 pb-1 mt-1 fw-bolder fs-0-9" th:text="${formattedDate}"></span><br>
                             <span style="color: gray; display: inline-block;" class="text-start m-0 mt-1 fs-0-8">예약시간 </span>
                             <span class="p-0 ms-1" th:each="list : ${reservationInfo.list}">
-                                <span class="pb-1 fw-bolder ms-3" th:text="${list.reservation_time}"></span><span class="fw-bolder">:00시</span>
+                                <span class="pb-1 fw-bolder ms-3 fs-0-9" th:text="${list.reservation_time}"></span><span class="fw-bolder fs-0-9">:00시</span>
                             </span>
                             <div class="row">
                                 <div class="col pb-4">
