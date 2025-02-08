@@ -48,5 +48,9 @@ public interface HomeMapper {
 
     // 체크인 기록 리스트
     List<AttendanceLogDto> getCheckinList(int userId);
+    // 포인트 가져오기(현재포인트, 누적포인트) 
+    UserPointDto getPointByUserId(int userId);
+    // 포인트 기록 리스트
+    List<UserPointDto> getPointListUserId(int userId);
 
 }

@@ -155,12 +155,33 @@
                     const checkOutTime = timeLineDetailTemplat.querySelector(".timeLine-checkOutTime");
                     checkOutTime.innerText = formattedDate(e.attendanceLog.exit_time);
 
-
                     timeLineDetailTopCol.appendChild(timeLineDetailTemplat);
 
                 }
 
             })
+        }
+
+        // 유저 정보 가져오기
+        async function getUserInfo(){
+            const r = await fetch(`/api/staff/getUserInfo`)
+            const response = await r.json();
+            
+            const item = response.data.userInfo;
+            
+            if(item == null){
+                return location.href = '/home/login';
+            }
+
+            await getPoint();
+        }
+
+        async function getPoint(){
+            const r = await fetch(`/api/staff/getPoint`);
+            const response = await r.json();
+
+            const item = response.data.point;
+            console.log(item);
         }
 
         // 시간 셋팅

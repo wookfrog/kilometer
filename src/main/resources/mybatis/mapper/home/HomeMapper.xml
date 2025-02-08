@@ -125,12 +125,11 @@
     <select id="getAttendanceDatesThisMonth" resultType="int">
         SELECT sum(total_count) as total_count
         FROM(
-            SELECT   count(ual.date) AS total_count
-            FROM     user_attendance_log ual 
-            WHERE    ual.user_id = #{userId} 
-            AND      DATE_FORMAT(ual.date, '%Y-%m') = DATE_FORMAT('2025-01-01' , '%Y-%m')
-            GROUP BY ual.date
-        ) AS subquery
+            SELECT COALESCE(COUNT(*), 0) AS total_count
+			FROM user_attendance_log ual
+			WHERE ual.user_id = #{userId} 
+			AND DATE_FORMAT(ual.date, '%Y-%m') = DATE_FORMAT(CURRENT_DATE() - INTERVAL 1 MONTH, '%Y-%m')
+        ) AS subquery;
     </select>
 
     <!--지난주 나의 평균 공부시간 -->
@@ -157,5 +156,19 @@
        WHERE 	id = #{studyCafeId}
     </select>
 
+    <!--  현재 포인트, 누적 포인트  MAX 값-->
+    <select id="getPointByUserId" resultType="com.ja.kilometer.kdy.dto.UserPointDto">
+        SELECT 	MAX(up.current_point) AS current_point,
+		        MAX(up.total_point) AS total_point 
+        FROM 	user_point up
+        WHERE 	up.user_id = #{userId}
+    </select>
 
+    <!-- 포인트 기록  -->
+    <select id="getPointListUserId" resultType="com.ja.kilometer.kdy.dto.UserPointDto">
+        SELECT  *
+        FROM    user_point up
+        WHERE   up.user_id = #{userId}
+        ORDER BY up.created_at DESC
+    </select>
 </mapper>

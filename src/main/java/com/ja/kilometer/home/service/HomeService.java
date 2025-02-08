@@ -110,7 +110,11 @@ public class HomeService {
         return homeMapper.exitTimeUpdate(attendanceLogDto.getId(), exitTime);
     }
 
-    // 킬로 리포트 유저 정보 가져오기
+    /**
+     * 킬로 리포트 유저 정보 가져오기
+     * @param userId
+     * @return
+     */
     public Map<String,Object> getKiloReportInfo(int userId){
         Map<String,Object> map = new HashMap<>();
         map.put("yesterdayStudyTime", homeMapper.getYesterdayStudyTime(userId));
@@ -121,7 +125,11 @@ public class HomeService {
         return map;
     }
 
-    // 킬로 체크인 로그 가져오기
+    /**
+     * 킬로 체크인 로그 가져오기
+     * @param userId
+     * @return
+     */
     public List<Map<String,Object>> getCheckinList(int userId){
         List<Map<String,Object>> list = new ArrayList<>();
         List<AttendanceLogDto> attendanceLogDtos = homeMapper.getCheckinList(userId);
@@ -129,7 +137,7 @@ public class HomeService {
         for(AttendanceLogDto dto : attendanceLogDtos){
             Map<String, Object> map = new HashMap<>();
 
-            int cafeId = dto.getUser_id();
+            int cafeId = dto.getStudy_cafe_id();
             StudyCafeDto cafeDto = homeMapper.getCafeInfo(cafeId);
 
             map.put("attendanceLog", dto);
@@ -139,5 +147,23 @@ public class HomeService {
         }
 
         return list;
+    }
+
+    /**
+     * 현재 포인트, 누적 포인트 가져오기
+     * @param userId
+     * @return
+     */
+    public UserPointDto getPointUserId(int userId) {
+        return homeMapper.getPointByUserId(userId);
+    }
+
+    /**
+     * 포인트 리스트 
+     * @param userId
+     * @return
+     */
+    public List<UserPointDto> getPointListUserId(int userId){
+        return homeMapper.getPointListUserId(userId);
     }
 }

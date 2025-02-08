@@ -214,10 +214,37 @@ public class RestStaffController {
         RestResponseDto responseDto = new RestResponseDto();
         UserDto userInfo = getSessionUserInfo(session);
         responseDto.add("checkinInfo", homeService.getCheckinList(userInfo.getId()));
-        responseDto.setResult("sucess");
+        responseDto.setResult("success");
+        return responseDto;
+    }
+    
+    /**
+     * 현재 포인트 누적포인트 가져오기기
+     * @param session
+     * @return
+     */
+    @GetMapping("getPoint")
+    public RestResponseDto getPoint(HttpSession session){
+        RestResponseDto responseDto = new RestResponseDto();
+        UserDto userInfo = getSessionUserInfo(session);
+        responseDto.add("point", homeService.getPointUserId(userInfo.getId()));
+        responseDto.setResult("success");
         return responseDto;
     }
 
+    /**
+     * 포인트 내역 리스트
+     * @param session
+     * @return
+     */
+    @GetMapping("getPointList")
+    public RestResponseDto getPointList(HttpSession session){
+        RestResponseDto responseDto = new RestResponseDto();
+        UserDto userInfo = getSessionUserInfo(session);
+        responseDto.add("point", homeService.getPointListUserId(userInfo.getId()));
+        responseDto.setResult("success");
+        return responseDto;
+    }
     
     private UserDto getSessionUserInfo(HttpSession session){
         return (UserDto)session.getAttribute("userInfo");
