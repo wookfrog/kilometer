@@ -55,9 +55,13 @@
                             </div>
                             
                             <!-- 타임라인 리스트 출력 start-->
+                            <div class="row pt-5 d-none" id="not_data" > 
+                                <div class="col-6 mx-auto">
+                                    <img class="img-fluid" src="/public/image/home/not_data.png" alt="">
+                                </div>
+                            </div>
                             <div class="row">
                                 <div id="timeLineDetailTopCol" class="col">
-                            
                                 </div>
                             </div>
                             <!-- 타임라인 리스트 출력 end-->
@@ -107,8 +111,8 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <script>
 
-        window.addEventListener("DOMContentLoaded", ()=>{
-            getCheckInInfo();
+        window.addEventListener("DOMContentLoaded", async ()=>{
+            await getCheckInInfo();
         });
 
         document.getElementById("timeLineBtn").addEventListener("click", ()=>{
@@ -123,43 +127,45 @@
         });
 
         // 체크인 기록
-        function getCheckInInfo(){
-            fetch(`/api/staff/getCheckinList`)
-            .then(r=>r.json())
-            .then(response=>{
-                console.log(response.data);
-                const list = response.data.checkinInfo;
-                const timeLineDetailTopCol = document.getElementById("timeLineDetailTopCol");
-                timeLineDetailTopCol.innerHTML = "";
+        async function getCheckInInfo(){
+            const r = await fetch(`/api/staff/getCheckinList`);
+            const response = await r.json();
+            
+            console.log(response.data);
+
+            const list = response.data.checkinInfo;
+            const timeLineDetailTopCol = document.getElementById("timeLineDetailTopCol");
+            timeLineDetailTopCol.innerHTML = "";
+            
+            if(list.length == 0){
+                const row = document.getElementById("not_data");
+                row.classList.remove("d-none")
+                timeLineDetailTopCol.className = "col fs-0-9 text-center ms-1 mt-3 text-secondary";
+                timeLineDetailTopCol.innerText = "아직 체크인 기록이 없어요."
+                return;
+            }
+
+            for(const e of list){
+                const timeLineDetailTemplat = document.querySelector("#timeLineDetailTemplat, .timeLineDetailItem").cloneNode(true);
+                timeLineDetailTemplat.classList.remove("d-none")
+
+                const day = timeLineDetailTemplat.querySelector(".timeLine-day");
+                day.innerText = e.attendanceLog.date;
+
+                const cafeName = timeLineDetailTemplat.querySelector(".timeLine-cafeName");
+                cafeName.innerText = e.cafeInfo.name;
                 
-                if(list.length == 0){
-                    const row = document.getElementById("")
-                    timeLineDetailTopCol.className = "col fs-0-8 ms-1";
-                    timeLineDetailTopCol.innerText = "아직 체크인 기록이 없어요."
-                    return;
-                }
+                const checkinTime = timeLineDetailTemplat.querySelector(".timeLine-checkinTime");
+                checkinTime.innerText = formattedDate(e.attendanceLog.entry_time);
 
-                for(const e of list){
-                    const timeLineDetailTemplat = document.querySelector("#timeLineDetailTemplat, .timeLineDetailItem").cloneNode(true);
-                    timeLineDetailTemplat.classList.remove("d-none")
+                const checkOutTime = timeLineDetailTemplat.querySelector(".timeLine-checkOutTime");
+                checkOutTime.innerText = formattedDate(e.attendanceLog.exit_time);
 
-                    const day = timeLineDetailTemplat.querySelector(".timeLine-day");
-                    day.innerText = e.attendanceLog.date;
+                timeLineDetailTopCol.appendChild(timeLineDetailTemplat);
 
-                    const cafeName = timeLineDetailTemplat.querySelector(".timeLine-cafeName");
-                    cafeName.innerText = e.cafeInfo.name;
-                    
-                    const checkinTime = timeLineDetailTemplat.querySelector(".timeLine-checkinTime");
-                    checkinTime.innerText = formattedDate(e.attendanceLog.entry_time);
+            }
 
-                    const checkOutTime = timeLineDetailTemplat.querySelector(".timeLine-checkOutTime");
-                    checkOutTime.innerText = formattedDate(e.attendanceLog.exit_time);
-
-                    timeLineDetailTopCol.appendChild(timeLineDetailTemplat);
-
-                }
-
-            })
+            
         }
 
         // 유저 정보 가져오기
