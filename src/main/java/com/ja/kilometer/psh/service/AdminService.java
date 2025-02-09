@@ -5,6 +5,7 @@ import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.ja.kilometer.psh.dto.StudyCafeProductDto;
 import com.ja.kilometer.psh.mapper.AdminSqlMapper;
@@ -62,4 +63,28 @@ public class AdminService {
         return adminSqlMapper.getProductById(productId);
     }
 
+    public Map<String, Object> getProductAndCafeInfoByProductId(int product_id) {
+        return adminSqlMapper.getProductAndCafeInfoByProductId(product_id);
+    }
+
+    public boolean purchaseProduct(int productId) {
+        StudyCafeProductDto product = adminSqlMapper.getProductById(productId);
+        if (product.getAvailable_slots() > 0) {
+            adminSqlMapper.decreaseAvailableSlots(productId);
+            return true;
+        }
+        return false;
+    }
+
+    public List<Map<String, Object>> getReviewsByCafeId(int study_cafe_id) {
+        return adminSqlMapper.getReviewsByCafeId(study_cafe_id);
+    }
+
+    public int getReviewCountByCafeId(int study_cafe_id) {
+        return adminSqlMapper.getReviewCountByCafeId(study_cafe_id);
+    }
+
+    public Double getAverageRatingByCafeId(int study_cafe_id) {
+        return adminSqlMapper.getAverageRatingByCafeId(study_cafe_id);
+    }
 }

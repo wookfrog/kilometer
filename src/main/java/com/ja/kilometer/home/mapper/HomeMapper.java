@@ -18,6 +18,8 @@ public interface HomeMapper {
     ParentUserDto findByEmailParent(String email);
     // 결제 내역을 조회하면서 유효한 스터디 카페 정보를 가져오는 쿼리
     List<StudyCafeDto> findValidStudyCafesByUserId(int userId);
+    // 아이디로 스터디 카페 정보 가져오기
+    StudyCafeDto getCafeInfo(int studyCafeId);
 
     // 닉네임 중복 유무
     int isNickname(String nickname);
@@ -44,7 +46,11 @@ public interface HomeMapper {
     // 지난주 나의 평균 공부시간
     Double getAverageStudyTimeLastWeek(int userId);
 
-    //체크인 기록 리스트
+    // 체크인 기록 리스트
     List<AttendanceLogDto> getCheckinList(int userId);
+    // 포인트 가져오기(현재포인트, 누적포인트) 
+    UserPointDto getPointByUserId(int userId);
+    // 포인트 기록 리스트
+    List<UserPointDto> getPointListUserId(int userId);
 
 }

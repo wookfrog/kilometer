@@ -330,7 +330,7 @@
 .text-column {
     align-items: start; /* 가운데 정렬 */
     gap: 1.063rem; /*아이콘 간의 간격*/
-    font-size: 0.7rem !important;
+    font-size: 0.8rem !important;
     font-weight: 500;
     color: gray;
 }

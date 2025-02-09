@@ -2,22 +2,28 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.ja.kilometer.home.mapper.HomeMapper">
 
+    <!-- 유저 아이디로 정보 가져오기 -->
     <select id="findById" resultType="com.ja.kilometer.kdy.dto.UserDto">
         SELECT  *
         FROM    user u
         WHERE   u.id = #{id}
     </select>
+
+    <!-- email로 유저 정보 가져오기 -->
     <select id="findByEmailUser" resultType="com.ja.kilometer.kdy.dto.UserDto">
         SELECT  *
         FROM    user u
         WHERE   u.email = #{email}
     </select>
+
+    <!-- email로 맘 조회 -->
     <select id="findByEmailParent" resultType="com.ja.kilometer.jwm.dto.ParentUserDto">
         SELECT  *
         FROM    parent_user p
         WHERE   p.email = #{email}
     </select>
 
+    <!-- 스터디 카페 유효한 결제 정보 가져오기 -->
     <select id="findValidStudyCafesByUserId" resultType="com.ja.kilometer.psh.dto.StudyCafeDto">
         <![CDATA[
             SELECT 		sc.id,
@@ -85,7 +91,7 @@
         INSERT INTO user_point (user_id, type_id, plus_point, minus_point, current_point, total_point, reson)
         SELECT      #{user_id}, #{type_id}, #{plus_point}, 0, COALESCE(MAX(current_point), 0) + #{plus_point},  COALESCE(MAX(total_point), 0) + #{plus_point},'공부시간'
         FROM        user_point
-        WHERE       user_id = #{user_id};
+        WHERE       user_id = #{user_id}
     </insert>
     
     <!-- 유저 닉네임 중복 체크 -->
@@ -94,7 +100,7 @@
             SELECT  1
             FROM    user u
             WHERE   u.nickname = #{nickname}
-        ) AS is_duplicate;
+        ) AS is_duplicate
     </select>
 
     <!-- 어제 나의 공부시간 -->
@@ -102,7 +108,7 @@
         SELECT 	ROUND(SUM(ual.duration),2) AS yesterday_study_time
         FROM	user_attendance_log ual 
         WHERE 	ual.user_id = #{userId}
-        AND 	ual.date = DATE_SUB(CURRENT_DATE(), INTERVAL 1 DAY);
+        AND 	ual.date = DATE_SUB(CURRENT_DATE(), INTERVAL 1 DAY)
     </select>
 
 
@@ -119,12 +125,11 @@
     <select id="getAttendanceDatesThisMonth" resultType="int">
         SELECT sum(total_count) as total_count
         FROM(
-            SELECT   count(ual.date) AS total_count
-            FROM     user_attendance_log ual 
-            WHERE    ual.user_id = #{userId} 
-            AND      DATE_FORMAT(ual.date, '%Y-%m') = DATE_FORMAT('2025-01-01' , '%Y-%m')
-            GROUP BY ual.date
-        ) AS subquery
+            SELECT COALESCE(COUNT(*), 0) AS total_count
+			FROM user_attendance_log ual
+			WHERE ual.user_id = #{userId} 
+			AND DATE_FORMAT(ual.date, '%Y-%m') = DATE_FORMAT(CURRENT_DATE() - INTERVAL 1 MONTH, '%Y-%m')
+        ) AS subquery;
     </select>
 
     <!--지난주 나의 평균 공부시간 -->
@@ -140,6 +145,30 @@
     <select id="getCheckinList" resultType="com.ja.kilometer.kdy.dto.AttendanceLogDto">
         SELECT 	*
         FROM  	user_attendance_log ual 
-        WHERE	ual.user_id = #{userId};
+        WHERE	ual.user_id = #{userId}
+        ORDER BY ual.date DESC
+    </select>
+
+    <!-- 카페 유저 정보 -->
+    <select id="getCafeInfo" resultType="com.ja.kilometer.psh.dto.StudyCafeDto">
+       SELECT 	*
+       FROM 	study_cafe sc
+       WHERE 	id = #{studyCafeId}
+    </select>
+
+    <!--  현재 포인트, 누적 포인트  MAX 값-->
+    <select id="getPointByUserId" resultType="com.ja.kilometer.kdy.dto.UserPointDto">
+        SELECT 	MAX(up.current_point) AS current_point,
+		        MAX(up.total_point) AS total_point 
+        FROM 	user_point up
+        WHERE 	up.user_id = #{userId}
+    </select>
+
+    <!-- 포인트 기록  -->
+    <select id="getPointListUserId" resultType="com.ja.kilometer.kdy.dto.UserPointDto">
+        SELECT  *
+        FROM    user_point up
+        WHERE   up.user_id = #{userId}
+        ORDER BY up.created_at DESC
     </select>
 </mapper>

@@ -87,5 +87,9 @@ public interface ReservationMapper {
 
     public StudyCafeDto studyCafeAddress(int id);
 
+    public int reservationCount(int user_id);
+
+    public void deleteTime(int id);
+
 
 }

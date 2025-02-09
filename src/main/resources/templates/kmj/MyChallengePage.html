@@ -42,7 +42,7 @@
             const loadTemplate = (templateId) => {
                 const template = document.getElementById(templateId);
                 if (template && contentArea) {
-                    contentArea.innerHTML = ""; // 기존 콘텐츠 제거
+                    contentArea.replaceChildren(); // 기존 콘텐츠 제거
                     contentArea.appendChild(template.content.cloneNode(true)); // 템플릿 복사 후 삽입
                 }
 
@@ -52,14 +52,12 @@
                         const allChallenges = document.querySelectorAll("#all-challenges-list");
 
                         if (myChallenges.length === 0) {
-                            console.log("내가 만든 챌린지가 없음 -> 전체 완료 리스트만 보임");
-
-                            // ✅ "내가 만든 챌린지" 템플릿 자체 숨기기
+                            // "내가 만든 챌린지" 템플릿 자체 숨기기
                             document.querySelectorAll(".my-challenges").forEach((challenge) => {
                                 challenge.style.display = "none";
                             });
 
-                            // ✅ 전체 완료 리스트만 유지
+                            // 전체 완료 리스트만 유지
                             allChallenges.forEach((list) => {
                                 list.style.display = "flex";
                             });
@@ -67,7 +65,7 @@
                             return;
                         }
 
-                        // ✅ 내가 만든 챌린지는 기본적으로 숨김 처리
+                        // 내가 만든 챌린지는 기본적으로 숨김 처리
                         myChallenges.forEach((challenge) => {
                             challenge.style.display = "none";
                         });

@@ -210,6 +210,10 @@
         DELETE FROM room_reservation WHERE id = #{id};
     </delete>
 
+    <delete id="deleteTime">
+         DELETE FROM room_reservation_time WHERE reservation_id = #{id};
+    </delete>
+
     <select id="roomAmenitiesInfo" resultType="com.ja.kilometer.kim.dto.RoomAmenities">    
         SELECT * FROM room_amenities ra WHERE room_id = #{room_id};
     </select>
@@ -222,6 +226,11 @@
     </select>
 
 
+    <select id="reservationCount" resultType="int">
+        SELECT COUNT(*) FROM room_reservation rr 
+        WHERE user_id = #{user_id}
+        AND DATE > NOW(); 
+    </select>
 
 
     

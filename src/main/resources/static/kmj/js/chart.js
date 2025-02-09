@@ -4,8 +4,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const progressElement = document.getElementById("progressData");
 
   const totalSuccessRate = progressElement.dataset.totalSuccessRate;
-  
-  console.log(totalSuccessRate);
     
   if (totalChartElement) {
     const totalOptions = {
@@ -59,18 +57,26 @@ document.addEventListener("DOMContentLoaded", function () {
           if (data.result !== "success") return;
 
           // 데이터 추출
-          const challengeInfo = data.data.challengeInfo;
           const myProgress = data.data.myProgress;
           const totalDays = myProgress.total_days;
           const dailyRates = myProgress.daily_success_rates || [];
-          const dailyTimes = challengeInfo.study_goal_minutes || [];
 
           // 기존 차트 삭제 후 새로운 UI 추가
           const dailyChartElement = document.querySelector("#daily-chart");
           if (dailyChartElement) {
-            dailyChartElement.innerHTML = ""; // 기존 요소 제거
+            dailyChartElement.replaceChildren(); // 기존 요소 제거
+
+            let rowContainer = document.createElement("div");
+            rowContainer.classList.add("row-container");
+            dailyChartElement.appendChild(rowContainer);
 
             for (let i = 0; i < totalDays; i++) {
+              // 5일 단위
+              if(i % 5 === 0 && i !== 0) {
+                rowContainer = document.createElement("div");
+                rowContainer.classList.add("row-container");
+                dailyChartElement.appendChild(rowContainer);
+              }
               const stepContainer = document.createElement("div");
               stepContainer.classList.add("step-container");
 
@@ -82,12 +88,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 // 체크 아이콘 추가 (✔)
                 const checkIcon = document.createElement("span");
-                checkIcon.innerHTML = "✔"; // ✔ 유니코드 체크 아이콘
+                checkIcon.innerText = "✔";
                 checkIcon.classList.add("check-icon");
                 step.appendChild(checkIcon);
               }
 
-              dailyChartElement.appendChild(step);
+              rowContainer.appendChild(step);
             }
           }
         });
