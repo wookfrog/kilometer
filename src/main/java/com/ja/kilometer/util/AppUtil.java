@@ -28,7 +28,7 @@ public class AppUtil {
         }else if(os.contains("mac")){
             rootPath = "/Users/test/kilometerImage/";
         }else{
-            rootPath = "/home/ubuntu/kilometer/kilometerImage";
+            rootPath = "/home/ubuntu/kilometer/kilometerImage/";
         }
 
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy/MM/dd/");
