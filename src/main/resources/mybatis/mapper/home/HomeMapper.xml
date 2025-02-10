@@ -215,6 +215,6 @@
         WHERE   id = #{id}
     </update>
 
-    <select id="getLikeList" resultType="">
+    <select id="getLikeList" resultType="com.ja.kilometer.lhr.dto.UserKiloTalk">
     </select>
 </mapper>
