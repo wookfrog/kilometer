@@ -6,6 +6,7 @@ import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -16,6 +17,7 @@ import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.kim.dto.RoomImageDto;
 import com.ja.kilometer.kim.dto.RoomReservationDto;
 import com.ja.kilometer.kim.dto.StudyRoomDto;
+import com.ja.kilometer.kim.dto.StudyRoomSatisFactionDto;
 import com.ja.kilometer.kim.service.ReservationService;
 import com.ja.kilometer.psh.dto.StudyCafeAdminDto;
 import com.ja.kilometer.psh.dto.StudyCafeDto;
@@ -229,6 +231,17 @@ public class RestReservationController {
         reservationService.reservationCount(userDto.getId());
         responseDto.add("reservationCount", reservationService.reservationCount(userDto.getId()));
         responseDto.setResult("success");
+        return responseDto;
+   
+    }
+    @RequestMapping("satisfaction")
+    public RestResponseDto satisfaction(HttpSession session, @RequestBody StudyRoomSatisFactionDto studyRoomSatisFactionDto) {
+        UserDto userDto = (UserDto) session.getAttribute("userInfo");
+
+        RestResponseDto responseDto = new RestResponseDto();
+        reservationService.insertsatisfaction(studyRoomSatisFactionDto);
+        responseDto.setResult("success");
+        System.out.println("studyRoomSatisFactionDto >>> " + studyRoomSatisFactionDto);
         return responseDto;
     }
 

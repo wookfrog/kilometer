@@ -233,6 +233,19 @@
         AND DATE > NOW(); 
     </select>
 
+    <insert id="insertsatisfaction">
+        INSERT INTO study_room_satisfaction(studyroom_id,reservation_id,comment,grade)
+        VALUES(#{studyroom_id},#{reservation_id},#{comment},#{grade});
+    </insert>
+
+
+    <select id="hoogieInfo" resultType="map">
+        SELECT rr.id as reservation_id , sr.study_cafe_id as studycafe_id, sc.name FROM room_reservation rr
+        INNER JOIN study_room sr on rr.studyroom_id = sr.id
+        INNER JOIN study_cafe sc on sc.id = sr.study_cafe_id 
+        WHERE user_id = #{user_id}
+        AND CURRENT_DATE() > date ; 
+    </select>
 
     
 

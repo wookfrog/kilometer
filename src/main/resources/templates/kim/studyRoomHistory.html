@@ -16,6 +16,12 @@
             
         }
 
+        .bg-primary {
+        --bs-bg-opacity: 1;
+        background-color: #804fde !important;
+        }
+
+
           /* 애니메이션 정의 */
         @keyframes slideUp {
           from {
@@ -69,16 +75,21 @@
                  <div class="row mt-2"  th:if="${list.date.after(#dates.createNow())}" th:each="list : ${roomHistory.userReservationList}">
                    <div class="col">
                       <a th:href="@{/studyroom/reservationComplete(id=${list.id})}" class="text-white">
-                      <p class="fw-bolder">
-                        <span class="d-inline-block px-4 py-2" 
-                        style="font-size: 0.9rem; background-color: rgba(255, 255, 255, 0.1);  border-radius: 10px;" 
-                        th:text="${list.dateFormatted}"
-                        th:data-date-type1="${list.dateType1}"
-                        th:data-id="${list.id}"></span>
-                      </p>
+                        <p class="fw-bolder">
+                          <span class="d-inline-block px-4 py-2" 
+                          style="font-size: 0.9rem; background-color: rgba(255, 255, 255, 0.1);  border-radius: 10px;" 
+                          th:text="${list.dateFormatted}"
+                          th:data-date-type1="${list.dateType1}"
+                          th:data-id="${list.id}"></span>
+                        </p>
+                      </a>
                     </div>
                   </div>
-                </a>
+                  <div class="row">
+                    <div class="col">
+                      <a class="fw-bold" style="color: white;" href="#" onclick="openSurvey()">만족도 조사 후 포인트 받기</a>
+                    </div>
+                  </div>
               </div>
               
             </div>
@@ -125,6 +136,34 @@
             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
           </div>
         </div>
+      </div>
+    </div>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="satisfactionSurvey" aria-labelledby="offcanvasRightLabel">
+      <div class="offcanvas-header">
+          <h5 id="offcanvasRightLabel">만족도 조사</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body">
+          <p>이용하신 스터디룸에 대한 만족도를 평가해주세요.</p>
+          <select class="form-select mb-3">
+            <option value="" selected hidden>이용하신 스터디카페를 선택해주세요.</option>
+            <option th:each="hoogie : ${hoogieInfo}" 
+            th:value="${hoogie.reservation_id}" 
+            th:text="${hoogie.name}">
+            </option>
+          </select>
+          <select class="form-select mb-3" id="satisfactionScore">
+              <option value="5" selected>😊😊😊😊😊 (매우 만족)</option>
+              <option value="4">😊😊😊😊 (만족)</option>
+              <option value="3">😊😊😊 (보통)</option>
+              <option value="2">😣😊 (불만족)</option>
+              <option value="1">😣 (매우 불만족)</option>
+          </select>
+          <input type="hidden" th:value="${roomHistory.roomReservationDto.id}" id="reservationId">
+          <input type="hidden" th:value="${roomHistory.roomReservationDto.studyroom_id}" id="studyroomIdd">
+          <textarea class="form-control mb-3" id="satisfactionComment" rows="3" maxlength="50" placeholder="의견을 50자내로 입력해주세요."></textarea>
+          <button class="btn btn-primary bg-primary w-100"  style="border:none" onclick="submitSatisfaction()">제출</button>
       </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
@@ -205,6 +244,60 @@
       //     }
       //   });
       // }
+
+      // 오프캔버스 열기
+      function openSurvey(){
+        const surveyCanvas = new bootstrap.Offcanvas(document.getElementById('satisfactionSurvey'));
+        surveyCanvas.show();
+      }
+
+      function submitSatisfaction(){
+
+        let cafeSelect = document.querySelector(".form-select.mb-3"); // 첫 번째 select 요소 (스터디카페 선택)
+        let selectedValue = cafeSelect.value; // 선택된 값
+
+        if (!selectedValue) {
+            alert("이용하신 스터디카페를 선택해주세요."); // 알림 창 띄우기
+            return; // 함수 종료 (서버로 요청 전송 안 함)
+        }
+
+        const studyroomId = document.getElementById("reservationId").value; // 실제 사용 시 동적으로 설정
+        const reservationId = document.getElementById("studyroomIdd").value; // 실제 예약 ID 적용
+        console.log("studyroomId" + studyroomId);
+        console.log("reservationId" + reservationId);
+
+        const grade = document.getElementById("satisfactionScore").value;
+        const comment = document.getElementById("satisfactionComment").value;
+        console.log("comment >>> " + comment);
+        console.log("grade >>> " + grade);
+
+         // 서버에 만족도 조사 결과 전송
+         const data = {
+          "grade" : grade , 
+          "comment" : comment,
+          "studyroom_id" : studyroomId,
+          "reservation_id" : reservationId 
+         }
+          fetch('/api/studyroom/satisfaction', {
+              method: "POST",
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(data) // 데이터 직렬화됨(stringify) = > requestBody 해줘야됨
+          }).then(r => r.json())
+            .then(response => {
+                alert("만족도 조사가 제출되었습니다. 50 포인트가 지급됩니다.");
+                const surveyCanvas = bootstrap.Offcanvas.getInstance(document.getElementById('satisfactionSurvey'));
+                surveyCanvas.hide();
+                reviewSuccess();
+            });
+      }
+
+      function reviewSuccess(){
+        setTimeout(() => {
+          location.href="/home/main";
+        }, 400);
+      }
+
+
       </script>
   </body>
 </html>

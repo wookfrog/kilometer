@@ -13,6 +13,7 @@ import com.ja.kilometer.kim.dto.RoomImageDto;
 import com.ja.kilometer.kim.dto.RoomReservationDto;
 import com.ja.kilometer.kim.dto.RoomReservationTimeDto;
 import com.ja.kilometer.kim.dto.StudyRoomDto;
+import com.ja.kilometer.kim.dto.StudyRoomSatisFactionDto;
 import com.ja.kilometer.psh.dto.StudyCafeDto;
 
 @Mapper
@@ -90,6 +91,10 @@ public interface ReservationMapper {
     public int reservationCount(int user_id);
 
     public void deleteTime(int id);
+
+    public void insertsatisfaction(StudyRoomSatisFactionDto studyRoomSatisFactionDto);
+
+    public List<Map<String,Object>> hoogieInfo(int userid);
 
 
 }
