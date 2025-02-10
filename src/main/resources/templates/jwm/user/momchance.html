@@ -227,7 +227,7 @@
 
             <div class="row mt-3 ">
                 <div class="col ms-1 fs-07 " style="font-weight: 500;">
-                    받을 수 있는 밀리볼 <span class="purplecolor">10개</span>,체크인 시 1개 지급!
+                    받을 수 있는 포인트 <span class="purplecolor">10개</span>,체크인 시 1개 지급!
                 </div>
             </div>
 
@@ -247,14 +247,14 @@
                     <div class="card pt-3 pb-3  mx-1 border border-0 rounded-4" style="background-color: #f9f6fd; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
                         <div class="row">
                             <div class="col-2 ">
-                                <img src="/public/image/home/momchancebungae.jpg" class="img-fluid personheight  ms-3 "  alt="">
+                                <img src="/public/image/home/momchancebadge.jpg" class="img-fluid personheight  ms-3 "  alt="">
                             </div>
-                            <div class="col-7 fs-08 fw-400 name my-auto">
-                                맘 찬스 적립 포인트
+                            <div class="col-7 fs-08 fw-400 earn my-auto">
+                                맘 찬스로 받을 수 포인트
                                
                             </div>
                             <div class="col purplecolor fw-bold my-auto earnPoint">
-                                1000P
+                                0P
                             </div>
                             
                         </div>
@@ -538,14 +538,24 @@
 
             function progress(){
                 // console.log(currentRect);
-                for(let i= currentRect ; i > 0 ; i--){
-                    // console.log(document.getElementById(`${i}`).id) 
-                    document.getElementById(`${i}`).classList.remove('d-none');
+
+                    for(let i= currentRect ; i > 0 ; i--){
+                        // console.log(document.getElementById(`${i}`).id) 
+                        document.getElementById(`${i}`).classList.remove('d-none');
+                    }
+                // for(let i = currentText; i > 0; i--){
+                //     document.getElementById(`${i}h`).innerHTML="완료";
+                // }
+               
+                if(9 <= document.getElementById("time").innerText.charAt(1)) {
+                    for(let i= 12 ; i > 0 ; i--){
+                        // console.log(document.getElementById(`${i}`).id) 
+                        document.getElementById(`${i}`).classList.remove('d-none');
+                    }
                 }
-                for(let i = currentText; i > 0; i--){
-                    document.getElementById(`${i}h`).innerHTML="완료";
-                }
-                document.querySelector(".earnPoint").innerText=((500*Number( momchanceBooster))*currentText)+"p";
+
+                console.log(currentText);
+                    document.querySelector(".earnPoint").innerText=isNaN(((300*Number( momchanceBooster))*currentText))? "2700"+"P":((300*Number(momchanceBooster))*(currentText+1))  +"P";
                 
 
             }
