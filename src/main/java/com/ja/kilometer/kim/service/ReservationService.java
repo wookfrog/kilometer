@@ -77,28 +77,65 @@ public class ReservationService {
         return reservationMapper.findStudyroomList(study_cafe_id);
     }
 
-    public List<Map<String,Object>> findReservationStudyroomList(String startDate, String endDate, String roomType,int study_cafe_id) {
+    public List<Map<String,Object>> findReservationStudyroomList(String startDate, String endDate, String roomType, int study_cafe_id, int offset) {
 
         List<Map<String,Object>> list = new ArrayList<>();
 
-        List<RoomReservationDto> reservationList = reservationMapper.findReservationStudyroomList(startDate,endDate,roomType,study_cafe_id);
+        List<RoomReservationDto> reservationList = reservationMapper.findReservationStudyroomList(startDate,endDate,roomType,study_cafe_id,offset);
 
         for(RoomReservationDto roomReservationDto : reservationList){
 
             Map<String,Object> map = new HashMap<>();
             UserDto userDto =  homeService.userInfoFindById(roomReservationDto.getUser_id());
             StudyRoomDto studyRoomDto = reservationMapper.findByStudyRoomId(roomReservationDto.getStudyroom_id());  
+            List<RoomReservationTimeDto> reservationTimeList = reservationMapper.reservationTime(roomReservationDto.getId());
+
+            System.out.println("reservationTimeList >>>> " + reservationTimeList);
+
+
             map.put("studyroomDto", studyRoomDto);
             map.put("roomReservationDto", roomReservationDto);
-            System.out.println("roomReservationDto >>>> " + roomReservationDto);
+            // System.out.println("roomReservationDto >>>> " + roomReservationDto);
             map.put("userDto", userDto);
+            map.put("reservationTimeList", reservationTimeList);
 
             list.add(map);
 
         }
 
+
         return list;
     }
+
+    // public List<Map<String,Object>> findReservationStudyroomList(int reservation_id) {
+
+    //     List<Map<String,Object>> list = new ArrayList<>();
+
+    //     List<RoomReservationTimeDto> reservationTimeList = reservationMapper.reservationTime(reservation_id);
+
+    //     for(RoomReservationTimeDto roomReservationTimeDto : reservationTimeList){
+
+    //         Map<String,Object> map = new HashMap<>();
+    //         UserDto userDto =  homeService.userInfoFindById(roomReservationDto.getUser_id());
+    //         StudyRoomDto studyRoomDto = reservationMapper.findByStudyRoomId(roomReservationDto.getStudyroom_id());  
+           
+
+    //         System.out.println("reservationTimeList >>>> " + reservationTimeList);
+
+
+    //         map.put("studyroomDto", studyRoomDto);
+    //         map.put("roomReservationDto", roomReservationDto);
+    //         // System.out.println("roomReservationDto >>>> " + roomReservationDto);
+    //         map.put("userDto", userDto);
+    //         map.put("reservationTimeList", reservationTimeList);
+
+    //         list.add(map);
+
+    //     }
+
+
+    //     return list;
+    // }
 
     public List<Map<String,Object>> studyRoomList(int cafeId){
 

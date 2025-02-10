@@ -22,7 +22,7 @@ public interface ReservationMapper {
 
     public List<StudyRoomDto> findStudyroomList(int study_cafe_id);
 
-    public List<RoomReservationDto> findReservationStudyroomList(@Param("startDate") String startDate, @Param("endDate") String endDate, @Param("room_type") String room_type, @Param("study_cafe_id")int study_cafe_id);
+    public List<RoomReservationDto> findReservationStudyroomList(@Param("startDate") String startDate, @Param("endDate") String endDate, @Param("room_type") String room_type, @Param("study_cafe_id")int study_cafe_id,@Param("offset") int offset);
 
     public StudyRoomDto findByStudyRoomId(int id);
 

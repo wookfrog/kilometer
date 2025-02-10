@@ -123,6 +123,7 @@
         AND ( rr.date BETWEEN #{startDate} AND #{endDate} )
         </if>
         ORDER BY rr.date DESC
+        LIMIT #{offset} , 10
     </select>
 
     <!--부가시설-->
