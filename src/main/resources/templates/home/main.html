@@ -733,14 +733,7 @@
             getLocation();
         })
 
-        // document.addEventListener("DOMContentLoaded", function () {
-        //     var carouselElement = document.querySelector("#reportCarousel");
-        //     var carousel = new bootstrap.Carousel(carouselElement, {
-            //         touch: true
-            //     });
-            // });
-            
-            document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function () {
                 // 1. Popover 인스턴스 생성 또는 가져오기
             
 
@@ -1094,6 +1087,7 @@
             const kiloCheckIn = document.getElementById("kiloCheckIn");
             const kiloCheckOut = document.getElementById("kiloCheckOut");
             const studyTimeContainer = document.getElementById('studyTimeContainer');
+
             if(response.result == 'fail'){
                 console.log(data);
                 kiloCheckIn.classList.remove('d-none');
@@ -1106,6 +1100,7 @@
                 kiloCheckOut.classList.remove('d-none');
                 studyTimeContainer.classList.remove('d-none');
                 entryTime = data.isCheckIn.entry_time;
+                
                 updateStudyTime();
                 intervalId = setInterval(updateStudyTime,1000);
                 

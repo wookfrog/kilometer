@@ -56,13 +56,20 @@ public class HomeController {
     @RequestMapping("/user/myPage")
     public String myPage(HttpSession session, Model model){
         UserDto userDto = (UserDto) session.getAttribute("userInfo");
+        if(userDto == null){
+            return "redirect:/home/login";
+        }
         model.addAttribute("userInfo", userDto);
         
         return"kdy/myPage";
     }
 
     @RequestMapping("/user/nicknameUpdate")
-    public String nicknameUpate(){
+    public String nicknameUpate(HttpSession session){
+        UserDto userDto = (UserDto) session.getAttribute("userInfo");
+        if(userDto == null){
+            return "redirect:/home/login";
+        }
         return "kdy/nicknameUpdate";
     }
     
@@ -78,7 +85,11 @@ public class HomeController {
     }
 
     @RequestMapping("/user/checkInList")
-    public String checkInList(){
+    public String checkInList(HttpSession session){
+        UserDto userDto = (UserDto) session.getAttribute("userInfo");
+        if(userDto == null){
+            return "redirect:/home/login";
+        }
         return "kdy/checkInList";
     }
 }

@@ -85,21 +85,46 @@ public class RestStaffController {
         return responseDto;
     }
 
+    /**
+     * 닉네임 체크
+     * @param nickname
+     * @return
+     */
     @RequestMapping("nicknameCheck")
     public RestResponseDto nicknameCheck(@RequestParam("nickname")String nickname){
         RestResponseDto responseDto = new RestResponseDto();
         boolean isNickname = homeService.isNickname(nickname);
+
         if(isNickname == true){
             responseDto.setResult("success");
             responseDto.setReason("사용할 수 있는 닉네임이에요.");
         }else{
             responseDto.setResult("fail");
             responseDto.setReason("사용할 수 없는 닉네임이에요.");
-
         }
+
+        return responseDto;
+    }
+
+    /**
+     * 닉네임 업데이트
+     * @param nickname
+     * @return
+     */
+    @RequestMapping("updateNickname")
+    public RestResponseDto updateNickname(HttpSession session, @RequestParam("nickname")String nickname){
+        RestResponseDto responseDto = new RestResponseDto();
+        UserDto userInfo = getSessionUserInfo(session);
+        homeService.updateNickname(userInfo.getId(), nickname);
+        responseDto.setResult("success");
+        responseDto.setMessage("닉네임이 변경 되었습니다.");
         return responseDto;
     }
     
+    /**
+     * 스태프 메인화면 대쉬보드
+     * @return
+     */
     @GetMapping("getDashBoard")
     public RestResponseDto getDashBoard(){
         RestResponseDto responseDto = new RestResponseDto();

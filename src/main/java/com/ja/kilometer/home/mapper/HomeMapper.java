@@ -23,6 +23,7 @@ public interface HomeMapper {
 
     // 닉네임 중복 유무
     int isNickname(String nickname);
+    void updateNickname(@Param("userId") int userId, @Param("nickname")String nickname);
     // 레벨 업데이트
     void updateLevel(@Param("userId") int userId, @Param("level")int level);
     // 포인트 추가

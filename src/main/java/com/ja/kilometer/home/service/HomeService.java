@@ -48,6 +48,15 @@ public class HomeService {
         return homeMapper.isNickname(nickname) == 0 ? true : false;
 
     }
+
+    /**
+     * 닉네임 업데이트
+     * @param userId
+     * @param nickname
+     */
+    public void updateNickname(int userId, String nickname){
+        homeMapper.updateNickname(userId, nickname);
+    }
     
     /**
      * 포인트 추가

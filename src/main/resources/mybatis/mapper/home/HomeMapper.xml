@@ -103,6 +103,13 @@
         ) AS is_duplicate
     </select>
 
+    <!-- 유저 닉네임 업데이트 -->
+    <update id="updateNickname">
+        UPDATE  user 
+        SET     nickname = #{nickname}
+        WHERE   id = #{userId}
+    </update>
+
     <!-- 어제 나의 공부시간 -->
     <select id="getYesterdayStudyTime" resultType="double">
         SELECT 	ROUND(SUM(ual.duration),2) AS yesterday_study_time
