@@ -132,7 +132,6 @@ public class ReservatationController {
         }
 
         // Map<String, Object> reservationInfo = reservationService.reservationInfo(id);
-        System.out.println(userDto);
 
         model.addAttribute("roomHistory", reservationService.studyRoomHistory(userDto,date,id));
         // model.addAttribute("reservationInfo", reservationInfo);
