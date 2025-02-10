@@ -31,11 +31,11 @@
     </select>
 
     <select id="findUserById" resultType="com.ja.kilometer.kdy.dto.UserDto">
-        SELECT * FROM `user` u  where id= #{id}
+        SELECT * FROM `user` u  WHERE id=#{id};
     </select>
 
     <select id="todayUserInfo" resultType="com.ja.kilometer.kdy.dto.AttendanceLogDto">
-        SELECT * FROM user_attendance_log ual where user_id  = #{user_id} and date = CURDATE()
+        SELECT * FROM user_attendance_log ual2 WHERE ual2.id = (SELECT max(id)  FROM user_attendance_log  where user_id  = #{user_id} and date = CURDATE()) 
     </select>
 
     <select id="userTotalDuration" resultType="double">
@@ -174,13 +174,13 @@
 
     <select id="selectMomChanceHistory" resultType="com.ja.kilometer.jwm.dto.MomChanceDto">
         SELECT * FROM mom_chance mc  WHERE parent_children_id  = #{parent_children_id} and acceptance_date is not null
-        and  acceptance_date BETWEEN DATE_SUB(CURDATE(), INTERVAL #{intervalMonth} MONTH) AND CURDATE() and
-        CURDATE() AND CURDATE() &gt; DATE_ADD(acceptance_date, INTERVAL period DAY)
+        and    DATE_SUB(CURDATE(), INTERVAL #{intervalMonth} MONTH) &lt;= acceptance_date 
+        &lt;=  DATE_ADD(acceptance_date, INTERVAL period-1 DAY) and CURDATE() &gt; DATE_ADD(acceptance_date, INTERVAL period-1 DAY)
         <choose>
-            <when test="orderBy == 0">
+            <when test="orderBy == 1">
                 order by id asc
             </when>
-            <when test="orderBy == 1">
+            <when test="orderBy == 0">
                 order by id desc
             </when>
         </choose>
@@ -204,6 +204,11 @@
         INSERT into parent_children (id , parent_id , user_id , accept_state)
         values(#{id} , #{parent_id} ,#{user_id} ,#{accept_state});
    </insert>
+
+   <select id="findUnderwayMomchanceByParentChildrenId" resultType="com.ja.kilometer.jwm.dto.MomChanceDto">
+        SELECT * FROM mom_chance mc where mc.parent_children_id = #{parent_children_id}  and 
+CURDATE() &lt;= DATE_ADD(mc.acceptance_date , INTERVAL mc.period-1 day) ;
+   </select>
 
 
 

@@ -104,9 +104,11 @@ public class ReservatationController {
     }
 
     @RequestMapping("reservationComplete")
-    public String reservationComplete(Model model , @RequestParam("id")int reservationId){
+    public String reservationComplete(Model model , @RequestParam("id")int reservationId, @RequestParam(value = "cafeid", required = false, defaultValue = "0")int cafeid , HttpSession session){
     Map<String, Object> reservationInfo = reservationService.reservationInfo(reservationId);
 
+    UserDto userDto = (UserDto) session.getAttribute("userInfo");
+    
         // 날짜를 포맷팅
             Date date = ((RoomReservationDto) reservationInfo.get("roomReservationDto")).getDate();
             LocalDate localDate = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
@@ -116,19 +118,24 @@ public class ReservatationController {
             // 포맷된 날짜를 Model에 추가
             model.addAttribute("formattedDate", formattedDate);
             model.addAttribute("reservationInfo", reservationInfo);
+            model.addAttribute("cafeid", cafeid);  // 추가
         
         return "kim/reservationComplete";
     }
 
     @RequestMapping("studyRoomHistory")
-    public String studyRoomHistory(HttpSession session, Model model,@RequestParam(name = "date", required = false) String date){
+    public String studyRoomHistory(HttpSession session, Model model,@RequestParam(name = "date", required = false) String date, @RequestParam(name = "id", required = false)int id){
 
         UserDto userDto = (UserDto) session.getAttribute("userInfo");
         if(userDto == null){
             return "redirect:/home/login";
         }
 
-        model.addAttribute("roomHistory", reservationService.studyRoomHistory(userDto,date));
+        // Map<String, Object> reservationInfo = reservationService.reservationInfo(id);
+        System.out.println(userDto);
+
+        model.addAttribute("roomHistory", reservationService.studyRoomHistory(userDto,date,id));
+        // model.addAttribute("reservationInfo", reservationInfo);
 
         return "kim/studyRoomHistory";
     }

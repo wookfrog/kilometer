@@ -60,6 +60,7 @@ public class MomsController {
     @RequestMapping("loginProcess")
     public String loginProcess(Model model,HttpSession session ,@RequestParam("email") String email , @RequestParam(value =  "register_sns" , required = false) String register_sns){
         ParentUserDto parentUserDto = momsService.findParentUserByEmail(email);
+        System.out.println(email);
 
         if(parentUserDto == null){
 
@@ -124,11 +125,21 @@ public class MomsController {
     public String momchancePage(HttpSession session , Model model){
         ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
         int parent_id = parentUserDto.getId();
-        MomChanceDto momChanceDto = momsService.notReceivedMomChance(parent_id);
 
+        MomChanceDto momChanceDto = momsService.notReceivedMomChance(parent_id);
+        MomChanceDto underwayMomchance = momsService.findUnderwayMomchanceByParentId(parent_id);
         if(momChanceDto != null){
+            System.out.println(momChanceDto);
             model.addAttribute("momchance", momChanceDto);
         }
+        if(underwayMomchance != null){
+            System.out.println(underwayMomchance);
+            model.addAttribute("underwayMomchance", underwayMomchance);
+        }
+
+
+
+
 
         model.addAttribute("userInfo",  momsService.userInfoMap(parent_id));
 
@@ -137,6 +148,17 @@ public class MomsController {
 
         return "jwm/moms/momchancePage";
     }
+
+    
+    @RequestMapping("savingHistory")
+    public String savingHistory(@RequestParam("id") int momchanceId){
+
+        return "jwm/moms/savingHistory";
+    }
+
+
+
+
 
     @RequestMapping("appendChild")
     public String appendChild(){

@@ -1,4 +1,4 @@
-<html></html><!DOCTYPE html>
+<!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="ko">
 <head>
     <meta charset="UTF-8">
@@ -17,90 +17,149 @@
     </style>
 </head>
 <body>
-    <div class="container-fluid container-mv">
+    <div class="container-fluid container-mv" style="margin-top: 115px;">
         <!-- Fixed Header -->
         <div class="row fixed-top bg-white border-bottom">
-            <div class="d-flex align-items-center justify-content-between mt-3">
-                <div><a href="/user/myPage"><i class="bi bi-chevron-left ms-2"></i></a></i></div>
+            <div class="d-flex align-items-center justify-content-between mt-3 px-3 mb-3">
+                <a href="/user/myPage"><i class="bi bi-chevron-left text-dark"></i></a>
                 <div class="fw-bold text-center flex-grow-1">포인트몰</div>
-                <div><i class="bi bi-search me-2"></i></div>
             </div>
+            <div class="container mb-3">
+                <div class="row text-start ms-2 me-2">
+                    <div class="col d-grid">
+                        <form class="d-grid position-relative border rounded-3" role="search" onsubmit="return searchFunction()">
+                            <input class="form-control border-0 shadow-none pe-4 form-control-sm" type="search" placeholder="Search" aria-label="Search" id="searchInput">
+                            <i class="bi bi-search position-absolute end-0 top-50 translate-middle-y me-2" id="searchButton" style="cursor: pointer;"></i>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="box"></div>
+
+        <!-- 리스트 템플릿 -->
+        <div class="d-none" id="userOrderListTemplate">
+            <div class="row mt-5 listWrapper">
+                <div class="col">
+                    <div class="row mb-3">
+                        <div class="col fw-bold text-start ms-2 date" style="font-size: 0.8em;">
+                            2025. 1. 22
+                        </div>
+                        <div class="col-auto"></div>
+                        <div class="col fw-bold text-end me-2" style="font-size: 0.8em;">
+                            주문 상세보기 >
+                        </div>
+                    </div>
             
-    
-            <div class="container">
-                <div class="row justify-content-center p-0">
-                    <div class="col-auto p-0">
-                        <ul class="nav nav-underline text-dark">
-                            <li class="nav-item">
-                                <a class="nav-link active" aria-current="page" href="#">전체</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" href="#">카페</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" href="#">편의점</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" href="#">음식점</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" href="#">쇼핑</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" href="#">문화</a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    
-        <!-- Card Content -->
-        <div class="row mt-5">
-            <div class="col">
-                <!-- Use Bootstrap row-cols-2 for 2 columns layout -->
-                <div class="row mt-5">
-                    <!-- Card -->
-                </div>
-            </div>
-        </div>
-    </div>
-    
-    <!-- 상품 상세 오프캔버스 -->
-    <div class="offcanvas offcanvas-bottom rounded-top-4" tabindex="-1" id="detailGift" aria-labelledby="offcanvasBottomLabel" style="height: 85vh; margin: auto; max-width: 600px;">
-        <div class="offcanvas-header">
-          <h5 class="offcanvas-title" id="offcanvasBottomLabel"></h5>
-          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-        </div>
-        <div class="row offcanvas-body">
-            <div class="col">
-                <div class="row">
-                    <div class="col d-flex justify-content-center">
-                        <img id="offcanvasTitleIamge" style="width: 8em; height: 8em;" class="img-fluid" alt="상품 이미지" />
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col" id="offcanvasBrand" style="font-size: 0.7em;"></div>
-                </div>
-                <div class="row">
-                    <div class="col fw-bold" id="offcanvasName" style="font-size: 0.9em;"></div>
-                </div>
-                
-                <div class="row border-bottom mt-3 mb-3"></div>
-                <div class="row">
-                    <div class="col" id="offcanvasContent">
-                        상품 내용
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col d-grid fixed-bottom mb-3" style="max-width: 600px; margin: auto;">
-                        <button class="btn btn-primary" id="offcanvasOrder"></button>
+                    <div class="border rounded-3 p-3 mx-1">
+                        <div class="row mb-3">
+                            <div class="col status" style="font-size: 0.8em;">
+                                결제완료
+                            </div>
+                        </div>
+                        <div class="row align-items-center mb-3">
+                            <div class="col">
+                                <img class="title_image img-fluid" style="aspect-ratio: 3/2;">
+                            </div>
+                            <div class="col name fw-bold" style="font-size: 0.8em;">
+                                상품명
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col">
+                                <div onclick="requestCancle()" class="border cancle px-3 py-1 text-center rounded-3" id="requestCancle" style="cursor: pointer; font-size: 0.8em;">
+                                    취소 요청
+                                    <input type="hidden" class="cancle_id" value="">
+                                    <input type="hidden" class="cancle_user_id" value="">
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="border px-3 py-1 text-center rounded-3" style="cursor: pointer; font-size: 0.8em;">
+                                    기프티콘 확인
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col d-grid">
+                                <button class="btn btn-primary btn-sm">구매 후기 쓰기</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const user_id = urlParams.get('user_id');
+            userOrderList(user_id);  // user_id를 전달하여 함수 호출
+
+        });
+
+        function userOrderList(user_id){
+            fetch(`/api/gift/findByUserOrder?user_id=${user_id}`)
+            .then(r => r.json())
+            .then(response => {
+                const box = document.getElementById("box");
+                box.innerHTML = '';
+
+                console.log(response);
+
+                for(e of response.data.findByUserOrder){
+                    const wrapper = document.querySelector("#userOrderListTemplate .listWrapper").cloneNode(true);
+
+                    const createdAt = new Date(e.giftOrdersDto.created_at);
+
+                    // 년, 월, 일 추출
+                    const year = createdAt.getFullYear();
+                    const month = String(createdAt.getMonth() + 1).padStart(2, '0');  // 월은 0부터 시작하므로 +1
+                    const day = String(createdAt.getDate()).padStart(2, '0');
+
+                    // 원하는 형식으로 조합
+                    const formattedDate = `${year}. ${month}. ${day}`;
+
+                    // .date 클래스의 텍스트에 표시
+                    wrapper.querySelector(".date").innerText = formattedDate;
+                    wrapper.querySelector(".status").innerText = e.giftOrdersDto.status;
+                    wrapper.querySelector(".title_image").src = e.giftProductDto.title_image;
+                    wrapper.querySelector(".name").innerText = e.giftProductDto.name;
+                    wrapper.querySelector(".cancle_id").value = e.giftOrdersDto.id;
+                    wrapper.querySelector(".cancle_user_id").value = e.giftOrdersDto.user_id;
+
+                    // 상태가 "취소완료"일 경우 텍스트 변경
+                    const cancelRequestButton = wrapper.querySelector(".cancle");  // 취소 요청 버튼
+                    if (e.giftOrdersDto.status === "취소완료") {
+                        cancelRequestButton.innerText = "취소완료";  // 텍스트 변경
+                    } else {
+                        cancelRequestButton.innerText = "취소 요청";  // 기본 텍스트
+                    }
+                    cancelRequestButton.setAttribute("onclick", `requestCancle(${e.giftOrdersDto.id}, ${e.giftOrdersDto.user_id})`);
+
+                    box.appendChild(wrapper);
+                }
+            })
+        }
+
+        function requestCancle(id, user_id){
+            if (confirm(`취소 요청하시겠습니까?`)) {
+
+                console.log("Cancle ID: " + id);
+                console.log("Cancle User ID: " + user_id);
+
+                fetch(`/api/gift/requestCancleByOrder?id=${id}&user_id=${user_id}`)
+                .then(r => r.json())
+                .then(response => {
+                    alert("취소 요청이 완료되었습니다.");
+                    location.href = "/gift/userOrderListPage?user_id=" + user_id;
+
+                })
+            }
+            
+        }
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 </body>
 </html>

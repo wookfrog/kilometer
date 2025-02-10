@@ -55,6 +55,8 @@ public class MomsService {
 
     public Map<String,Object> userInfoMap(int parent_id){
         Integer user_id = momsSqlMapper.findParentChildrenFirstUserId(parent_id);
+        // System.out.println(user_id);
+        // System.out.println("=================================================================");
         Map<String,Object> map = new HashMap<>();
         if(user_id == null){
             map.put("userDto", null);
@@ -103,13 +105,30 @@ public class MomsService {
    }
 
    public MomChanceDto notReceivedMomChance(int parent_id){
-        int firstUserId = momsSqlMapper.findParentChildrenFirstUserId(parent_id);
+
+        Integer firstUserId = momsSqlMapper.findParentChildrenFirstUserId(parent_id);
+        if(firstUserId == null){
+            return null;
+        }
         ParentChildrenDto parentChildrenDto = new ParentChildrenDto();
         parentChildrenDto.setParent_id(parent_id);
         parentChildrenDto.setUser_id(firstUserId);
         int parent_children_id = momsSqlMapper.findParentChildrenIdByParentIdAndUserId(parentChildrenDto);
 
         return momsSqlMapper.notReceivedMomChance(parent_children_id);
+   }
+
+   public MomChanceDto findUnderwayMomchanceByParentId(int parent_id){
+        Integer firstUserId = momsSqlMapper.findParentChildrenFirstUserId(parent_id);
+        if(firstUserId == null){
+            return null;
+        }
+        ParentChildrenDto parentChildrenDto = new ParentChildrenDto();
+        parentChildrenDto.setParent_id(parent_id);
+        parentChildrenDto.setUser_id(firstUserId);
+        int parent_children_id = momsSqlMapper.findParentChildrenIdByParentIdAndUserId(parentChildrenDto);
+
+        return momsSqlMapper.findUnderwayMomchanceByParentChildrenId(parent_children_id);
    }
 
 
@@ -237,6 +256,11 @@ public class MomsService {
         parentChildrenDto.setParent_id(parent_id);
         parentChildrenDto.setUser_id(firstUserId);
         int parent_children_id = momsSqlMapper.findParentChildrenIdByParentIdAndUserId(parentChildrenDto);
+
+        // System.out.println(parent_children_id);
+        // System.out.println(intervalMonth);
+        // System.out.println(orderBy);
+
 
         return momsSqlMapper.selectMomChanceHistory(parent_children_id , intervalMonth , orderBy);
 

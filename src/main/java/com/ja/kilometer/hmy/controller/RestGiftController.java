@@ -4,13 +4,16 @@ import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.ja.kilometer.hmy.service.GiftService;
 import com.ja.kilometer.jwm.dto.RestResponseDto;
+import com.ja.kilometer.kdy.dto.UserDto;
+import com.ja.kilometer.lhr.dto.StaffDto;
+
+import jakarta.servlet.http.HttpSession;
 
 @RestController
 @RequestMapping("api/gift")
@@ -41,14 +44,109 @@ public class RestGiftController {
         return responseDto;
     }
 
-    @RequestMapping("findByCategoryProduct")
-    public RestResponseDto findByCategoryProduct(@RequestParam("category_id") int id) {
+    public RestResponseDto getSessionId(HttpSession session){
         RestResponseDto responseDto = new RestResponseDto();
-        
-        List<Map<String, Object>> gifts = giftService.findByCategoryProductList(id);
-        
+
+        responseDto.setResult("success");
+
+        UserDto userInfo = (UserDto)session.getAttribute("userInfo");
+        StaffDto staffInfo = (StaffDto)session.getAttribute("staffInfo");
+
+        if (userInfo == null && staffInfo == null) {
+            responseDto.setResult("fail");
+            responseDto.setReason("로그인 되지 않았습니다.");
+        } else {
+            if (userInfo != null) {
+                responseDto.add("id", userInfo.getId());
+            }
+            if (staffInfo != null) {
+                responseDto.add("staffId", staffInfo.getId());
+            }
+        }
+
+        return responseDto;
+    }
+
+    @RequestMapping("findByCategoryProduct")
+    public RestResponseDto findByCategoryProduct(@RequestParam("category_id") int id,  @RequestParam(value = "status" , required = false) String status) {
+        RestResponseDto responseDto = new RestResponseDto();
+
+        List<Map<String, Object>> gifts = giftService.findByCategoryProductList(id, status);
+
         responseDto.setResult("success");
         responseDto.add("findByCategoryProduct", gifts);
+
+        return responseDto;
+    }
+
+    @RequestMapping("findOrderListByCategory")
+    public RestResponseDto findOrderListByCategory(@RequestParam("category_id") int id,  @RequestParam(value = "status" , required = false) String status){
+        RestResponseDto responseDto = new RestResponseDto();
+
+        List<Map<String, Object>> orderList = giftService.giftOrderList(id, status);
+        
+        responseDto.setResult("success");
+        responseDto.add("findOrderListByCategory", orderList);
+
+        return responseDto;
+    }
+
+    public RestResponseDto checkQuantity(@RequestParam("id") int productId, @RequestParam("order_quantity") int orderQuantity) {
+        RestResponseDto responseDto = new RestResponseDto();
+    
+        // 재고 확인
+        int availableQuantity = giftService.checkQuantity(productId);
+    
+        // 재고가 부족하면 실패 응답
+        if (availableQuantity < orderQuantity) {
+            responseDto.setResult("error");
+            responseDto.setMessage("재고가 부족합니다.");
+        } else {
+            responseDto.setResult("success");
+        }
+    
+        return responseDto;
+    }
+
+    @RequestMapping("productDetail")
+    public RestResponseDto productDetail(@RequestParam("id") int id){
+        RestResponseDto responseDto = new RestResponseDto();
+        
+        responseDto.add("productDetail",  giftService.findGiftProduct(id));
+        return responseDto;
+    }
+
+    @RequestMapping("findOrderById")
+    public RestResponseDto findOrderById(@RequestParam("id") int id){
+        RestResponseDto responseDto = new RestResponseDto();
+        
+        Map<String, Object> map = giftService.findOrderById(id);
+
+        responseDto.setResult("succuss");
+        responseDto.add("findOrderById", map);
+
+        return responseDto;
+    }
+
+    @RequestMapping("findByUserOrder")
+    public RestResponseDto findByUserOrder(@RequestParam("user_id") int user_id){
+        RestResponseDto responseDto = new RestResponseDto();
+
+        List<Map<String, Object>> userOrder = giftService.findByUserOrder(user_id);
+
+        responseDto.setResult("success");
+        responseDto.add("findByUserOrder", userOrder);
+
+        return responseDto;
+    }
+
+    @RequestMapping("requestCancleByOrder")
+    public RestResponseDto requestCancleByOrder(@RequestParam("id") int id, @RequestParam("user_id") int user_id){
+        RestResponseDto responseDto = new RestResponseDto();
+
+        responseDto.setResult("success");
+
+        giftService.requestCancleByOrder(id, user_id);
 
         return responseDto;
     }

@@ -11,6 +11,15 @@
     <link rel="stylesheet" href="/kmj/css/challenge.css" /> <!--my css-->
 
     <style>
+        .hidden {
+            display: none !important;
+        }
+        [data-my-challenge="내가 만든 챌린지"],
+        #all-challenges-list {
+            display: flex;
+            flex-direction: column;
+        }
+
 
     </style>
 
@@ -33,11 +42,37 @@
             const loadTemplate = (templateId) => {
                 const template = document.getElementById(templateId);
                 if (template && contentArea) {
-                    contentArea.innerHTML = ""; // 기존 콘텐츠 제거
+                    contentArea.replaceChildren(); // 기존 콘텐츠 제거
                     contentArea.appendChild(template.content.cloneNode(true)); // 템플릿 복사 후 삽입
                 }
-            };
 
+                 if (templateId === "completed-template") {
+                    setTimeout(() => {
+                        const myChallenges = document.querySelectorAll("[data-my-challenge='내가 만든 챌린지']");
+                        const allChallenges = document.querySelectorAll("#all-challenges-list");
+
+                        if (myChallenges.length === 0) {
+                            // "내가 만든 챌린지" 템플릿 자체 숨기기
+                            document.querySelectorAll(".my-challenges").forEach((challenge) => {
+                                challenge.style.display = "none";
+                            });
+
+                            // 전체 완료 리스트만 유지
+                            allChallenges.forEach((list) => {
+                                list.style.display = "flex";
+                            });
+
+                            return;
+                        }
+
+                        // 내가 만든 챌린지는 기본적으로 숨김 처리
+                        myChallenges.forEach((challenge) => {
+                            challenge.style.display = "none";
+                        });
+                    }, 0);
+                }
+            };
+            
             // 내비게이션 클릭 이벤트 설정
             navLinks.forEach((link) => {
                 link.addEventListener("click", (e) => {
@@ -57,29 +92,31 @@
                 });
             });
 
-            // 이벤트 위임 방식으로 check-icon 클릭 이벤트 처리
+            // 내가 만든 챌린지 check-icon 클릭하면 필터링
             document.body.addEventListener("click", (e) => {
                 if (e.target.classList.contains("check-icon")) {
                     e.target.classList.toggle("clicked");
 
-                    // 내가 만든 챌린지 필터링
-                    const allChallenges = document.querySelectorAll("[data-my-challenge]"); // 모든 챌린지 리스트
+                    const myChallenges = document.querySelectorAll("[data-my-challenge='내가 만든 챌린지']");
+                    const allChallenges = document.querySelectorAll("#all-challenges-list");
                     const isClicked = e.target.classList.contains("clicked");
 
-                    allChallenges.forEach((challenge) => {
-                        if (isClicked) {
-                            // 내가 만든 챌린지만 표시
-                            if (challenge.dataset.myChallenge == "내가 만든 챌린지") {
-                                challenge.display = "block";
-                            } else {
-                                challenge.style.display = "none";
-                            }
+                    if (isClicked) {
+                        // 내가 만든 챌린지가 있으면 그것만 표시
+                        if(myChallenges.length > 0) {
+                            allChallenges.forEach((list) => list.style.display = "none");
+                            myChallenges.forEach((list) => list.style.display = "flex");
                         } else {
-                            // 필터 해제
-                            challenge.style.display = "block";
+                            // 내가 만든 챌린지가 없으면 전체 챌린지도 숨김 (아무것도 안 보이게)
+                            console.log("내가 만든 챌린지가 없어서 아무것도 안 보이게 함");
+                            allChallenges.forEach((list) => list.style.display = "none");
                         }
-                    });
-
+                    } else {
+                        // 전체 챌린지 다시 표시
+                        allChallenges.forEach((list) => list.style.display = "flex");
+                        // 내가 만든 챌린지 다시 숨김
+                        myChallenges.forEach((list) => list.style.display = "none");
+                    }
                 }
             });
 
@@ -228,8 +265,12 @@
                 </div>
             </div>
             <!-- 내가 만든 챌린지 중 완료 리스트 -->
-            <div class="row mt-3" style="margin-left: 0.188rem;" th:each="challenge : ${myCreatedChallenges}"
-                th:attr="data-my-challenge=${challenge.my_challenge}">
+            <div 
+                class="row mt-3 my-challenges" 
+                style="margin-left: 0.188rem;" 
+                th:each="challenge : ${completedChallenges}"
+                th:attr="data-my-challenge=${challenge.my_challenge}" 
+                id="my-challenges-list">
                 <a th:href="${challenge.detailUrl}" style="text-decoration: none; color: inherit;">
                     <div class="row d-flex align-items-center">
                         <div class="col-5 image-container">
@@ -257,14 +298,18 @@
                                                         ${#dates.format(challenge.end_date, 'yyyy.MM.dd(E)')}">
                             </span>
                             <button class="finish-btn" style="display: block; margin-top: 0.4rem;"
-                                th:text="'+' + ${challenge.reward_points} + ' P'">
+                                th:text="'+' + ${challenge['reward_points'] != null ? challenge['reward_points'] : '0'} + ' P'">
                             </button>
                         </div>
                     </div>
                 </a>
             </div>
             <!-- 전체 완료 리스트 -->
-            <div class="row mt-3" style="margin-left: 0.188rem;" th:each="challenge : ${completedChallenges}">
+            <div 
+                class="row mt-3 all-challenges" 
+                style="margin-left: 0.188rem;"
+                th:each="challenge : ${completedChallenges}"
+                id="all-challenges-list">
                 <a th:href="${challenge.detailUrl}" style="text-decoration: none; color: inherit;">
                     <div class="row d-flex align-items-center">
                         <div class="col-5 image-container">
@@ -292,7 +337,7 @@
                                                         ${#dates.format(challenge.end_date, 'yyyy.MM.dd(E)')}">
                             </span>
                             <button class="finish-btn" style="display: block; margin-top: 0.4rem;"
-                                th:text="'+' + ${challenge.reward_points != null ? challenge.reward_points : '0'} + ' P'">
+                                th:text="'+' + ${challenge['reward_points'] != null ? challenge['reward_points'] : '0'} + ' P'">
                             </button>
                         </div>
                     </div>

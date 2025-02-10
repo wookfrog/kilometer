@@ -24,13 +24,11 @@
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0, 0, 0, 0.5);
-            justify-content: flex-end;
-            align-items: flex-end;
             z-index: 10000; /* 최상위 레이어 */
         }
         .array-modal-content {
             width: 100%;
-            max-width: 500px;
+            max-width: 600px;
             background: white;
             border-radius: 20px 20px 0 0;
             padding: 20px 20px 0px 20px;
@@ -58,6 +56,10 @@
             cursor: pointer;
             font-size: 0.8rem;
             text-align: start;
+        }
+
+        .custom-border{
+            min-height: 80vh;
         }
 
     </style>
@@ -211,188 +213,192 @@
     </script>
 </head>
     
-    <body>
-        <div class="container-fluid container-mv" style="background-color: #F9F6FD !important;">
-            <div class="row">
-                <div class="fs-1-0 fw-semibold text-start pt-3" style="padding-left: 20px;">
-                    챌린지
-                </div>
+<body>
+    <div class="container-fluid container-mv" style="background-color: #F9F6FD !important;">
+        <div class="row">
+            <div class="fs-1-0 fw-semibold text-start pt-3" style="padding-left: 20px;">
+                챌린지
             </div>
-            <div class="row mt-5 mb-3 d-flex align-items-center">
-                <div class="col-9 text-start fs-0-8 fw-semibold" style="padding-left: 20px;">
-                    오늘 뿌셔야 할 챌린지
-                    <span 
-                        class="fs-0-8" 
-                        style="color: gray;"
-                        th:text="${userChallengeCount}">
-                    </span>
-                </div>
-                <a class="col-3 text-end fs-0-6 fw-semibold text-dark text-decoration-none" style="padding-right: 20px;" th:href="@{./myPage}">MY 챌린지 ></a>
+        </div>
+        <div class="row mt-5 mb-3 d-flex align-items-center">
+            <div class="col-9 text-start fs-0-8 fw-semibold" style="padding-left: 20px;">
+                오늘 뿌셔야 할 챌린지
+                <span 
+                    class="fs-0-8" 
+                    style="color: gray;"
+                    th:text="${userChallengeCount}">
+                </span>
             </div>
-            <!-- 라운드 안 -->
-            <div class="row mb-5 custom-border">
-                <div class="col">
-                    <div class="row align-items-center my-2 mt-4 mb-3" style="padding-left: 3px; padding-right: 25px;">
-                        <div class="col-1">
-                            <svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="24"
-                                height="24" x="0" y="0" viewBox="0 0 512 512" style="enable-background:new 0 0 512 512" xml:space="preserve"
-                                class="">
-                                <g>
-                                    <path
-                                        d="M472.988 34.752a16 16 0 0 0-14.944-1.6c-1.024.416-106.848 42.048-195.2.384-101.12-47.776-215.936-2.336-220.8-.352A16 16 0 0 0 32.06 48v256c-.005 8.837 7.154 16.004 15.991 16.009a16.005 16.005 0 0 0 5.993-1.161c1.056-.448 106.848-42.08 195.2-.384a241.57 241.57 0 0 0 103.616 21.792 342.39 342.39 0 0 0 117.216-21.408A16 16 0 0 0 480.06 304V48a16 16 0 0 0-7.072-13.248z"
-                                        fill="#ffdb15" data-original="#ffc107" class="" opacity="1"></path>
-                                    <path
-                                        d="M352.86 340.256a241.57 241.57 0 0 1-103.616-21.792c-88.672-41.856-194.144 0-195.2.384-8.2 3.323-17.541-.632-20.864-8.832s.632-17.541 8.832-20.864c4.832-1.92 119.712-47.392 220.8.384a266.908 266.908 0 0 0 185.184 3.2V70.208a290.79 290.79 0 0 1-198.816-7.744c-88.672-41.856-194.144 0-195.2.384-8.2 3.323-17.541-.632-20.864-8.832s.632-17.541 8.832-20.864c4.832-1.952 119.712-47.36 220.8.384 88.672 41.792 194.112 0 195.2-.384 8.166-3.376 17.523.508 20.899 8.675A16.002 16.002 0 0 1 480.06 48v256a16 16 0 0 1-9.984 14.848 342.386 342.386 0 0 1-117.216 21.408z"
-                                        fill="#6f14dc" opacity="1" data-original="#000000" class=""></path>
-                                    <path
-                                        d="M48.06 512c-8.837 0-16-7.163-16-16V16c0-8.837 7.163-16 16-16s16 7.163 16 16v480c0 8.837-7.163 16-16 16z"
-                                        fill="#6f14dc" opacity="1" data-original="#000000" class=""></path>
-                                </g>
-                            </svg>
-                        </div>
-                        <div class="col-10 fs-0-8 fw-semibold">
-                            <span 
-                                style="color: #6F14DC;"
-                                th:text="${#lists.size(challengeList)} + '개'">
-                            </span>의 챌린지가 기다리고 있어요!
-                        </div>
-                        <div class="col-1">
-                            <i class="bi bi-search fs-1-5"></i>
-                        </div>
+            <a class="col-3 text-end fs-0-6 fw-semibold text-dark text-decoration-none" style="padding-right: 20px;" th:href="@{./myPage}">MY 챌린지 ></a>
+        </div>
+        <!-- 라운드 안 -->
+        <div class="row mb-5 custom-border">
+            <div class="col">
+                <div class="row align-items-center my-2 mt-4 mb-3" style="padding-left: 3px; padding-right: 25px;">
+                    <div class="col-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="24"
+                            height="24" x="0" y="0" viewBox="0 0 512 512" style="enable-background:new 0 0 512 512" xml:space="preserve"
+                            class="">
+                            <g>
+                                <path
+                                    d="M472.988 34.752a16 16 0 0 0-14.944-1.6c-1.024.416-106.848 42.048-195.2.384-101.12-47.776-215.936-2.336-220.8-.352A16 16 0 0 0 32.06 48v256c-.005 8.837 7.154 16.004 15.991 16.009a16.005 16.005 0 0 0 5.993-1.161c1.056-.448 106.848-42.08 195.2-.384a241.57 241.57 0 0 0 103.616 21.792 342.39 342.39 0 0 0 117.216-21.408A16 16 0 0 0 480.06 304V48a16 16 0 0 0-7.072-13.248z"
+                                    fill="#ffdb15" data-original="#ffc107" class="" opacity="1"></path>
+                                <path
+                                    d="M352.86 340.256a241.57 241.57 0 0 1-103.616-21.792c-88.672-41.856-194.144 0-195.2.384-8.2 3.323-17.541-.632-20.864-8.832s.632-17.541 8.832-20.864c4.832-1.92 119.712-47.392 220.8.384a266.908 266.908 0 0 0 185.184 3.2V70.208a290.79 290.79 0 0 1-198.816-7.744c-88.672-41.856-194.144 0-195.2.384-8.2 3.323-17.541-.632-20.864-8.832s.632-17.541 8.832-20.864c4.832-1.952 119.712-47.36 220.8.384 88.672 41.792 194.112 0 195.2-.384 8.166-3.376 17.523.508 20.899 8.675A16.002 16.002 0 0 1 480.06 48v256a16 16 0 0 1-9.984 14.848 342.386 342.386 0 0 1-117.216 21.408z"
+                                    fill="#6f14dc" opacity="1" data-original="#000000" class=""></path>
+                                <path
+                                    d="M48.06 512c-8.837 0-16-7.163-16-16V16c0-8.837 7.163-16 16-16s16 7.163 16 16v480c0 8.837-7.163 16-16 16z"
+                                    fill="#6f14dc" opacity="1" data-original="#000000" class=""></path>
+                            </g>
+                        </svg>
                     </div>
-                    <div class="row align-items-center gap-2" style="margin-left: 0.1rem; padding-left: 2px;">
-                        <button type="button" class="col-1 total-btn active" onclick="change_btn(event, '')">전체</button>
-                        <button type="button" class="col-3 sum-count-btn" onclick="change_btn(event, 'total')">총 공부시간</button>
-                        <button type="button" class="col-4 daily-count-btn" onclick="change_btn(event, 'daily')">하루 공부시간</button>
+                    <div class="col-10 fs-0-8 fw-semibold">
+                        <span 
+                            style="color: #6F14DC;"
+                            th:text="${#lists.size(challengeList)} + '개'">
+                        </span>의 챌린지가 기다리고 있어요!
                     </div>
-                    <!-- 구분선 -->
-                    <div class="row my-4" style="border: solid 0.01rem; border-color: lightgray;"></div>
-                    <div class="row align-items-center">
-                        <div 
-                            class="col-9 fs-0-6 fw-medium" 
-                            style="color: gray; padding-left: 15px;">
-                            <span 
-                                class="challenge-count" 
-                                th:text="${challengeCount} + '개의 챌린지'">
-                            </span>
-                        </div>
-                        <div 
-                            class="col-3 fs-0-6 fw-medium d-flex align-items-center justify-content-end" 
-                            style="color: gray;">
-                            <span
-                                id="selectedSort"
-                                th:text="${selectedOrderBy == null or selectedOrderBy == 'id' ? '등록일순' 
-                                        : (selectedOrderBy == 'participant_count' ? '인기순' 
-                                        : (selectedOrderBy == 'start_date' ? '시작일순' 
-                                        : '참가비순'))}"
-                                style="cursor: pointer;"
-                                onclick="openSortModal()">
-                            </span>
-                            <i 
-                                class="bi bi-arrow-down-up fs-0-7" 
-                                style="margin-left: 0.3rem; margin-right: 8px;">
-                            </i>
-                        </div>
+                    <div class="col-1">
+                        <i class="bi bi-search fs-1-5"></i>
+                    </div>
+                </div>
+                <div class="row align-items-center gap-2" style="margin-left: 0.1rem; padding-left: 2px;">
+                    <button type="button" class="col-1 total-btn active" onclick="change_btn(event, '')">전체</button>
+                    <button type="button" class="col-3 sum-count-btn" onclick="change_btn(event, 'total')">총 공부시간</button>
+                    <button type="button" class="col-4 daily-count-btn" onclick="change_btn(event, 'daily')">하루 공부시간</button>
+                </div>
+                <!-- 구분선 -->
+                <div class="row my-4" style="border: solid 0.01rem; border-color: lightgray;"></div>
+                <div class="row align-items-center">
+                    <div 
+                        class="col-9 fs-0-6 fw-medium" 
+                        style="color: gray; padding-left: 15px;">
+                        <span 
+                            class="challenge-count" 
+                            th:text="${challengeCount} + '개의 챌린지'">
+                        </span>
+                    </div>
+                    <div 
+                        class="col-3 fs-0-6 fw-medium d-flex align-items-center justify-content-end" 
+                        style="color: gray;">
+                        <span
+                            id="selectedSort"
+                            th:text="${selectedOrderBy == null or selectedOrderBy == 'id' ? '등록일순' 
+                                    : (selectedOrderBy == 'participant_count' ? '인기순' 
+                                    : (selectedOrderBy == 'start_date' ? '시작일순' 
+                                    : '참가비순'))}"
+                            style="cursor: pointer;"
+                            onclick="openSortModal()">
+                        </span>
+                        <i 
+                            class="bi bi-arrow-down-up fs-0-7" 
+                            style="margin-left: 0.3rem; margin-right: 8px;">
+                        </i>
+                    </div>
 
-                        <!-- 정렬 선택 모달 -->
-                        <div id="arrayModal" class="modal-overlay">
-                            <div class="array-modal-content">
-                                <div class="array-modal-header">
-                                    <div>정렬</div>
-                                    <button onclick="closeSortModal()" class="close-btn">&times;</button>
-                                </div>
-                                <div class="array-modal-body">
-                                    <ul>
-                                        <li onclick="selectArray('id')">등록일순</li>
-                                        <li onclick="selectArray('participant_count')">인기순</li>
-                                        <li onclick="selectArray('start_date')">시작일순</li>
-                                        <li onclick="selectArray('entry_points')">참가비순</li>
-                                    </ul>
+                    <!-- 정렬 선택 모달 -->
+                    <div id="arrayModal" class="modal-overlay">
+                        <div class="array-modal-content mx-auto fixed-bottom">
+                            <div class="array-modal-header">
+                                <div>정렬</div>
+                                <button onclick="closeSortModal()" class="close-btn">&times;</button>
                             </div>
+                            <div class="array-modal-body">
+                                <ul>
+                                    <li onclick="selectArray('id')">등록일순</li>
+                                    <li onclick="selectArray('participant_count')">인기순</li>
+                                    <li onclick="selectArray('start_date')">시작일순</li>
+                                    <li onclick="selectArray('entry_points')">참가비순</li>
+                                </ul>
                         </div>
                     </div>
-                    <!-- 리스트 시작 -->
-                    <div class="challenge-list-container" th:fragment="challengeListFragment">
-                        <div th:each="challenge : ${challengeList}">
-                            <div th:if="${challenge.challengeDto.challenge_status == '대기중'}">
-                                <a th:href="@{'/challenge/detailPage?challenge_id=' + ${challenge.challengeDto.id}}" style="text-decoration: none; color: inherit;">
-                                    <div class="row mt-4" style="margin-left: 3px; cursor: pointer;">
-                                        <div class="col-5 image-container">
-                                            <img th:src="${challenge.challengeImageDto.challenge_image_url}" class="img" alt="챌린지 이미지">
-                                            <div class="image-text fw-semibold">
-                                                <span th:text="${challenge.participantCount}"></span>명 대기중
-                                            </div>
-                                        </div>
-                                        <div class="col" style="padding-left: 18px;">
-                                            <button type="button" class="type-btn">
-                                                <i class="bi bi-calendar-check-fill" style="padding: 1px;"></i>
-                                                <span th:if="${challenge.challengeDto.challenge_type == 'daily'}"
-                                                    th:text="'매일 ' + ${challenge.challengeDto.daily_target_hours} + '시간'">
-                                                </span>
-                                                <span th:if="${challenge.challengeDto.challenge_type == 'total'}"
-                                                    th:text="'총 ' + ${challenge.challengeDto.total_target_hours} + '시간'">
-                                                </span>
-                                            </button>
-                                            <div class="fw-semibold fs-0-7" style="margin-top: 0.6rem;"
-                                                th:text="${challenge.challengeDto.challenge_title}">
-                                            </div>
-                                            <span class="fw-normal fs-0-6" style="color: gray;"
-                                                th:text="${#dates.format(challenge.challengeDto.start_date, 'yyyy.MM.dd(E)')} 
-                                                        + ' - ' + 
-                                                        ${#dates.format(challenge.challengeDto.end_date, 'yyyy.MM.dd(E)')}">
-                                            </span>
-                                            <button class="point-btn" style="display: block; margin-top: 0.9rem;"
-                                                th:text="${challenge.challengeDto.entry_points + ' P'}">
-                                            </button>
+                </div>
+                <!-- 리스트 시작 -->
+                <div class="challenge-list-container" th:fragment="challengeListFragment">
+                    <div th:each="challenge : ${challengeList}">
+                        <div th:if="${challenge.challengeDto.challenge_status == '대기중'}">
+                            <a th:href="@{'/challenge/detailPage?challenge_id=' + ${challenge.challengeDto.id}}" style="text-decoration: none; color: inherit;">
+                                <div class="row mt-4" style="margin-left: 3px; cursor: pointer;">
+                                    <div class="col-5 image-container">
+                                        <img th:src="${challenge.challengeImageDto.challenge_image_url}" class="img" alt="챌린지 이미지">
+                                        <div class="image-text fw-semibold">
+                                            <span th:text="${challenge.participantCount}"></span>명 대기중
                                         </div>
                                     </div>
-                                </a>
-                            </div>
+                                    <div class="col" style="padding-left: 18px;">
+                                        <button type="button" class="type-btn">
+                                            <i class="bi bi-calendar-check-fill" style="padding: 1px;"></i>
+                                            <span th:if="${challenge.challengeDto.challenge_type == 'daily'}"
+                                                th:text="'매일 ' + ${challenge.challengeDto.daily_target_hours} + '시간'">
+                                            </span>
+                                            <span th:if="${challenge.challengeDto.challenge_type == 'total'}"
+                                                th:text="'총 ' + ${challenge.challengeDto.total_target_hours} + '시간'">
+                                            </span>
+                                        </button>
+                                        <div class="fw-semibold fs-0-7" style="margin-top: 0.6rem;"
+                                            th:text="${challenge.challengeDto.challenge_title}">
+                                        </div>
+                                        <span class="fw-normal fs-0-6" style="color: gray;"
+                                            th:text="${#dates.format(challenge.challengeDto.start_date, 'yyyy.MM.dd(E)')} 
+                                                    + ' - ' + 
+                                                    ${#dates.format(challenge.challengeDto.end_date, 'yyyy.MM.dd(E)')}">
+                                        </span>
+                                        <button class="point-btn" style="display: block; margin-top: 0.9rem;"
+                                            th:text="${challenge.challengeDto.entry_points + ' P'}">
+                                        </button>
+                                    </div>
+                                </div>
+                            </a>
                         </div>
                     </div>
-                    <!-- 리스트 마지막 공백 -->
-                    <div class="row mb-5"></div>
-                    <div class="row">
-                        <button 
-                            class="plus-btn text-end" 
-                            th:if="${session.userInfo != null}"
-                            onclick="location.href='./create'"
-                            >
-                            <i class="bi bi-plus-circle-fill"></i>
-                        </button>
-                    </div>
-                    <div class="row">
-                        <button 
-                            class="mypage-btn text-end" 
-                            th:if="${session.userInfo != null}"
-                            onclick="location.href='./myPage'"
-                            >
-                            <i class="bi bi-circle-fill"></i>
-                            <span class="mypage-btn-text">MY</span>
-                        </button>
-                    </div>
+                </div>
+                <!-- 리스트 마지막 공백 -->
+                <div class="row mb-5"></div>
+                <div 
+                    class="row mx-auto fixed-bottom mb-5"
+                    style="max-width: 600px; margin-bottom: 100px !important;">
+                    <button 
+                        class="plus-btn ms-auto" 
+                        th:if="${session.userInfo != null}"
+                        onclick="location.href='./create'"
+                        >
+                        <i class="bi bi-plus-circle-fill"></i>
+                    </button>
+                </div>
+                <div 
+                    class="row mx-auto fixed-bottom mb-5" 
+                    style="max-width: 600px; margin-bottom: 180px !important;">
+                    <button 
+                        class="mypage-btn ms-auto" 
+                        th:if="${session.userInfo != null}"
+                        onclick="location.href='./myPage'"
+                        >
+                        <span class="mypage-btn-text">MY</span>
+                    </button>
                 </div>
             </div>
-
-            <!-- 하단바 공통 -->
-            <div th:replace="~{home/common/nav::userBottomNav}"></div>
         </div>
+    </div>
+    <!-- 하단바 공통 -->
+    <div th:replace="~{home/common/nav::userBottomNav}"></div>
 
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-            crossorigin="anonymous">
-        </script>
 
-        <script>
-            document.addEventListener("DOMContentLoaded", function () {
-                if (!localStorage.getItem('reloaded')) {
-                    localStorage.setItem('reloaded', 'true');
-                    location.reload();
-                } else {
-                    localStorage.removeItem('reloaded');
-                }
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous">
+    </script>
 
-            });
-        </script>
-    </body>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (!localStorage.getItem('reloaded')) {
+                localStorage.setItem('reloaded', 'true');
+                location.reload();
+            } else {
+                localStorage.removeItem('reloaded');
+            }
+
+        });
+    </script>
+    <script th:src="@{/public/js/home.js}"></script>
+</body>
 </html>

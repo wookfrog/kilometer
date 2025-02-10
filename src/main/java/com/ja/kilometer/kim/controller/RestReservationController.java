@@ -18,6 +18,7 @@ import com.ja.kilometer.kim.dto.RoomReservationDto;
 import com.ja.kilometer.kim.dto.StudyRoomDto;
 import com.ja.kilometer.kim.service.ReservationService;
 import com.ja.kilometer.psh.dto.StudyCafeAdminDto;
+import com.ja.kilometer.psh.dto.StudyCafeDto;
 import com.ja.kilometer.util.AppUtil;
 
 import jakarta.servlet.http.HttpSession;
@@ -209,7 +210,32 @@ public class RestReservationController {
         reservationService.deleteReservation(id);
         responseDto.setResult("success");
         return responseDto;
+    
     }
+
+    @RequestMapping("studyCafeDto")
+    public RestResponseDto studyCafeDto(@RequestParam(name = "id", required = false)int id) {
+        RestResponseDto responseDto = new RestResponseDto();
+        StudyCafeDto studyCafeDto = reservationService.studyCafeDto(id);
+        responseDto.add("studyCafeDto", studyCafeDto);
+        responseDto.setResult("success");
+        return responseDto;
+    }
+
+    @RequestMapping("reservationCountThreeOut")
+    public RestResponseDto reservationCountThreeOut(HttpSession session) {
+        UserDto userDto = (UserDto) session.getAttribute("userInfo");
+
+        RestResponseDto responseDto = new RestResponseDto();
+        reservationService.reservationCount(userDto.getId());
+        responseDto.add("reservationCount", reservationService.reservationCount(userDto.getId()));
+        System.out.println("reservationCount >>> " + reservationService.reservationCount(userDto.getId()));
+        responseDto.setResult("success");
+        return responseDto;
+    }
+
+
+
     
 
 

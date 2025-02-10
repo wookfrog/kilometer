@@ -15,4 +15,47 @@
     </delete>
 
 
+    <select id="getConnectedParentChildrenIdList" resultType="com.ja.kilometer.jwm.dto.ParentChildrenDto" >
+        SELECT * FROM parent_children pc WHERE user_id = #{user_id} and accept_state = 'y'
+    </select>
+
+    <select id="findReceivedMomchance" resultType="map">
+        SELECT * FROM mom_chance mc WHERE parent_children_id = #{parent_children_id} and acceptance_date IS NULL;
+    </select>
+
+    <select id="getParentInfoByParentUserId" resultType="map">
+        SELECT * FROM parent_children pc inner join parent_user pu  on pc.parent_id  = pu.id where pc.id= #{parent_user_id} ;
+    </select>
+
+    <select id="getPreviousDuration" resultType="double">
+        SELECT sum(duration) FROM user_attendance_log WHERE user_id =#{user_id} and date = CURDATE() and exit_time is not null ;
+    </select>
+
+
+
+    <update id="acceptMomchance">
+        update mom_chance set acceptance_date = CURDATE() where id =#{id} 
+    </update>
+
+    <delete id="rejectMomchance">
+        DELETE FROM mom_chance WHERE id = #{id}
+    </delete>
+
+    <select id="findAcceptMomchance" resultType="map">
+        SELECT * FROM mom_chance mc WHERE parent_children_id =#{parent_children_id} and CURDATE() BETWEEN acceptance_date and DATE_ADD(acceptance_date,INTERVAL period-1 day) 
+    </select>
+
+    <select id="getUserPointByUserId" resultType="com.ja.kilometer.kdy.dto.UserPointDto">
+        SELECT * from user_point up2 where up2.id =( SELECT max(up.id) FROM user_point up WHERE up.user_id  = #{user_id})
+    </select>
+
+    <insert id="insertUserPoint" >
+        insert into user_point (user_id , type_id , plus_point , minus_point , current_point , total_point , reson)
+        values(1 , 3 , 900 , 0 , 2150554 , 2150554+900 , '맘찬스');
+    </insert>
+
+    
+
+
+
 </mapper>
