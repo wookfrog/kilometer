@@ -215,4 +215,6 @@
         WHERE   id = #{id}
     </update>
 
+    <select id="getLikeList" resultType="">
+    </select>
 </mapper>

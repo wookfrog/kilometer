@@ -192,8 +192,8 @@ public class HomeService {
      */
     public Map<String,Object> getKiloTalkDetail(int id){
         Map<String, Object> map = new HashMap<>();
-        System.out.println(homeMapper.getKiloTalkDetail(id));
         map.put("talkDetail", homeMapper.getKiloTalkDetail(id));
+        
         return map;
     }
 }

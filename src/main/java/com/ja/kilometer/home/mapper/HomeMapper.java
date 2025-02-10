@@ -63,4 +63,6 @@ public interface HomeMapper {
     UserKiloTalk getKiloTalkDetail(int id);
     // 킬로토그 삭제 
     void removekiloTalk(int id);
+    
+    void createKiloTalk(@Param("id")int id, @Param("likeNo") int likeNo);
 }
