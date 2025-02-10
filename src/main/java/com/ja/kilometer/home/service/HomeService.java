@@ -13,6 +13,7 @@ import com.ja.kilometer.jwm.dto.ParentUserDto;
 import com.ja.kilometer.kdy.dto.AttendanceLogDto;
 import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.kdy.dto.UserPointDto;
+import com.ja.kilometer.lhr.dto.UserKiloTalk;
 import com.ja.kilometer.psh.dto.StudyCafeDto;
 
 @Service
@@ -174,5 +175,25 @@ public class HomeService {
      */
     public List<UserPointDto> getPointListUserId(int userId){
         return homeMapper.getPointListUserId(userId);
+    }
+
+    /**
+     * 킬로토크 리스트
+     * @return
+     */
+    public List<UserKiloTalk> gUserKiloTalks(){
+        return homeMapper.getKiloTalkList();
+    }
+
+    /**
+     * 킬로토크 상세
+     * @param id
+     * @return
+     */
+    public Map<String,Object> getKiloTalkDetail(int id){
+        Map<String, Object> map = new HashMap<>();
+        System.out.println(homeMapper.getKiloTalkDetail(id));
+        map.put("talkDetail", homeMapper.getKiloTalkDetail(id));
+        return map;
     }
 }

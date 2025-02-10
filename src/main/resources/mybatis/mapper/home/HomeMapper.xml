@@ -178,4 +178,41 @@
         WHERE   up.user_id = #{userId}
         ORDER BY up.created_at DESC
     </select>
+
+    <!-- 킬로토크 생성 -->
+    <insert id="createKiloTalk">
+        INSERT INTO user_kilo_talk(user_id, title, content)
+        VALUES (#{user_id}, #{title}, #{content})
+    </insert>
+
+    <!-- 킬로토크 리스트 -->
+    <select id="getKiloTalkList" resultType="com.ja.kilometer.lhr.dto.UserKiloTalk">
+    <![CDATA[
+        SELECT 	skt.*,
+                CASE 
+                WHEN TIMESTAMPDIFF(SECOND, created_at, NOW()) < 60 THEN '방금 전'
+                WHEN TIMESTAMPDIFF(MINUTE, created_at, NOW()) < 60 THEN CONCAT(TIMESTAMPDIFF(MINUTE, created_at, NOW()), '분 전')
+                WHEN TIMESTAMPDIFF(HOUR, created_at, NOW()) < 24 THEN CONCAT(TIMESTAMPDIFF(HOUR, created_at, NOW()), '시간 전')
+                WHEN TIMESTAMPDIFF(DAY, created_at, NOW()) < 30 THEN CONCAT(TIMESTAMPDIFF(DAY, created_at, NOW()), '일 전')
+                ELSE DATE_FORMAT(created_at, '%Y-%m-%d')
+                END AS time_ago
+        FROM 	user_kilo_talk skt
+        ORDER BY created_at DESC;
+        ]]>
+    </select>   
+
+    <!-- 킬로토크 상세 -->
+    <select id="getKiloTalkDetail" resultType="com.ja.kilometer.lhr.dto.UserKiloTalk">
+        SELECT  *
+        FROM    user_kilo_talk
+        WHERE   id = #{id}
+    </select>
+
+    <!-- 킬로토크 삭제 -->
+    <update id="removekiloTalk">
+        UPDATE  user_kilo_talk
+        SET     is_deleted = 'true'
+        WHERE   id = #{id}
+    </update>
+
 </mapper>

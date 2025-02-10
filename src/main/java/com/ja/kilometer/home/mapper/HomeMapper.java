@@ -9,6 +9,7 @@ import com.ja.kilometer.jwm.dto.ParentUserDto;
 import com.ja.kilometer.kdy.dto.AttendanceLogDto;
 import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.kdy.dto.UserPointDto;
+import com.ja.kilometer.lhr.dto.UserKiloTalk;
 import com.ja.kilometer.psh.dto.StudyCafeDto;
 
 @Mapper
@@ -54,4 +55,12 @@ public interface HomeMapper {
     // 포인트 기록 리스트
     List<UserPointDto> getPointListUserId(int userId);
 
+    // 킬로토크 생성
+    void createKiloTalk(UserKiloTalk kiloTalk);
+    // 킬로토크 리스트
+    List<UserKiloTalk> getKiloTalkList();
+    // 킬로토크 상세 페이지
+    UserKiloTalk getKiloTalkDetail(int id);
+    // 킬로토그 삭제 
+    void removekiloTalk(int id);
 }
