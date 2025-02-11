@@ -103,7 +103,7 @@
   <select id="getAllParticipantCounts" resultType="map">
     SELECT cp.challenge_id, COUNT(cp.user_id) AS participant_count
     FROM challenge_player cp
-    WHERE cp.player_status = '참가중'
+    WHERE cp.player_status IN ('참가중', '완료')
     GROUP BY cp.challenge_id
   </select>
 
@@ -122,6 +122,7 @@
     INNER JOIN challenge c ON cp.challenge_id = c.id
     LEFT JOIN challenge_image ci ON c.id = ci.challenge_id 
     WHERE u.id = #{id}
+    AND cp.player_status IN ('참가중', '완료')
     <if test="challenge_status != null">
       AND c.challenge_status = #{challenge_status}
     </if>
@@ -156,7 +157,7 @@
 
   <!-- 완료된 챌린지 리스트 -->
   <select id="getCompletedChallenges" resultType="map">
-    SELECT * 
+    SELECT DISTINCT * 
     FROM (
       SELECT
         u.nickname AS user_nickname,
@@ -165,7 +166,10 @@
         cp.progress,
         cp.player_status,
         cp.reward_points,
-        (SELECT COUNT(*) FROM challenge_player WHERE challenge_id = c.id AND player_status = '완료') AS participant_count,
+        (SELECT COUNT(*) 
+        FROM challenge_player 
+        WHERE challenge_id = c.id 
+          AND player_status = '완료') AS participant_count,
         CASE 
           WHEN c.user_id = #{user_id} THEN '내가 만든 챌린지'
           ELSE '내가 참여한 챌린지'
@@ -177,7 +181,7 @@
       WHERE u.id = #{id}
       AND c.challenge_status = '완료'
       AND cp.player_status = '완료'
-      GROUP BY c.id, ci.challenge_image_url, u.nickname, cp.progress, cp.player_status, cp.reward_points
+      GROUP BY c.id
     ) AS userChallenges
     ORDER BY id DESC
   </select>
@@ -232,7 +236,7 @@
     SELECT
       c.*,
       ci.challenge_image_url,
-      (SELECT COUNT(*) FROM challenge_player WHERE challenge_id = c.id AND player_status IN ('참가중', '포기')) AS participant_count
+      (SELECT COUNT(DISTINCT user_id) FROM challenge_player WHERE challenge_id = c.id AND player_status IN ('참가중', '포기', '완료')) AS participant_count
     FROM challenge c 
     LEFT JOIN challenge_image ci ON c.id = ci.challenge_id 
     WHERE c.id = #{id}
@@ -295,6 +299,7 @@
         ON cp.challenge_id = c.id
     WHERE cp.challenge_id = #{challenge_id}
       AND ual.date BETWEEN c.start_date AND LEAST(NOW(), c.end_date)
+      AND cp.player_status IN ('참가중', '완료', '포기')
     GROUP BY 
       ual.user_id, cp.challenge_id, cp.player_status, c.start_date, c.end_date, c.challenge_type, c.total_target_hours, c.daily_target_hours, c.entry_points;
   </select>
@@ -615,33 +620,35 @@
   <!-- 달성률 100 미만 참가자의 참가비 총합 + 100 달성자 1명당 보상 -->
   <select id="getTotalLostEntryPoints" resultType="map">
     SELECT 
-      COALESCE(SUM(entry_points), 0) AS total_lost_points,
+      COALESCE(SUM(c.entry_points), 0) AS total_lost_points,
       CASE 
         WHEN (SELECT COUNT(*) 
-              FROM challenge_player 
-              WHERE challenge_id = #{challenge_id} 
-              AND player_status = '완료' 
-              AND progress = 100) &gt; 0
+          FROM challenge_player cp 
+          WHERE cp.challenge_id = #{challenge_id} 
+          AND cp.player_status = '완료' 
+          AND cp.progress = 100) &gt; 0
         THEN (
-          SUM(entry_points) / 
+          SUM(c.entry_points) / 
           (SELECT COUNT(*) 
-           FROM challenge_player 
-           WHERE challenge_id = #{challenge_id} 
-           AND player_status = '완료' 
-           AND progress = 100)
+           FROM challenge_player cp 
+           WHERE cp.challenge_id = #{challenge_id} 
+           AND cp.player_status = '완료' 
+           AND cp.progress = 100)
         )
         ELSE 0
       END AS reward_per_winner
-    FROM challenge_player
-    WHERE challenge_id = #{challenge_id}
-    AND player_status = '완료'
-    AND progress &lt; 100
+    FROM challenge_player cp
+    JOIN challenge c ON cp.challenge_id = c.id
+    WHERE cp.challenge_id = #{challenge_id}
+    AND cp.player_status = '완료'
+    AND cp.progress &lt; 100
   </select>
 
-  <!-- 달성률 100 참가자 수 -->
+  <!-- 달성률에 따른 참가자 수 -->
   <select id="getCompletedParticipantsCount" resultType="map">
     SELECT 
-      COUNT(*) AS completed_count,
+      COUNT(CASE WHEN progress = 100 THEN 1 END) AS completed_count,
+      COUNT(CASE WHEN progress &lt; 100 THEN 1 END) AS incomplete_count,
       (SELECT up.plus_point 
        FROM user_point up
        WHERE up.user_id = #{user_id}
@@ -652,7 +659,6 @@
     FROM challenge_player
     WHERE challenge_id = #{challenge_id}
     AND player_status = '완료'
-    AND progress = 100
   </select>
 
   <!-- 보상 지급 -->

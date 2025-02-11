@@ -24,8 +24,8 @@
 
         .give-up-btn{
             position: absolute;
-            top: 0.9rem; /* 이미지 상단에서 0.625rem 내려옴 */
-            right: 0.625rem; /* 이미지 왼쪽에서 0.625rem 오른쪽으로 */
+            top: 0.9rem; /* 이미지 상단에서 내려옴 */
+            right: 0.625rem; /* 이미지 왼쪽에서 오른쪽으로 */
             height: 1.8rem;
             width: 2.8rem;
             font-size: 0.9rem;
@@ -45,7 +45,7 @@
         .progress-fail-view{
             border: none;
             border-radius: 0.625rem;
-            width: 95%;
+            width: 93%;
             height: 2.5rem;
             font-size: 0.8rem;
             font-weight: 500;
@@ -57,20 +57,18 @@
         }
 
         .progress-achieve-view{
-            background: #D0FFDA;
-            color: #249666;
+            background: #f2e7fd;
+            color: #6C25DE;
         }
 
         .progress-fail-view{
-            background: #FEF7B2;
-            border-radius: 0.625rem;
-            color: #F2BB38;
+            color: gray;            
         }
 
         .progress-circle {
             position: relative;
-            width: 150px; /* 전체 원형의 크기 */
-            height: 150px;
+            width: 9.375rem; /* 전체 원형의 크기 */
+            height: 9.375rem;
             border-radius: 50%; /* 둥근 원형으로 설정 */
             background: conic-gradient(
                 #6f42c1 0% 75%, /* 진행된 부분 */
@@ -92,8 +90,8 @@
             background: #fff;
             border-radius: 0.8rem;
             box-shadow: 0rem 0.25rem 0.5rem rgba(0, 0, 0, 0.2);
-            padding: 20px;
-            margin: 10px; /* 상하 간격 및 중앙 정렬 */
+            padding: 1.25rem;
+            margin: 0.625rem; /* 상하 간격 및 중앙 정렬 */
             max-width: 85%; /* 박스 최대 너비 */
             text-align: center; /* 내부 텍스트 중앙 정렬 */
         }
@@ -104,17 +102,20 @@
             border: none;
             max-width: 85%;
             height: 2.5rem;
-            font-size: 0.9rem;
-            color: white;
-            font-weight: 400;
+            font-size: 0.9rem !important;
+            color: white !important;
+            font-weight: 400 !important;
+            text-decoration: none !important;
+            text-align: center;
+            line-height: 2.5rem;
         }
 
         .daily-hours-box{
             background: #fff;
             border-radius: 0.8rem;
             box-shadow: 0rem 0.25rem 0.5rem rgba(0, 0, 0, 0.2);
-            padding: 20px;
-            margin: 10px; /* 상하 간격 및 중앙 정렬 */
+            padding: 1.25rem;
+            margin: 0.625rem; /* 상하 간격 및 중앙 정렬 */
             max-width: 85%; /* 박스 최대 너비 */
             text-align: center; /* 내부 텍스트 중앙 정렬 */
         }
@@ -123,12 +124,12 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 15px;
+            gap: 0.938rem;
         }
 
         .circle {
-            width: 40px;
-            height: 40px;
+            width: 2.5rem;
+            height: 2.5rem;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -144,7 +145,7 @@
         }
 
         .check-icon {
-            font-size: 20px;
+            font-size: 1.25rem;
             color: rgb(225, 255, 0); /* 노란색 체크 */
             position: absolute;
             font-weight: bold;
@@ -176,14 +177,10 @@
 
         .custom-modal-body {
             display: flex;
-            justify-content: center;
-            /* 가로 중앙 정렬 */
-            align-items: center;
-            /* 세로 중앙 정렬 */
-            text-align: center;
-            /* 텍스트 정렬 */
-            height: 3.75rem;
-            /* 본문 높이 조정 */
+            justify-content: center; /* 가로 중앙 정렬 */
+            align-items: center; /* 세로 중앙 정렬 */
+            text-align: center; /* 텍스트 정렬 */
+            height: 3.75rem; /* 본문 높이 조정 */
         }
 
         /* 모달 헤더 */
@@ -209,10 +206,8 @@
             padding: 0.625rem 1.25rem;
             border: none;
             border-radius: 0.938rem;
-            width: 9.375rem;
-            /* 버튼의 고정된 너비 */
-            height: 3.125rem;
-            /* 버튼의 고정된 높이 */
+            width: 9.375rem; /* 버튼의 고정된 너비 */
+            height: 3.125rem; /* 버튼의 고정된 높이 */
             cursor: pointer;
         }
 
@@ -229,7 +224,7 @@
         .row-container {
             display: flex;
             justify-content: flex-start;
-            gap: 15px; /* 각 요소 간 간격 */
+            gap: 0.938rem; /* 각 요소 간 간격 */
         }
 
         .step-container {
@@ -239,12 +234,12 @@
         }
 
         .check-icon {
-            font-size: 16px;
+            font-size: 1rem;
         }
 
     </style>
 
-    <script src="/kmj/js/chart.js"></script>
+    <script src="/kmj/js/chart.js"></script> <!-- 차트 js -->
 
 
     <script>
@@ -304,57 +299,45 @@
                 </div>
                 <img 
                     th:src="${challengeInfo.challenge_image_url}" 
-                    style="padding: 0%; width: 100%; height: 18.75rem;">
-                <div class="col overlay">
+                    style="padding: 0%; width: 100%; height: 18.75rem;"
+                />
+            </div>
+            <div class="row mt-3">
+                <div class="col">
                     <button type="button" class="detail-type-btn">
                         <i class="bi bi-calendar-check-fill" style="padding: 0.063rem;"></i>
                         <span 
-                            th:if="${challengeInfo.challenge_type == 'daily'}" 
+                            th:if="${challengeInfo.challenge_type == 'daily'}"
                             th:text="'매일 ' + ${challengeInfo.daily_target_hours} + '시간'">
                         </span>
                         <span 
-                            th:if="${challengeInfo.challenge_type == 'total'}" 
+                            th:if="${challengeInfo.challenge_type == 'total'}"
                             th:text="'총 ' + ${challengeInfo.total_target_hours} + '시간'">
                         </span>
                     </button>
                     <button 
-                        class="detail-point-btn"
+                        class="detail-point-btn" 
+                        th:text="'총 누적 ' + ${challengeInfo.total_points} + ' P'">
+                    </button>
+                    <button 
+                        class="detail-point-btn" 
                         th:text="'참가비 ' + ${challengeInfo.entry_points} + ' P'">
                     </button>
-                    <div 
-                        class="row mt-3" 
-                        style="padding-left: 0.313; padding-right: 0.313;">
-                        <div 
-                            class="col-12 fw-bold fs-1-0" 
-                            style="height: 1.75rem; color: white;"
-                            th:text="${challengeInfo.challenge_title}">
-                        </div>
-                        <div 
-                            class="col-12 fw-normal fs-0-7" 
-                            style="color: white; height: 1.75rem;"
-                            th:text="|${#dates.format(challengeInfo.start_date, 'yyyy.MM.dd (E)')}
-                                     - ${#dates.format(challengeInfo.end_date, 'yyyy.MM.dd (E)')}|">
-                        </div>
-                    </div>
-                </div>
-                <div class="col info-overlay">
-                    <div class="row py-3 info-box align-items-center">
-                        <div class="col-1 icon-column">
-                            <i class="bi bi-p-circle-fill fs-1-0" style="color: #6F14DC;"></i>
-                            <i class="bi bi-clock-fill fs-1-0" style="color: #6F14DC;"></i>
-                        </div>
-                        <div class="col-7 text-column">
-                            <div>총 누적</div>
-                            <div>평균 공부시간</div>
-                        </div>
-                        <div class="col-4 text-end-column">
-                            <div th:text="${challengeInfo.total_points} + ' P'"></div>
-                            <div>00h 00m</div>
-                        </div>
-                    </div>
                 </div>
             </div>
-            <div class="row mt-5"></div>
+            <div class="row mt-3">
+                <div 
+                    class="col-12 fw-bold fs-1-0" 
+                    style="height: 1.75rem; color: black;" 
+                    th:text="${challengeInfo.challenge_title}">
+                </div>
+                <div 
+                    class="col-12 fw-normal fs-0-7" 
+                    style="height: 1.75rem; color: gray;" 
+                    th:text="|${#dates.format(challengeInfo.start_date, 'yyyy.MM.dd (E)')}
+                            - ${#dates.format(challengeInfo.end_date, 'yyyy.MM.dd (E)')}|">
+                </div>
+            </div>
             <div class="row mt-3">
                 <div class="col d-flex flex-column align-items-center">
                     <button class="player-view">
@@ -377,10 +360,12 @@
             <!-- 총 공부시간 템플릿 total_target_hours -->
             <div 
                 class="row mt-3 d-flex justify-content-center"
-                th:if="${challengeInfo.challenge_type == 'total'}">
+                th:if="${challengeInfo.challenge_type == 'total'}"
+                >
                 <div class="col total-hours-box">
                     <div id="progressData"
-                        th:attr="data-total-success-rate=${myProgress != null and myProgress['total_success_rate'] != null ? myProgress['total_success_rate'] : 0}"
+                        th:attr="data-total-success-rate=${myProgress != null and myProgress['total_success_rate'] 
+                                != null ? myProgress['total_success_rate'] : 0}"
                         class="col text-center fs-0-9 fw-bold" 
                         th:text="${myProgress != null and myProgress['total_success_rate'] != null ? 
                                 '달성률 ' + (myProgress['total_success_rate'] % 1 == 0 ? 
@@ -388,7 +373,6 @@
                                 #numbers.formatDecimal(myProgress['total_success_rate'], 1, 1)) + '%' 
                                 : '달성률 0%'}">
                     </div>
-
                     <div id="total-chart"></div>
                 <div 
                     class="col fs-1-2 fw-bold" 
@@ -406,7 +390,8 @@
             <!-- 하루 공부시간 템플릿 daily_target_hours -->
             <div 
                 class="row mt-3 d-flex justify-content-center"
-                th:if="${challengeInfo.challenge_type == 'daily'}">
+                th:if="${challengeInfo.challenge_type == 'daily'}"
+                >
                 <div class="col daily-hours-box">
                     <div id="progressData"
                         data-total-success-rate="${myProgress != null and myProgress['total_success_rate'] != null 
@@ -423,12 +408,14 @@
 
             <div 
                 class="row mt-2 d-flex justify-content-center"
-                th:if="${challengeInfo.challenge_status == '완료'}">
-                <button 
+                th:if="${challengeInfo.challenge_status == '완료'}"
+                >
+                <a 
+                    th:href="@{'/challenge/summary?challenge_id=' + ${challengeInfo.id}}" 
                     class="result-btn"
-                    onclick="location.href='./summary'">
+                    style="text-decoration: none;">
                     결과
-                </button>
+                </a>
             </div>
         </div>
 

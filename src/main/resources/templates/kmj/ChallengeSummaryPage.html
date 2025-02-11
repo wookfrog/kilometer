@@ -13,7 +13,6 @@
     <style>
 
         .result-info-box{
-            border-radius: 0.5rem;
             background: rgb(239, 239, 239);
             font-weight: normal;
             display: flex; /* 행 내부에서 동일 높이 유지 */
@@ -24,7 +23,6 @@
         }
 
         .result-point-box{
-            border-radius: 0.5rem;
             background: rgb(239, 239, 239);
             font-size: 0.8rem;
             padding: 0.5rem 0.5rem !important; /* 보더와 콘텐츠 간 최소 여백 */
@@ -33,7 +31,7 @@
             align-items: center; /* 세로 가운데 정렬 */
             justify-content: center; /* 가로 중앙 정렬 */
             color: gray;
-            font-weight: 400;
+            font-weight: 500;
         }
 
         .summary-btn{
@@ -46,7 +44,6 @@
             height: 1.3rem;
             width: auto;
         }
-
     </style>
 
 
@@ -58,10 +55,7 @@
 <body>
     <div class="container-fluid container-mv" style="background-color: rgba(228, 228, 228, 0.742) !important;">
         <!-- 상단 타이틀 -->
-        <div 
-            class="row d-flex align-items-center pt-3 pb-3" 
-            style="background-color: #fff;"
-            >
+        <div class="row d-flex align-items-center pt-3 pb-2" style="background-color: #fff;">
             <button class="my-back-btn" type="button">
                 <i class="col-1 text-start bi bi-chevron-left" onclick="history.back()"></i>
             </button>
@@ -69,123 +63,126 @@
                 챌린지 결과
             </span>
             <div class="col-1"></div>
-            <div class="row mt-3" style="background-color: #fff;">
-                <div 
-                    class="col d-flex align-items-center gap-2" 
-                    style="padding-left: 1.1rem; padding-right: 0.938rem;"
-                    >
+            <div class="row mx-auto mt-3" style="background-color: #fff;">
+                <div class="col d-flex align-items-center gap-2" style="padding-right: 0.938rem; padding-left: 0.5rem;">
                     <button type="button" class="summary-btn">
                         <i class="bi bi-calendar-check-fill" style="padding: 0.063rem;"></i>
-                        총 5시간
+                        <span 
+                            th:if="${challengeDto.challenge_type == 'daily'}" 
+                            th:text="'매일 ' + ${challengeDto.daily_target_hours} + '시간'">
+                        </span>
+                        <span 
+                            th:if="${challengeDto.challenge_type == 'total'}" 
+                            th:text="'총 ' + ${challengeDto.total_target_hours} + '시간'">
+                        </span>
                     </button>
-                    <button class="point-btn">nnn명 참가</button>
-                    <button class="point-btn">참가비 100K</button>
+                    <button 
+                        type="button" 
+                        class="point-btn d-flex align-items-center gap-1"
+                        >
+                        <i class="bi bi-p-circle-fill fs-0-7" style="color: #6F14DC; padding: 0.063rem;"></i>
+                        <span th:text="'총 ' + ${challengeDto.total_points + ' P'}"></span>
+                    </button>
+                    <button 
+                        class="point-btn"
+                        th:text="${participantCount} + '명 참가'">
+                    </button>
                 </div>
             </div>
         </div>
         <!-- 본문 시작 -->
-        <div 
-            class="row" 
-            style="background-color: #fff; padding-left: 0.5rem;"
-            >
-            <div class="col-12 fw-bold fs-1-2" style="height: 1.9rem;">제목제목제목입니다</div>
-            <div class="col-12 fw-normal fs-0-7" style="color: gray; height: 1.75rem;">2025.07.22 (월) - 2025.05.19 (일)</div>
-        </div>
-        <div 
-            class="row justify-content-center pb-3"
-            style="background-color: #fff;">
-            <div class="result-info-box">
-                <div class="col-1 icon-column">
-                    <i class="bi bi-p-circle-fill fs-1-0" style="color: #6F14DC;"></i>
-                    <i class="bi bi-clock-fill fs-1-0" style="color: #6F14DC;"></i>
-                </div>
-                <div class="col-7 text-column">
-                    <div>총 누적</div>
-                    <div>평균 공부시간</div>
-                </div>
-                <div class="col-4 text-end-column">
-                    <div>200 P</div>
-                    <div>00h 00m</div>
-                </div>
+        <div class="row" style="background-color: #fff; padding-left: 0.5rem;">
+            <div 
+                class="col-12 fw-bold fs-1-0" 
+                style="height: 2rem;"
+                th:text="${challengeDto.challenge_title}">
+            </div>
+            <div 
+                class="col-12 fw-normal fs-0-7" 
+                style="color: gray; height: 1.75rem;"
+                th:text="|${#dates.format(challengeDto.start_date, 'yyyy.MM.dd (E)')}
+                        - ${#dates.format(challengeDto.end_date, 'yyyy.MM.dd (E)')}|">
             </div>
         </div>
         <!-- 유저의 결과 -->
         <div 
             class="row pt-3 pb-2 mt-2" 
-            style="background-color: #fff; padding-left: 0.5rem;"
-            >
-            <div class="col-12 fw-bold fs-1-0" style="height: 2rem;">닉네임닉네임 님의 결과</div>
-            <div class="col-12 fw-medium fs-0-9" style="height: 1.5rem;">달성률</div>
-            <div class="col-12">
+            style="background-color: #fff; padding-left: 0.5rem; padding-right: 0.5rem;">
+            <div 
+                class="col-12 fw-bold fs-1-0" 
+                style="height: 2rem;"
+                th:text="${userInfo.nickname} + ' 님의 결과'">
+            </div>
+            <div class="col-12 fw-medium fs-0-8" style="height: 1.75rem;">달성률</div>
+            <div class="mx-auto" style="height: 1.3rem;">
                 <div class="progress" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
                     <div class="progress-bar" style="width: 25%; background-color: #6C25DE; font-size: 0.6rem;">25%</div>
                 </div>
             </div>
         </div>
-        <div 
-            class="row pb-3 justify-content-center"
-            style="background-color: #fff;"
-            >
+        <div class="row pb-3 justify-content-center" style="background-color: #fff;">
             <div class="result-point-box">
                 <div class="col-5 text-start">
                     <div>상금</div>
                     <div>참가비</div>
-                    <div>총 상금</div>
+                    <div style="color: black; font-size: 0.8rem;">총 상금</div>
                 </div>
                 <div class="col-7 text-end">
-                    <div>137 P</div>
-                    <div>1,000 P</div>
-                    <div style="color: black;">1,137 P</div>
+                    <div th:text="${user_reward_amount != null ? user_reward_amount + ' P' : '0 P'}"></div>
+                    <div th:text="${challengeDto.entry_points} + ' P'"></div>
+                    <div 
+                        style="color: black; font-size: 0. 8rem;"
+                        th:text="${#numbers.formatInteger((user_reward_amount != null ? user_reward_amount : 0) 
+                                + (challengeDto.entry_points != null ? challengeDto.entry_points : 0), 3, 'COMMA') + ' P'}">
+                    </div>
                 </div>
             </div>
         </div>
         <!-- 전체 결과 -->
-        <div 
-            class="row mt-2 pt-3" 
-            style="background-color: #fff; padding-left: 0.5rem;"
-            >
+        <div class="row mt-2 pt-3" style="background-color: #fff; padding-left: 0.5rem; padding-right: 0.5rem;">
             <div class="col-12 fw-bold fs-1-0" style="height: 2rem;">전체 결과</div>
-            <div class="col-5 fw-medium fs-0-9" style="height: 1.7rem;">총 상금</div>
-            <div class="col-7 text-end fw-medium fs-0-9" style="color: black; ">157,000 P</div>
-            <div class="row" style="border: lightgray solid 0.01rem"></div>
+            <div class="col-5 fw-medium fs-0-8" style="height: 1.7rem;">총 상금</div>
+            <div 
+                class="col-7 text-end fw-medium fs-0-8" 
+                style="color: black;"
+                th:text="${challengeDto.total_points} + ' P'">
+            </div>
         </div>
-
-        <div 
-            class="row pt-2 fs-0-8 fw-medium"
-            style="color: gray; background-color: #fff; padding-left: 0.5rem;">
-            <div class="col-12 text-start">100% 달성</div>
-            <div class="col-12 text-start">100% 미만 달성</div>
+        <!-- 구분선 -->
+        <div class="row justify-content-center" style="background-color: #fff;">
+            <div style="width: 90%; height: 0.03rem; background-color: gray;"></div>
         </div>
-        <div class="row">
-            <div class="col-12">nnn명</div>
+        <div class="row pt-2 pb-2 fs-0-7 fw-normal"
+            style="background-color: #fff; color: gray; padding-left: 0.5rem; padding-right: 0.5rem;">
+            <div class="col-10 text-start">100% 달성</div>
+            <div 
+                class="col-2 text-end" 
+                style="color: black;"
+                th:text="${completed_count} + ' 명'">
+            </div>
+            <div class="col-10 text-start">100% 미만 달성</div>
+            <div 
+                class="col-2 text-end" 
+                style="color: black;"
+                th:text="${incomplete_count} + ' 명'">
+            </div>
         </div>
-        <div 
-            class="row pt-2 fs-0-8 fw-medium"
-            style="color: gray; background-color: #fff; padding-left: 0.5rem;">
-            <div class="col-12 text-start">100% 달성</div>
-            <div class="col-12 text-start">99~0% 달성</div>
+        <!-- 구분선 -->
+        <div class="row justify-content-center" style="background-color: #fff;">
+            <div style="width: 90%; height: 0.03rem; background-color: lightgray;"></div>
         </div>
-        
-        <!-- <div 
-            class="row pt-2 pb-2 fs-0-8 fw-medium" 
-            style="color: gray; background-color: #fff; padding-left: 0.5rem;"
-            >
-            <div class="col-5 text-start">100% 달성</div>
-            <div class="col-7 text-end" style="color: black;">nnn명</div>
-            <div class="col-5 text-start">100% 미만 달성</div>
-            <div class="col-7 text-end" style="color: black;">nn명</div>
+        <div class="row pt-2 pb-4 fs-0-7 fw-normal"
+            style="background-color: #fff; color: gray; padding-left: 0.5rem; padding-right: 0.5rem;">
+            <div class="col-8 text-start">100% 달성</div>
+            <div class="col-4 text-end">
+                <span>1인당</span>
+                <span th:text="${reward_per_winner + ' P'}" style="color: black;"></span>
+            </div>
+            <div class="col-8 text-start">99~0% 달성</div>
+            <div class="col-4 text-end" style="color: black;">참가비 소멸</div>
         </div>
-        <div class="row" style="border: lightgray solid 0.01rem;"></div>
-        <div 
-            class="row pt-2 pb-2 fs-0-8 fw-medium" 
-            style="color: gray; background-color: #fff; padding-left: 0.5rem;"
-            >
-            <div class="col-5 text-start">100% 달성</div>
-            <div class="col-7 text-end" style="color: black;">1인당 137 P</div>
-            <div class="col-5 text-start">99~0% 달성</div>
-            <div class="col-7 text-end" style="color: black;">참가비 소멸</div>
-        </div> -->
     </div>
+    
 
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
