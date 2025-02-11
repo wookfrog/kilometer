@@ -29,11 +29,11 @@
 
         .date-picke-modal{
             width: 100%; /* 모달이 화면 너비를 채우도록 설정 */
-            max-width: 500px;
+            max-width: 31.25rem;
             background: white;
-            border-radius: 20px 20px 0 0; /* 상단만 둥글게 */
-            padding: 20px;
-            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+            border-radius: 1.25rem 1.25rem 0 0; /* 상단만 둥글게 */
+            padding: 1.25rem;
+            box-shadow: 0 -0.125rem 0.625rem rgba(0, 0, 0, 0.2);
             text-align: center;
         }
 
@@ -47,17 +47,16 @@
             position: relative; /* 부모 컨테이너의 기준을 설정 */
             display: flex;
             align-items: center;
-            border: 1px solid #ccc; /* 공통 테두리 */
-            border-radius: 5px;
+            border: 0.063rem solid #ccc; /* 공통 테두리 */
+            border-radius: 0.313rem;
             overflow: hidden; /* 내부 요소가 벗어나지 않도록 처리 */
             background: #f9f9f9;
-            /* box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1); */
         }
 
         /* 개별 입력 필드 */
         .date-input-combined input[type="date"] {
             border: none; /* 개별 테두리 제거 */
-            padding: 10px;
+            padding: 0.625rem;
             font-size: 0.7rem;
             flex: 1; /* 입력 필드 크기를 동일하게 */
             text-align: center;
@@ -73,13 +72,13 @@
         .date-confirm-btn{
             display: block; /* 한 줄 차지 */
             width: 100%; /* 버튼의 너비 */
-            height: 45px;
-            margin: 10px auto 0 auto; /* 위 10px, 아래 없음 */
+            height: 2.813rem;
+            margin: 0.625rem auto 0 auto; /* 위 0.625rem, 아래 없음 */
             background-color: rgb(214, 214, 214); /* 기본 배경색 */
             color: white;
             border: none;
-            border-radius: 10px;
-            padding: 10px 20px;
+            border-radius: 0.625rem;
+            padding: 0.625rem 1.25rem;
             font-size: 0.8rem;
             cursor: pointer;
             transition: all 0.2s ease-in-out; /* 부드러운 전환 */
@@ -95,14 +94,14 @@
             display: block; /* 한 줄 차지 */
             width: 100%; /* 너비: 부모 컨테이너 기준 */
             max-width: 100%; /* 최대 너비 제한 */
-            margin: 0.3rem auto; /* 수평 중앙 정렬, 위아래 여백 10px */
+            margin: 0.3rem auto; /* 수평 중앙 정렬, 위아래 여백 0.625rem */
             padding: 0rem 1rem 0.3rem 0.5rem; /* 내부 여백 */
             font-size: 0.8rem; /* 텍스트 크기 */
             font-weight: 500;
             color: #333; /* 텍스트 색상 */
             border: none; /* 기본 테두리 제거 */
             border-bottom: 0.01rem solid #ccc; /* 아래쪽 테두리만 */
-            border-radius: 5px; /* 둥근 모서리 */
+            border-radius: 0.313rem; /* 둥근 모서리 */
             cursor: pointer; /* 클릭 가능한 포인터 */
         }
 
@@ -117,7 +116,7 @@
             height: 3rem;
             padding: 2rem 1rem; /* 양쪽 패딩 */
             margin: 0.7rem 0;
-            gap: 10px; /* 아이콘과 텍스트 간격 */
+            gap: 0.625rem; /* 아이콘과 텍스트 간격 */
         }
 
         /* 버튼 활성화 상태 */
@@ -153,7 +152,7 @@
         /* "매일" 텍스트 스타일 */
         .input-container .input-label {
             position: absolute; /* 텍스트를 입력 필드 위에 배치 */
-            left: 10px; /* 입력 필드 안쪽 왼쪽 여백 */
+            left: 0.625rem; /* 입력 필드 안쪽 왼쪽 여백 */
             top: 50%; /* 수직 중앙 정렬 */
             transform: translateY(-50%); /* 수직 중앙 보정 */
             font-size: 0.7rem; /* 텍스트 크기 */
@@ -165,31 +164,31 @@
         /* 입력 필드 스타일 */
         .input-container .form-control {
             width: 100%; /* 입력 필드 너비 */
-            padding-left: 50px; /* "매일" 텍스트 공간 확보 */
+            padding-left: 3.125rem; /* "매일" 텍스트 공간 확보 */
             font-size: 0.7rem;
-            border: 1px solid #ccc;
-            border-radius: 5px;
+            border: 0.063rem solid #ccc;
+            border-radius: 0.313rem;
             height: 2.5rem; /* 입력 필드 높이 */
             text-align: right; /* 텍스트 오른쪽 정렬 */
         }
 
         /* 활성화된 입력 필드 스타일 */
         .input-container .form-control.active-input {
-            border: 1px solid #6C25DE; /* 활성화 시 테두리 색상 변경 */
+            border: 0.063rem solid #6C25DE; /* 활성화 시 테두리 색상 변경 */
         }
 
         .point-input{
             display: block; /* 한 줄 차지 */
             width: 100%; /* 너비: 부모 컨테이너 기준 */
             max-width: 100%; /* 최대 너비 제한 */
-            margin: 0.3rem auto; /* 수평 중앙 정렬, 위아래 여백 10px */
+            margin: 0.3rem auto; /* 수평 중앙 정렬, 위아래 여백 0.625rem */
             padding: 0rem 1rem 0.3rem 0.5rem; /* 내부 여백 */
             font-size: 0.8rem; /* 텍스트 크기 */
             font-weight: bold;
             color: #333; /* 텍스트 색상 */
             border: none; /* 기본 테두리 제거 */
             border-bottom: 0.01rem solid #ccc; /* 아래쪽 테두리만 */
-            border-radius: 5px; /* 둥근 모서리 */
+            border-radius: 0.313rem; /* 둥근 모서리 */
             cursor: pointer; /* 클릭 가능한 포인터 */
         }
 
@@ -198,17 +197,17 @@
             display: flex;
             align-items: center;
             width: 100%;
-            margin-bottom: 10px;
+            margin-bottom: 0.625rem;
         }
 
         .point-input {
             width: 100%; /* 입력창 너비 */
             padding-top: 0.3rem;
-            padding-right: 30px; /* 오른쪽 여백: "P"를 위한 공간 */
+            padding-right: 1.875rem; /* 오른쪽 여백: "P"를 위한 공간 */
             font-size: 0.9rem;
             border: none; /* 기본 테두리 제거 */
             border-bottom: 0.01rem solid #ccc; /* 아래쪽 테두리만 */
-            border-radius: 5px;
+            border-radius: 0.313rem;
             height: 2.5rem; /* 입력창 높이 */
             text-align: right; /* 숫자 오른쪽 정렬 */
             font-weight: 400;
@@ -217,7 +216,7 @@
         /* "P" 텍스트 스타일 */
         .unit-label {
             position: absolute;
-            right: 10px; /* 입력창 오른쪽 간격 */
+            right: 0.625rem; /* 입력창 오른쪽 간격 */
             top: 50%; /* 수직 중앙 정렬 */
             transform: translateY(-50%); /* 수직 중앙 정렬 보정 */
             font-size: 1rem;
@@ -229,7 +228,7 @@
             font-size: 0.6rem;
             color: gray;
             text-align: right; /* 오른쪽 정렬 */
-            margin-top: 5px;
+            margin-top: 0.313rem;
             font-weight: 400;
         }
 
@@ -240,14 +239,14 @@
         .input-title-container{
             display: flex;
             flex-direction: column; /* 요소들을 세로로 배치 */
-            margin-bottom: 10px;
+            margin-bottom: 0.625rem;
         }
 
         .char-counter-container {
             display: flex; /* 같은 줄에 배치 */
             justify-content: space-between; /* 양쪽 정렬 */
             align-items: center; /* 세로 중앙 정렬 */
-            margin-top: 5px; /* 입력창과의 간격 */
+            margin-top: 0.313rem; /* 입력창과의 간격 */
             font-size: 0.6rem;
             color: gray;
             font-weight: 400;
@@ -268,14 +267,14 @@
         textarea {
             border: none; /* 테두리 제거 */
             background-color: #f9f9f9; /* 원하는 배경색 */
-            border-radius: 5px; /* 둥근 모서리 */
-            padding: 10px; /* 내부 여백 */
+            border-radius: 0.313rem; /* 둥근 모서리 */
+            padding: 0.625rem; /* 내부 여백 */
             font-size: 0.9rem; /* 글자 크기 */
             resize: none; /* 크기 조절 핸들 제거 */
             outline: none; /* 포커스 시 생기는 외곽선 제거 */
             color: #333; /* 텍스트 색상 */
             width: 100%; /* 전체 너비 */
-            height: 100px; /* 높이 조정 */
+            height: 6.25rem; /* 높이 조정 */
             font-size: 0.8rem;
         }
 
@@ -481,7 +480,7 @@
                 // 동적으로 입력 필드 생성
                 const inputContainer = document.createElement('div');
                 inputContainer.className = 'challenge-input-container';
-                inputContainer.style.marginTop = '10px';
+                inputContainer.style.marginTop = '0.625rem';
 
                 // "매일" 또는 "총" 텍스트와 입력 필드 생성
                 const innerContainer = document.createElement('div');
@@ -631,11 +630,24 @@
             </div>
             
             <div class="row mt-4 mb-3">
-                <div class="col-12 fw-medium fs-1-2" style="height: 2rem;">시작일과 종료일을 선택해주세요</div>
-                <div class="col-12 fw-medium fs-0-8" style="color: gray;">특별한 챌린지를 만들어 도전해보세요!</div>
+                <div 
+                    class="col-12 fw-medium fs-1-2" 
+                    style="height: 2rem;">
+                    시작일과 종료일을 선택해주세요
+                </div>
+                <div 
+                    class="col-12 fw-medium fs-0-8" 
+                    style="color: gray;">
+                    특별한 챌린지를 만들어 도전해보세요!
+                </div>
             </div>
             <div class="row">
-                <form id="challengeForm" method="post" enctype="multipart/form-data" onsubmit="return submitForm(event);">
+                <form 
+                    id="challengeForm" 
+                    method="post" 
+                    enctype="multipart/form-data" 
+                    onsubmit="return submitForm(event);"
+                    >
                     <label class="col-12 fw-medium fs-0-7" style="color: gray;">기간</label>
                     <input 
                         id="period" 
@@ -650,9 +662,18 @@
                     <input type="hidden" id="start_date_hidden" name="start_date" />
                     <input type="hidden" id="end_date_hidden" name="end_date" />
 
-                    <label class="col-12 mt-4 fw-medium fs-0-7" style="color: gray;">챌린지 타입</label>
+                    <label 
+                        class="col-12 mt-4 fw-medium fs-0-7" 
+                        style="color: gray;">
+                        챌린지 타입
+                    </label>
                     <div class="challenge-type-group">
-                        <button type="button" class="challenge-type-btn" data-type="daily" onclick="selectChallengeType('daily', this)">
+                        <button 
+                            type="button" 
+                            class="challenge-type-btn" 
+                            data-type="daily" 
+                            onclick="selectChallengeType('daily', this)"
+                            >
                             <i class="bi bi-calendar-fill" style="color: #6C25DE;"></i>
                             <div style="flex: 1;">
                                 <div class="fs-0-8 text-start">하루 공부시간</div>
@@ -660,7 +681,12 @@
                             </div>
                             <i class="bi bi-check-circle-fill"></i>
                         </button>
-                        <button type="button" class="challenge-type-btn" data-type="total" onclick="selectChallengeType('total', this)">
+                        <button 
+                            type="button" 
+                            class="challenge-type-btn" 
+                            data-type="total" 
+                            onclick="selectChallengeType('total', this)"
+                            >
                             <i class="bi bi-calendar-fill" style="color: #6C25DE;"></i>
                             <div style="flex: 1;">
                                 <div class="fs-0-8 text-start">총 공부시간</div>
@@ -671,7 +697,11 @@
                     </div>
                     <input type="hidden" id="challenge_type" name="challenge_type" />
 
-                    <label class="col-12 mt-2 fw-medium fs-0-7" style="color: gray;">챌린지 참가비</label>
+                    <label 
+                        class="col-12 mt-2 fw-medium fs-0-7" 
+                        style="color: gray;">
+                        챌린지 참가비
+                    </label>
                     <div class="point-container">
                         <input 
                             type="number" 
@@ -682,32 +712,71 @@
                             class="point-input">
                         <span class="unit-label">P</span>
                     </div>
-                    <div class="point-info" th:attr="data-available-points=${userPoint != null ? userPoint.current_point : 0}">
-                        보유: <span class="available-points" th:text="${userPoint != null ? userPoint.current_point : 0}">0</span> P
+                    <div 
+                        class="point-info" 
+                        th:attr="data-available-points=${userPoint != null ? userPoint.current_point : 0}"
+                        >
+                        보유: 
+                        <span 
+                            class="available-points" 
+                            th:text="${userPoint != null ? userPoint.current_point : 0}"
+                            >0
+                        </span> P
                         <span class="highlight">
-                            (사용 가능: <span class="available-points" th:text="${userPoint != null ? userPoint.current_point : 0}">0</span> P)
+                            (사용 가능: 
+                            <span 
+                                class="available-points" 
+                                th:text="${userPoint != null ? userPoint.current_point : 0}"
+                                >0
+                            </span> P)
                         </span>
                     </div>
-                    <label class="col-12 mt-2 fw-medium fs-0-7" style="color: gray;">챌린지 이름</label>
+                    <label 
+                        class="col-12 mt-2 fw-medium fs-0-7" 
+                        style="color: gray;">
+                        챌린지 이름
+                    </label>
                     <div class="input-title-container">
-                        <input type="text" class="point-input" name="challenge_title" id="challenge_title" maxlength="10">
+                        <input 
+                            type="text" 
+                            class="point-input" 
+                            name="challenge_title" 
+                            id="challenge_title" 
+                            maxlength="10"
+                            >
                         <div class="char-counter-container">
                             <span class="char-info">10자 이내로 작성할 수 있어요</span>
                             <div id="charCounter">0/10</div>
                         </div>
                     </div>
-                    <label class="col-12 mt-2 mb-2 fw-medium fs-0-7" style="color: gray;">챌린지 설명</label>
+                    <label 
+                        class="col-12 mt-2 mb-2 fw-medium fs-0-7" 
+                        style="color: gray;">
+                        챌린지 설명
+                    </label>
                     <textarea name="challenge_content" id="challenge_content"></textarea>
-                    <label class="col-12 mt-2 mb-2 fw-medium fs-0-7" style="color: gray;">챌린지 대표 사진</label>
-                    <div style="display: flex; justify-content: center; align-items: center; width: 100%; height: auto;">
+                    <label 
+                        class="col-12 mt-2 mb-2 fw-medium fs-0-7" 
+                        style="color: gray;">
+                        챌린지 대표 사진
+                    </label>
+                    <div 
+                        style="display: flex; justify-content: center; align-items: center; width: 100%; height: auto;">
                         <img 
                             id="challenge_image_url_preview" 
                             src="#" 
                             alt="대표 사진 미리보기" 
-                            style="width: 100%; max-width: 300px; display: none; object-fit: contain;" />
+                            style="width: 100%; max-width: 18.75rem; display: none; object-fit: contain;"
+                        />
                     </div>
-                    <!-- 파일 업로드 -->
-                    <input type="file" id="challenge_image_url" name="challenge_image_url" class="form-control mt-2" accept="image/*"/>
+                    <!-- 파일 업로드 1장 제한 -->
+                    <input 
+                        type="file" 
+                        id="challenge_image_url" 
+                        name="challenge_image_url" 
+                        class="form-control mt-2" 
+                        accept="image/*"
+                    />
                     <button type="submit" class="challenge-open-btn">개설하기</button>
                 </form>
             </div>

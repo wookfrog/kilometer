@@ -151,7 +151,21 @@ public class ChallengeController {
     }
 
     @RequestMapping("summary")
-    public String summaryPage() {
+    public String summaryPage(HttpSession session, Model model, @RequestParam("challenge_id") int challenge_id) {
+        UserDto userInfo = (UserDto) session.getAttribute("userInfo");
+        
+        Map<String, Object> resultDetail = challengeService.getResultDetail(challenge_id, userInfo.getId());
+        Map<String, Object> summaryData = challengeService.getSummaryData(challenge_id, challenge_id);
+
+
+        model.addAttribute("challengeDto", resultDetail.get("challengeInfo")); // 챌린지 정보
+        model.addAttribute("userInfo", userInfo); // 유저 정보
+        model.addAttribute("participantCount", summaryData.get("participantCount")); // 참가자 수
+        model.addAttribute("completed_count", summaryData.get("completed_count")); // 달성률 100 참가자 수
+        model.addAttribute("incomplete_count", summaryData.get("incomplete_count")); // 달성률 100 참가자 수
+        model.addAttribute("user_reward_amount", summaryData.get("user_reward_amount")); // 유저 상금
+        model.addAttribute("reward_per_winner", summaryData.get("reward_per_winner")); // 유저 상금
+
         return "kmj/ChallengeSummaryPage";
     }
 

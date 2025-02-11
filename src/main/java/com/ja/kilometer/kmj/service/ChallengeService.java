@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -502,6 +503,39 @@ public class ChallengeService {
     challengeSqlMapper.purgeInvalidChallengeEntries();
     challengeSqlMapper.purgeStaleChallengeImages();
     challengeSqlMapper.purgeStaleChallenges();
+  }
+
+  // 결과 페이지 출력
+  public Map<String, Object> getSummaryData(int challenge_id, int user_id){
+    Map<String, Object> result = new HashMap<>();
+
+    // 참가자 수
+    List<Map<String, Object>> participantCounts = challengeSqlMapper.getAllParticipantCounts();
+    int participantCount = participantCounts.stream()
+        .filter(count -> ((Number) count.get("challenge_id")).intValue() == challenge_id) // Long -> int 변환
+        .map(count -> ((Number) count.get("participant_count")).intValue()) // Long -> int 변환
+        .findFirst()
+        .orElse(0);
+    
+    // 달성률에 따른 참가자수
+    Map<String, Object> completedData = challengeSqlMapper.getCompletedParticipantsCount(challenge_id, user_id);
+    int completedCount  = ((Number) completedData.get("completed_count")).intValue();
+    int incompleteCount = ((Number) completedData.get("incomplete_count")).intValue();
+    
+    // 100 달성자 1명당 보상
+    Map<String, Object> completedPlayer = challengeSqlMapper.getTotalLostEntryPoints(challenge_id);
+    // 정수 변환
+    int rewardPerWinner = new BigDecimal(completedPlayer.get("reward_per_winner").toString())
+      .setScale(0, RoundingMode.DOWN) // 소수점 버림
+      .intValue();
+
+    result.put("participantCount", participantCount); //참가자 수
+    result.put("completed_count", completedCount); // 달성률 100 참가자 수
+    result.put("incomplete_count", incompleteCount); // 미달성 참가자 수
+    result.put("user_reward_amount", completedData.get("user_reward_amount")); //유저 상금
+    result.put("reward_per_winner", rewardPerWinner); //1인당 상금
+  
+    return result;
   }
 
 }

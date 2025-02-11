@@ -43,25 +43,17 @@
         .custom-modal-body {
             display: flex;
             justify-content: center;
-            /* 가로 중앙 정렬 */
             align-items: center;
-            /* 세로 중앙 정렬 */
             text-align: center;
-            /* 텍스트 정렬 */
             height: 3.75rem;
-            /* 본문 높이 조정 */
         }
 
         .join-modal-body {
             display: flex;
             justify-content: center;
-            /* 가로 중앙 정렬 */
             align-items: center;
-            /* 세로 중앙 정렬 */
             text-align: center;
-            /* 텍스트 정렬 */
             height: 1.25rem;
-            /* 본문 높이 조정 */
             color: gray;
         }
 
@@ -78,7 +70,6 @@
             display: flex;
             justify-content: center;
             padding-top: 0.625rem;
-            /* 위쪽 여백 */
         }
 
         .join-btn,
@@ -89,9 +80,7 @@
             border-radius: 0.938rem;
             border: none;
             width: 90%;
-            /* 버튼의 고정된 너비 */
             height: 2.813rem;
-            /* 버튼의 고정된 높이 */
         }
 
         /* 모달 버튼 */
@@ -100,7 +89,6 @@
             justify-content: center;
             gap: 0.625rem;
             padding-top: 0.625rem;
-            /* 위쪽 여백 */
         }
 
         .cancel-btn,
@@ -109,9 +97,7 @@
             border: none;
             border-radius: 0.938rem;
             width: 9.375rem;
-            /* 버튼의 고정된 너비 */
             height: 3.125rem;
-            /* 버튼의 고정된 높이 */
             cursor: pointer;
         }
 
@@ -133,45 +119,33 @@
 
         .my-box,
         .player-box {
-            height: 49px;
-            /* 박스 높이를 49px로 고정 */
-            display: flex;
-            /* 내용 정렬을 위해 flex 사용 */
-            align-items: center;
-            /* 세로 정렬 */
+            height: 3.063rem;
+            display: flex; 
+            align-items: center; 
         }
 
         .my-box {
             background-color: #6F14DC;
             border: none;
-            border-radius: 10px;
-            padding: 10px 10px;
-            /* 내부 여백 추가 */
-            margin: 10px 10px;
-            /* 박스 상하 여백 추가 */
-            color: white;
-            /* 텍스트 색상 변경 (바탕색과 대비되게) */
-            height: 49px;
-            /* 높이를 49px로 고정 */
+            border-radius: 0.625rem;
+            padding: 0.625rem 0.625rem; /* 내부 여백 추가 */
+            margin: 0.625rem 0.625rem; /* 박스 상하 여백 추가 */
+            color: white; 
+            height: 3.063rem; 
         }
 
         .my-box .col-auto {
-            max-width: 50%;
-            /* 닉네임 영역의 최대 너비 제한 */
-            word-wrap: break-word;
-            /* 닉네임 줄바꿈 */
+            max-width: 50%; /* 닉네임 영역 최대 너비 제한 */
+            word-wrap: break-word; /* 닉네임 줄바꿈 */
         }
 
         .player-box {
             background-color: rgb(235, 233, 233, 0.36);
             border: none;
-            border-radius: 10px;
-            padding: 10px 10px;
-            /* 내부 여백 추가 */
-            margin: 10px 10px;
-            /* 박스 상하 여백 추가 */
+            border-radius: 0.625rem;
+            padding: 0.625rem 0.625rem; 
+            margin: 0.625rem 0.625rem; 
             color: black;
-            /* 텍스트 색상 변경 (바탕색과 대비되게) */
         }
 
         /* 전체 화면 모달 */
@@ -191,21 +165,18 @@
 
         .fullscreen-content {
             width: 100%;
-            max-width: 600px;
-            /* .container-mv의 max-width와 동일하게 설정 */
+            max-width: 37.5rem; /* .container-mv의 max-width와 동일하게 설정 */
             height: 100%;
             background-color: #fff;
             border-radius: 0;
-            overflow-y: auto;
-            /* 상하 스크롤 가능 */
-            overflow-x: hidden;
-            /* 좌우 스크롤 불가 */
+            overflow-y: auto; /* 상하 스크롤 가능 */
+            overflow-x: hidden; /* 좌우 스크롤 불가 */
         }
 
         .join .x-btn {
             position: absolute;
-            top: 10px; /* 위에서 10px */
-            right: 10px; /* 오른쪽에서 10px */
+            top: 0.625rem;
+            right: 0.625rem;
         }
     </style>
 
@@ -262,25 +233,25 @@
                 },
                 body: "challenge_id=" + encodeURIComponent(challenge_id)
             })
-            .then(response => response.json()) // 서버에서 JSON 응답 받음
+            .then(response => response.json()) 
             .then(data => {
-                console.log("[DEBUG] 서버 응답 데이터:", data); // 서버 응답 확인
+                console.log("[DEBUG] 서버 응답 데이터:", data); 
 
                 if (data.result === "success") {
-                    alert("챌린지 개설이 취소되었습니다."); // 성공 메시지 출력
+                    alert("챌린지 개설이 취소되었습니다."); 
 
                     // 챌린지 삭제 여부 확인 후 이동 처리
                     if (data.data && typeof data.data.challengeDeleted !== "undefined") {
                         if (data.data.challengeDeleted) {
                             console.log("[DEBUG] 챌린지가 삭제됨 → 메인 페이지로 이동");
-                            window.location.href = "/challenge/mainPage"; // 챌린지 목록 페이지로 이동
+                            window.location.href = "/challenge/mainPage"; 
                         } else {
                             console.log("[DEBUG] 챌린지가 남아 있음 → 새로고침");
                             window.location.reload(); // 챌린지가 남아 있다면 현재 페이지 새로고침
                         }
                     } else {
                         console.error("[ERROR] challengeDeleted 값이 응답에 없음! 데이터:", data);
-                        window.location.reload(); // 예외처리로 안전하게 새로고침
+                        window.location.reload(); // 예외처리, 새로고침
                     }
                 } else {
                     alert(data.reason); // 실패 시, 이유 출력
@@ -314,7 +285,6 @@
             })
         }
 
-
     </script>
 </head>
 
@@ -325,37 +295,34 @@
             <button class="detail-back-btn" type="button" onclick="history.back()">
                 <i class="bi bi-chevron-left"></i>
             </button>
-            <img th:src="${challengeImageDto.challenge_image_url}" style="padding: 0%; width: 100%; height: 18.75rem;">
-            <div class="col info-overlay">
-                <div class="row py-3 info-box align-items-center">
-                    <div class="col-1 icon-column">
-                        <i class="bi bi-p-circle-fill fs-1-0" style="color: #6F14DC;"></i>
-                        <i class="bi bi-clock-fill fs-1-0" style="color: #6F14DC;"></i>
-                    </div>
-                    <div class="col-7 text-column">
-                        <div>총 누적</div>
-                        <div>평균 공부시간</div>
-                    </div>
-                    <div class="col-4 text-end-column">
-                        <div th:text="${challengeDto.total_points} + ' P'"></div>
-                        <div>00h 00m</div>
-                    </div>
-                </div>
-            </div>
+            <img 
+                th:src="${challengeImageDto.challenge_image_url}" 
+                style="padding: 0%; width: 100%; height: 18.75rem;"
+            />
         </div>
-        <div class="row mt-5"></div>
-        <div class="row mt-4">
-            <div class="col d-flex align-items-center gap-2" style="padding-left: 0.938rem; padding-right: 0.938rem;">
+        <div class="row mt-3">
+            <div 
+                class="col d-flex align-items-center gap-2" 
+                style="padding-right: 0.938rem;"
+                >
                 <button type="button" class="detail-type-btn">
                     <i class="bi bi-calendar-check-fill" style="padding: 0.063rem;"></i>
-                    <span th:if="${challengeDto.challenge_type == 'daily'}"
+                    <span 
+                        th:if="${challengeDto.challenge_type == 'daily'}"
                         th:text="'매일 ' + ${challengeDto.daily_target_hours} + '시간'">
                     </span>
-                    <span th:if="${challengeDto.challenge_type == 'total'}"
+                    <span 
+                        th:if="${challengeDto.challenge_type == 'total'}"
                         th:text="'총 ' + ${challengeDto.total_target_hours} + '시간'">
                     </span>
                 </button>
-                <button class="detail-point-btn" th:text="'참가비 ' + ${challengeDto.entry_points} + ' P'">
+                <button 
+                    class="detail-point-btn" 
+                    th:text="'총 누적 ' + ${challengeDto.total_points} + ' P'">
+                </button>
+                <button 
+                    class="detail-point-btn" 
+                    th:text="'참가비 ' + ${challengeDto.entry_points} + ' P'">
                 </button>
                 <div class="ms-auto fs-0-7 fw-bold" style="color: gray;" th:if="${d_day > 0}">
                     <span th:text="'시작 ' + ${d_day} + '일 전'"></span>
@@ -363,25 +330,43 @@
             </div>
         </div>
         <div class="row mt-3" style="padding-left: 0.313; padding-right: 0.313;">
-            <div class="col-12 fw-bold fs-0-8" style="height: 1.75rem;" th:text="${challengeDto.challenge_title}">
+            <div 
+                class="col-12 fw-bold fs-0-8" 
+                style="height: 1.75rem;" 
+                th:text="${challengeDto.challenge_title}">
             </div>
-            <div class="col-12 fw-normal fs-0-6" style="color: gray; height: 1.75rem;" th:text="|${#dates.format(challengeDto.start_date, 'yyyy.MM.dd (E)')}
-                             - ${#dates.format(challengeDto.end_date, 'yyyy.MM.dd (E)')}|">
+            <div 
+                class="col-12 fw-normal fs-0-6" 
+                style="color: gray; height: 1.75rem;" 
+                th:text="|${#dates.format(challengeDto.start_date, 'yyyy.MM.dd (E)')}
+                        - ${#dates.format(challengeDto.end_date, 'yyyy.MM.dd (E)')}|">
             </div>
-            <pre class="col-10 fw-normal fs-0-7" style="font-family: inherit; white-space: pre-line;"
+            <pre 
+                class="col-10 fw-normal fs-0-7" 
+                style="font-family: inherit; white-space: pre-line;"
                 th:text="${challengeDto.challenge_content}">
-                </pre>
+            </pre>
         </div>
 
         <!-- 참가중일 때 템플릿 -->
         <div class="fixed-bottom bottom-fix gap-3" th:if="${isParticipating}">
-            <button class="player-count-btn" onclick="openParticipantModal()"
+            <button 
+                class="player-count-btn" 
+                onclick="openParticipantModal()"
                 th:text="'참가자 ' + ${participantCount} + '명'">
             </button>
-            <button class="player-cancel-btn" th:if="${isOwner}" onclick="openModal()" th:attr="data-challenge-id=${challengeDto.id}">
+            <button 
+                class="player-cancel-btn" 
+                th:if="${isOwner}" 
+                onclick="openModal()" 
+                th:attr="data-challenge-id=${challengeDto.id}">
                 개설 취소
             </button>
-            <button class="player-cancel-btn" th:unless="${isOwner}" onclick="openModal()" th:attr="data-challenge-id=${challengeDto.id}">
+            <button 
+                class="player-cancel-btn" 
+                th:unless="${isOwner}" 
+                onclick="openModal()" 
+                th:attr="data-challenge-id=${challengeDto.id}">
                 참가 취소
             </button>
         </div>
@@ -390,16 +375,24 @@
                 <div class="modal-header">
                     <span class="fs-1-1">챌린지 참가 취소</span>
                 </div>
-                <div class="fs-0-9 custom-modal-body" id="modalMessage"
+                <div 
+                    class="fs-0-9 custom-modal-body" 
+                    id="modalMessage"
                     th:text="'+' + ${challengeDto.entry_points} + ' P'">
                 </div>
                 <div class="cancel-modal-footer">
                     <button class="cancel-btn" onclick="closeModal()">취소</button>
-                    <button class="confirm-btn" th:if="${isOwner}" onclick="cancelParticipation(this)"
+                    <button 
+                        class="confirm-btn" 
+                        th:if="${isOwner}" 
+                        onclick="cancelParticipation(this)"
                         th:attr="data-challenge-id=${challengeDto.id}">
                         확인
                     </button>
-                    <button class="confirm-btn" th:unless="${isOwner}" onclick="withdrawParticipation(this)"
+                    <button 
+                        class="confirm-btn" 
+                        th:unless="${isOwner}" 
+                        onclick="withdrawParticipation(this)"
                         th:attr="data-challenge-id=${challengeDto.id}">
                         확인
                     </button>
@@ -409,10 +402,15 @@
 
         <!-- 참가 이전 템플릿 : -->
         <div class="fixed-bottom bottom-fix gap-3" th:if="!${isParticipating}">
-            <button class="player-count-btn" onclick="openParticipantModal()" 
+            <button 
+                class="player-count-btn" 
+                onclick="openParticipantModal()" 
                 th:text="'참가자 ' + ${participantCount} + '명'">
             </button>
-            <button class="player-join-btn" onclick="openModal()" th:text="'참가 ' + ${challengeDto.entry_points} + ' P'">
+            <button 
+                class="player-join-btn" 
+                onclick="openModal()" 
+                th:text="'참가 ' + ${challengeDto.entry_points} + ' P'">
             </button>
         </div>
         <div class="custom-modal" id="cancelModal">
@@ -426,10 +424,18 @@
                         챌린지 참가에 필요한 포인트가 부족해요.
                     </span>
                     <div class="row d-flex align-items-center join-challenge-summary">
-                        <div class="col fs-0-6 fw-bold" style="padding-left: 0.6rem;">보유 포인트</div>
-                        <img src="/kmj/image/coin.png" alt=""
-                            style="width: 2rem; height: 1.3rem; padding: 0rem 0.313rem;">
-                        <div class="col-auto text-end fs-0-6 fw-semibold"
+                        <div 
+                            class="col fs-0-6 fw-bold" 
+                            style="padding-left: 0.6rem;">
+                            보유 포인트
+                        </div>
+                        <img 
+                            src="/kmj/image/coin.png" 
+                            alt="챌린지 이미지"
+                            style="width: 2rem; height: 1.3rem; padding: 0rem 0.313rem;"
+                        />
+                        <div 
+                            class="col-auto text-end fs-0-6 fw-semibold"
                             style="color: #6F14DC; padding-left: 0.3rem; padding-right: 0.6rem;"
                             th:text="${#numbers.formatInteger(currentPoint, 3, 'COMMA')} + ' P'">
                         </div>
@@ -453,25 +459,40 @@
                 <div class="row join-challenge-summary">
                     <div class="d-flex align-items-center">
                         <div class="col-3 fs-0-6 fw-bold" style="padding-left: 0.8rem;">보유 포인트</div>
-                        <img src="/kmj/image/coin.png" alt=""
-                            style="width: 2rem; height: 1.3rem; padding: 0rem 0.313rem;">
-                        <div class="col-7 text-end fs-0-6 fw-semibold"
+                        <img 
+                            src="/kmj/image/coin.png" 
+                            alt="챌린지 이미지"
+                            style="width: 2rem; height: 1.3rem; padding: 0rem 0.313rem;"
+                            >
+                        <div 
+                            class="col-7 text-end fs-0-6 fw-semibold"
                             style="color: #6F14DC; padding-left: 0.3rem; padding-right: 0rem;"
                             th:text="${#numbers.formatInteger(currentPoint, 3, 'COMMA')} + ' P'">
                         </div>
                     </div>
                     <div class="d-flex align-items-center">
-                        <div class="col-3 fs-0-6 fw-bold" style="padding-left: 0.8rem;">필요 포인트</div>
-                        <img src="/kmj/image/coin.png" alt=""
-                            style="width: 2rem; height: 1.3rem; padding: 0rem 0.313rem;">
-                        <div class="col-7 text-end fs-0-6 fw-semibold"
+                        <div 
+                            class="col-3 fs-0-6 fw-bold" 
+                            style="padding-left: 0.8rem;">
+                            필요 포인트
+                        </div>
+                        <img 
+                            src="/kmj/image/coin.png" 
+                            alt="챌린지 이미지"
+                            style="width: 2rem; height: 1.3rem; padding: 0rem 0.313rem;"
+                        />
+                        <div 
+                            class="col-7 text-end fs-0-6 fw-semibold"
                             style="color: #6F14DC; padding-left: 0.3rem; padding-right: 0rem;"
                             th:text="${#numbers.formatInteger(challengeDto.entry_points, 3, 'COMMA')} + ' P'">
                         </div>
                     </div>
                 </div>
                 <div class="join-modal-footer" th:unless="${currentPoint lt challengeDto.entry_points}">
-                    <button class="join-btn" th:attr="data-challenge-id=${challengeDto.id}" onclick="joinChallenge()">
+                    <button 
+                        class="join-btn" 
+                        th:attr="data-challenge-id=${challengeDto.id}" 
+                        onclick="joinChallenge()">
                         참가하기
                     </button>
                 </div>
@@ -485,46 +506,57 @@
                 <!-- 헤더 -->
                 <div class="row mt-2 modal-header">
                     <div class="col text-end">
-                        <button class="x-btn" onclick="closeParticipantModal()" style="border: none; background: none;">
+                        <button 
+                            class="x-btn" 
+                            onclick="closeParticipantModal()" 
+                            style="border: none; background: none;"
+                            >
                             <i class="bi bi-x-lg x-icon"></i>
                         </button>
                     </div>
                     <div class="row mt-3">
-                        <div class="col text-center fw-bold fs-1-0" th:text="'참가자 ' + ${participantCount} + '명 대기중'">
+                        <div 
+                            class="col text-center fw-bold fs-1-0" 
+                            th:text="'참가자 ' + ${participantCount} + '명 대기중'">
                         </div>
                     </div>
                     <div class="row ms-2 me-2 mt-4 fs-0-8 fw-medium">
-                        <div class="col text-start" style="color: gray;">닉네임</div>
-                        <div class="col text-end" style="color: gray;">평균 공부시간</div>
+                        <!-- <div class="col text-start" style="color: gray;">닉네임</div> -->
                     </div>
                     <!-- 본문 -->
                     <div class="row">
                         <div th:each="participant : ${participantList}">
-                            <div class="row mt-1 d-flex align-items-center"
-                                th:classappend="${participant.isCreator} ? 'my-box fw-medium' : 'player-box fw-medium'">
-                                <div class="col-auto text-center fs-0-6 fw-bold" style="padding-right: 5px;"
+                            <div 
+                                class="row mt-1 d-flex align-items-center"
+                                th:classappend="${participant.isCreator} ? 'my-box fw-medium' : 'player-box fw-medium'"
+                                >
+                                <div 
+                                    class="col-auto text-center fs-0-6 fw-bold" 
+                                    style="padding-right: 0.313rem;"
                                     th:text="${participant.nickname}">
                                 </div>
-                                <div class="col-1 text-center" style="padding: 0px" th:if="${participant.isCreator}">
-                                    <img src="/kmj/image/crown-icon.png"
-                                        style="width: 1.5rem; height: 1.5rem; padding: 0px">
+                                <div 
+                                    class="col-1 text-center" 
+                                    style="padding: 0rem" 
+                                    th:if="${participant.isCreator}"
+                                    >
+                                    <img 
+                                        src="/kmj/image/crown-icon.png"
+                                        style="width: 1.5rem; height: 1.5rem; padding: 0rem"
+                                    />
                                 </div>
-                                <div class="col text-end fs-0-6 fw-normal">00h 00m</div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-
         </div>
+    </div>
 
-
-
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
-        </script>
-
-        
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
+    </script>
+    
 </body>
 
 </html>
