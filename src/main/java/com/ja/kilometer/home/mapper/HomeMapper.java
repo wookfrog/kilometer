@@ -9,6 +9,7 @@ import com.ja.kilometer.jwm.dto.ParentUserDto;
 import com.ja.kilometer.kdy.dto.AttendanceLogDto;
 import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.kdy.dto.UserPointDto;
+import com.ja.kilometer.lhr.dto.KiloTalkComment;
 import com.ja.kilometer.lhr.dto.UserKiloTalk;
 import com.ja.kilometer.psh.dto.StudyCafeDto;
 
@@ -64,5 +65,8 @@ public interface HomeMapper {
     // 킬로토그 삭제 
     void removekiloTalk(int id);
     
-    void createKiloTalk(@Param("id")int id, @Param("likeNo") int likeNo);
+    // 댓글 생성
+    int createComment(KiloTalkComment comment);
+    // 댓글 리스트
+    List<KiloTalkComment> getCommentList(int id);
 }

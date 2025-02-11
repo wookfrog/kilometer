@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -15,6 +16,7 @@ import com.ja.kilometer.home.service.HomeService;
 import com.ja.kilometer.jwm.dto.RestResponseDto;
 import com.ja.kilometer.kdy.dto.AttendanceLogDto;
 import com.ja.kilometer.kdy.dto.UserDto;
+import com.ja.kilometer.lhr.dto.KiloTalkComment;
 import com.ja.kilometer.lhr.dto.StaffDto;
 import com.ja.kilometer.lhr.service.StaffService;
 import com.ja.kilometer.psh.dto.StudyCafeAdminDto;
@@ -268,6 +270,58 @@ public class RestStaffController {
         UserDto userInfo = getSessionUserInfo(session);
         responseDto.add("point", homeService.getPointListUserId(userInfo.getId()));
         responseDto.setResult("success");
+        return responseDto;
+    }
+
+    /**
+     * 댓글 등록
+     * @param session
+     * @param postId
+     * @param comment
+     * @return
+     */
+    @RequestMapping("registerComment")
+    public RestResponseDto registerComment(HttpSession session, @RequestBody KiloTalkComment params) {
+        RestResponseDto responseDto = new RestResponseDto();
+        UserDto userInfo = getSessionUserInfo(session);
+        
+        
+        if (userInfo != null) {
+            params.setUser_id(userInfo.getId());
+            boolean result = homeService.createComment(params);
+            
+            if (result) {
+                responseDto.setResult("success");
+                responseDto.setMessage("댓글이 등록되었습니다.");
+            } else {
+                responseDto.setResult("fail");
+                responseDto.setMessage("댓글 등록에 실패했습니다.");
+            }
+        } else {
+            responseDto.setResult("fail");
+            responseDto.setMessage("로그인이 필요합니다.");
+        }
+
+        return responseDto;
+    }
+    
+    /**
+     * 댓글 리스트
+     * @param postId
+     * @return
+     */
+    @RequestMapping("getCommentList")
+    public RestResponseDto getCommentList(@RequestParam("id") int postId) {
+        RestResponseDto responseDto = new RestResponseDto();
+
+        List<Map<String, Object>> comments = homeService.getCommenList(postId);
+        if (comments != null && !comments.isEmpty()) {
+            responseDto.add("comments", comments);
+            responseDto.setResult("success");
+        } else {
+            responseDto.setResult("fail");
+            responseDto.setMessage("No comments found for the given post ID.");
+        }
         return responseDto;
     }
     

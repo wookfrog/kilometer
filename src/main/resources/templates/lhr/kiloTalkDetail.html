@@ -189,9 +189,16 @@
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <script>
-        let url = new URL(window.location.href);
-        let segment = url.pathname.split("/");
-        const lastSegment =segment[segment.length-1];
+        let url = null;
+        let segment = null;
+        const lastSegment = null;
+        window.addEventListener("DOMContentLoaded", async ()=>{
+            url = new URL(window.location.href);
+            segment = url.pathname.split("/");
+            lastSegment =segment[segment.length-1];
+            await getCommentList();
+
+        })
         console.log(segment)
         console.log(lastSegment)
 
@@ -201,12 +208,21 @@
                 alert("댓글을 확인 해주세요");
                 return;
             }
-
+            fetch(`/api/staff/registerComment`,{
+                method:"POST",
+                headers:{
+                    "Content-Type" : "application/json"
+                },
+                body:JSON.stringify({comment})
+            })
 
         }
 
-        function getCommentList(){
-
+        // 댓글리스트
+        async function getCommentList(){
+            const r = await fetch(`/api/staff/getCommentList?id=${lastSegment}`);
+            const response = await r.json();
+            
         }
 
 

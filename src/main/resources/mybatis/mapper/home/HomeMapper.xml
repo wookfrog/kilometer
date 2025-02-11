@@ -215,6 +215,43 @@
         WHERE   id = #{id}
     </update>
 
-    <select id="getLikeList" resultType="com.ja.kilometer.lhr.dto.UserKiloTalk">
+    <!-- 좋아요 리스트 -->
+    <select id="getLikeList" resultType="com.ja.kilometer.lhr.dto.KiloTalkLike">
+        SELECT  *
+        FROM    kilo_talk_like
+        WHERE   id = #{id}
     </select>
+
+    <!-- 좋아요 생성 -->
+    <insert id="createLike">
+        INSERT INTO kilo_talk_like(user_id,talk_like)
+        VALUES(#{userId},#{talkLike})
+    </insert>
+
+    <!-- 좋아요 삭제 -->
+    <delete id="removeLike">
+        DELETE  kilo_talk_like
+        WHERE   id = #{id}
+        AND     user_id = #{userId}
+    </delete>
+
+    <!-- 댓글 생성 -->
+    <insert id="createComment">
+        INSERT INTO kilo_talk_comment(kilo_talk_id, user_id, comment)
+        VALUES(#{kilo_talk_id},#{user_id},#{comment})
+    </insert>
+
+    <!-- 댓글리스트 -->
+    <select id="getCommentList" resultType="com.ja.kilometer.lhr.dto.KiloTalkComment">
+        SELECT  *
+        FROM    kilo_talk_comment
+        WHERE   kilo_talk_id = #{id}
+    </select>
+
+    <!-- 댓글삭제 -->
+    <update id="removeComment">
+        UPDATE kilo_talk_comment
+        SET     is_deleted = true
+        WHERE   id = #{id}
+    </update>
 </mapper>

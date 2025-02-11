@@ -13,6 +13,7 @@ import com.ja.kilometer.jwm.dto.ParentUserDto;
 import com.ja.kilometer.kdy.dto.AttendanceLogDto;
 import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.kdy.dto.UserPointDto;
+import com.ja.kilometer.lhr.dto.KiloTalkComment;
 import com.ja.kilometer.lhr.dto.UserKiloTalk;
 import com.ja.kilometer.psh.dto.StudyCafeDto;
 
@@ -195,5 +196,29 @@ public class HomeService {
         map.put("talkDetail", homeMapper.getKiloTalkDetail(id));
         
         return map;
+    }
+
+    // 댓글 생성
+    public boolean createComment(KiloTalkComment comment){
+        int result = homeMapper.createComment(comment);
+        return result > 0 ? true : false;
+    }
+
+    // 댓글 리스트 가져오기
+    public List<Map<String,Object>> getCommenList(int id){
+        List<Map<String,Object>> list = new ArrayList<>();
+        List<KiloTalkComment> comments = homeMapper.getCommentList(id);
+
+        for(KiloTalkComment comment : comments){
+            Map<String,Object> map = new HashMap<>();
+            int user_id = comment.getUser_id();
+            UserDto userDto = homeMapper.findById(user_id);
+            map.put("comment", comment);
+            map.put("userDto",userDto);
+
+            list.add(map);
+        }
+
+        return list;
     }
 }
