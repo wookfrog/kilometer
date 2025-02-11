@@ -79,7 +79,7 @@
         </div>
         <div class="row py-4">
             <div class="col fs-0-8">
-                <i class="bi bi-eye text-secondary"></i>
+                <i class="bi bi-binoculars"></i>
                 조회수
                 <span th:text="${kiloTalkDetail.talkDetail.read_count}">0</span>
             </div>
@@ -125,9 +125,9 @@
         </div>
 
         <div class="row py-4 px-2">
-            <div class="col fw-bold fs-0-9">댓글 <span class="text-secondary">3</span></div>
+            <div class="col fw-bold fs-0-9">댓글 <span id="commentCount" class="text-secondary">0</span></div>
         </div>
-        <div class="row d-none">
+        <div class="row d-none" id="commentNull">
             <div class="col">
                 <div class="row">
                     <div class="col-5 mx-auto">
@@ -311,31 +311,39 @@
             const response = await r.json();
             console.log(response);
             const list = response.data.comments;
-
+            const commentNull = document.getElementById("commentNull");
             const commentContainer = document.getElementById("commentContainer");
             commentContainer.innerHTML="";
 
-            for(const e of list){
-                const commentTemplate = document.querySelector(".commentTemplate").cloneNode(true);
-                commentTemplate.classList.remove("d-none");
+            if(response.result == 'success'){
+                commentNull.classList.add("d-none")
+                const commentCount = document.getElementById("commentCount");
+                commentCount.innerText = list.length;
+                
+                for(const e of list){
+                    const commentTemplate = document.querySelector(".commentTemplate").cloneNode(true);
+                    commentTemplate.classList.remove("d-none");
 
-                const nickname = commentTemplate.querySelector(".comment-nickname");
-                nickname.innerText = e.userDto.nickname;
+                    const nickname = commentTemplate.querySelector(".comment-nickname");
+                    nickname.innerText = e.userDto.nickname;
 
-                const comment = commentTemplate.querySelector(".comment-comment");
-                comment.innerText = e.comment.comment;
+                    const comment = commentTemplate.querySelector(".comment-comment");
+                    comment.innerText = e.comment.comment;
 
-                const remove = commentTemplate.querySelector(".comment-removebtn");
-                if(parseInt(userId) === parseInt(e.comment.user_id) ){
-                    remove.classList.remove("d-none");
-                    remove.setAttribute("onclick",`removeCommentBtn(${e.comment.id})`)
-                }else{
-                    remove.classList.add("d-none");
+                    const remove = commentTemplate.querySelector(".comment-removebtn");
+                    if(parseInt(userId) === parseInt(e.comment.user_id) ){
+                        remove.classList.remove("d-none");
+                        remove.setAttribute("onclick",`removeCommentBtn(${e.comment.id})`)
+                    }else{
+                        remove.classList.add("d-none");
+                    }
+
+                    const timeago = commentTemplate.querySelector(".comment-timeago");
+                    timeago.innerText = e.comment.time_ago;
+                    commentContainer.appendChild(commentTemplate);
                 }
-
-                const timeago = commentTemplate.querySelector(".comment-timeago");
-                timeago.innerText = e.comment.time_ago;
-                commentContainer.appendChild(commentTemplate);
+            }else{
+                commentNull.classList.remove("d-none")
             }
             
         }
