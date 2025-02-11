@@ -234,6 +234,7 @@ public class RestReservationController {
         return responseDto;
    
     }
+
     @RequestMapping("satisfaction")
     public RestResponseDto satisfaction(HttpSession session, @RequestBody StudyRoomSatisFactionDto studyRoomSatisFactionDto) {
         UserDto userDto = (UserDto) session.getAttribute("userInfo");
@@ -241,7 +242,22 @@ public class RestReservationController {
         RestResponseDto responseDto = new RestResponseDto();
         reservationService.insertsatisfaction(studyRoomSatisFactionDto);
         responseDto.setResult("success");
-        System.out.println("studyRoomSatisFactionDto >>> " + studyRoomSatisFactionDto);
+        return responseDto;
+    }
+
+    @RequestMapping("hoogieInfoList")
+    public RestResponseDto hoogieInfoList(HttpSession session,
+    @RequestParam(value = "startDate", required = false)String startDate, 
+    @RequestParam(value = "endDate", required = false) String endDate, 
+    @RequestParam(value = "grade", required = false)String grade) {
+
+        System.out.println("startDate >> " + startDate);
+        System.out.println("endDate >> " + endDate);
+        System.out.println("grade >> " + startDate);
+        UserDto userDto = (UserDto) session.getAttribute("userInfo");
+        RestResponseDto responseDto = new RestResponseDto();
+        responseDto.add("hoogieInfoList" , reservationService.hoogieInfoList(startDate, endDate, grade));
+        responseDto.setResult("success");
         return responseDto;
     }
 

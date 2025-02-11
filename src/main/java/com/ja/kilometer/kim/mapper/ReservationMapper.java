@@ -96,5 +96,7 @@ public interface ReservationMapper {
 
     public List<Map<String,Object>> hoogieInfo(int userid);
 
+    public List<Map<String,Object>> hoogieInfoList(@Param("startDate") String startDate , @Param("endDate") String endDate, @Param("grade") String grade);
+
 
 }

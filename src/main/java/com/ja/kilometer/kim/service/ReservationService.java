@@ -405,5 +405,11 @@ public class ReservationService {
         return reservationMapper.hoogieInfo(userid);
     }
 
+    
+    public List<Map<String,Object>> hoogieInfoList(String startDate, String endDate, String grade){
+
+        return reservationMapper.hoogieInfoList(startDate, endDate, grade);
+    }
+
       
 }

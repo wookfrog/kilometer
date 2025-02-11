@@ -15,7 +15,7 @@
         <div class="row">
             <div th:replace="~{home/common/nav::studyCafeSidebar}"></div>
              
-            <div class="col p-4">
+            <div class="col p-4" style="height: 100vh; max-width: 65%; overflow: auto;">
                 <h3 class="mb-4">스터디룸 이용 내역</h3>
 
                 <!-- 날짜 및 유형 선택 -->
@@ -51,10 +51,9 @@
                 <!-- 검색 결과 -->
                 <div id="resultContainer" class="row form-control mt-2 pb-2">
                     <div class="col">
-                        <h5 class="text-muted fw-bold mt-3">검색내역</h5>
-
+                        <h5 class="text-muted fw-bold mt-3">검색내역<span class="fs-0-7 ps-2">* 찾으시는 검색 내역은 날짜순으로 차례대로 출력됩니다.</span></h5> 
                     </div>
-                    <div class="row border-bottom mt-4 fw-bold ms-1">
+                    <div class="row fw-bold border-bottom border-secondary-subtle ms-1 mt-4" style="background-color: rgb(219, 218, 218);">
                         <div class="col  ms-2">
                             이름
                         </div>
@@ -83,16 +82,16 @@
                         <div class="row py-2 border-bottom reservationListWrapper">
                           <div class="col">
                             <div class="row">
-                                <div class="col align-self-center text-start ms-4">
+                                <div class="col align-self-center text-start ms-4 fs-0-8">
                                     <span class="userName">학생이름</span>
                                 </div>
-                                <div class="col align-self-center text-start ms-4">
+                                <div class="col align-self-center text-start ms-4 fs-0-8">
                                     <span class="roomType">호실 유형</span>
                                 </div>
-                                <div class="col align-self-center text-start ms-4">
+                                <div class="col align-self-center text-start ms-4 fs-0-8">
                                     <span class="date">날짜</span>
                                 </div>
-                                <div class="col align-self-center text-start ms-2">
+                                <div class="col align-self-center text-start ms-2 fs-0-8">
                                     <span class="check_in_time">이용시간</span>
                                 </div>
                             </div>

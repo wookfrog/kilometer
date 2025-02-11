@@ -247,10 +247,21 @@
         AND CURRENT_DATE() > date ; 
     </select>
 
-    
-
-
-
-
+    <select id="hoogieInfoList" resultType="map">
+        SELECT srs.id, srs.created_at, sc.name AS cafeName, u.name, u.phone, srs.grade, srs.comment
+        FROM room_reservation rr
+        INNER JOIN study_room sr ON sr.id = rr.studyroom_id 
+        INNER JOIN study_cafe sc ON sc.id = sr.study_cafe_id 
+        INNER JOIN study_room_satisfaction srs ON srs.reservation_id = rr.id 
+        INNER JOIN user u ON u.id = rr.user_id
+        WHERE 1=1
+        <if test='grade != "0"'>
+        and grade = #{grade}
+        </if>
+        <if test="startDate != '' and endDate != ''">
+        AND (srs.created_at BETWEEN #{startDate} AND DATE_ADD(#{endDate}, INTERVAL 1 DAY) - INTERVAL 1 SECOND)
+        </if>
+        ORDER BY srs.id DESC;
+    </select>
 
 </mapper>

@@ -155,6 +155,22 @@ public class ReservatationController {
         return "kim/satisListPage";
     }
 
+    @RequestMapping("noticePage")
+    public String noticePage(){
+
+
+        return "kim/noticePage";
+    }
+
+    @RequestMapping("noticeDetailPage")
+    public String noticeDetailPage(){
+
+
+        return "kim/noticeDetailPage";
+    }
+
+
+
     
 
     
