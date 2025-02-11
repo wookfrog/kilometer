@@ -127,10 +127,19 @@ public class MomsController {
         int parent_id = parentUserDto.getId();
 
         MomChanceDto momChanceDto = momsService.notReceivedMomChance(parent_id);
-
+        MomChanceDto underwayMomchance = momsService.findUnderwayMomchanceByParentId(parent_id);
         if(momChanceDto != null){
+            System.out.println(momChanceDto);
             model.addAttribute("momchance", momChanceDto);
         }
+        if(underwayMomchance != null){
+            System.out.println(underwayMomchance);
+            model.addAttribute("underwayMomchance", underwayMomchance);
+        }
+
+
+
+
 
         model.addAttribute("userInfo",  momsService.userInfoMap(parent_id));
 
@@ -139,6 +148,17 @@ public class MomsController {
 
         return "jwm/moms/momchancePage";
     }
+
+    
+    @RequestMapping("savingHistory")
+    public String savingHistory(@RequestParam("id") int momchanceId){
+
+        return "jwm/moms/savingHistory";
+    }
+
+
+
+
 
     @RequestMapping("appendChild")
     public String appendChild(){

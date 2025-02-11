@@ -67,4 +67,6 @@ public interface MomsSqlMapper {
     public void changeFirstChild(@Param("firstId") int firstId , @Param("id") int id);
     public void deleteUpdateAfterInsert(ParentChildrenDto parentChildrenDto);
 
+    public MomChanceDto findUnderwayMomchanceByParentChildrenId(int parent_children_id);
+
 }

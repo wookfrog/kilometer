@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -15,6 +16,7 @@ import com.ja.kilometer.home.service.HomeService;
 import com.ja.kilometer.jwm.dto.RestResponseDto;
 import com.ja.kilometer.kdy.dto.AttendanceLogDto;
 import com.ja.kilometer.kdy.dto.UserDto;
+import com.ja.kilometer.lhr.dto.KiloTalkComment;
 import com.ja.kilometer.lhr.dto.StaffDto;
 import com.ja.kilometer.lhr.service.StaffService;
 import com.ja.kilometer.psh.dto.StudyCafeAdminDto;
@@ -52,7 +54,7 @@ public class RestStaffController {
         if(userInfo != null){
             userInfo.setAccount_name(null);
             userInfo.setPassword(null);
-            responseDto.add("userInfo",userInfo);
+            responseDto.add("userInfo",homeService.userInfoFindById(userInfo.getId()));
             responseDto.add("kiloReport", homeService.getKiloReportInfo(userInfo.getId()));
         }
 
@@ -85,21 +87,46 @@ public class RestStaffController {
         return responseDto;
     }
 
+    /**
+     * 닉네임 체크
+     * @param nickname
+     * @return
+     */
     @RequestMapping("nicknameCheck")
     public RestResponseDto nicknameCheck(@RequestParam("nickname")String nickname){
         RestResponseDto responseDto = new RestResponseDto();
         boolean isNickname = homeService.isNickname(nickname);
+
         if(isNickname == true){
             responseDto.setResult("success");
             responseDto.setReason("사용할 수 있는 닉네임이에요.");
         }else{
             responseDto.setResult("fail");
             responseDto.setReason("사용할 수 없는 닉네임이에요.");
-
         }
+
+        return responseDto;
+    }
+
+    /**
+     * 닉네임 업데이트
+     * @param nickname
+     * @return
+     */
+    @RequestMapping("updateNickname")
+    public RestResponseDto updateNickname(HttpSession session, @RequestParam("nickname")String nickname){
+        RestResponseDto responseDto = new RestResponseDto();
+        UserDto userInfo = getSessionUserInfo(session);
+        homeService.updateNickname(userInfo.getId(), nickname);
+        responseDto.setResult("success");
+        responseDto.setMessage("닉네임이 변경 되었습니다.");
         return responseDto;
     }
     
+    /**
+     * 스태프 메인화면 대쉬보드
+     * @return
+     */
     @GetMapping("getDashBoard")
     public RestResponseDto getDashBoard(){
         RestResponseDto responseDto = new RestResponseDto();
@@ -204,15 +231,100 @@ public class RestStaffController {
         return responseDto;
     }
 
-    @GetMapping("getCheckinInfo")
+    /**
+     * 체크인 리스트 가져오기
+     * @param session
+     * @return
+     */
+    @GetMapping("getCheckinList")
     public RestResponseDto getCheckinInfo(HttpSession session){
         RestResponseDto responseDto = new RestResponseDto();
         UserDto userInfo = getSessionUserInfo(session);
-        responseDto.add("checkinInfo", homeService.getCheckinInfo(userInfo.getId()));
-        responseDto.setResult("sucess");
+        responseDto.add("checkinInfo", homeService.getCheckinList(userInfo.getId()));
+        responseDto.setResult("success");
+        return responseDto;
+    }
+    
+    /**
+     * 현재 포인트 누적포인트 가져오기기
+     * @param session
+     * @return
+     */
+    @GetMapping("getPoint")
+    public RestResponseDto getPoint(HttpSession session){
+        RestResponseDto responseDto = new RestResponseDto();
+        UserDto userInfo = getSessionUserInfo(session);
+        responseDto.add("point", homeService.getPointUserId(userInfo.getId()));
+        responseDto.setResult("success");
         return responseDto;
     }
 
+    /**
+     * 포인트 내역 리스트
+     * @param session
+     * @return
+     */
+    @GetMapping("getPointList")
+    public RestResponseDto getPointList(HttpSession session){
+        RestResponseDto responseDto = new RestResponseDto();
+        UserDto userInfo = getSessionUserInfo(session);
+        responseDto.add("point", homeService.getPointListUserId(userInfo.getId()));
+        responseDto.setResult("success");
+        return responseDto;
+    }
+
+    /**
+     * 댓글 등록
+     * @param session
+     * @param postId
+     * @param comment
+     * @return
+     */
+    @RequestMapping("registerComment")
+    public RestResponseDto registerComment(HttpSession session, @RequestBody KiloTalkComment params) {
+        RestResponseDto responseDto = new RestResponseDto();
+        UserDto userInfo = getSessionUserInfo(session);
+        
+        
+        if (userInfo != null) {
+            params.setUser_id(userInfo.getId());
+            boolean result = homeService.createComment(params);
+            
+            if (result) {
+                responseDto.setResult("success");
+                responseDto.setMessage("댓글이 등록되었습니다.");
+            } else {
+                responseDto.setResult("fail");
+                responseDto.setMessage("댓글 등록에 실패했습니다.");
+            }
+        } else {
+            responseDto.setResult("fail");
+            responseDto.setMessage("로그인이 필요합니다.");
+        }
+
+        return responseDto;
+    }
+    
+    /**
+     * 댓글 리스트
+     * @param postId
+     * @return
+     */
+    @RequestMapping("getCommentList")
+    public RestResponseDto getCommentList(@RequestParam("id") int postId) {
+        RestResponseDto responseDto = new RestResponseDto();
+
+        List<Map<String, Object>> comments = homeService.getCommenList(postId);
+        if (comments != null && !comments.isEmpty()) {
+            responseDto.add("comments", comments);
+            responseDto.setResult("success");
+        } else {
+            responseDto.setResult("fail");
+            responseDto.setMessage("No comments found for the given post ID.");
+        }
+        return responseDto;
+    }
+    
     private UserDto getSessionUserInfo(HttpSession session){
         return (UserDto)session.getAttribute("userInfo");
     }

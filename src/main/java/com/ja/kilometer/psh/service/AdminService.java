@@ -79,4 +79,12 @@ public class AdminService {
     public List<Map<String, Object>> getReviewsByCafeId(int study_cafe_id) {
         return adminSqlMapper.getReviewsByCafeId(study_cafe_id);
     }
+
+    public int getReviewCountByCafeId(int study_cafe_id) {
+        return adminSqlMapper.getReviewCountByCafeId(study_cafe_id);
+    }
+
+    public Double getAverageRatingByCafeId(int study_cafe_id) {
+        return adminSqlMapper.getAverageRatingByCafeId(study_cafe_id);
+    }
 }

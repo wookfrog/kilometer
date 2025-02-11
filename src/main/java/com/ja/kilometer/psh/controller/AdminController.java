@@ -70,21 +70,30 @@ public class AdminController {
     @RequestMapping("viewCafeDetailPage/{id}")
     public String viewCafeDetailPage(@PathVariable("id") int id, Model model, HttpSession session) {
         Map<String, Object> cafeInfo = adminService.getCafeAndAdminInfo(id);
-
         List<StudyCafeProductDto> productList = adminService.getProducts(id);
-        
+        Double ratingAvg = adminService.getAverageRatingByCafeId(id);
+        int reviewCount = adminService.getReviewCountByCafeId(id);
+        List<Map<String, Object>> reviewList = adminService.getReviewsByCafeId(id);
 
         // model.addAttribute("roomList", reservationService.studyRoomUserList(id));
         model.addAttribute("cafeInfo", cafeInfo);
         model.addAttribute("productList", productList);
         model.addAttribute("ilminRoomList", reservationService.studyRoomList(id));
-        System.out.println(productList);
+        model.addAttribute("reviewCount", reviewCount);
+        model.addAttribute("ratingAvg", ratingAvg);
+        model.addAttribute("reviewList", reviewList);
+
         return "psh/viewCafeDetailPage";
     }
 
-    @RequestMapping("allReviewsPage/{studyCafeId}")
-    public String allReviewsPage(@PathVariable("studyCafeId") int studyCafeId, Model model) {
-        List<Map<String, Object>> reviewList = adminService.getReviewsByCafeId(studyCafeId);
+    @RequestMapping("allReviewsPage/{study_cafe_id}")
+    public String allReviewsPage(@PathVariable("study_cafe_id") int study_cafe_id, Model model) {
+        List<Map<String, Object>> reviewList = adminService.getReviewsByCafeId(study_cafe_id);
+        Double ratingAvg = adminService.getAverageRatingByCafeId(study_cafe_id);
+        int reviewCount = adminService.getReviewCountByCafeId(study_cafe_id);
+
+        model.addAttribute("reviewCount", reviewCount);
+        model.addAttribute("ratingAvg", ratingAvg);
         model.addAttribute("reviewList", reviewList);
         return "psh/allReviewsPage";
     }
@@ -93,7 +102,6 @@ public class AdminController {
     public String paymentPage(@PathVariable("productId") int productId, Model model, HttpSession session) {
         Map<String, Object> productAndCafeInfo = adminService.getProductAndCafeInfoByProductId(productId);
         StudyCafeProductDto product = adminService.getProductById(productId);
-
         UserDto userInfo = (UserDto) session.getAttribute("userInfo");
 
         model.addAttribute("productName", product.getProduct_description());

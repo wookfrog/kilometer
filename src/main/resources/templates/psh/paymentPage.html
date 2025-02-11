@@ -145,7 +145,7 @@
     <!-- 헤더 영역 -->
     <div class="container-fluid centered-mv p-0">
       <div class="row header-row m-0" style="padding: 0.8rem">
-        <a href="/user/cafeListPage" class="col-1 d-flex align-items-center justify-content-center">
+        <a th:href="@{'/cafe/viewCafeDetailPage/' + ${productAndCafeInfo.study_cafe_id}}" class="col-1 d-flex align-items-center justify-content-center">
           <i class="bi bi-arrow-left"></i>
         </a>
         <div class="col d-flex align-items-center justify-content-center header-title">결제</div>

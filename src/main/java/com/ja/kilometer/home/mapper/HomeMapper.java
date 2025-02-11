@@ -9,6 +9,8 @@ import com.ja.kilometer.jwm.dto.ParentUserDto;
 import com.ja.kilometer.kdy.dto.AttendanceLogDto;
 import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.kdy.dto.UserPointDto;
+import com.ja.kilometer.lhr.dto.KiloTalkComment;
+import com.ja.kilometer.lhr.dto.UserKiloTalk;
 import com.ja.kilometer.psh.dto.StudyCafeDto;
 
 @Mapper
@@ -18,9 +20,12 @@ public interface HomeMapper {
     ParentUserDto findByEmailParent(String email);
     // 결제 내역을 조회하면서 유효한 스터디 카페 정보를 가져오는 쿼리
     List<StudyCafeDto> findValidStudyCafesByUserId(int userId);
+    // 아이디로 스터디 카페 정보 가져오기
+    StudyCafeDto getCafeInfo(int studyCafeId);
 
     // 닉네임 중복 유무
     int isNickname(String nickname);
+    void updateNickname(@Param("userId") int userId, @Param("nickname")String nickname);
     // 레벨 업데이트
     void updateLevel(@Param("userId") int userId, @Param("level")int level);
     // 포인트 추가
@@ -44,7 +49,24 @@ public interface HomeMapper {
     // 지난주 나의 평균 공부시간
     Double getAverageStudyTimeLastWeek(int userId);
 
-    //체크인 기록 리스트
+    // 체크인 기록 리스트
     List<AttendanceLogDto> getCheckinList(int userId);
+    // 포인트 가져오기(현재포인트, 누적포인트) 
+    UserPointDto getPointByUserId(int userId);
+    // 포인트 기록 리스트
+    List<UserPointDto> getPointListUserId(int userId);
 
+    // 킬로토크 생성
+    void createKiloTalk(UserKiloTalk kiloTalk);
+    // 킬로토크 리스트
+    List<UserKiloTalk> getKiloTalkList();
+    // 킬로토크 상세 페이지
+    UserKiloTalk getKiloTalkDetail(int id);
+    // 킬로토그 삭제 
+    void removekiloTalk(int id);
+    
+    // 댓글 생성
+    int createComment(KiloTalkComment comment);
+    // 댓글 리스트
+    List<KiloTalkComment> getCommentList(int id);
 }

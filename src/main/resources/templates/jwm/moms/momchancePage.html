@@ -38,6 +38,27 @@
                 transition: transform .1s ease-in-out;
                 transform: translate(0, -50px);
             }
+
+            .rotating-circle {
+            animation: rotate360 3s ease-in-out infinite;  /* 애니메이션 적용 */
+            border-radius: 50%; /* 완전한 원형으로 만들기 */
+            object-fit: cover;
+            
+            }
+           
+
+            @keyframes rotate360 {
+            0% {
+                transform: rotateY(0deg);
+            }
+            50%{
+                transform: rotateY(180deg);
+            }
+
+            100% {
+                transform: rotateY(360deg);
+            }
+            }
            
             
 
@@ -74,7 +95,7 @@
                     </div>
                 </div>
             </div>
-            <div class="row mt-3" th:if="${userInfo.userDto != null and momchance == null}" style="padding-top: 10vh;">
+            <div class="row mt-3" th:if="${userInfo.userDto != null and momchance == null and underwayMomchance == null}" style="padding-top: 10vh;">
                 <div class="col">
                     <div class="card pt-4 pb-3  mx-2 border border-0 rounded-4" style="background-color: #f9f6fd; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
                         <div class="text-center " style="font-size: 0.9em;"><img src="/public/image/home/momchance.jpg" class="img-fluid" style="height: 3em; " alt=""></div>
@@ -88,7 +109,9 @@
                     </div>
                 </div>
             </div>
-            <div class="row mt-3" th:if="${userInfo.userDto != null and momchance != null}" style="padding-top: 10vh;">
+
+
+            <div class="row mt-3" th:if="${userInfo.userDto != null and momchance != null and underwayMomchance == null}" style="padding-top: 10vh;">
                 <div class="col">
                     <div class="card pt-4 pb-3  mx-2 border border-0 rounded-4" style="background-color: #f9f6fd; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
                         <div class="text-center " style="font-size: 0.9em;"><img src="/public/image/home/sendedemo.jpg" class="img-fluid" style="height: 2em; " alt=""></div>
@@ -209,6 +232,46 @@
                 </div>
             </div>
 
+            <div class="row mt-3" th:if="${userInfo.userDto != null and momchance == null and underwayMomchance != null}" style="padding-top: 10vh;">
+                <div class="col">
+
+                    <a th:href="@{./savingHistory(id=${underwayMomchance.id})}" class="text-decoration-none">
+
+                        <div class="card pt-2 pb-4  mx-2 border border-0 rounded-4" style="background-color: #6F14DC; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
+                            <div class="row">
+                                <div class="col text-start ms-2 ">
+                                    <span  class="badge text-body rounded-pill " style="background-color: #ebebeb;color: #6F14DC !important;">진행중</span>
+                                </div>
+    
+                            </div>
+                            <div class="row mt-3 ">
+                                <div class="col text-center text-white fs-07">
+                                    2025.02.01 - 2025.02.02
+                                </div>
+                            </div>
+                            <div class="row mb-1">
+                                <div class="col-5 text-end ms-4">
+                                    <img src="/public/image/home/momchancebungaewhite.jpg" class="img-fluid align-top rounded-5 rotating-circle" style="height: 3rem;" alt="">
+                                </div>
+                                <div class="col-1 text-start" style="margin-left: -1rem;">
+                                    <span class="text-white" style="font-size: 2rem;">x</span>
+                                </div>
+                                <div class="col text-start " style="margin-top: -0.1rem ">
+                                    <span class="text-white align-center" style="font-size: 2.5rem;">5</span>
+                                </div>
+                            </div>
+                            
+                        </div>
+
+                    </a>
+
+                    
+
+                </div>
+            </div>
+
+
+
             <div class="row mt-3">
                 <div class="col">
                     <div class="card py-2  mx-2 border-4 rounded-4 " style="border-color: #ebebeb; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
@@ -220,6 +283,9 @@
                     </div>
                 </div>
             </div>
+
+
+            
             <div class="row mt-2">
                 <div class="col-4  my-auto text-secondary fs-07" >
                     <span class="" id="selectedIntervalMonth">이번달</span>
@@ -329,9 +395,10 @@
 
                 <div  class="row mx-2 mt-2 momchanceHistoryList">
 
-                    <div  class="col border-0 rounded-3 py-3" style="background-color: #e9ecef87;">
+                    <div onclick="savingHistory()"  class="col border-0 rounded-3 py-3" style="background-color: #e9ecef87;">
                         <div class="row">
                             <div class="col  " style="font-size: 0.9rem;" >
+                                <input type="hidden" class="momchanceId">
                                 맘 찬스 x <span class="boosterNum">5</span>  | <span class="receivePoint">0</span>p
     
                             </div>
@@ -384,7 +451,11 @@
                 </div>
               </div>
 
-            
+            <pre>
+
+
+
+            </pre>
 
 
 
@@ -518,10 +589,15 @@
 
                         for(e of response.data.momchanceHistory){
                             const momchanceHistoryListClone =   document.querySelector("#momchaneHistoryTemplate .momchanceHistoryList").cloneNode(true);
+
+                            momchanceHistoryListClone.querySelector(".momchanceId").value= e.id;
                             momchanceHistoryListClone.querySelector(".boosterNum").innerText= e.booster;
                             momchanceHistoryListClone.querySelector(".receivePoint").innerText = e.send_point;
                             momchanceHistoryListClone.querySelector(".acceptanceDate").innerText = e.acceptance_date;
-                            momchanceHistoryListClone.querySelector(".acceptanceDatePlusPeriod")
+                            const date =  new Date(e.acceptance_date);
+                            const plusPeriod =  date.setDate(date.getDate()+ e.period-1);
+                            const formatDate = new Date(plusPeriod);
+                            momchanceHistoryListClone.querySelector(".acceptanceDatePlusPeriod").innerText =`${formatDate.getFullYear()}-${(formatDate.getMonth()+1).toString().padStart(2 , '0')}-${formatDate.getDate().toString().padStart(2 , '0')}` ;
                             listBox.appendChild(momchanceHistoryListClone);
     
                         }
@@ -535,6 +611,16 @@
             }
 
 
+            function savingHistory(){
+                const target = event.target;
+                const parent = target.closest(".momchanceHistoryList");
+
+                console.log(parent.querySelector(".momchanceId").value);
+                window.location.href=`./savingHistory?id=${parent.querySelector(".momchanceId").value}`
+
+
+
+            }
            
 
 

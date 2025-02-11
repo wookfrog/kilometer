@@ -316,7 +316,7 @@
     </style>
   </head>
   <body>
-    <div class="container-fluid centered-mv p-0">
+    <div class="container-fluid container-mv p-0">
       <!-- 헤더 -->
       <div class="row header-row m-0" style="padding: 0.8rem">
         <a href="/user/cafeListPage" class="col-1 d-flex align-items-center justify-content-center">
@@ -328,7 +328,7 @@
     </div>
 
     <!-- 카페 상세 정보 -->
-    <div class="container-fluid centered-mv p-0">
+    <div class="container-fluid container-mv p-0 shadow-sm">
       <div class="row justify-content-center">
         <div class="col-md-8 mb-3">
           <div id="carouselExampleCaptions" class="carousel slide">
@@ -385,13 +385,12 @@
                 <div class="row d-flex">
                   <div class="col align-items-center text-align-center">
                     <i class="bi bi-star-fill text-warning"></i>
-                    <span class="fw-semibold">4.3</span>
-                    <span style="font-size: 0.85em">&nbsp;(6,748)</span>
+                    <span class="fw-semibold" th:text="${ratingAvg}"></span>
+                    <span style="font-size: 0.85em" th:text="|(${reviewCount})|"></span>
                   </div>
                   <!-- 전체보기 링크 부분 -->
                   <div class="col text-end fw-semibold" style="font-size: 0.8em">
-                    <!-- cafeId 등 필요한 파라미터 추가 -->
-                    <a href="/cafe/allReviewsPage" class="text-decoration-none text-dark"> 전체보기<i class="bi bi-chevron-right"></i> </a>
+                    <a th:href="@{'/cafe/allReviewsPage/' + ${cafeInfo.get('id')}}" class="text-decoration-none text-dark"> 전체보기<i class="bi bi-chevron-right"></i> </a>
                   </div>
                 </div>
               </div>
@@ -587,8 +586,7 @@
                         <div class="fw-bold m-0" th:text="${product.product_type}" style="font-size: 1.2em"></div>
 
                         <!-- 남은 좌석 -->
-                        <span class="badge px-3 py-2 rounded-pill" th:if="${product.available_slots > 0}" style="background-color: #f0f0f5; color: #444; font-size: 0.9em"> 🪑 남은 좌석: <span th:text="${product.available_slots}"></span>석 </span>
-                        <span class="badge px-3 py-2 rounded-pill" th:if="${product.available_slots == 0}" style="background-color: #ff4d4d; color: white; font-size: 0.9em"> ❌ 매진 </span>
+                        <span class="badge px-3 py-2 rounded-pill" style="background-color: #f0f0f5; color: #444; font-size: 0.9em"> 🪑 남은 좌석: <span th:text="${product.available_slots}"></span>석 </span>
                       </div>
 
                       <!-- 설명 -->
@@ -600,11 +598,13 @@
 
                         <!-- 버튼 -->
                         <a
-                          th:href="@{/cafe/paymentPage/{productId}(productId=${product.id})}"
+                          th:href="${session.userInfo != null} ? 
+                        @{/cafe/paymentPage/{productId}(productId=${product.id})} : 
+                        @{/home/login}"
                           th:classappend="${product.available_slots == 0} ? 'disabled' : ''"
                           class="btn px-4 py-2 fw-semibold rounded-3"
                           th:style="${product.available_slots == 0} ? 'background-color: #b0b0b0; color: #fff;' : 'background-color: #804fde; color: white;'"
-                          th:text="${product.available_slots == 0} ? '구매 불가' : '구매하기'"
+                          th:text="${product.available_slots == 0} ? '매진' : '구매하기'"
                         >
                         </a>
                       </div>
@@ -621,79 +621,87 @@
               <p>요금제 내용</p>
             </div>
           </div>
+          <!-- 스터디룸 내용 -->
           <div class="tab-pane fade" id="studyroom" role="tabpanel" aria-labelledby="studyroom-tab">
-            <!-- 스터디룸 내용 -->
             <div class="row">
-              <div class="col pt-3 pb-2">
+              <div class="col pt-3 pb-2" th:if="${ilminRoomList == null or #lists.isEmpty(ilminRoomList)}">
                 <h6 class="ms-3">스터디룸</h6>
-                <div class="col" th:if="${ilminRoomList == null or #lists.isEmpty(ilminRoomList)}">
+                <div class="col">
                   <h6 class="mb-1 pt-2 ms-3">* 해당 스터디카페에는 스터디룸이 없습니다.</h6>
                 </div>
               </div>
             </div>
-            <div class="row px-3" th:each="list : ${ilminRoomList}">
-              <div class="col border-top">
-                <div class="row mt-3">
-                  <div class="col-auto">
-                    <h6 class="mb-1" th:text="${list.studyRoomDto.study_room_name}"></h6>
-                  </div>
-                  <div class="col-auto me-auto fs-0-8 p-0">
-                    <span class="badge bg-danger text-white fw-bold text-danger py-1" th:if="${list.studyRoomDto.room_status == '1'}"> 공사중</span>
-                    <span class="badge bg-danger text-white fw-bold text-danger py-1" th:if="${list.studyRoomDto.room_status == '2'}">인테리어중</span>
-                    <span class="badge bg-danger text-white fw-bold text-danger py-1" th:if="${list.studyRoomDto.room_status == '3'}">청소중</span>
-                    <span class="badge bg-success text-white fw-bold py-1" th:if="${list.studyRoomDto.room_status == '4'}">사용가능</span><br />
-                  </div>
-                </div>
-                <div class="row">
-                  <div class="col-8 mt-3" style="font-size: small">
-                    <strong>수용인원</strong>
-                    <p class="mb-1" th:if="${list.studyRoomDto.room_type == '1'}">2-4인실</p>
-                    <p class="mb-1" th:if="${list.studyRoomDto.room_type == '2'}">4-6인실</p>
-                    <p class="mb-1" th:if="${list.studyRoomDto.room_type == '3'}">8인실 이상</p>
-                    <div class="row mb-0">
-                      <strong>편의시설</strong>
-                      <div class="col-auto fs-1-3 px-2 ms-1 mt-1" th:each="amenities : ${list.RoomAmenities}">
-                        <span class="text-primary" th:if="${amenities.amenities_id == 1}">
-                          <i class="bi bi-wifi"></i><br />
-                          <span style="font-size: 0.6rem">WI-FI</span>
-                        </span>
-                        <span class="text-primary" th:if="${amenities.amenities_id == 2}"
-                          ><i class="bi bi-snow"></i><br />
-                          <span style="font-size: 0.6rem">냉난방</span>
-                        </span>
-                        <span class="text-primary" th:if="${amenities.amenities_id == 3}"
-                          ><i class="bi bi-easel"></i><br />
-                          <span style="font-size: 0.6rem">칠판</span>
-                        </span>
-                        <span class="text-primary" th:if="${amenities.amenities_id == 4}"
-                          ><i class="bi bi-projector"></i><br />
-                          <span style="font-size: 0.6rem">프로젝터</span>
-                        </span>
-                        <span class="text-primary" th:if="${amenities.amenities_id == 5}"
-                          ><i class="bi bi-tv"></i><br />
-                          <span style="font-size: 0.6rem" class="ms-1">TV</span>
-                        </span>
-                      </div>
+            <div class="row px-3 mt-3 pt-1 pb-4 px-3" th:each="list : ${ilminRoomList}">
+              <div class="col">
+                <div class="card shadow-sm border-0 rounded-4">
+                  <div class="card-body d-flex flex-column">
+
+                  <div class="row mt-1">
+                    <div class="col-auto">
+                      <h6 class="mb-1" th:text="${list.studyRoomDto.study_room_name}"></h6>
+                    </div>
+                    <div class="col-auto me-auto fs-0-8 p-0">
+                      <span class="badge bg-danger text-white fw-bold text-danger py-1" th:if="${list.studyRoomDto.room_status == '1'}"> 공사중</span>
+                      <span class="badge bg-danger text-white fw-bold text-danger py-1" th:if="${list.studyRoomDto.room_status == '2'}">인테리어중</span>
+                      <span class="badge bg-danger text-white fw-bold text-danger py-1" th:if="${list.studyRoomDto.room_status == '3'}">청소중</span>
+                      <span class="badge bg-success text-white fw-bold py-1" th:if="${list.studyRoomDto.room_status == '4'}">사용가능</span><br />
                     </div>
                   </div>
-                  <div class="col-4 mb-2">
-                    <img th:src="|/images/${list.studyRoomDto.image_link}|" class="img-fluid rounded" style="height: 15vh; width: 22vh; object-fit: cover; margin-top: -3vh" />
+                  <div class="row">
+                    <div class="col-8 mt-3" style="font-size: small">
+                      <strong>수용인원</strong>
+                      <p class="mb-1" th:if="${list.studyRoomDto.room_type == '1'}">2-4인실</p>
+                      <p class="mb-1" th:if="${list.studyRoomDto.room_type == '2'}">4-6인실</p>
+                      <p class="mb-1" th:if="${list.studyRoomDto.room_type == '3'}">8인실 이상</p>
+                      <div class="row mt-2">
+                        <strong>편의시설</strong>
+                        
+                      </div>
+                    </div>
+                    <div class="col-4 mb-2">
+                      <img th:src="|/images/${list.studyRoomDto.image_link}|" class="img-fluid rounded" style="aspect-ratio: 1/1; margin-top: -3vh" />
+                    </div>
                   </div>
-                </div>
-                <div class="row">
-                  <div class="col d-grid my-3">
-                    <button th:if="${session.userInfo != null && list.studyRoomDto.room_status == '4'}" class="btn btn-secondary fw-bold fs-6" id="openButton" th:onclick="openButton([[${list.studyRoomDto.id}]])" style="background-color: #804fde; color: #ffffff; border-color: #dee2e6">
-                      예약하기
-                    </button>
-                    <button th:if="${session.userInfo == null && list.studyRoomDto.room_status != '4' || session.userInfo != null && list.studyRoomDto.room_status != '4'}" class="btn btn-secondary fw-bold fs-6" disabled>예약불가</button>
-                    <p th:if="${session.userInfo == null && list.studyRoomDto.room_status == '4'}" class="fw-bolder">* 로그인 후 예약 가능합니다.</p>
+                  <div class="row" style="margin-top: -0.2rem !important;">
+                    <div class="col-auto fs-1-3 px-2 ms-1 mt-1 text-center" th:each="amenities : ${list.RoomAmenities}">
+                      <span class="text-primary text-center" th:if="${amenities.amenities_id == 1}">
+                        <i class="bi bi-wifi d-block"></i>
+                        <span style="font-size: 0.6rem; display: block;">WI-FI</span>
+                      </span>
+                      <span class="text-primary" th:if="${amenities.amenities_id == 2}"
+                        ><i class="bi bi-snow  d-block"></i>
+                        <span style="font-size: 0.6rem; display: block;" >냉난방</span>
+                      </span>
+                      <span class="text-primary" th:if="${amenities.amenities_id == 3}"
+                        ><i class="bi bi-easel  d-block"></i>
+                        <span style="font-size: 0.6rem; display: block;">칠판</span>
+                      </span>
+                      <span class="text-primary" th:if="${amenities.amenities_id == 4}"
+                        ><i class="bi bi-projector  d-block"></i>
+                        <span style="font-size: 0.6rem; display: block;">프로젝터</span>
+                      </span>
+                      <span class="text-primary" th:if="${amenities.amenities_id == 5}"
+                        ><i class="bi bi-tv  d-block"></i>
+                        <span style="font-size: 0.6rem; display: block;">TV</span>
+                      </span>
+                    </div>
                   </div>
+                  <div class="row  mt-3 mb-1">
+                    <div class="col d-grid">
+                      <button th:if="${session.userInfo != null && list.studyRoomDto.room_status == '4'}" class="btn btn-secondary fw-bold fs-6 reserve-button" id="openButton" th:onclick="openButton([[${list.studyRoomDto.id}]])" style="background-color: #804fde; color: #ffffff; border-color: #dee2e6">
+                        예약하기
+                      </button>
+                      <button th:if="${session.userInfo == null && list.studyRoomDto.room_status != '4' || session.userInfo != null && list.studyRoomDto.room_status != '4'}" class="btn btn-secondary fw-bold fs-6" disabled>예약불가</button>
+                      <p th:if="${session.userInfo == null && list.studyRoomDto.room_status == '4'}" class="fw-bolder">* 로그인 후 예약 가능합니다.</p>
+                      <p class="reserve-message"></p>
+                    </div>
+                  </div>
+
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
       <!--오프캔버스 내용-->
       <div class="offcanvas offcanvas-bottom rounded-top-4" tabindex="-1" id="offcanvasBottom" aria-labelledby="offcanvasBottomLabel" style="height: 80vh">
         <div class="offcanvas-body">
@@ -768,7 +776,7 @@
                 <input type="hidden" id="checkInTime" name="checkInTime" />
                 <input type="hidden" id="checkOutTime" name="checkOutTime" />
                 <input type="hidden" id="alreadyReservedTimes" value="${reservedTimes}" />
-                <button type="button" class="btn bg-primary w-100 text-white" data-bs-toggle="#modal">예약하기</button>
+                <button onclick="JwmupdateValue()" type="button" class="btn bg-primary w-100 text-white" data-bs-toggle="#modal">예약하기</button>
               </form>
             </div>
           </div>
@@ -804,7 +812,7 @@
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <script>
-        let modalInstance = bootstrap.Modal.getOrCreateInstance(document.getElementById('modal'));
+      let modalInstance = bootstrap.Modal.getOrCreateInstance(document.getElementById('modal'));
 
       document.addEventListener('DOMContentLoaded', function () {
         const studyCafeId = getStudyCafeId();
@@ -881,6 +889,7 @@
           if (!selectedDate || !selectedTime) {
             event.preventDefault();
             alert('날짜와 시간을 선택해주세요.');
+            return;
           } else {
             // const modalInstance = new bootstrap.Modal(document.getElementById('staticBackdrop'));
             modalInstance.show();
@@ -908,6 +917,7 @@
             timeSlotButtons.forEach((btn) => btn.classList.remove('active'));
             this.classList.add('active');
             selectedTimeInput.value = this.getAttribute('data-time');
+            // console.log(selectedTimeInput)
           });
         });
       }
@@ -971,9 +981,14 @@
       //일민 스터디룸 예약
       var roomKey = null;
       // 캘린더 스크립트
-      // function reservationRoom() {
-      //   alert("assad");
-      // }
+
+      
+      function reservationRoom() {
+
+
+
+
+      }
 
       document.querySelector('[data-bs-toggle="#modal"]').addEventListener('click', function (event) {
         // 선택된 날짜와 시간 값 가져오기
@@ -984,6 +999,7 @@
         if (!selectedDate || !selectedTime) {
           event.preventDefault(); // 버튼의 기본 동작(모달 열기) 막기
           alert('날짜와 시간을 선택해주세요.');
+          return;
         } else {
           modalInstance.show();
         }
@@ -1046,8 +1062,8 @@
         const currentMonthLabel = document.getElementById('currentMonth');
         const selectedDateInput = document.getElementById('selectedDate');
         const calendarBox = document.getElementById('calendarBox');
-        const timeSlotButtons = document.querySelectorAll('.time-slot-btn');
         const selectedTimeInput = document.getElementById('selectedTime');
+        const timeSlotButtons = document.querySelectorAll('.time-slot-btn');
         const maxSelection = 3;
 
         const now = new Date();
@@ -1087,21 +1103,28 @@
               button.classList.add('bg-primary', 'text-white');
             } else {
               alert(`이용시간은 최대 ${maxSelection}시간까지 가능합니다.`);
+            //  console.log(1);
               return;
             }
-
             const selectedTimes = Array.from(document.querySelectorAll('.time-slot-btn.bg-primary'))
               .map((btn) => parseInt(btn.dataset.time.split(':')[0], 10))
               .sort((a, b) => a - b);
 
             const isContinuous = selectedTimes.every((time, idx, arr) => idx === 0 || time - arr[idx - 1] === 1);
 
+
             if (selectedTimes.length > maxSelection || !isContinuous) {
               alert('이용시간은 최대 3시간까지 가능합니다.');
-              button.classList.remove('bg-primary', 'text-white');
-            }
+              // console.log(2);
+              event.target.click();
+              return;
+              // console.log(event.target);
+            } 
+              selectedTimeInput.value = selectedTimes.join(',');
+              // console.log(selectedTimeInput);
 
-            selectedTimeInput.value = selectedTimes.join(',');
+            
+
           });
         });
 
@@ -1218,7 +1241,6 @@
 
               // 예약된 시간과 비교
               reservedTimes.forEach((reservedTime) => {
-                console.log(reservedTime.reservation_time);
                 if (buttonTime === reservedTime.reservation_time) {
                   // button.disabled = true; // 예약된 시간이면 비활성화
                   // button.style.pointerEvents = 'none'
@@ -1233,37 +1255,83 @@
           });
       }
 
+      function JwmupdateValue(){
+        const buttons = document.querySelector(".time-slot-buttons");
+        const pressbtn= buttons.querySelectorAll(".bg-primary");
+        let asd =[];
+        for( e of pressbtn){
+          // console.log(e.innerText.toString().split(":")[0]);
+          asd.push(e.innerText.toString().split(":")[0]);
+        }
+        // console.log(asd);
 
-      function alreadyReservation(date) {
-        fetch(`/api/studyroom/alreadyReservation?studyroom_id=${roomKey}&date=${date}`)
-          .then((r) => r.json())
-          .then((response) => {
-            const reservedTimes = response.data.reservedTimes;
+        const innertext2= document.getElementById("selectedTime") ;
+        innertext2.value = asd.join(',');
+        // console.log(innertext2);
+        // asd.join(',');
 
-            const timeSlotButtons = document.querySelectorAll('.time-slot-btn');
 
-            timeSlotButtons.forEach((button) => {
-              let buttonTime = button.getAttribute('data-time');
-              buttonTime = buttonTime.split(':')[0]; // 시(hour)만 추출
-
-              reservedTimes.forEach((reservedTime) => {
-                console.log(`Comparing: buttonTime (${buttonTime}) === reservedTime.reservation_time (${reservedTime.reservation_time})`);
-                if (String(buttonTime) === String(reservedTime.reservation_time)) {
-                  button.disabled = true;
-                  button.style.pointerEvents = 'none';
-                  button.classList.add('btn-test');
-                  button.style.cssText = 'background:#e9ecef; color:#abb4bd; position: relative;';
-                }
-              });
-            });
-          });
       }
-      // console.log(response);
-      // });
-      
+
+
+      // // function alreadyReservation(date) {
+      // //   fetch(`/api/studyroom/alreadyReservation?studyroom_id=${roomKey}&date=${date}`)
+      // //     .then((r) => r.json())
+      // //     .then((response) => {
+      // //       const reservedTimes = response.data.reservedTimes;
+
+      // //       const timeSlotButtons = document.querySelectorAll('.time-slot-btn');
+
+      // //       timeSlotButtons.forEach((button) => {
+      // //         let buttonTime = button.getAttribute('data-time');
+      // //         buttonTime = buttonTime.split(':')[0]; // 시(hour)만 추출
+
+      // //         reservedTimes.forEach((reservedTime) => {
+      // //           console.log(`Comparing: buttonTime (${buttonTime}) === reservedTime.reservation_time (${reservedTime.reservation_time})`);
+      // //           if (String(buttonTime) === String(reservedTime.reservation_time)) {
+      // //             button.disabled = true;
+      // //             button.style.pointerEvents = 'none';
+      // //             button.classList.add('btn-test');
+      // //             button.style.cssText = 'background:#e9ecef; color:#abb4bd; position: relative;';
+      // //           }
+      // //         });
+      // //       });
+      // //     });
+      // }
+
       
 
+
+
+
+
+      document.addEventListener("DOMContentLoaded" , function() {
+        fetch("/api/studyroom/reservationCountThreeOut")
+          .then(r => r.json())
+          .then(response => {
+            const reservationCount = response.data.reservationCount;  // 여기서 count는 예약 갯수 값이라고 가정
+            const reserveButtons = document.querySelectorAll(".reserve-button"); // 모든 예약 버튼을 선택
+            const messageContainers = document.querySelectorAll(".reserve-message");  // 메시지를 출력할 공간을 선택
+
+            console.log(messageContainers); // messageContainers 확인
+             // 예약 갯수가 4 이상이면 예약 버튼을 비활성화
+             if (reservationCount >= 3) {
+              reserveButtons.forEach(button => {
+                    button.disabled = true;  // 버튼 비활성화
+                    button.innerHTML = "총 3개의 예약만 가능합니다.";  // 버튼 텍스트 변경
+                });
+
+                // 모든 메시지 컨테이너에 메시지 표시
+                // messageContainers.forEach(message => {
+                //     message.textContent = "* 예약은 3개까지만 가능합니다.";  // 메시지 표시
+                //     message.classList.add("text-danger", "fw-bold", "fw-bolder", "mt-3");  // 메시지 스타일 적용
+                // });
+            }
+          });
+        });
+
+
+      
     </script>
-   
   </body>
 </html>

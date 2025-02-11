@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" th:href="@{/public/css/home/home.css}" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <title>kiloTalkDetail</title>
+  </head>
+  <style>
+    .poinMall-btn {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #6F14DC;
+    --bs-btn-border-color: #6F14DC;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #6f44be;
+    --bs-btn-hover-border-color: #6f44be;
+    --bs-btn-focus-shadow-rgb: 49, 132, 253;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #623ca8;
+    --bs-btn-active-border-color: #623ca8;
+    --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+    padding: 7px 6px 6px 6px;
+    }
+    .fw-bold-5{
+        font-weight: 500 !important;
+    }
+
+    .icon_p{
+        color: #6F14DC;
+    }
+
+    input::placeholder {
+        font-size: 13px; /* placeholder만 크기 변경 */
+    }
+
+  </style>
+  <body>
+    <div class="container-fluid container-mv shadow-sm" style="min-height: 100vh;">
+         <div class="row fixed-top mx-auto py-2 bg-white container-mv">
+            <div onclick="history.back()" class="col-auto me-auto fw-bold align-self-center fs-1-2" style="cursor: pointer;">
+                <i class="fw-bold bi bi-chevron-left"></i>
+            </div>
+        </div>
+        <div class="row py-5"></div>
+        <div class="row">
+            <div class="col-auto">
+                <img class="img-fluid rounded-5" style="background-color: #DCD0F6; width: 3rem;" src="/public/image/home/레오_v3.png" alt="">
+            </div>
+            <div class="col align-self-center" style="margin-left: -10px;">
+                <div class="row fs-0-9 fw-bold">
+                    <div class="col" th:text="${userInfo.nickname}"></div>
+                </div>
+                <div class="row fs-0-7">
+                    <div class="col" th:text="${#dates.format(kiloTalkDetail.talkDetail.created_at,'yyyy-MM-dd HH:mm:ss')}"></div>
+                </div>
+            </div>
+        </div>
+                
+        <div class="row pt-4 fs-0-9 mt-2">
+            <div class="col fw-bold" th:text="${kiloTalkDetail.talkDetail.title}"></div>
+        </div>
+        <div class="row mt-3 fs-0-8">
+            <div class="col" th:text="${kiloTalkDetail.talkDetail.content}" style="white-space: pre-line;"></div>
+        </div>
+        <div class="row py-4">
+            <div class="col fs-0-8">
+                <i class="bi bi-eye text-secondary"></i>
+                조회수
+                <span>0</span>
+            </div>
+        </div>
+        <div class="row px-4 text-center">
+            <div class="col">
+                <img class="img-fluid" src="/public/image/icon/like_icon1.png" alt="" style="width: 3.5rem;">
+            </div>
+            <div class="col">
+                <img class="img-fluid" src="/public/image/icon/like_icon2.png" alt="" style="width: 3.5rem;">
+            </div>
+            <div class="col">
+                <img class="img-fluid" src="/public/image/icon/like_icon3.png" alt="" style="width: 3.5rem;">
+            </div>
+            <div class="col">
+                <img class="img-fluid" src="/public/image/icon/like_icon4.png" alt="" style="width: 3.5rem;">
+            </div>
+            <div class="col">
+                <img class="img-fluid" src="/public/image/icon/like_icon5.png" alt="" style="width: 3.5rem;">
+            </div>
+        </div>
+        <div class="row px-4 text-center fs-0-7">
+            <div class="col"><span class="text-warning">좋아요!</span></div>
+            <div class="col"><span style="color: pink;">설레요</span></div>
+            <div class="col"><span style="color: #6F14DC;">와우!</span></div>
+            <div class="col"><span style="color: rgb(78, 194, 194);">슬퍼요</span></div>
+            <div class="col"><span style="color: rgba(146, 3, 3, 0.945);">화나요</span></div>
+        </div>
+        <div class="row px-4 text-center fs-0-7 pb-3">
+            <div class="col"><span class="text-warning">1</span></div>
+            <div class="col"><span style="color: pink;">1</span></div>
+            <div class="col"><span style="color: #6F14DC;">2</span></div>
+            <div class="col"><span style="color: rgb(78, 194, 194);">3</span></div>
+            <div class="col"><span style="color: rgba(146, 3, 3, 0.945);">1</span></div>
+        </div>
+        <div class="row py-1 bg-body-secondary"></div>
+
+        <div class="row fs-0-7 px-3 pt-3">
+            <div class="col py-2 rounded-3 bg-body-secondary">
+                킬로토크 이용가이드를 확인하고, 댓글을 작성해주세요. <br>
+                <a class="text-dark" href="">킬로토크 이용가이드</a>
+            </div>
+        </div>
+
+        <div class="row py-4 px-2">
+            <div class="col fw-bold fs-0-9">댓글 <span class="text-secondary">3</span></div>
+        </div>
+        <div class="row d-none">
+            <div class="col">
+                <div class="row">
+                    <div class="col-5 mx-auto">
+                        <img class="img-fluid" src="/public/image/home/not_data.png" alt="">
+                    </div>
+                </div>
+                <div class="row text-center mt-2">
+                    <div class="col-auto mx-auto fs-0-8 text-secondary">아직 댓글이 없어요. <br> 가장 먼저 댓글을 남겨보세요.</div>
+                </div>
+            </div>
+        </div>
+        <div class="row px-2 pb-4">
+            <div class="col">
+                <div class="row pb-3 px-2">
+                    <div class="col pb-3 border-bottom">
+                        <div class="row">
+                            <div class="col-auto p-0 align-self-center">
+                                <img class="img-fluid rounded-5" style="background-color: #DCD0F6; width: 2.5rem;" src="/public/image/home/레오_v3.png" alt="">
+                            </div>
+                            <div class="col-auto me-auto align-self-center">
+                                <div class="row">
+                                    <div class="col fw-bold fs-0-9">스터디의KING</div>
+                                </div>
+                                <div class="row">
+                                    <div class="col fs-0-7 text-secondary">몇분전</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2 fs-0-8">
+                            <div class="col-auto align-self-center" style="width: 2.5rem;"></div>
+                            <div class="col">하하하하하하</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row pb-3 px-2">
+                    <div class="col pb-3 border-bottom">
+                        <div class="row">
+                            <div class="col-auto p-0 align-self-center">
+                                <img class="img-fluid rounded-5" style="background-color: #DCD0F6; width: 2.5rem;" src="/public/image/home/레오_v3.png" alt="">
+                            </div>
+                            <div class="col-auto me-auto align-self-center">
+                                <div class="row">
+                                    <div class="col fw-bold fs-0-9">스터디의KING</div>
+                                </div>
+                                <div class="row">
+                                    <div class="col fs-0-7 text-secondary">몇분전</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2 fs-0-8">
+                            <div class="col-auto align-self-center" style="width: 2.5rem;"></div>
+                            <div class="col">하하하하하하</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row py-5"></div>
+        <div class="row pb-4 pt-3 border-top bg-white fixed-bottom container-mv mx-auto px-4">
+            <div class="col mb-2 align-self-center bg-body-secondary py-2 rounded-5">
+                <div class="row">
+                    <div class="col align-self-center">
+                        <input id="comment" name="comment" type="text" class="w-100 border-0 bg-body-secondary" style="outline: 0 !important;" placeholder="댓글을 남겨보세요">
+                    </div> 
+                    <div class="col-auto align-self-center p-0">
+                        <button class="btn rounded-5 p-0 px-2 py-1 me-2" style="background-color: #6F14DC;"><i class="bi bi-arrow-up fw-bold text-white"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+              
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script>
+        let url = null;
+        let segment = null;
+        const lastSegment = null;
+        window.addEventListener("DOMContentLoaded", async ()=>{
+            url = new URL(window.location.href);
+            segment = url.pathname.split("/");
+            lastSegment =segment[segment.length-1];
+            await getCommentList();
+
+        })
+        console.log(segment)
+        console.log(lastSegment)
+
+        function registerComment(){
+            const comment = document.getElementById("comment");
+            if(comment == ""){
+                alert("댓글을 확인 해주세요");
+                return;
+            }
+            fetch(`/api/staff/registerComment`,{
+                method:"POST",
+                headers:{
+                    "Content-Type" : "application/json"
+                },
+                body:JSON.stringify({comment})
+            })
+
+        }
+
+        // 댓글리스트
+        async function getCommentList(){
+            const r = await fetch(`/api/staff/getCommentList?id=${lastSegment}`);
+            const response = await r.json();
+            
+        }
+
+
+    </script>
+    <script th:src="@{/public/js/home.js}"></script>
+  </body>
+</html>

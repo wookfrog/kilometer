@@ -13,6 +13,8 @@ import com.ja.kilometer.jwm.dto.ParentUserDto;
 import com.ja.kilometer.kdy.dto.AttendanceLogDto;
 import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.kdy.dto.UserPointDto;
+import com.ja.kilometer.lhr.dto.KiloTalkComment;
+import com.ja.kilometer.lhr.dto.UserKiloTalk;
 import com.ja.kilometer.psh.dto.StudyCafeDto;
 
 @Service
@@ -47,6 +49,15 @@ public class HomeService {
     public boolean isNickname(String nickname){
         return homeMapper.isNickname(nickname) == 0 ? true : false;
 
+    }
+
+    /**
+     * 닉네임 업데이트
+     * @param userId
+     * @param nickname
+     */
+    public void updateNickname(int userId, String nickname){
+        homeMapper.updateNickname(userId, nickname);
     }
     
     /**
@@ -89,6 +100,7 @@ public class HomeService {
      */
     public int exitTimeUpdate(int userId, double exitTime){
         AttendanceLogDto attendanceLogDto = homeMapper.ischeckIn(userId);
+        System.out.println("퇴실 시간 >>>>> " + exitTime);
         homeMapper.totalTimeUpdate(userId,exitTime);
         UserDto userDto = homeMapper.findById(userId);
         double totalHours = userDto.getTotal_hours();
@@ -109,7 +121,11 @@ public class HomeService {
         return homeMapper.exitTimeUpdate(attendanceLogDto.getId(), exitTime);
     }
 
-    // 킬로 리포트 유저 정보 가져오기
+    /**
+     * 킬로 리포트 유저 정보 가져오기
+     * @param userId
+     * @return
+     */
     public Map<String,Object> getKiloReportInfo(int userId){
         Map<String,Object> map = new HashMap<>();
         map.put("yesterdayStudyTime", homeMapper.getYesterdayStudyTime(userId));
@@ -120,13 +136,89 @@ public class HomeService {
         return map;
     }
 
-
-    public List<Map<String,Object>> getCheckinInfo(int userId){
+    /**
+     * 킬로 체크인 로그 가져오기
+     * @param userId
+     * @return
+     */
+    public List<Map<String,Object>> getCheckinList(int userId){
         List<Map<String,Object>> list = new ArrayList<>();
         List<AttendanceLogDto> attendanceLogDtos = homeMapper.getCheckinList(userId);
+        
         for(AttendanceLogDto dto : attendanceLogDtos){
-            int cafeId = dto.getUser_id();
+            Map<String, Object> map = new HashMap<>();
+
+            int cafeId = dto.getStudy_cafe_id();
+            StudyCafeDto cafeDto = homeMapper.getCafeInfo(cafeId);
+
+            map.put("attendanceLog", dto);
+            map.put("cafeInfo", cafeDto);
+
+            list.add(map);
         }
+
+        return list;
+    }
+
+    /**
+     * 현재 포인트, 누적 포인트 가져오기
+     * @param userId
+     * @return
+     */
+    public UserPointDto getPointUserId(int userId) {
+        return homeMapper.getPointByUserId(userId);
+    }
+
+    /**
+     * 포인트 리스트 
+     * @param userId
+     * @return
+     */
+    public List<UserPointDto> getPointListUserId(int userId){
+        return homeMapper.getPointListUserId(userId);
+    }
+
+    /**
+     * 킬로토크 리스트
+     * @return
+     */
+    public List<UserKiloTalk> gUserKiloTalks(){
+        return homeMapper.getKiloTalkList();
+    }
+
+    /**
+     * 킬로토크 상세
+     * @param id
+     * @return
+     */
+    public Map<String,Object> getKiloTalkDetail(int id){
+        Map<String, Object> map = new HashMap<>();
+        map.put("talkDetail", homeMapper.getKiloTalkDetail(id));
+        
+        return map;
+    }
+
+    // 댓글 생성
+    public boolean createComment(KiloTalkComment comment){
+        int result = homeMapper.createComment(comment);
+        return result > 0 ? true : false;
+    }
+
+    // 댓글 리스트 가져오기
+    public List<Map<String,Object>> getCommenList(int id){
+        List<Map<String,Object>> list = new ArrayList<>();
+        List<KiloTalkComment> comments = homeMapper.getCommentList(id);
+
+        for(KiloTalkComment comment : comments){
+            Map<String,Object> map = new HashMap<>();
+            int user_id = comment.getUser_id();
+            UserDto userDto = homeMapper.findById(user_id);
+            map.put("comment", comment);
+            map.put("userDto",userDto);
+
+            list.add(map);
+        }
+
         return list;
     }
 }

@@ -1,12 +1,15 @@
 package com.ja.kilometer.home.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.security.SecurityProperties.User;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.ja.kilometer.home.service.HomeService;
 import com.ja.kilometer.kdy.dto.UserDto;
 
 import jakarta.servlet.http.HttpSession;
@@ -19,6 +22,9 @@ public class HomeController {
     private String client_id;
     @Value("${kakao.redirect_uri}")
     private String redirect_uri;
+
+    @Autowired
+    private HomeService homeService;
 
     @RequestMapping("/")
     public String home() {
@@ -56,13 +62,20 @@ public class HomeController {
     @RequestMapping("/user/myPage")
     public String myPage(HttpSession session, Model model){
         UserDto userDto = (UserDto) session.getAttribute("userInfo");
+        if(userDto == null){
+            return "redirect:/home/login";
+        }
         model.addAttribute("userInfo", userDto);
         
         return"kdy/myPage";
     }
 
     @RequestMapping("/user/nicknameUpdate")
-    public String nicknameUpate(){
+    public String nicknameUpate(HttpSession session){
+        UserDto userDto = (UserDto) session.getAttribute("userInfo");
+        if(userDto == null){
+            return "redirect:/home/login";
+        }
         return "kdy/nicknameUpdate";
     }
     
@@ -72,13 +85,51 @@ public class HomeController {
         return "redirect:/home/login";
     }
     
+    // 킬로토크 메인 페이지
+    @RequestMapping("/user/kiloTalk")
+    public String kiloTalk(HttpSession session, Model model){
+        UserDto userDto = (UserDto) session.getAttribute("userInfo");
+        if(userDto == null){
+            return "redirect:/home/login";
+        }
+        model.addAttribute("kiloTalkList", homeService.gUserKiloTalks());
+        return "lhr/kiloTalkMain";
+    }
+
+    // 킬로토크 등록하기
+    @RequestMapping("/user/registerTalk")
+    public String registerTalk(HttpSession session, Model model){
+        UserDto userDto = (UserDto) session.getAttribute("userInfo");
+        if(userDto == null){
+            return "redirect:/home/login";
+        }
+        model.addAttribute("kiloTalkList", homeService.gUserKiloTalks());
+        return "lhr/registerTalk";
+    }
+    
+    // 킬로토크 상세페이지
+    @RequestMapping("/user/kiloTalkDetail/{id}")
+    public String kiloTalkDetail(HttpSession session, Model model, @PathVariable("id")int id){
+        UserDto userDto = (UserDto) session.getAttribute("userInfo");
+        if(userDto == null){
+            return "redirect:/home/login";
+        }
+        model.addAttribute("kiloTalkDetail", homeService.getKiloTalkDetail(id));
+        model.addAttribute("userInfo", userDto);
+        return "lhr/kiloTalkDetail";
+    }
+
     @RequestMapping("/user/virtual-study-room")
     public String virtualStudyRoom(){
-        return "lhr/janusTest";
+        return "lhr/kilotalk";
     }
 
     @RequestMapping("/user/checkInList")
-    public String checkInList(){
+    public String checkInList(HttpSession session){
+        UserDto userDto = (UserDto) session.getAttribute("userInfo");
+        if(userDto == null){
+            return "redirect:/home/login";
+        }
         return "kdy/checkInList";
     }
 }
