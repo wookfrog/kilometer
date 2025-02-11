@@ -12,4 +12,5 @@ public class KiloTalkComment {
     private String comment;
     private Date created_at;
     private boolean is_delete;
+    private String time_ago;
 }

@@ -57,16 +57,20 @@ public interface HomeMapper {
     List<UserPointDto> getPointListUserId(int userId);
 
     // 킬로토크 생성
-    void createKiloTalk(UserKiloTalk kiloTalk);
+    int createKiloTalk(UserKiloTalk kiloTalk);
     // 킬로토크 리스트
     List<UserKiloTalk> getKiloTalkList();
     // 킬로토크 상세 페이지
     UserKiloTalk getKiloTalkDetail(int id);
     // 킬로토그 삭제 
-    void removekiloTalk(int id);
+    int removekiloTalk(int id);
+    // 
+    void addReadCount(int id);
     
     // 댓글 생성
     int createComment(KiloTalkComment comment);
     // 댓글 리스트
     List<KiloTalkComment> getCommentList(int id);
+    // 댓글 삭제
+    void removeComment(int id);
 }

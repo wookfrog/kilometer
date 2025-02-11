@@ -10,6 +10,7 @@ public class UserKiloTalk {
     private int user_id;
     private String title;
     private String content;
+    private String image;
     private int read_count;
     private Date created_at;
     private boolean is_delete;

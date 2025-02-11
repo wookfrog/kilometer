@@ -181,8 +181,8 @@
 
     <!-- 킬로토크 생성 -->
     <insert id="createKiloTalk">
-        INSERT INTO user_kilo_talk(user_id, title, content)
-        VALUES (#{user_id}, #{title}, #{content})
+        INSERT INTO user_kilo_talk(user_id, title, content, image)
+        VALUES (#{user_id}, #{title}, #{content}, #{image})
     </insert>
 
     <!-- 킬로토크 리스트 -->
@@ -197,6 +197,7 @@
                 ELSE DATE_FORMAT(created_at, '%Y-%m-%d')
                 END AS time_ago
         FROM 	user_kilo_talk skt
+        WHERE   skt.is_delete = 0
         ORDER BY created_at DESC;
         ]]>
     </select>   
@@ -206,12 +207,19 @@
         SELECT  *
         FROM    user_kilo_talk
         WHERE   id = #{id}
+        AND     is_delete = 0
     </select>
 
     <!-- 킬로토크 삭제 -->
     <update id="removekiloTalk">
         UPDATE  user_kilo_talk
-        SET     is_deleted = 'true'
+        SET     is_delete = 1
+        WHERE   id = #{id}
+    </update>
+
+    <update id="addReadCount">
+        UPDATE  user_kilo_talk
+        SET     read_count = read_count + 1
         WHERE   id = #{id}
     </update>
 
@@ -243,15 +251,26 @@
 
     <!-- 댓글리스트 -->
     <select id="getCommentList" resultType="com.ja.kilometer.lhr.dto.KiloTalkComment">
-        SELECT  *
-        FROM    kilo_talk_comment
-        WHERE   kilo_talk_id = #{id}
+        <![CDATA[
+        SELECT	ktc.*,
+                CASE 
+                WHEN TIMESTAMPDIFF(SECOND, created_at, NOW()) < 60 THEN '방금 전'
+                WHEN TIMESTAMPDIFF(MINUTE, created_at, NOW()) < 60 THEN CONCAT(TIMESTAMPDIFF(MINUTE, created_at, NOW()), '분 전')
+                WHEN TIMESTAMPDIFF(HOUR, created_at, NOW()) < 24 THEN CONCAT(TIMESTAMPDIFF(HOUR, created_at, NOW()), '시간 전')
+                WHEN TIMESTAMPDIFF(DAY, created_at, NOW()) < 30 THEN CONCAT(TIMESTAMPDIFF(DAY, created_at, NOW()), '일 전')
+                ELSE DATE_FORMAT(created_at, '%Y-%m-%d')
+                END AS time_ago
+        FROM 	kilo_talk_comment ktc 
+        WHERE 	ktc.kilo_talk_id  = #{id}
+        AND     ktc.is_delete = 0
+        ORDER BY ktc.created_at DESC
+        ]]>
     </select>
 
     <!-- 댓글삭제 -->
     <update id="removeComment">
         UPDATE kilo_talk_comment
-        SET     is_deleted = true
+        SET     is_delete = 1
         WHERE   id = #{id}
     </update>
 </mapper>

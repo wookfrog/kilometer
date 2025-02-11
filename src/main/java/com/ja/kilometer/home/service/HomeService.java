@@ -178,12 +178,25 @@ public class HomeService {
         return homeMapper.getPointListUserId(userId);
     }
 
+    public boolean createKiloTalk(UserKiloTalk kiloTalk){
+        return homeMapper.createKiloTalk(kiloTalk) > 0 ? true : false;
+    }
+
     /**
      * 킬로토크 리스트
      * @return
      */
-    public List<UserKiloTalk> gUserKiloTalks(){
+    public List<UserKiloTalk> getUserKiloTalks(){
         return homeMapper.getKiloTalkList();
+    }
+
+    /**
+     * 게시판 삭제
+     * @param id
+     * @return
+     */
+    public boolean deleteKiloTalk(int id){
+        return homeMapper.removekiloTalk(id) > 0 ? true : false;
     }
 
     /**
@@ -193,15 +206,29 @@ public class HomeService {
      */
     public Map<String,Object> getKiloTalkDetail(int id){
         Map<String, Object> map = new HashMap<>();
-        map.put("talkDetail", homeMapper.getKiloTalkDetail(id));
+        UserKiloTalk kiloTalk = homeMapper.getKiloTalkDetail(id);
+        map.put("talkDetail", kiloTalk);
+        map.put("userDto",homeMapper.findById(kiloTalk.getUser_id()));
         
         return map;
+    }
+
+    /**
+     * 조회수 증가
+     * @param id
+     */
+    public void addReadCount(int id){
+        homeMapper.addReadCount(id);
     }
 
     // 댓글 생성
     public boolean createComment(KiloTalkComment comment){
         int result = homeMapper.createComment(comment);
         return result > 0 ? true : false;
+    }
+
+    public void removeComment(int id){
+        homeMapper.removeComment(id);
     }
 
     // 댓글 리스트 가져오기

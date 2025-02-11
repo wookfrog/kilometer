@@ -36,11 +36,19 @@
     }
 
   </style>
+  <script>
+    function back(){
+       location.href = "/user/kiloTalk" 
+    }
+  </script>
   <body>
     <div class="container-fluid container-mv shadow-sm" style="min-height: 100vh;">
          <div class="row fixed-top mx-auto py-2 bg-white container-mv">
-            <div onclick="history.back()" class="col-auto me-auto fw-bold align-self-center fs-1-2" style="cursor: pointer;">
+            <div onclick="back()" class="col-auto me-auto fw-bold align-self-center fs-1-2" style="cursor: pointer;">
                 <i class="fw-bold bi bi-chevron-left"></i>
+            </div>
+            <div class="col-auto ms-auto fs-1-2" th:onclick="removeBtn([[${kiloTalkDetail.talkDetail.id}]],[[${kiloTalkDetail.talkDetail.user_id}]])" th:if="${session.userInfo.id == kiloTalkDetail.talkDetail.user_id}">
+                <i class="bi bi-trash"></i>
             </div>
         </div>
         <div class="row py-5"></div>
@@ -50,7 +58,7 @@
             </div>
             <div class="col align-self-center" style="margin-left: -10px;">
                 <div class="row fs-0-9 fw-bold">
-                    <div class="col" th:text="${userInfo.nickname}"></div>
+                    <div class="col" th:text="${kiloTalkDetail.userDto.nickname}"></div>
                 </div>
                 <div class="row fs-0-7">
                     <div class="col" th:text="${#dates.format(kiloTalkDetail.talkDetail.created_at,'yyyy-MM-dd HH:mm:ss')}"></div>
@@ -64,11 +72,16 @@
         <div class="row mt-3 fs-0-8">
             <div class="col" th:text="${kiloTalkDetail.talkDetail.content}" style="white-space: pre-line;"></div>
         </div>
+        <div class="row mt-3 fs-0-8">
+            <div class="col" style="max-width: 38rem; max-height: 38rem;">
+                <img class="img-fluid" th:src="|/images/${kiloTalkDetail.talkDetail.image}|" alt="">
+            </div>
+        </div>
         <div class="row py-4">
             <div class="col fs-0-8">
                 <i class="bi bi-eye text-secondary"></i>
                 조회수
-                <span>0</span>
+                <span th:text="${kiloTalkDetail.talkDetail.read_count}">0</span>
             </div>
         </div>
         <div class="row px-4 text-center">
@@ -127,49 +140,8 @@
             </div>
         </div>
         <div class="row px-2 pb-4">
-            <div class="col">
-                <div class="row pb-3 px-2">
-                    <div class="col pb-3 border-bottom">
-                        <div class="row">
-                            <div class="col-auto p-0 align-self-center">
-                                <img class="img-fluid rounded-5" style="background-color: #DCD0F6; width: 2.5rem;" src="/public/image/home/레오_v3.png" alt="">
-                            </div>
-                            <div class="col-auto me-auto align-self-center">
-                                <div class="row">
-                                    <div class="col fw-bold fs-0-9">스터디의KING</div>
-                                </div>
-                                <div class="row">
-                                    <div class="col fs-0-7 text-secondary">몇분전</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row mt-2 fs-0-8">
-                            <div class="col-auto align-self-center" style="width: 2.5rem;"></div>
-                            <div class="col">하하하하하하</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row pb-3 px-2">
-                    <div class="col pb-3 border-bottom">
-                        <div class="row">
-                            <div class="col-auto p-0 align-self-center">
-                                <img class="img-fluid rounded-5" style="background-color: #DCD0F6; width: 2.5rem;" src="/public/image/home/레오_v3.png" alt="">
-                            </div>
-                            <div class="col-auto me-auto align-self-center">
-                                <div class="row">
-                                    <div class="col fw-bold fs-0-9">스터디의KING</div>
-                                </div>
-                                <div class="row">
-                                    <div class="col fs-0-7 text-secondary">몇분전</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row mt-2 fs-0-8">
-                            <div class="col-auto align-self-center" style="width: 2.5rem;"></div>
-                            <div class="col">하하하하하하</div>
-                        </div>
-                    </div>
-                </div>
+            <div class="col" id="commentContainer">
+                
             </div>
         </div>
         <div class="row py-5"></div>
@@ -180,7 +152,112 @@
                         <input id="comment" name="comment" type="text" class="w-100 border-0 bg-body-secondary" style="outline: 0 !important;" placeholder="댓글을 남겨보세요">
                     </div> 
                     <div class="col-auto align-self-center p-0">
-                        <button class="btn rounded-5 p-0 px-2 py-1 me-2" style="background-color: #6F14DC;"><i class="bi bi-arrow-up fw-bold text-white"></i></button>
+                        <button onclick="registerComment()" class="btn rounded-5 p-0 px-2 py-1 me-2" style="background-color: #6F14DC;"><i class="bi bi-arrow-up fw-bold text-white"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row pb-3 px-2 commentTemplate d-none">
+            <div class="col pb-3 border-bottom">
+                <div class="row">
+                    <div class="col-auto p-0 align-self-center">
+                        <img class="img-fluid rounded-5" style="background-color: #DCD0F6; width: 2.5rem;" src="/public/image/home/레오_v3.png" alt="">
+                    </div>
+                    <div class="col me-auto align-self-center">
+                        <div class="row">
+                            <div class="col fw-bold fs-0-9 comment-nickname">스터디의KING</div>
+                            <div class="col-auto ms-auto d-none comment-removebtn p-0 px-1">
+                                <i class="bi bi-trash fs-0-8"></i>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col fs-0-7 text-secondary comment-timeago">몇분전</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-2 fs-0-8">
+                    <div class="col-auto align-self-center" style="width: 2.5rem;"></div>
+                    <div class="col comment-comment">하하하하하하</div>
+                </div>
+            </div>
+        </div>
+        <!-- Modal -->
+        <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered px-5">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div class="row pt-4" id="confirmContainer">
+                            <div class="col">
+                                <div class="row text-center fw-bold-500 pb-4">
+                                    <div class="col">
+                                        정말 삭제하시겠습니까?
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col d-grid">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
+                                    </div>
+                                    <div class="col d-grid">
+                                        <button type="button" class="btn poinMall-btn" onclick="removeKiloTalk()">삭제하기</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row pt-4 d-none" id="resultContainer">
+                            <div class="col">
+                                <div class="row pb-4">
+                                    <div class="col text-center">
+                                        <span id="resultText"></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col d-grid">
+                                        <button type="button" class="btn btn-secondary" onclick="back()">닫기</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="commentRemove" data-bs-backdrop="static" tabindex="-2">
+            <div class="modal-dialog modal-dialog-centered px-5">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div class="row pt-4" id="commentbox">
+                            <div class="col">
+                                <div class="row text-center fw-bold-500 pb-4">
+                                    <div class="col">
+                                        정말 삭제하시겠습니까?
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col d-grid">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
+                                    </div>
+                                    <div class="col d-grid">
+                                        <button type="button" class="btn poinMall-btn" onclick="removeComment()">삭제하기</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row pt-4 d-none" id="commentResultContainer">
+                            <div class="col">
+                                <div class="row pb-4">
+                                    <div class="col text-center">
+                                        <span>삭제되었습니다.</span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col d-grid">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -189,43 +266,163 @@
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <script>
+        const staticBackdrop = bootstrap.Modal.getOrCreateInstance(document.getElementById("staticBackdrop"));
+        const commentRemove = bootstrap.Modal.getOrCreateInstance(document.getElementById("commentRemove"));
         let url = null;
         let segment = null;
-        const lastSegment = null;
-        window.addEventListener("DOMContentLoaded", async ()=>{
-            url = new URL(window.location.href);
-            segment = url.pathname.split("/");
-            lastSegment =segment[segment.length-1];
-            await getCommentList();
+        let lastSegment = null;
+        let commentId = null;
+        let userId = null;
 
-        })
-        console.log(segment)
-        console.log(lastSegment)
+        window.addEventListener("DOMContentLoaded", () => {
+            setTimeout(async () => {
+                url = new URL(window.location.href);
+                segment = url.pathname.split("/");
+                lastSegment = segment[segment.length - 1];
+                await userInfo();
+                console.log("✅ lastSegment:", lastSegment);
 
-        function registerComment(){
-            const comment = document.getElementById("comment");
-            if(comment == ""){
-                alert("댓글을 확인 해주세요");
-                return;
+                if (lastSegment) {
+                    await getCommentList(lastSegment);
+                } else {
+                    console.error("❌ lastSegment 값이 없습니다.");
+                }
+            }, 100);
+        });
+        // 유저 정보 가져오기
+        async function userInfo(){
+            const r = await fetch(`/api/staff/userInfo`)
+            const response = await r.json();
+            
+            const item = response.data.userInfo;
+            
+            if(item == null){
+                return location.href = '/home/login';
             }
-            fetch(`/api/staff/registerComment`,{
-                method:"POST",
-                headers:{
-                    "Content-Type" : "application/json"
-                },
-                body:JSON.stringify({comment})
-            })
+
+            userId = item.id;
 
         }
+
 
         // 댓글리스트
         async function getCommentList(){
             const r = await fetch(`/api/staff/getCommentList?id=${lastSegment}`);
             const response = await r.json();
+            console.log(response);
+            const list = response.data.comments;
+
+            const commentContainer = document.getElementById("commentContainer");
+            commentContainer.innerHTML="";
+
+            for(const e of list){
+                const commentTemplate = document.querySelector(".commentTemplate").cloneNode(true);
+                commentTemplate.classList.remove("d-none");
+
+                const nickname = commentTemplate.querySelector(".comment-nickname");
+                nickname.innerText = e.userDto.nickname;
+
+                const comment = commentTemplate.querySelector(".comment-comment");
+                comment.innerText = e.comment.comment;
+
+                const remove = commentTemplate.querySelector(".comment-removebtn");
+                if(parseInt(userId) === parseInt(e.comment.user_id) ){
+                    remove.classList.remove("d-none");
+                    remove.setAttribute("onclick",`removeCommentBtn(${e.comment.id})`)
+                }else{
+                    remove.classList.add("d-none");
+                }
+
+                const timeago = commentTemplate.querySelector(".comment-timeago");
+                timeago.innerText = e.comment.time_ago;
+                commentContainer.appendChild(commentTemplate);
+            }
             
         }
+        let kiloTalkId = null;
+        let kiloTalkUserId = null;
 
+        function registerComment(){
+            const comment = document.getElementById("comment");
+            console.log(comment.value)
+            console.log(lastSegment)
+            if(comment.value == ""){
+                return alert("댓글을 입력해주세요")
+            }else{
+                fetch(`/api/staff/registerComment`,{
+                    method:"POST",
+                    headers:{
+                        "Content-Type" : "application/x-www-form-urlencoded"
+                    },
+                    body:`kilo_talk_id=${lastSegment}&comment=${comment.value}`
+                }).then(r=>r.json())
+                .then(response => {
+                    comment.value = "";
+                    getCommentList();
+                })
 
+            }
+            
+
+        }
+
+        function removeCommentBtn(id){
+            const commentContainer = document.getElementById("commentbox");
+            const commentResultContainer = document.getElementById("commentResultContainer");
+
+            commentResultContainer.classList.add("d-none");
+            commentContainer.classList.remove("d-none");
+            commentId = id;
+            commentRemove.show();
+        }
+
+        function removeComment(){
+            fetch(`/api/staff/removeComment`,{
+                method : "POST",
+                headers : {
+                    "Content-Type" : "application/x-www-form-urlencoded"
+                },
+                body : `id=${commentId}`
+            })
+            .then(r => r.json())
+            .then(response => {
+                const commentContainer = document.getElementById("commentbox");
+                const commentResultContainer = document.getElementById("commentResultContainer");
+
+                commentContainer.classList.add("d-none");
+                commentResultContainer.classList.remove("d-none");
+            })
+            .then(()=>{
+                getCommentList();
+
+            })
+        }
+
+        function removeBtn(id,userid){
+            kiloTalkId = id;
+            kiloTalkUserId = userid
+            staticBackdrop.show();
+        }
+
+        function removeKiloTalk(){
+            fetch(`/api/staff/removeKiloTalk`,{
+                method:"POST",
+                headers:{
+                    "Content-Type" : "application/x-www-form-urlencoded"
+                },
+                body:`id=${kiloTalkId}&userId=${kiloTalkUserId}`
+            })
+            .then(r=>r.json())
+            .then(response =>{
+                const confirmContainer = document.getElementById("confirmContainer");
+                const resultContainer = document.getElementById("resultContainer");
+                const resultText = document.getElementById("resultText");
+                confirmContainer.classList.add("d-none");
+                resultContainer.classList.remove("d-none");
+                resultText.innerText = response.message
+
+            })
+        }
     </script>
     <script th:src="@{/public/js/home.js}"></script>
   </body>
