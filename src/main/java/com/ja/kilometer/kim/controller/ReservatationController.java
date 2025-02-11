@@ -169,6 +169,13 @@ public class ReservatationController {
         return "kim/noticeDetailPage";
     }
 
+    @RequestMapping("milizNews")
+    public String milizNews(){
+
+
+        return "kim/milizNews";
+    }
+
 
 
     
