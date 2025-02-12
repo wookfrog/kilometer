@@ -108,7 +108,7 @@ public class HomeController {
         return "lhr/kiloTalkDetail";
     }
 
-    
+
     
     // 킬로토크 쓰기 페이지
     @RequestMapping("/user/kiloTalkWrite")
@@ -149,5 +149,13 @@ public class HomeController {
         return "lhr/myKiloTalk";
     }
     
+    @RequestMapping("/user/userPointHistory")
+    public String userPointHistory(HttpSession session) {
+        UserDto userDto = (UserDto) session.getAttribute("userInfo");
+        if (userDto == null) {
+            return "redirect:/home/login";
+        }
+        return "lhr/userPointHistory";
+    }
     
 }
