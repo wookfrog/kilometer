@@ -17,10 +17,10 @@ import com.ja.kilometer.home.service.HomeService;
 import com.ja.kilometer.jwm.dto.RestResponseDto;
 import com.ja.kilometer.kdy.dto.AttendanceLogDto;
 import com.ja.kilometer.kdy.dto.UserDto;
-import com.ja.kilometer.lhr.dto.KiloTalkComment;
-import com.ja.kilometer.lhr.dto.KiloTalkLike;
+import com.ja.kilometer.lhr.dto.KiloTalkCommentDto;
+import com.ja.kilometer.lhr.dto.KiloTalkLikeDto;
 import com.ja.kilometer.lhr.dto.StaffDto;
-import com.ja.kilometer.lhr.dto.UserKiloTalk;
+import com.ja.kilometer.lhr.dto.UserKiloTalkDto;
 import com.ja.kilometer.lhr.service.StaffService;
 import com.ja.kilometer.psh.dto.StudyCafeAdminDto;
 import com.ja.kilometer.psh.dto.StudyCafeDto;
@@ -301,7 +301,7 @@ public class RestStaffController {
      * @return
      */
     @RequestMapping("registerComment")
-    public RestResponseDto registerComment(HttpSession session, KiloTalkComment params) {
+    public RestResponseDto registerComment(HttpSession session, KiloTalkCommentDto params) {
         RestResponseDto responseDto = new RestResponseDto();
         UserDto userInfo = getSessionUserInfo(session);
         
@@ -360,7 +360,7 @@ public class RestStaffController {
                                     @RequestParam("content") String content,
                                     @RequestParam(value = "img", required = false) MultipartFile img){
         RestResponseDto responseDto = new RestResponseDto();
-        UserKiloTalk kiloTalk = new UserKiloTalk();
+        UserKiloTalkDto kiloTalk = new UserKiloTalkDto();
 
         UserDto userInfo = getSessionUserInfo(session);
 
@@ -445,7 +445,7 @@ public class RestStaffController {
             responseDto.setResult("fail");
             responseDto.setMessage("로그인이 필요합니다.");
         }
-        KiloTalkLike kiloTalkLike = new KiloTalkLike();
+        KiloTalkLikeDto kiloTalkLike = new KiloTalkLikeDto();
         kiloTalkLike.setUser_id(userInfo.getId());
         kiloTalkLike.setKilo_talk_id(kiloTalkId);
         kiloTalkLike.setTalk_like(talkLike);
@@ -469,7 +469,7 @@ public class RestStaffController {
             responseDto.setResult("fail");
             responseDto.setMessage("로그인이 필요합니다.");
         }
-        KiloTalkLike kiloTalkLike = new KiloTalkLike();
+        KiloTalkLikeDto kiloTalkLike = new KiloTalkLikeDto();
         kiloTalkLike.setUser_id(userInfo.getId());
         kiloTalkLike.setKilo_talk_id(id);
         responseDto.add("likeMap", homeService.getKiloTalkLikeCount(id));

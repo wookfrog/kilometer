@@ -24,7 +24,7 @@
                             <div class="col fs-0-7">보유 포인트</div>
                         </div>
                         <div class="row fw-bold fs-1-5">
-                            <div class="col">
+                            <div class="col" id="currentPoint">
                                 0 P
                             </div>
                         </div>
@@ -88,13 +88,13 @@
             <div class="col py-2 text-center shadow-sm rounded-4">
                 <div class="row fw-bold">
                     <div class="col-auto me-auto">
-                        <i id="prevMonth" class="fw-bold bi bi-chevron-left "></i>
+                        <i id="prevMonth" class="fw-bold bi bi-chevron-left fs-1-2 "></i>
                     </div>
                     <div class="col">
                         <span id="currentMonth"></span>
                     </div>
                     <div class="col-auto ms-auto">
-                        <i id="nextMonth" class="fw-bold bi bi-chevron-right "></i>
+                        <i id="nextMonth" class="fw-bold bi bi-chevron-right fs-1-2"></i>
                     </div>
                 </div>
             </div>
@@ -113,6 +113,7 @@
 
             // 초기 값 설정
             updateMonthDisplay();
+            getPoint();
 
             // 이전 달 버튼 클릭
             prevBtn.addEventListener("click", function () {
@@ -137,8 +138,10 @@
                 // 다음 달 버튼 비활성화 조건 (현재 월을 초과하지 않도록)
                 if (year > today.getFullYear() || (year === today.getFullYear() && currentDate.getMonth() >= today.getMonth())) {
                     nextBtn.disabled = true;
+                    nextBtn.classList.add("text-secondary");
                 } else {
                     nextBtn.disabled = false;
+                    nextBtn.classList.remove("text-secondary");
                 }
                 userPointList(`${year}-${month}`);
             }
@@ -149,6 +152,24 @@
                 
             
         });
+
+        // 유저 포인트 가져오기
+        function getPoint(){
+            fetch(`/api/staff/getPoint`)
+            .then(r=>r.json())
+            .then(response =>{
+                const result = response.data.point;
+                const currentPoint = document.getElementById("currentPoint");
+                
+                if(result == null){
+                    currentPoint.innerText = "0 P";
+                    return;
+                }
+
+                const formattedPoint = result.current_point.toLocaleString();
+                currentPoint.innerText = formattedPoint + " P";
+            })
+        }
     </script>
   </body>
 </html>

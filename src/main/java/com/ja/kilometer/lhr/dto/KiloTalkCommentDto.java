@@ -5,7 +5,7 @@ import java.util.Date;
 import lombok.Data;
 
 @Data
-public class KiloTalkComment {
+public class KiloTalkCommentDto {
     private int id;
     private int kilo_talk_id;
     private int user_id;

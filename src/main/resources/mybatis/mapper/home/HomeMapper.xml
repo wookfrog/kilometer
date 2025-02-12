@@ -186,7 +186,7 @@
     </insert>
 
     <!-- 킬로토크 리스트 -->
-    <select id="getKiloTalkList" resultType="com.ja.kilometer.lhr.dto.UserKiloTalk">
+    <select id="getKiloTalkList" resultType="com.ja.kilometer.lhr.dto.UserKiloTalkDto">
     <![CDATA[
         SELECT 	skt.*,
                 CASE 
@@ -203,7 +203,7 @@
     </select>   
     
     <!-- 유저저 킬로토크 리스트 -->
-    <select id="getKiloTalkListUserId" resultType="com.ja.kilometer.lhr.dto.UserKiloTalk">
+    <select id="getKiloTalkListUserId" resultType="com.ja.kilometer.lhr.dto.UserKiloTalkDto">
     <![CDATA[
         SELECT 	skt.*,
                 CASE 
@@ -220,7 +220,7 @@
         ]]>
     </select>
 
-    <select id="getMyCommentKiloTalkList" resultType="com.ja.kilometer.lhr.dto.UserKiloTalk">
+    <select id="getMyCommentKiloTalkList" resultType="com.ja.kilometer.lhr.dto.UserKiloTalkDto">
         <![CDATA[
         SELECT	ukt.*,
 		CASE 
@@ -250,7 +250,7 @@
     </select>  
 
     <!-- 킬로토크 상세 -->
-    <select id="getKiloTalkDetail" resultType="com.ja.kilometer.lhr.dto.UserKiloTalk">
+    <select id="getKiloTalkDetail" resultType="com.ja.kilometer.lhr.dto.UserKiloTalkDto">
         SELECT  *
         FROM    user_kilo_talk
         WHERE   id = #{id}
@@ -271,7 +271,7 @@
     </update>
 
     <!-- 좋아요 리스트 -->
-    <select id="getLikeList" resultType="com.ja.kilometer.lhr.dto.KiloTalkLike">
+    <select id="getLikeList" resultType="com.ja.kilometer.lhr.dto.KiloTalkLikeDto">
         SELECT  *
         FROM    kilo_talk_like
         WHERE   id = #{id}
@@ -297,7 +297,7 @@
     </insert>
 
     <!-- 댓글리스트 -->
-    <select id="getCommentList" resultType="com.ja.kilometer.lhr.dto.KiloTalkComment">
+    <select id="getCommentList" resultType="com.ja.kilometer.lhr.dto.KiloTalkCommentDto">
         <![CDATA[
         SELECT	ktc.*,
                 CASE 
@@ -345,7 +345,7 @@
     </delete>
 
     <!-- 좋아요 유무 -->
-    <select id="getKiloTalkIsLike" resultType="com.ja.kilometer.lhr.dto.KiloTalkLike">
+    <select id="getKiloTalkIsLike" resultType="com.ja.kilometer.lhr.dto.KiloTalkLikeDto">
         SELECT *
         FROM  kilo_talk_like ktl
         WHERE kilo_talk_id = #{kilo_talk_id}
@@ -368,4 +368,8 @@
         FROM    kilo_talk_like ktl 
         WHERE   ktl.kilo_talk_id = #{id};
     </select>
+
+    <select id="userPointHistory" resultType="com.ja.kilometer.kdy.dto.UserPointDto">
+    </select>
+
 </mapper>

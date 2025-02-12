@@ -10,9 +10,9 @@ import com.ja.kilometer.jwm.dto.ParentUserDto;
 import com.ja.kilometer.kdy.dto.AttendanceLogDto;
 import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.kdy.dto.UserPointDto;
-import com.ja.kilometer.lhr.dto.KiloTalkComment;
-import com.ja.kilometer.lhr.dto.KiloTalkLike;
-import com.ja.kilometer.lhr.dto.UserKiloTalk;
+import com.ja.kilometer.lhr.dto.KiloTalkCommentDto;
+import com.ja.kilometer.lhr.dto.KiloTalkLikeDto;
+import com.ja.kilometer.lhr.dto.UserKiloTalkDto;
 import com.ja.kilometer.psh.dto.StudyCafeDto;
 
 @Mapper
@@ -59,15 +59,15 @@ public interface HomeMapper {
     List<UserPointDto> getPointListUserId(int userId);
 
     // 킬로토크 생성
-    int createKiloTalk(UserKiloTalk kiloTalk);
+    int createKiloTalk(UserKiloTalkDto kiloTalk);
     // 킬로토크 리스트
-    List<UserKiloTalk> getKiloTalkList();
+    List<UserKiloTalkDto> getKiloTalkList();
     // 내 킬로토크 리스트
-    List<UserKiloTalk> getKiloTalkListUserId(int userId);
+    List<UserKiloTalkDto> getKiloTalkListUserId(int userId);
     // 내 댓글 단 킬로토크 리스트
-    List<UserKiloTalk> getMyCommentKiloTalkList(int userId);
+    List<UserKiloTalkDto> getMyCommentKiloTalkList(int userId);
     // 킬로토크 상세 페이지
-    UserKiloTalk getKiloTalkDetail(int id);
+    UserKiloTalkDto getKiloTalkDetail(int id);
     int commentCount(int id);
     // 킬로토그 삭제 
     int removekiloTalk(int id);
@@ -75,17 +75,17 @@ public interface HomeMapper {
     void addReadCount(int id);
     
     // 댓글 생성
-    int createComment(KiloTalkComment comment);
+    int createComment(KiloTalkCommentDto comment);
     // 댓글 리스트
-    List<KiloTalkComment> getCommentList(int id);
+    List<KiloTalkCommentDto> getCommentList(int id);
     // 댓글 삭제
     void removeComment(int id);
 
     // 좋아요 메소드
-    int createKiloTalkLike(KiloTalkLike kiloTalkLike);
-    int updateKiloTalkLike(KiloTalkLike kiloTalkLike);
-    int deleteKiloTalkLike(KiloTalkLike kiloTalkLike);
-    KiloTalkLike getKiloTalkIsLike(KiloTalkLike kiloTalkLike);
+    int createKiloTalkLike(KiloTalkLikeDto kiloTalkLike);
+    int updateKiloTalkLike(KiloTalkLikeDto kiloTalkLike);
+    int deleteKiloTalkLike(KiloTalkLikeDto kiloTalkLike);
+    KiloTalkLikeDto getKiloTalkIsLike(KiloTalkLikeDto kiloTalkLike);
     Map<String, Integer> getKiloTalkLikeCount(int id);
     Integer getKiloTalkLikeTotalCount(int id);
 }

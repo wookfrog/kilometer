@@ -5,7 +5,7 @@ import java.util.Date;
 import lombok.Data;
 
 @Data
-public class StudyCafeContract {
+public class StudyCafeContractDto {
     private int id;
     private int staff_id;
     private int studyroom_id;

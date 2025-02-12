@@ -13,9 +13,9 @@ import com.ja.kilometer.jwm.dto.ParentUserDto;
 import com.ja.kilometer.kdy.dto.AttendanceLogDto;
 import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.kdy.dto.UserPointDto;
-import com.ja.kilometer.lhr.dto.KiloTalkComment;
-import com.ja.kilometer.lhr.dto.KiloTalkLike;
-import com.ja.kilometer.lhr.dto.UserKiloTalk;
+import com.ja.kilometer.lhr.dto.KiloTalkCommentDto;
+import com.ja.kilometer.lhr.dto.KiloTalkLikeDto;
+import com.ja.kilometer.lhr.dto.UserKiloTalkDto;
 import com.ja.kilometer.psh.dto.StudyCafeDto;
 
 @Service
@@ -179,7 +179,7 @@ public class HomeService {
         return homeMapper.getPointListUserId(userId);
     }
 
-    public boolean createKiloTalk(UserKiloTalk kiloTalk){
+    public boolean createKiloTalk(UserKiloTalkDto kiloTalk){
         return homeMapper.createKiloTalk(kiloTalk) > 0 ? true : false;
     }
 
@@ -189,9 +189,9 @@ public class HomeService {
      */
     public List<Map<String,Object>> getUserKiloTalks(){
         List<Map<String,Object>> list = new ArrayList<>();
-        List<UserKiloTalk> kiloTalks = homeMapper.getKiloTalkList();
+        List<UserKiloTalkDto> kiloTalks = homeMapper.getKiloTalkList();
         
-        for(UserKiloTalk kiloTalk : kiloTalks){
+        for(UserKiloTalkDto kiloTalk : kiloTalks){
             Map<String,Object> map = new HashMap<>();
             int commentCount = homeMapper.commentCount(kiloTalk.getId());
             
@@ -222,7 +222,7 @@ public class HomeService {
      */
     public Map<String,Object> getKiloTalkDetail(int id){
         Map<String, Object> map = new HashMap<>();
-        UserKiloTalk kiloTalk = homeMapper.getKiloTalkDetail(id);
+        UserKiloTalkDto kiloTalk = homeMapper.getKiloTalkDetail(id);
         map.put("talkDetail", kiloTalk);
         map.put("userDto",homeMapper.findById(kiloTalk.getUser_id()));
         
@@ -238,7 +238,7 @@ public class HomeService {
     }
 
     // 댓글 생성
-    public boolean createComment(KiloTalkComment comment){
+    public boolean createComment(KiloTalkCommentDto comment){
         int result = homeMapper.createComment(comment);
         return result > 0 ? true : false;
     }
@@ -251,9 +251,9 @@ public class HomeService {
     // 댓글 리스트 가져오기
     public List<Map<String,Object>> getCommenList(int id){
         List<Map<String,Object>> list = new ArrayList<>();
-        List<KiloTalkComment> comments = homeMapper.getCommentList(id);
+        List<KiloTalkCommentDto> comments = homeMapper.getCommentList(id);
 
-        for(KiloTalkComment comment : comments){
+        for(KiloTalkCommentDto comment : comments){
             Map<String,Object> map = new HashMap<>();
             int user_id = comment.getUser_id();
             UserDto userDto = homeMapper.findById(user_id);
@@ -269,11 +269,11 @@ public class HomeService {
     public List<Map<String,Object>> getMyKiloTalks(int userId){
         List<Map<String,Object>> list = new ArrayList<>();
 
-        List<UserKiloTalk> kiloTalks = homeMapper.getKiloTalkListUserId(userId);
+        List<UserKiloTalkDto> kiloTalks = homeMapper.getKiloTalkListUserId(userId);
 
 
         if(!kiloTalks.isEmpty()){
-            for(UserKiloTalk kiloTalk : kiloTalks){
+            for(UserKiloTalkDto kiloTalk : kiloTalks){
                 Map<String,Object> map = new HashMap<>();
                 int commentCount = homeMapper.commentCount(kiloTalk.getId());
     
@@ -292,11 +292,11 @@ public class HomeService {
     public List<Map<String,Object>> getMyCommentKiloTalks(int userId){
         List<Map<String,Object>> list = new ArrayList<>();
 
-        List<UserKiloTalk> kiloTalks = homeMapper.getMyCommentKiloTalkList(userId);
+        List<UserKiloTalkDto> kiloTalks = homeMapper.getMyCommentKiloTalkList(userId);
 
 
         if(!kiloTalks.isEmpty()){
-            for(UserKiloTalk kiloTalk : kiloTalks){
+            for(UserKiloTalkDto kiloTalk : kiloTalks){
                 Map<String,Object> map = new HashMap<>();
                 int commentCount = homeMapper.commentCount(kiloTalk.getId());
     
@@ -311,8 +311,8 @@ public class HomeService {
 
     }
 
-    public int likePorcess(KiloTalkLike params){
-        KiloTalkLike kiloTalkLike = homeMapper.getKiloTalkIsLike(params);
+    public int likePorcess(KiloTalkLikeDto params){
+        KiloTalkLikeDto kiloTalkLike = homeMapper.getKiloTalkIsLike(params);
 
         if(kiloTalkLike == null){
            return homeMapper.createKiloTalkLike(params);
@@ -337,7 +337,7 @@ public class HomeService {
         return homeMapper.getKiloTalkLikeTotalCount(id);
     }
 
-    public KiloTalkLike getKiloTalkIsLike(KiloTalkLike params){
+    public KiloTalkLikeDto getKiloTalkIsLike(KiloTalkLikeDto params){
         return homeMapper.getKiloTalkIsLike(params);
     }
 }
