@@ -140,4 +140,17 @@ public class HomeController {
         }
         return "kdy/checkInList";
     }
+
+    // 마이페이지 내 글
+    @RequestMapping("/user/myKiloTalk")
+    public String myKiloTalk(HttpSession session, Model model){
+        UserDto userDto = (UserDto) session.getAttribute("userInfo");
+        if (userDto == null) {
+            return "redirect:/home/login";
+        }
+        model.addAttribute("myKiloTalkList", homeService.getMyKiloTalks(userDto.getId()));
+        model.addAttribute("myCommentKiloTalkList", homeService.getMyCommentKiloTalks(userDto.getId()));
+        return "lhr/myKiloTalk";
+    }
+    
 }

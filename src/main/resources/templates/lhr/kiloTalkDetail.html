@@ -44,7 +44,7 @@
   <body>
     <div class="container-fluid container-mv shadow-sm" style="min-height: 100vh;">
          <div class="row fixed-top mx-auto py-2 bg-white container-mv">
-            <div onclick="back()" class="col-auto me-auto fw-bold align-self-center fs-1-2" style="cursor: pointer;">
+            <div onclick="history.back()" class="col-auto me-auto fw-bold align-self-center fs-1-2" style="cursor: pointer;">
                 <i class="fw-bold bi bi-chevron-left"></i>
             </div>
             <div class="col-auto ms-auto fs-1-2" th:onclick="removeBtn([[${kiloTalkDetail.talkDetail.id}]],[[${kiloTalkDetail.talkDetail.user_id}]])" th:if="${session.userInfo.id == kiloTalkDetail.talkDetail.user_id}">

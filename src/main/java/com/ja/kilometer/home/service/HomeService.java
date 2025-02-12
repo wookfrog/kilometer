@@ -227,6 +227,7 @@ public class HomeService {
         return result > 0 ? true : false;
     }
 
+    // 댓글 삭제
     public void removeComment(int id){
         homeMapper.removeComment(id);
     }
@@ -247,5 +248,48 @@ public class HomeService {
         }
 
         return list;
+    }
+    // 내가 작성한 글 보기
+    public List<Map<String,Object>> getMyKiloTalks(int userId){
+        List<Map<String,Object>> list = new ArrayList<>();
+
+        List<UserKiloTalk> kiloTalks = homeMapper.getKiloTalkListUserId(userId);
+
+
+        if(!kiloTalks.isEmpty()){
+            for(UserKiloTalk kiloTalk : kiloTalks){
+                Map<String,Object> map = new HashMap<>();
+                int commentCount = homeMapper.commentCount(kiloTalk.getId());
+    
+                map.put("kiloTalk", kiloTalk);
+                map.put("commentCount", commentCount);
+                list.add(map);
+            }
+        }
+            
+        return list; 
+
+    }
+
+    // 내가 댓글 단 글 보기
+    public List<Map<String,Object>> getMyCommentKiloTalks(int userId){
+        List<Map<String,Object>> list = new ArrayList<>();
+
+        List<UserKiloTalk> kiloTalks = homeMapper.getMyCommentKiloTalkList(userId);
+
+
+        if(!kiloTalks.isEmpty()){
+            for(UserKiloTalk kiloTalk : kiloTalks){
+                Map<String,Object> map = new HashMap<>();
+                int commentCount = homeMapper.commentCount(kiloTalk.getId());
+    
+                map.put("kiloTalk", kiloTalk);
+                map.put("commentCount", commentCount);
+                list.add(map);
+            }
+        }
+            
+        return list; 
+
     }
 }

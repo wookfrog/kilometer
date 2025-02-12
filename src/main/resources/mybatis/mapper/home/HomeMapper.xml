@@ -201,6 +201,53 @@
         ORDER BY created_at DESC;
         ]]>
     </select>   
+    
+    <!-- 유저저 킬로토크 리스트 -->
+    <select id="getKiloTalkListUserId" resultType="com.ja.kilometer.lhr.dto.UserKiloTalk">
+    <![CDATA[
+        SELECT 	skt.*,
+                CASE 
+                WHEN TIMESTAMPDIFF(SECOND, created_at, NOW()) < 60 THEN '방금 전'
+                WHEN TIMESTAMPDIFF(MINUTE, created_at, NOW()) < 60 THEN CONCAT(TIMESTAMPDIFF(MINUTE, created_at, NOW()), '분 전')
+                WHEN TIMESTAMPDIFF(HOUR, created_at, NOW()) < 24 THEN CONCAT(TIMESTAMPDIFF(HOUR, created_at, NOW()), '시간 전')
+                WHEN TIMESTAMPDIFF(DAY, created_at, NOW()) < 30 THEN CONCAT(TIMESTAMPDIFF(DAY, created_at, NOW()), '일 전')
+                ELSE DATE_FORMAT(created_at, '%Y-%m-%d')
+                END AS time_ago
+        FROM 	user_kilo_talk skt
+        WHERE   skt.is_delete = 0
+        AND     user_id = #{userId}
+        ORDER BY created_at DESC;
+        ]]>
+    </select>
+
+    <select id="getMyCommentKiloTalkList" resultType="com.ja.kilometer.lhr.dto.UserKiloTalk">
+        <![CDATA[
+        SELECT	ukt.*,
+		CASE 
+        WHEN TIMESTAMPDIFF(SECOND, created_at, NOW()) < 60 THEN '방금 전'
+        WHEN TIMESTAMPDIFF(MINUTE, created_at, NOW()) < 60 THEN CONCAT(TIMESTAMPDIFF(MINUTE, created_at, NOW()), '분 전')
+        WHEN TIMESTAMPDIFF(HOUR, created_at, NOW()) < 24 THEN CONCAT(TIMESTAMPDIFF(HOUR, created_at, NOW()), '시간 전')
+        WHEN TIMESTAMPDIFF(DAY, created_at, NOW()) < 30 THEN CONCAT(TIMESTAMPDIFF(DAY, created_at, NOW()), '일 전')
+        ELSE DATE_FORMAT(created_at, '%Y-%m-%d')
+        END AS time_ago
+        FROM 	user_kilo_talk ukt  
+        WHERE 	ukt.id in (SELECT  	 kilo_talk_id 
+                            FROM 	 kilo_talk_comment
+                            WHERE 	 user_id  = #{userId}
+                            AND 	 is_delete = 0
+                            GROUP BY kilo_talk_id 
+                        )
+        ORDER BY ukt.created_at DESC
+        ]]>
+    </select>
+
+    <!-- 댓글 카운트 -->
+    <select id="commentCount" resultType="int">
+        SELECT 	COUNT(*) 
+        FROM 	kilo_talk_comment ktc 
+        WHERE 	kilo_talk_id = #{id}
+        AND	 	is_delete = 0;
+    </select>  
 
     <!-- 킬로토크 상세 -->
     <select id="getKiloTalkDetail" resultType="com.ja.kilometer.lhr.dto.UserKiloTalk">
@@ -216,7 +263,7 @@
         SET     is_delete = 1
         WHERE   id = #{id}
     </update>
-
+    <!-- 조회수 증가 -->
     <update id="addReadCount">
         UPDATE  user_kilo_talk
         SET     read_count = read_count + 1
@@ -266,6 +313,8 @@
         ORDER BY ktc.created_at DESC
         ]]>
     </select>
+
+    
 
     <!-- 댓글삭제 -->
     <update id="removeComment">

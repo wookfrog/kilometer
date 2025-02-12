@@ -60,11 +60,16 @@ public interface HomeMapper {
     int createKiloTalk(UserKiloTalk kiloTalk);
     // 킬로토크 리스트
     List<UserKiloTalk> getKiloTalkList();
+    // 내 킬로토크 리스트
+    List<UserKiloTalk> getKiloTalkListUserId(int userId);
+    // 내 댓글 단 킬로토크 리스트
+    List<UserKiloTalk> getMyCommentKiloTalkList(int userId);
     // 킬로토크 상세 페이지
     UserKiloTalk getKiloTalkDetail(int id);
+    int commentCount(int id);
     // 킬로토그 삭제 
     int removekiloTalk(int id);
-    // 
+    // 조회수 증가
     void addReadCount(int id);
     
     // 댓글 생성
