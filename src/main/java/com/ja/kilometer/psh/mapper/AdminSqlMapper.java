@@ -20,7 +20,6 @@ public interface AdminSqlMapper {
                         @Param("contact") String contact, 
                         @Param("city") String city, 
                         @Param("district") String district, 
-
                         @Param("neighborhood") String neighborhood, 
                         @Param("detail_address") String detail_address, 
                         @Param("main_image") String main_image);

@@ -41,20 +41,20 @@
     <!-- 스터디카페 정보 수정 -->
     <update id="updateCafeInfo">
       UPDATE study_cafe
-      SET name = #{cafeName},
+      SET name = #{cafe_name},
           contact = #{contact},
           city = #{city},
           district = #{district},
           neighborhood = #{neighborhood},
-          detail_address = #{detailAddress},
-          main_image = #{mainImage}
+          detail_address = #{detail_address},
+          main_image = #{main_image}
       WHERE id = #{id}
     </update>
 
     <!-- 상세 이미지 등록 -->
     <insert id="insertDetailImage">
       INSERT INTO study_cafe_image (study_cafe_id, detail_image)
-      VALUES (#{studyCafeId}, #{imagePath})
+      VALUES (#{study_cafe_id}, #{image_path})
     </insert>
 
     <!-- 요금제 등록 -->
@@ -133,9 +133,11 @@
 
     <!-- 리뷰 조회 -->
     <select id="getReviewsByCafeId" resultType="map">
-        SELECT * FROM study_cafe_review scr 
+        SELECT scr.*, u.name AS user_name
+        FROM study_cafe_review scr 
         INNER JOIN `user` u ON scr.user_id = u.id 
         WHERE scr.study_cafe_id = #{study_cafe_id}
+        ORDER BY scr.created_at DESC
     </select>
 
     <!-- 리뷰 개수 -->

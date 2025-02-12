@@ -25,7 +25,15 @@ public class RestAdminController {
 
     @GetMapping("getAllCafes")
     public List<Map<String, Object>> getAllCafes() {
-        return adminService.getAllCafes();
+        List<Map<String, Object>> cafes = adminService.getAllCafes();
+        for (Map<String, Object> cafe : cafes) {
+            int cafeId = (int) cafe.get("id");
+            Double ratingAvg = adminService.getAverageRatingByCafeId(cafeId);
+            int reviewCount = adminService.getReviewCountByCafeId(cafeId);
+            cafe.put("ratingAvg", ratingAvg);
+            cafe.put("reviewCount", reviewCount);
+        }
+        return cafes;
     }
 
     // 요금제 상품 등록
@@ -38,7 +46,6 @@ public class RestAdminController {
         params.setStudy_cafe_id(studyCafeAdminDto.getStudy_cafe_id());
 
         adminService.insertProduct(params);
-
 
         return responseDto;
     }

@@ -145,9 +145,7 @@
       </div>
 
       <!-- 카드(카페 리스트) 섹션 -->
-      <div class="row m-0 mt-3 justify-content-center" id="cafeListContainer">
-        <!-- 자바스크립트로 카페 카드가 생성됩니다 -->
-      </div>
+      <div class="row m-0 mt-3 justify-content-center" id="cafeListContainer"></div>
     </div>
 
     <!-- 오프캔버스: 인원 수 -->
@@ -301,16 +299,13 @@
               col.innerHTML = `
                 <a href="/cafe/viewCafeDetailPage/${cafe.id}" class="text-decoration-none text-dark w-100">
                   <div class="card h-100">
-                    <img
-                      src="/uploads/main/${cafe.main_image}"
-                      class="card-img-top"
-                      alt="스터디 카페 이미지"
-                    />
+                    <!-- src 속성에 "th:src" 대신 JS로 값 주입 -->
+                    <img src="${cafe.main_image ? cafe.main_image : '/images/main/default.jpg'}">
                     <div class="card-body">
                       <div class="card-title">${cafe.name}</div>
                       <p>
                         <i class="bi bi-star-fill"></i>
-                        <span class="fw-semibold">4.9</span> (736)
+                        <span class="fw-semibold">${cafe.ratingAvg}</span> (<span>${cafe.reviewCount}</span>)
                       </p>
                       <p class="card-text">
                         ${cafe.city} ${cafe.district} ${cafe.neighborhood} ${cafe.detail_address}
