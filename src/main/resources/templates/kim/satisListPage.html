@@ -23,20 +23,20 @@
             <div class="col p-4" style="height: 100vh; max-width: 65%; overflow: auto;">
                 <h3 class="mb-4">만족도 조사</h3>
                 <!-- 날짜 및 유형 선택 -->
-                <div class="row form-control">
+                <div class="row form-control" style="max-width: 100vh;">
                     <div class="col">
                        <form action="" id="filterForm" class="mb-4">
                            <div class="row mt-3">
                                <div class="col-3">
-                                   <label for="startDate" class="form-label">시작 날짜</label>
+                                   <label for="startDate" class="form-label fs-0-9">시작 날짜</label>
                                    <input type="date" class="form-control" id="check_in_time" name="check_in_time">
                                </div>
                                <div class="col-3">
-                                   <label for="endDate" class="form-label">종료 날짜</label>
+                                   <label for="endDate" class="form-label fs-0-9">종료 날짜</label>
                                    <input type="date" class="form-control" id="check_out_time" name="check_out_time">
                                </div>
                                <div class="col-3">
-                                   <label for="grade" class="form-label">평점 순</label>
+                                   <label for="grade" class="form-label fs-0-9">평점 순</label>
                                    <select id="grade" class="form-select" name="grade">
                                        <option value="0" selected>선택...</option>
                                        <option value="1">1개</option>
@@ -47,14 +47,14 @@
                                    </select>
                                </div>
                                <div class="col-3 d-flex align-items-end">
-                                   <button type="button" class="btn btn-primary w-100" onclick="satisList()">검색</button>
+                                   <button type="button" class="btn btn-primary w-50" onclick="satisList()" style="border:none">검색</button>
                                </div>
                            </div>
                        </form>
                    </div>
                </div>
                <!-- 검색 결과 -->
-               <div id="resultContainer" class="row form-control mt-3 px-0 py-0">
+               <div id="resultContainer" class="row form-control mt-4 px-0 py-0">
                 <div class="col">
                     <div class="row fw-bold border-secondary-subtle" style="background-color: rgb(219, 218, 218);">
                         <div class="col-1 text-center border-end border-secondary-subtle py-1">
