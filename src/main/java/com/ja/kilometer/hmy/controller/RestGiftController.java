@@ -8,10 +8,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.ja.kilometer.hmy.dto.GiftLikeDto;
+import com.ja.kilometer.hmy.dto.GiftReviewDto;
 import com.ja.kilometer.hmy.service.GiftService;
 import com.ja.kilometer.jwm.dto.RestResponseDto;
 import com.ja.kilometer.kdy.dto.UserDto;
-import com.ja.kilometer.lhr.dto.StaffDto;
 
 import jakarta.servlet.http.HttpSession;
 
@@ -44,23 +45,20 @@ public class RestGiftController {
         return responseDto;
     }
 
+    @RequestMapping("getSessionId")
     public RestResponseDto getSessionId(HttpSession session){
         RestResponseDto responseDto = new RestResponseDto();
 
         responseDto.setResult("success");
 
         UserDto userInfo = (UserDto)session.getAttribute("userInfo");
-        StaffDto staffInfo = (StaffDto)session.getAttribute("staffInfo");
 
-        if (userInfo == null && staffInfo == null) {
+        if (userInfo == null) {
             responseDto.setResult("fail");
             responseDto.setReason("로그인 되지 않았습니다.");
         } else {
             if (userInfo != null) {
                 responseDto.add("id", userInfo.getId());
-            }
-            if (staffInfo != null) {
-                responseDto.add("staffId", staffInfo.getId());
             }
         }
 
@@ -113,6 +111,7 @@ public class RestGiftController {
         RestResponseDto responseDto = new RestResponseDto();
         
         responseDto.add("productDetail",  giftService.findGiftProduct(id));
+        responseDto.add("count", giftService.totalOrdersByProduct(id));
         return responseDto;
     }
 
@@ -147,6 +146,51 @@ public class RestGiftController {
         responseDto.setResult("success");
 
         giftService.requestCancleByOrder(id, user_id);
+
+        return responseDto;
+    }
+
+    @RequestMapping("writeReview")
+    public RestResponseDto writeRiview(GiftReviewDto giftReviewDto){
+        RestResponseDto responseDto = new RestResponseDto();
+
+        responseDto.setResult("success");
+
+        giftService.writeReview(giftReviewDto);
+
+        return responseDto;
+    }
+
+    @RequestMapping("findReviewByProductId")
+    public RestResponseDto findReviewByProductId(@RequestParam("product_id") int product_id){
+        RestResponseDto responseDto = new RestResponseDto();
+
+        List<Map<String, Object>> findReviewByProductId = giftService.findReviewByProductId(product_id);
+
+        responseDto.setResult("success");
+        responseDto.add("findReviewByProductId", findReviewByProductId);
+
+        return responseDto;
+    }
+
+    @RequestMapping("createLike")
+    public RestResponseDto createLike(GiftLikeDto giftLikeDto){
+        RestResponseDto responseDto = new RestResponseDto();
+
+        responseDto.setResult("success");
+
+        giftService.createLike(giftLikeDto);
+
+        return responseDto;
+    }
+
+    @RequestMapping("deleteLike")
+    public RestResponseDto deleteLike(GiftLikeDto giftLikeDto){
+        RestResponseDto responseDto = new RestResponseDto();
+
+        responseDto.setResult("success");
+
+        giftService.deleteLike(giftLikeDto);
 
         return responseDto;
     }
