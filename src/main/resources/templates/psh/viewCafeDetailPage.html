@@ -16,20 +16,6 @@
         background-color: RGB(244, 245, 247); /* 밝은 배경색 */
       }
 
-      /* 헤더 스타일 */
-      .header-row {
-        background: #804fde;
-        color: #fff;
-      }
-      .header-row i {
-        color: #fff;
-        font-size: 1.2rem;
-      }
-      .header-title {
-        text-align: center;
-        font-size: 1.2rem;
-      }
-
       .my-back-btn {
         border: none;
         background-color: RGB(244, 245, 247);
@@ -59,7 +45,7 @@
 
       /* Active 상태 스타일 */
       .list-group-item.active {
-        color: #804fde;
+        color: #6f14dc;
         font-weight: bold;
       }
 
@@ -101,13 +87,13 @@
       }
 
       .nav-tabs .nav-link:hover {
-        border-bottom: 2px solid #804fde;
-        color: #804fde;
+        border-bottom: 2px solid #6f14dc;
+        color: #6f14dc;
       }
 
       .nav-tabs .nav-link.active {
-        border-bottom: 2px solid #804fde;
-        color: #804fde;
+        border-bottom: 2px solid #6f14dc;
+        color: #6f14dc;
       }
 
       .tab-content {
@@ -149,7 +135,7 @@
 
       .bg-primary {
         --bs-bg-opacity: 1;
-        background-color: #804fde !important;
+        background-color: #6f14dc !important;
       }
 
       .custom-btn-close {
@@ -205,7 +191,7 @@
 
       /* Active 상태 스타일 */
       .list-group-item.active {
-        color: #804fde;
+        color: #6f14dc;
         font-weight: bold;
       }
 
@@ -247,13 +233,13 @@
       }
 
       .nav-tabs .nav-link:hover {
-        border-bottom: 2px solid #804fde;
-        color: #804fde;
+        border-bottom: 2px solid #6f14dc;
+        color: #6f14dc;
       }
 
       .nav-tabs .nav-link.active {
-        border-bottom: 2px solid #804fde;
-        color: #804fde;
+        border-bottom: 2px solid #6f14dc;
+        color: #6f14dc;
       }
 
       .tab-content {
@@ -294,7 +280,7 @@
 
       .bg-primary {
         --bs-bg-opacity: 1;
-        background-color: #804fde !important;
+        background-color: #6f14dc !important;
       }
 
       .custom-btn-close {
@@ -396,7 +382,7 @@
                     <div class="col align-items-center text-align-center">
                       <i class="bi bi-star-fill text-warning" style="font-size: 0.95em"></i>
                       <span class="fw-semibold" th:text="${ratingAvg}" style="font-size: 0.95em"></span>
-                      <span style="font-size: 0.95em" th:text="|(${reviewCount})|"></span>
+                      <span style="font-size: 0.9em" th:text="|(${reviewCount})|"></span>
                     </div>
                     <!-- 전체보기 링크 부분 -->
                     <div class="col text-end fw-bold-500" style="font-size: 0.8em">
@@ -606,7 +592,7 @@
 
                         <!-- 가격-->
                         <div class="d-flex justify-content-between align-items-center">
-                          <p class="fw-bold text-primary m-0" style="font-size: 1.1em"><span th:text="${#numbers.formatInteger(product.product_price, 3, 'COMMA')}"></span> 원</p>
+                          <p class="fw-bold m-0" style="font-size: 1.2em; color: #6f14dc"><span th:text="${#numbers.formatInteger(product.product_price, 3, 'COMMA')}"></span> 원</p>
 
                           <!-- 버튼 -->
                           <a
@@ -615,7 +601,7 @@
                         @{/home/login}"
                             th:classappend="${product.available_slots == 0} ? 'disabled' : ''"
                             class="btn px-4 py-2 fw-bold-500 rounded-3"
-                            th:style="${product.available_slots == 0} ? 'background-color: #b0b0b0; color: #fff;' : 'background-color: #804fde; color: white;'"
+                            th:style="${product.available_slots == 0} ? 'background-color: #b0b0b0; color: #fff;' : 'background-color: #6F14DC; color: white;'"
                             th:text="${product.available_slots == 0} ? '매진' : '구매하기'"
                           >
                           </a>

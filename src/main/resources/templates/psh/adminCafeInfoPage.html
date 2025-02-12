@@ -3,128 +3,155 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Bootstrap, 아이콘, 기존 CSS 불러오기 -->
+
+    <!-- Google Fonts: Roboto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+
+    <!-- Bootstrap & 아이콘 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" th:href="@{/public/css/home/home.css}" />
+
     <style>
+      /* 전체 기본 폰트 및 배경 */
       body {
-        background-color: #f8f9fa;
+        font-family: 'Roboto', sans-serif;
+        background: #f1f5f9;
+        color: #333;
       }
-      /* 공통 카드 커스텀 스타일 */
+
+      /* 공통 카드 스타일 */
       .card-custom {
         border-radius: 16px;
         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
       }
+      .card-custom:hover {
+        transform: translateY(-5px);
+      }
+
+      /* 커스텀 버튼 */
       .btn-custom {
-        background-color: #6c63ff;
+        background-color: #6f14dc;
         color: white;
         border: none;
+        transition: background-color 0.3s ease;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
       }
       .btn-custom:hover {
-        background-color: #574acc;
+        background-color: #6f14dc;
       }
-      /* "스터디 카페 정보" 섹션에 대한 새 스타일 */
+
+      /* 정보관리 섹션 */
       .info-container {
         background: #ffffff;
         border-radius: 16px;
         padding: 2rem;
         box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
       }
       .info-title {
         color: #333;
         font-weight: 700;
-        font-size: 28px;
-        margin-bottom: 1.5rem;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
         text-align: center;
       }
       .info-row {
         display: flex;
-        align-items: flex-start;
-        margin-bottom: 1rem;
+        align-items: center;
+        margin-bottom: 0.8rem;
       }
       .info-icon {
-        font-size: 1.3rem;
-        margin-right: 0.5rem;
-        color: #6c63ff;
+        font-size: 1.5rem;
+        margin-right: 0.75rem;
+        color: #6f14dc;
       }
       .info-label {
         font-weight: 600;
         color: #444;
-        min-width: 120px;
+        width: 130px;
       }
       .info-value {
         font-size: 1rem;
         color: #666;
-        margin-left: 0.5rem;
       }
       .info-divider {
+        border-top: 1px solid #e0e0e0;
         margin: 1.5rem 0;
-        height: 1px;
-        background-color: #e9ecef;
       }
+
+      /* 이미지 프리뷰 스타일 */
       .image-preview {
-        max-width: 150px;
-        max-height: 150px;
+        max-width: 200px;
+        max-height: 200px;
         margin-top: 0.5rem;
         border: 1px solid #dee2e6;
         border-radius: 8px;
+        object-fit: cover;
       }
       .image-container {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
       }
+
+      /* 가격 태그 */
       .price-tag {
-        font-size: 1.5rem;
+        font-size: 1.2rem;
         font-weight: bold;
-        color: #6c63ff;
+        color: #6f14dc;
       }
     </style>
   </head>
   <body>
     <div class="container-fluid">
-      <!-- 상단 네비게이션 -->
+      <!-- 상단 네비게이션 (Thymeleaf 조각) -->
       <div th:replace="~{home/common/nav::studyCafeTopbar}"></div>
+
       <div class="row">
-        <!-- 사이드바 -->
+        <!-- 사이드바 (Thymeleaf 조각) -->
         <div th:replace="~{home/common/nav::studyCafeSidebar}"></div>
+
         <div class="col">
           <div class="row mx-1">
             <!-- 스터디 카페 정보 섹션 시작 -->
             <div class="col-lg-8">
               <div class="info-container my-4">
-                <div class="fw-bold-500 text-center mb-4" style="font-size: 1.3em">정보관리</div>
+                <div class="text-center mb-4">
+                  <h2 class="info-title">정보관리</h2>
+                </div>
 
-                <!-- 이름 -->
+                <!-- 카페 이름 -->
                 <div class="info-row">
                   <i class="bi bi-building info-icon"></i>
-                  <span class="info-label">카페 이름</span>
+                  <span class="info-label">카페 이름:</span>
                   <span class="info-value" th:text="${adminInfo.get('cafe_name')}"></span>
                 </div>
 
                 <!-- 연락처 -->
                 <div class="info-row">
                   <i class="bi bi-telephone info-icon"></i>
-                  <span class="info-label">연락처</span>
+                  <span class="info-label">연락처:</span>
                   <span class="info-value" th:text="${adminInfo.get('cafe_contact')}"></span>
                 </div>
 
                 <!-- 주소 -->
                 <div class="info-row">
                   <i class="bi bi-geo-alt info-icon"></i>
-                  <span class="info-label">주소</span>
-                  <span class="info-value" th:text="${adminInfo.get('city')} + ' ' + ${adminInfo.get('district')} + ' ' + ${adminInfo.get('neighborhood')} + ' ' + ${adminInfo.get('detail_address')}"></span>
+                  <span class="info-label">주소:</span>
+                  <span class="info-value" th:text="${adminInfo.get('city')} + ' ' + ${adminInfo.get('district')} + ' ' + ${adminInfo.get('neighborhood')} + ' ' + ${adminInfo.get('detail_address')}"> </span>
                 </div>
 
-                <!-- 구분선 -->
-                <div class="info-divider"></div>
+                <hr class="info-divider" />
 
                 <!-- 메인 이미지 -->
                 <div class="mb-3">
                   <span class="info-label"> <i class="bi bi-image"></i> 메인 이미지 </span>
                   <div>
-                    <!-- DB에 '/images/main/xxx.jpg'와 같이 저장되어 있다고 가정 -->
                     <img th:src="@{${adminInfo.get('main_image')}}" alt="메인 이미지" class="image-preview" th:if="${adminInfo.get('main_image') != null}" />
                     <div th:if="${adminInfo.get('main_image') == null}">이미지가 없습니다</div>
                   </div>
@@ -134,7 +161,6 @@
                 <div class="mb-3">
                   <span class="info-label"> <i class="bi bi-images"></i> 상세 이미지 </span>
                   <div class="image-container">
-                    <!-- detail_image_list 안에 각각 '/images/detail/xxx.jpg'가 있다고 가정 -->
                     <div th:each="image : ${adminInfo.get('detail_image_list')}">
                       <img th:src="@{${image}}" class="image-preview" th:if="${image != null}" />
                     </div>
@@ -142,26 +168,24 @@
                   </div>
                 </div>
 
-                <!-- 구분선 -->
-                <div class="info-divider"></div>
+                <hr class="info-divider" />
 
                 <!-- 관리자 이메일 -->
                 <div class="info-row">
                   <i class="bi bi-envelope info-icon"></i>
-                  <span class="info-label">관리자 이메일</span>
+                  <span class="info-label">관리자 이메일:</span>
                   <span class="info-value" th:text="${adminInfo.get('admin_email')}"></span>
                 </div>
 
                 <!-- 관리자 휴대폰 번호 -->
-                <div class="info-row mb-4">
+                <div class="info-row">
                   <i class="bi bi-phone info-icon"></i>
-                  <span class="info-label">관리자 번호</span>
+                  <span class="info-label">관리자 번호:</span>
                   <span class="info-value" th:text="${adminInfo.get('admin_phone')}"></span>
                 </div>
 
-                <!-- 정보 변경 버튼 -->
-                <div class="d-grid">
-                  <a href="/cafe/adminChangeInfoPage" class="btn btn-outline-dark"> 정보 변경 </a>
+                <div class="text-center mt-4">
+                  <a href="/cafe/adminChangeInfoPage" class="btn btn-custom">정보 변경</a>
                 </div>
               </div>
             </div>
@@ -175,21 +199,21 @@
                   <button class="btn btn-custom" data-bs-toggle="modal" data-bs-target="#addProductModal"><i class="bi bi-plus"></i> 요금제 추가</button>
                 </div>
               </div>
+
               <!-- 요금제 카드 -->
               <div class="row g-4 d-grid">
-                <!-- 반복될 카드 -->
+                <!-- 카드 반복 -->
                 <div class="col" th:each="product : ${productList}">
-                  <div class="card card-custom h-100">
+                  <div class="card card-custom h-100 border-0">
                     <div class="card-body">
-                      <h5 class="card-title" th:text="${product.product_type}">일일권</h5>
-                      <!-- 가격은 3자리마다 콤마 처리 -->
-                      <h6 class="price-tag" th:text="${#numbers.formatInteger(product.product_price, 3, 'COMMA')} + '원'"></h6>
-                      <p class="card-text" th:text="${product.product_description}">하루 동안 자유롭게 이용 가능</p>
+                      <div class="fw-bold mb-1" th:text="${product.product_type}" style="font-size: 1.2em">일일권</div>
+                      <p class="card-text" th:text="${product.product_description}" style="font-size: 0.9em">하루 동안 자유롭게 이용 가능</p>
                       <strong>
                         남은 좌석:
                         <span th:text="${product.available_slots}"></span>개
                       </strong>
-                      <div class="text-end mt-3">
+                      <div class="price-tag mt-2" th:text="${#numbers.formatInteger(product.product_price, 3, 'COMMA')} + '원'"></div>
+                      <div class="text-end">
                         <button th:onclick="'populateEditModal(' + ${product.id} + ')'" class="btn btn-sm btn-outline-dark" data-bs-toggle="modal" data-bs-target="#editProductModal">수정</button>
                         <form th:action="@{/cafe/admin/deleteProduct}" method="post" class="d-inline">
                           <input type="hidden" name="productId" th:value="${product.id}" />
@@ -199,7 +223,7 @@
                     </div>
                   </div>
                 </div>
-                <!-- 반복 끝 -->
+                <!-- 카드 반복 끝 -->
               </div>
             </div>
             <!-- 요금제 섹션 끝 -->
@@ -253,7 +277,7 @@
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-              <form>
+              <form onsubmit="updateProduct(); return false;">
                 <div class="mb-3">
                   <label for="editProductType" class="form-label">상품 타입</label>
                   <select class="form-select" id="editProductType">
@@ -288,7 +312,6 @@
         fetch('/cafe/admin/getProducts')
           .then((response) => response.json())
           .then((data) => {
-            // 페이지 로드시 데이터 처리 (필요 시 추가)
             console.log(data.data);
           });
       }
