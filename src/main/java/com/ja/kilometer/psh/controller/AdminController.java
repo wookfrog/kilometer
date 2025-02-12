@@ -241,7 +241,7 @@ public class AdminController {
         return "redirect:/cafe/adminCafeInfoPage";
     }
 
-    // 단건 조회 (Ajax)
+    // 단건 조회 
     @GetMapping("/admin/getProduct/{productId}")
     @ResponseBody
     public StudyCafeProductDto getProduct(@PathVariable("productId") int productId) {
