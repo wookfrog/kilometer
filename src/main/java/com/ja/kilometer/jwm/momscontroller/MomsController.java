@@ -1,5 +1,9 @@
 package com.ja.kilometer.jwm.momscontroller;
 
+import java.time.LocalDateTime;
+import java.util.Calendar;
+import java.util.Date;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -9,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import com.ja.kilometer.jwm.dto.MomChanceDto;
 import com.ja.kilometer.jwm.dto.ParentUserDto;
 import com.ja.kilometer.jwm.momsservice.MomsService;
+import com.ja.kilometer.jwm.userservice.JWMUserService;
 
 import jakarta.servlet.http.HttpSession;
 
@@ -18,6 +23,7 @@ public class MomsController {
 
     @Autowired
     private MomsService momsService;
+    private JWMUserService jwmUserService;
 
     @RequestMapping("")
     public String welcomemoms(){
@@ -60,7 +66,7 @@ public class MomsController {
     @RequestMapping("loginProcess")
     public String loginProcess(Model model,HttpSession session ,@RequestParam("email") String email , @RequestParam(value =  "register_sns" , required = false) String register_sns){
         ParentUserDto parentUserDto = momsService.findParentUserByEmail(email);
-        System.out.println(email);
+        // System.out.println(email);
 
         if(parentUserDto == null){
 
@@ -129,22 +135,30 @@ public class MomsController {
         MomChanceDto momChanceDto = momsService.notReceivedMomChance(parent_id);
         MomChanceDto underwayMomchance = momsService.findUnderwayMomchanceByParentId(parent_id);
         if(momChanceDto != null){
-            System.out.println(momChanceDto);
-            model.addAttribute("momchance", momChanceDto);
+            Date createdAt = momChanceDto.getCreated_at();
+            Date now = new Date();
+            Calendar calendar = Calendar.getInstance();
+            calendar.setTime(now);
+            calendar.add(Calendar.HOUR_OF_DAY, -24);
+            Date oneDayAgo = calendar.getTime();
+            
+            if(createdAt.before(oneDayAgo)){
+                System.out.println("24시간이 지나서 맘찬스 소멸");
+                jwmUserService.rejectMomchance(momChanceDto.getId());
+
+            }else{
+                System.out.println(momChanceDto);
+
+                model.addAttribute("momchance", momChanceDto);
+            }
+
         }
         if(underwayMomchance != null){
             System.out.println(underwayMomchance);
             model.addAttribute("underwayMomchance", underwayMomchance);
         }
 
-
-
-
-
         model.addAttribute("userInfo",  momsService.userInfoMap(parent_id));
-
-
-
 
         return "jwm/moms/momchancePage";
     }
@@ -258,6 +272,17 @@ public class MomsController {
 
         return "jwm/moms/inquiryPage";
     }
+
+
+    @RequestMapping("momPointPage")
+    public String momPointPage(){
+        
+        return "jwm/moms/momPointPage";
+    }
+
+
+
+
 
 
 }
