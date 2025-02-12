@@ -20,24 +20,24 @@
         <div th:replace="~{home/common/nav::studyCafeTopbar}"></div>
         <div class="row">
             <div th:replace="~{home/common/nav::studyCafeSidebar}"></div>
-            <div class="col p-4" style="height: 100vh; max-width: 65%; overflow: auto;">
+            <div class="col p-4">
                 <h3 class="mb-4">만족도 조사</h3>
                 <!-- 날짜 및 유형 선택 -->
-                <div class="row form-control" style="max-width: 100vh;">
+                <div class="row border" style="width: 85vh; height: 15vh; border-radius: 10px;">
                     <div class="col">
                        <form action="" id="filterForm" class="mb-4">
                            <div class="row mt-3">
                                <div class="col-3">
-                                   <label for="startDate" class="form-label fs-0-9">시작 날짜</label>
-                                   <input type="date" class="form-control" id="check_in_time" name="check_in_time">
+                                   <label for="startDate" class="form-label fs-0-8 fw-medium">시작 날짜</label>
+                                   <input type="date" class="form-control form-control-sm fs-0-8" id="check_in_time" name="check_in_time" style="background-color: rgb(241, 241, 241);">
                                </div>
                                <div class="col-3">
-                                   <label for="endDate" class="form-label fs-0-9">종료 날짜</label>
-                                   <input type="date" class="form-control" id="check_out_time" name="check_out_time">
+                                   <label for="endDate" class="form-label fs-0-8 fw-medium">종료 날짜</label>
+                                   <input type="date" class="form-control form-control-sm fs-0-8" id="check_out_time" name="check_out_time" style="background-color: rgb(241, 241, 241);">
                                </div>
                                <div class="col-3">
-                                   <label for="grade" class="form-label fs-0-9">평점 순</label>
-                                   <select id="grade" class="form-select" name="grade">
+                                   <label for="grade" class="form-label fs-0-8 fw-medium">평점 순</label>
+                                   <select id="grade" class="form-select form-select-sm fs-0-8" name="grade" style="background-color: rgb(241, 241, 241);">
                                        <option value="0" selected>선택...</option>
                                        <option value="1">1개</option>
                                        <option value="2">2개</option>
@@ -47,7 +47,7 @@
                                    </select>
                                </div>
                                <div class="col-3 d-flex align-items-end">
-                                   <button type="button" class="btn btn-primary w-50" onclick="satisList()" style="border:none">검색</button>
+                                   <button type="button" class="btn btn-primary w-50" onclick="satisList()" style="border:none; height: 4.5vh; width: 15vh !important;">검색</button>
                                </div>
                            </div>
                        </form>
@@ -56,31 +56,31 @@
                <!-- 검색 결과 -->
                <div id="resultContainer" class="row form-control mt-4 px-0 py-0">
                 <div class="col">
-                    <div class="row fw-bold border-secondary-subtle" style="background-color: rgb(219, 218, 218);">
-                        <div class="col-1 text-center border-end border-secondary-subtle py-1">
+                    <div class="row fw-bold fs-0-8 border-secondary-subtle" style="background-color: rgb(241, 241, 241);">
+                        <div class="col-1 text-center border-end border-secondary-subtle py-2">
                             No
                         </div>
-                        <div class="col-2 text-center border-end border-secondary-subtle py-1">
+                        <div class="col-2 text-center border-end border-secondary-subtle py-2">
                             일자
                         </div>
-                        <div class="col-2 text-center border-end border-secondary-subtle py-1">
+                        <div class="col-2 text-center border-end border-secondary-subtle py-2">
                             지점명
                         </div>
-                        <div class="col-1 text-center border-end border-secondary-subtle py-1">
+                        <div class="col-1 text-center border-end border-secondary-subtle py-2">
                             성명
                         </div>
-                        <div class="col-2 text-center border-end border-secondary-subtle py-1">
+                        <div class="col-2 text-center border-end border-secondary-subtle py-2">
                             연락처
                         </div>
-                        <div class="col-2 text-center border-end border-secondary-subtle py-1">
+                        <div class="col-1 text-center border-end border-secondary-subtle py-2">
                             평점
                         </div>
-                        <div class="col text-center py-1">
+                        <div class="col text-center py-2">
                             내용
                         </div>
                     </div>
                     <div class="row">
-                        <div id="satisList" class="col">
+                        <div id="satisList" class="col fs-0-7 justify-content-center">
                           
 
                         </div>
@@ -111,25 +111,25 @@
                     </div> -->
 
                     <div class="d-none" id="templete">
-                        <div class="row satisListWrapper">
+                        <div class="row satisListWrapper  justify-content-center">
                         <div class="col">
                             <div class="row satisListWrapper border-bottom border-secondary-subtle  align-items-stretch">
-                                <div class="col-1 text-center border-end border-secondary-subtle fs-0-8" style="padding-top: 5px; padding-bottom: 5px;">
+                                <div class="col-1 text-center border-end border-secondary-subtle fs-0-8 d-flex align-items-center justify-content-center" style="padding-top: 5px; padding-bottom: 5px;">
                                     <span class="No">No</span>
                                 </div>
-                                <div class="col-2 text-center border-end border-secondary-subtle fs-0-8" style="padding-top: 5px; padding-bottom: 5px;">
+                                <div class="col-2 text-center border-end border-secondary-subtle fs-0-8 d-flex align-items-center justify-content-center" style="padding-top: 5px; padding-bottom: 5px;">
                                     <span class="createdAt">일자</span>
                                 </div>
-                                <div class="col-2 text-center border-end border-secondary-subtle fs-0-8" style="padding-top: 5px; padding-bottom: 5px;">
+                                <div class="col-2 text-center border-end border-secondary-subtle fs-0-8 d-flex align-items-center justify-content-center" style="padding-top: 5px; padding-bottom: 5px;">
                                     <span class="branchName">지점명</span>
                                 </div>
-                                <div class="col-1 text-center border-end border-secondary-subtle fs-0-8" style="padding-top: 5px; padding-bottom: 5px;">
+                                <div class="col-1 text-center border-end border-secondary-subtle fs-0-8 d-flex align-items-center justify-content-center" style="padding-top: 5px; padding-bottom: 5px;">
                                     <span class="name">성명</span>
                                 </div>
-                                <div class="col-2 text-center border-end border-secondary-subtle fs-0-8" style="padding-top: 5px; padding-bottom: 5px;">
+                                <div class="col-2 text-center border-end border-secondary-subtle fs-0-8  d-flex align-items-center justify-content-center" style="padding-top: 5px; padding-bottom: 5px;">
                                     <span class="phone">연락처</span>
                                 </div>
-                                <div class="col-2 text-center border-end border-secondary-subtle fs-0-8" style="padding-top: 5px; padding-bottom: 5px;">
+                                <div class="col-1 text-center border-end border-secondary-subtle fs-0-8 d-flex align-items-center justify-content-center" style="padding-top: 5px; padding-bottom: 5px;">
                                     <span class="grade">평점</span>
                                 </div>
                                 <div class="col text-center fs-0-8" style="padding-top: 5px; padding-bottom: 5px;">

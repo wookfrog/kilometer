@@ -58,23 +58,33 @@
         WHERE id = #{id}
     </select>
 
-    <insert id="orderGiftProduct">
+    <insert id="orderGiftProduct" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO gift_orders (
             product_id,
             user_id,
             category_id,
-            barcode_id,
             order_quantity,
             total_price
-            )
+        )
         VALUES (
             #{product_id},
             #{user_id},
             #{category_id},
-            1,
             #{order_quantity},
             #{total_price}
-            )
+        )
+    </insert>
+
+    <!-- 바코드 생성 쿼리 -->
+    <insert id="insertBarcode">
+        INSERT INTO gift_barcode (
+            order_id,
+            barcode_image
+        )
+        VALUES (
+            #{order_id},
+            #{barcode_image}
+        )
     </insert>
 
     <select id="giftOrderList" resultType="com.ja.kilometer.hmy.dto.GiftOrdersDto">
@@ -169,6 +179,50 @@
         SET status = '취소요청'
         WHERE id = #{id} AND user_id = #{user_id}
     </update>
+
+    <insert id="writeReview">
+        INSERT INTO gift_review (
+            product_id,
+            order_id,
+            content
+            )
+        VALUES (
+            #{product_id},
+            #{order_id},
+            #{content}
+            )
+    </insert>
+
+    <select id="findReviewByProductId" resultType="com.ja.kilometer.hmy.dto.GiftReviewDto">
+        SELECT * FROM gift_review
+        WHERE product_id = #{product_id}
+    </select>
+
+    <select id="totalOrdersByProduct" resultType="int">
+        SELECT COUNT(id) FROM gift_orders
+        WHERE product_id = #{product_id}
+    </select>
+
+    <select id="findByBarcode">
+        SELECT * FROM gift_barcode
+        WHERE order_id = #{order_id}
+    </select>
+
+    <insert id="createLike">
+        INSERT INTO gift_like (
+            product_id,
+            user_id
+        )
+        VALUES (
+            #{product_id},
+            #{user_id}
+        )
+    </insert>
+
+    <delete id="deleteLike">
+        DELETE FROM gift_like
+        WHERE product_id = #{product_id} AND user_id = #{user_id}
+    </delete>
 
 
 

@@ -7,6 +7,7 @@ import lombok.Data;
 @Data
 public class GiftBarcodeDto {
     private int id;
+	private int order_id;
 	private String barcode_image;
 	private Date created_at;
 }
