@@ -15,14 +15,25 @@
             /* background-repeat: no-repeat; */
         }
     </style>
+
+<style>
+    .nav-tabs .nav-link {
+        color: black; /* 기본 글씨 검정색 */
+        font-weight: normal; /* 기본 글씨 얇게 */
+    }
+
+    .nav-tabs .nav-link.active {
+        font-weight: bold; /* 활성화된 탭만 볼드 */
+    }
+</style>
 </head>
 <body>
     <div class="container-fluid container-mv">
         <!-- Fixed Header -->
-        <div class="row fixed-top bg-white border-bottom">
+        <div class="row fixed-top container-mv bg-white mx-auto border-bottom">
             <div class="d-flex align-items-center justify-content-between mt-3 px-3">
-                <a href="/user/myPage"><i class="bi bi-chevron-left text-dark ms-1"></i></a>
-                <div class="fw-bold text-center flex-grow-1">포인트몰</div>
+                <a th:href="@{/user/myPage(user_id=${session.userInfo != null ? session.userInfo.id : ''})}"><i class="bi bi-chevron-left text-dark ms-1"></i></a>
+                <div class="fw-bold text-center fs-0-9 flex-grow-1">포인트몰</div>
                 <i class="bi bi-search me-1"></i>
             </div>
             <div class="container">
@@ -84,21 +95,64 @@
                 </div>
                 <div class="row">
                     <div class="col fw-bold" id="offcanvasName" style="font-size: 0.9em;"></div>
+                    <div class="col-3 me-0" style="font-size: 0.7em;">
+                        총 구매 수량:
+                    </div>
+                    <div class="col-auto mx-auto ms-0" id="offcanvasCount" style="font-size: 0.7em;"></div>
                 </div>
                 
                 <div class="row border-bottom mt-3 mb-3"></div>
                 <div class="row">
-                    <div class="col" id="offcanvasContent">
-                        상품 내용
+                    <ul class="nav nav-tabs d-flex w-100" id="myTab" role="tablist">
+                        <li class="nav-item w-50 text-center" role="presentation">
+                            <button class="nav-link active w-100 text-dark" style="font-size: 0.8em;" id="home-tab"
+                                data-bs-toggle="tab" data-bs-target="#offcanvasContent" type="button" role="tab"
+                                aria-controls="offcanvasContent" aria-selected="true">상세정보</button>
+                        </li>
+                        <li class="nav-item w-50 text-center" role="presentation">
+                            <button class="nav-link w-100 text-dark" style="font-size: 0.8em;" id="profile-tab"
+                                data-bs-toggle="tab" data-bs-target="#profile-tab-pane" type="button" role="tab"
+                                aria-controls="profile-tab-pane" aria-selected="false">구매후기</button>
+                        </li>
+                    </ul>
+                    
+                    <div class="tab-content" id="myTabContent">
+                        <div class="tab-pane fade show active" style="font-size: 0.8em;" id="offcanvasContent" role="tabpanel" aria-labelledby="home-tab" tabindex="0">...</div>
+                        
+                        <div class="tab-pane fade" id="profile-tab-pane" role="tabpanel" aria-labelledby="profile-tab" tabindex="0">
+                            <div class="row fw-bold" style="font-size: 0.8em;" id="reviews">
+                                <div class="col">작성자</div>
+                                <div class="col">내용</div>
+                                <div class="col">작성일</div>
+                            </div>
+                            <div class="row">
+                                <div class="col" id="reviewBox">
 
+                                </div>
+                            </div>
+                            <div class="row reviewTemplate border-bottom mb-1" style="font-size: 0.8em;">
+                                <div class="col reviewName"></div>
+                                <div class="col reviewContent"></div>
+                                <div class="col reviewDate"></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
+                
                 <div class="row">
-                    <div class="col d-grid fixed-bottom mb-3" style="max-width: 600px; margin: auto;">
-                        <button th:if="${session.userInfo != null}" class="btn btn-primary btn-sm" id="offcanvasOrder" th:data-login="true">구매하기</button>
-                        <button th:unless="${session.userInfo != null}" class="btn btn-primary btn-sm" id="offcanvasOrder" th:data-login="false">구매하기</button>
+                    <div class="col fixed-bottom mb-3 d-grid" style="max-width: 600px; margin: auto;">
+                        <div class="d-flex align-items-center justify-content-center">
+                            <i class="bi bi-heart me-2"></i>
+                            <div class="d-grid flex-grow-1">
+                                <button class="btn btn-primary btn-sm w-100 border-0" style="background-color: #6F14DC;" id="offcanvasOrder">구매하기
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
+
+                
+                
             </div>
         </div>
     </div>
@@ -117,6 +171,17 @@
             const newOffset = Math.min(maxOffset, (scrollY / maxScroll) * maxOffset);
         });
 
+        let userId = null;
+
+        function confirmSession(){
+            fetch(`/api/gift/getSessionId`)
+            .then(r => r.json())
+            .then(response => {
+                userId = response.data.id;
+
+                console.log(userId);
+            })
+        }
 
         function productList(category_id, status){
             status = status || null;
@@ -146,34 +211,102 @@
         }
 
         const offcanvas = new bootstrap.Offcanvas(document.getElementById("detailGift"));
-        function productDetail(){
-            const target= event.target;
+
+        function productDetail() {
+            const target = event.target;
             const wrapper = target.closest(".cardListWrapper");
             const productId = wrapper.querySelector(".id").value;
-            console.log(offcanvas);
-            // offcanvas.querySelector(".")
+
+            console.log(productId);
 
             fetch(`/api/gift/productDetail?id=${productId}`)
+                .then(r => r.json())
+                .then(response => {
+                    const data = response.data.productDetail;
+                    const total = response.data.count;
+
+                    console.log(total);
+
+                    document.getElementById("offcanvasTitleImage").src = data.title_image;
+                    document.getElementById("offcanvasBrand").innerText = data.brand;
+                    document.getElementById("offcanvasName").innerText = data.name;
+                    document.getElementById("offcanvasContent").innerText = data.content;
+                    document.getElementById("offcanvasCount").innerText = total;
+
+                    findReview(productId);
+
+                    const offcanvasButton = document.getElementById("offcanvasOrder");
+
+                    // 기존 이벤트 제거 후 추가
+                    offcanvasButton.replaceWith(offcanvasButton.cloneNode(true));
+                    const newButton = document.getElementById("offcanvasOrder");
+
+                    newButton.addEventListener("click", function () {
+                        if (userId === null || userId === undefined) {
+                            alert("로그인이 필요합니다.");
+                            window.location.href = "/home/login";
+                        } else {
+                            window.location.href = `/gift/giftOrderPage?id=${productId}`;
+                        }
+                    });
+                });
+        }
+
+        function findReview(productId){
+
+            fetch(`/api/gift/findReviewByProductId?product_id=${productId}`)
             .then(r => r.json())
             .then(response => {
-                const data = response.data.productDetail;
+                const box =document.getElementById("reviewBox");
+                box.innerHTML = '';
 
-                document.querySelector(".title_image").src = data.title_image;
-                document.getElementById("offcanvasBrand").innerText = data.brand;
-                document.getElementById("offcanvasName").innerText = data.name;
-                document.getElementById("offcanvasContent").innerText = data.content;
+                for(e of response.data.findReviewByProductId){
 
-                const offcanvasButton = document.getElementById("offcanvasOrder");
+                    const wrapper = document.querySelector(".reviewTemplate").cloneNode(true);
 
-                offcanvasButton.addEventListener("click", function(){
-                    window.location.href = `/gift/giftOrderPage?id=${productId}`;
-                })
-                
+                    wrapper.querySelector(".reviewName").innerText = e.userInfo.nickname;
+                    wrapper.querySelector(".reviewContent").innerText = e.giftReviewDto.content;
+                    // e.giftReviewDto.created_at 값이 "2025-02-10T00:00:00Z"와 같은 ISO 8601 형식이라 가정
+                    const reviewDate = new Date(e.giftReviewDto.created_at);
+
+                    // 년, 월, 일 추출
+                    const year = reviewDate.getFullYear();
+                    const month = ("0" + (reviewDate.getMonth() + 1)).slice(-2); // 0을 붙여 2자리로 만들어줌
+                    const day = ("0" + reviewDate.getDate()).slice(-2); // 마찬가지로 2자리로 만들어줌
+
+                    // 포맷된 날짜 문자열 생성
+                    const formattedDate = `${year}. ${month}. ${day}`;
+
+                    // 포맷된 날짜를 해당 요소에 추가
+                    wrapper.querySelector(".reviewDate").innerText = formattedDate;
+
+                    console.log(e.userInfo.nickname);
+
+                    box.appendChild(wrapper);
+                }
+            })
+
+        }
+
+        function createLike(){
+            fetch(`/api/gift/createLike?product_id=${productId}&user_id=${userId}`)
+            .then(r => r.json())
+            .then(response => {
+
+            })
+        }
+
+        function deleteLike(){
+            fetch(`/api/gift/deleteLike?product_id=${productId}&user_id=${userId}`)
+            .then(r => r.json())
+            .then(response => {
+
             })
         }
 
         window.addEventListener("DOMContentLoaded",()=>{
             document.getElementById("first").click();
+            confirmSession();
         })
 
     </script>

@@ -6,9 +6,12 @@ import java.util.Map;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
+import com.ja.kilometer.hmy.dto.GiftBarcodeDto;
 import com.ja.kilometer.hmy.dto.GiftCategoryDto;
+import com.ja.kilometer.hmy.dto.GiftLikeDto;
 import com.ja.kilometer.hmy.dto.GiftOrdersDto;
 import com.ja.kilometer.hmy.dto.GiftProductDto;
+import com.ja.kilometer.hmy.dto.GiftReviewDto;
 import com.ja.kilometer.kdy.dto.UserPointDto;
 
 @Mapper
@@ -31,4 +34,11 @@ public interface GiftSqlMapper {
     public GiftOrdersDto findOrderById(int id);
     public List<GiftOrdersDto> findByUserOrder(int user_id);
     public void requestCancleByOrder(@Param("id") int id, @Param("user_id") int user_id);
+    public void writeReview(GiftReviewDto giftReviewDto);
+    public List<GiftReviewDto> findReviewByProductId(int product_id);
+    public int totalOrdersByProduct(int product_id);
+    public void insertBarcode(@Param("order_id") int order_id, @Param("barcode_image") String barcode_image);
+    public GiftBarcodeDto findByBarcode(int order_id);
+    public void createLike(GiftLikeDto giftLikeDto);
+    public void deleteLike(GiftLikeDto giftLikeDto);
 }
