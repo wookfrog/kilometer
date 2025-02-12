@@ -133,7 +133,7 @@
                 >
                 <i class="col-1 text-start bi bi-chevron-left"></i>
             </button>
-            <span class="col fs-0-8 fw-medium text-center">
+            <span class="col fs-0-9 fw-medium text-center">
                 MY 챌린지
             </span>
             <div class="col-1"></div>
@@ -357,6 +357,12 @@
                                     th:text="'총 ' + ${challenge.total_target_hours} + '시간'">
                                 </span>
                             </button>
+                            <button 
+                                class="finish-btn" 
+                                style="display: block; margin-top: 0.4rem;"
+                                th:text="'+' + ${challenge['reward_points'] != null 
+                                        ? challenge['reward_points'] : '0'} + ' P'">
+                            </button>
                             <div 
                                 class="fw-semibold fs-1-0" 
                                 style="margin-top: 0.6rem;"
@@ -369,12 +375,12 @@
                                         + ' - ' + 
                                         ${#dates.format(challenge.end_date, 'yyyy.MM.dd(E)')}">
                             </span>
-                            <button 
+                            <!-- <button 
                                 class="finish-btn" 
                                 style="display: block; margin-top: 0.4rem;"
                                 th:text="'+' + ${challenge['reward_points'] != null 
                                         ? challenge['reward_points'] : '0'} + ' P'">
-                            </button>
+                            </button> -->
                         </div>
                     </div>
                 </a>
@@ -417,6 +423,12 @@
                                     th:text="'총 ' + ${challenge.total_target_hours} + '시간'">
                                 </span>
                             </button>
+                            <button 
+                                class="finish-btn" 
+                                style="display: block; margin-top: 0.4rem;"
+                                th:text="'+' + ${challenge['reward_points'] != null 
+                                        ? challenge['reward_points'] : '0'} + ' P'">
+                            </button>
                             <div 
                                 class="fw-semibold fs-1-0" 
                                 style="margin-top: 0.6rem;"
@@ -429,12 +441,12 @@
                                         + ' - ' + 
                                         ${#dates.format(challenge.end_date, 'yyyy.MM.dd(E)')}">
                             </span>
-                            <button 
+                            <!-- <button 
                                 class="finish-btn" 
                                 style="display: block; margin-top: 0.4rem;"
                                 th:text="'+' + ${challenge['reward_points'] != null 
                                         ? challenge['reward_points'] : '0'} + ' P'">
-                            </button>
+                            </button> -->
                         </div>
                     </div>
                 </a>
