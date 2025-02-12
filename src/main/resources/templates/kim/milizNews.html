@@ -7,14 +7,46 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 
+    <style>
+
+        .offcanvas {
+            width: 100% !important; /* 너비를 100%로 설정 */
+            height: 100% !important; /* 높이를 100%로 설정 */
+            max-width: 100% !important; /* 부트스트랩 기본 max-width 제한 해제 */
+        }
+
+        .offcanvas-body {
+        overflow-x: hidden; /* 가로 스크롤 방지 */
+        height: calc(100% - 56px); /* 헤더 높이를 제외한 전체 높이 */
+        overflow-y: auto; /* 내용이 많을 경우 스크롤 가능 */
+        }
+
+        .my-back-btn{
+        border: none;
+        background-color: #fff;
+        width: auto;
+        cursor: pointer;
+        font-size: 1.5rem;
+    }
+
+
+    </style>
 
   </head>
   <body>
     <div class="container-fluid container-mv">
-        <div class="row text-center mt-3 fs-0-9">
-            <div class="col">
-                <a class="text-black position-absolute start-0 ms-3" href="/user/myPage" ><i class="bi bi-chevron-left"></i></a><span class="ms-2 mb-2 fw-bolder" style="font-size: 1rem;">밀리즈 뉴스</span>
-            </div>
+        <div class="row d-flex align-items-center pt-3">
+            <button 
+                class="my-back-btn text-black" 
+                type="button" 
+                onclick="location.href='/user/myPage'"
+                >
+                <i class="col-1 text-start bi bi-chevron-left"></i>
+            </button>
+            <span class="col fs-0-9 fw-medium text-center">
+                밀리즈 뉴스
+            </span>
+            <div class="col-1"></div>
         </div>
         <div class="row">
             <div class="col mt-5">
@@ -22,11 +54,11 @@
             </div>
         </div>
         <div class="row">
-            <div class="col mt-3 fw-bolder ms-1">
+            <div class="col mt-3 fw-medium ms-1">
                 <span>럭키 밀리볼이 궁금해?</span>
             </div>
         </div>
-        <div class="row">
+        <div class="row fw-medium">
             <div class="col fs-0-7 mt-1 ms-1" style="color:  rgb(156, 156, 156);">
                 <span>2025.01.21</span>
             </div>
@@ -37,12 +69,12 @@
             </div>
         </div>
         <div class="row">
-            <div class="col mt-3 fw-bolder ms-1">
+            <div class="col mt-3 fw-medium ms-1 fw-medium">
                 <span>부스터 사용하면 포인트가 팡팡!</span>
             </div>
         </div>
         <div class="row">
-            <div class="col fs-0-7 mt-1 ms-1" style="color:  rgb(156, 156, 156);">
+            <div class="col fs-0-7 fw-medium mt-1 ms-1" style="color:  rgb(156, 156, 156);">
                 <span>2024.08.14</span>
             </div>
         </div>
@@ -52,33 +84,41 @@
             </div>
         </div>
         <div class="row">
-            <div class="col mt-3 fw-bolder ms-1">
+            <div class="col mt-3 fw-medium ms-1">
                 <span>리뷰를 써봐요!</span>
             </div>
         </div>
         <div class="row">
-            <div class="col fs-0-7 mt-1 ms-1 mb-5" style="color:  rgb(156, 156, 156);">
+            <div class="col fs-0-7 fw-medium mt-1 ms-1 mb-5" style="color:  rgb(156, 156, 156);">
                 <span>2024.07.29</span>
             </div>
         </div>
 
 
         <div class="offcanvas offcanvas-end" tabindex="-1" id="satisfactionSurvey" aria-labelledby="offcanvasRightLabel">
-            <div class="offcanvas-header d-flex justify-content-center align-items-center">
-                <div class="row fs-0-9">
-                    <div class="col">
-                        <a class="text-black position-absolute start-0 ms-3" href="/studyroom/milizNews" ><i class="bi bi-chevron-left"></i></a><span class="ms-2 mb-2 fw-bolder" style="font-size: 1rem;">밀리즈 뉴스</span>
-                    </div>
+            <div class="offcanvas-header">
+                <div class="row d-flex align-items-center w-100">
+                        <button 
+                            class="my-back-btn text-black" 
+                            type="button" 
+                            onclick="location.href='/studyroom/milizNews'"
+                            >
+                            <i class="col-1 text-start bi bi-chevron-left"></i>
+                        </button>
+                        <span class="col fs-0-9 text-center fw-medium">
+                            밀리즈 뉴스
+                        </span>
+                    <div class="col-auto"></div>
                 </div>
             </div>
             <div class="offcanvas-body p-0">
                 <div class="row">
-                    <div class="col fw-bolder ms-3 mt-1">
+                    <div class="col fw-medium ms-3 mt-1 ">
                         밀리볼이란?
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col fs-0-7 mt-1 mb-3 ms-3" style="color:  rgb(156, 156, 156);">
+                    <div class="col fs-0-7 fw-medium mt-1 mb-3 ms-3" style="color:  rgb(156, 156, 156);">
                         2024.04.22
                     </div>
                 </div>
@@ -102,21 +142,29 @@
 
 
             <div class="offcanvas offcanvas-end" tabindex="-1" id="detail2" aria-labelledby="offcanvasRightLabel">
-                <div class="offcanvas-header d-flex justify-content-center align-items-center">
-                    <div class="row fs-0-9">
-                        <div class="col">
-                            <a class="text-black position-absolute start-0 ms-3" href="/studyroom/milizNews" ><i class="bi bi-chevron-left"></i></a><span class="ms-2 mb-2 fw-bolder" style="font-size: 1rem;">밀리즈 뉴스</span>
-                        </div>
+                <div class="offcanvas-header">
+                    <div class="row d-flex align-items-center w-100">
+                            <button 
+                                class="my-back-btn text-black" 
+                                type="button" 
+                                onclick="location.href='/studyroom/milizNews'"
+                                >
+                                <i class="col-1 text-start bi bi-chevron-left"></i>
+                            </button>
+                            <span class="col fs-0-9 text-center fw-medium">
+                                밀리즈 뉴스
+                            </span>
+                        <div class="col-auto"></div>
                     </div>
                 </div>
                 <div class="offcanvas-body p-0">
                     <div class="row">
-                        <div class="col fw-bolder ms-3 mt-1">
+                        <div class="col fw-medium ms-3 mt-1">
                             부스터 사용하면 포인트가 팡팡!
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col fs-0-7 mt-1 mb-3 ms-3" style="color:  rgb(156, 156, 156);">
+                        <div class="col fw-medium fs-0-7 mt-1 mb-3 ms-3" style="color:  rgb(156, 156, 156);">
                             2024.04.26
                         </div>
                     </div>
@@ -150,21 +198,29 @@
 
 
             <div class="offcanvas offcanvas-end" tabindex="-1" id="detail3" aria-labelledby="offcanvasRightLabel">
-                <div class="offcanvas-header d-flex justify-content-center align-items-center">
-                    <div class="row fs-0-9">
-                        <div class="col">
-                            <a class="text-black position-absolute start-0 ms-3" href="/studyroom/milizNews" ><i class="bi bi-chevron-left"></i></a><span class="ms-2 mb-2 fw-bolder" style="font-size: 1rem;">밀리즈 뉴스</span>
-                        </div>
+                <div class="offcanvas-header">
+                    <div class="row d-flex align-items-center w-100">
+                            <button 
+                                class="my-back-btn text-black" 
+                                type="button" 
+                                onclick="location.href='/studyroom/milizNews'"
+                                >
+                                <i class="col-1 text-start bi bi-chevron-left"></i>
+                            </button>
+                            <span class="col fs-0-9 text-center fw-medium">
+                                밀리즈 뉴스
+                            </span>
+                        <div class="col-auto"></div>
                     </div>
                 </div>
                 <div class="offcanvas-body p-0">
                     <div class="row">
-                        <div class="col fw-bolder ms-3 mt-1">
+                        <div class="col fw-medium ms-3 mt-1">
                             리뷰를 써봐요!
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col fs-0-7 mt-1 mb-3 ms-3" style="color:  rgb(156, 156, 156);">
+                        <div class="col fs-0-7 fw-medium mt-1 mb-3 ms-3" style="color:  rgb(156, 156, 156);">
                             2024.07.29
                         </div>
                     </div>
