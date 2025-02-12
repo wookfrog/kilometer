@@ -6,6 +6,7 @@ import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -16,6 +17,7 @@ import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.kim.dto.RoomImageDto;
 import com.ja.kilometer.kim.dto.RoomReservationDto;
 import com.ja.kilometer.kim.dto.StudyRoomDto;
+import com.ja.kilometer.kim.dto.StudyRoomSatisFactionDto;
 import com.ja.kilometer.kim.service.ReservationService;
 import com.ja.kilometer.psh.dto.StudyCafeAdminDto;
 import com.ja.kilometer.psh.dto.StudyCafeDto;
@@ -39,7 +41,6 @@ public class RestReservationController {
         HttpSession session
     ) {
 
-         System.out.println("부가시설 정보" + selectedValues[0]);
         RestResponseDto responseDto = new RestResponseDto();
 
            
@@ -70,13 +71,18 @@ public class RestReservationController {
     }
 
     @RequestMapping("getlist")
-    public RestResponseDto getlist(@RequestParam(value = "startDate", required = false)String startDate, @RequestParam(value = "endDate", required = false) String endDate, @RequestParam(value = "roomType", required = false)String roomType, HttpSession session){
+    public RestResponseDto getlist(@RequestParam(value = "page", defaultValue = "1") int page, 
+    @RequestParam(value = "startDate", required = false)String startDate, 
+    @RequestParam(value = "endDate", required = false) String endDate, 
+    @RequestParam(value = "roomType", required = false)String roomType, HttpSession session){
         StudyCafeAdminDto studyCafeAdminDto = (StudyCafeAdminDto) session.getAttribute("studyCafeAdminInfo");
         
+       // 페이지네이션 계산
+        int offset = (page - 1) * 10;
+
         RestResponseDto restResponseDto = new RestResponseDto();
         restResponseDto.setResult("success");
-        restResponseDto.add("list", reservationService.findReservationStudyroomList(startDate, endDate, roomType, studyCafeAdminDto.getStudy_cafe_id()));
-        System.out.println("reservationservice" + reservationService.findReservationStudyroomList(startDate, endDate, roomType, studyCafeAdminDto.getStudy_cafe_id()));
+        restResponseDto.add("list", reservationService.findReservationStudyroomList(startDate, endDate, roomType, studyCafeAdminDto.getStudy_cafe_id(), offset));
         return restResponseDto;
     }
 
@@ -85,7 +91,6 @@ public class RestReservationController {
         RestResponseDto restResponseDto = new RestResponseDto();
         restResponseDto.setResult("success");
         restResponseDto.add("studyRoomDto", reservationService.findByStudyRoomId(id));
-        System.out.println(">>>>>>>" +  reservationService.findByStudyRoomId(id));
         restResponseDto.add("ImageDto", reservationService.findImageByStudyRoomid(id));
         restResponseDto.add("studyCafeDto", reservationService.findImageByStudyRoomid(id));
 
@@ -183,9 +188,6 @@ public class RestReservationController {
 
         List<Map<String,Object>> result = reservationService.countTime(startDate, studyroomId, endDate);
         responseDto.add("result", result);
-        System.out.println("start " + startDate);
-        System.out.println("end " + endDate);
-        System.out.println("id " + studyroomId);
         
         return responseDto;
     }
@@ -197,7 +199,6 @@ public class RestReservationController {
 
     RestResponseDto responseDto = new RestResponseDto();
     Map<String, Object> historyData = reservationService.studyRoomAllHistory(userDto, id);
-    System.out.println("studyRoomAllHistory data: " + historyData); // 로그 추가
     responseDto.add("studyRoomAllHistory", historyData);
     responseDto.setResult("success");
     return responseDto;
@@ -221,6 +222,46 @@ public class RestReservationController {
         responseDto.setResult("success");
         return responseDto;
     }
+
+    @RequestMapping("reservationCountThreeOut")
+    public RestResponseDto reservationCountThreeOut(HttpSession session) {
+        UserDto userDto = (UserDto) session.getAttribute("userInfo");
+
+        RestResponseDto responseDto = new RestResponseDto();
+        reservationService.reservationCount(userDto.getId());
+        responseDto.add("reservationCount", reservationService.reservationCount(userDto.getId()));
+        responseDto.setResult("success");
+        return responseDto;
+   
+    }
+
+    @RequestMapping("satisfaction")
+    public RestResponseDto satisfaction(HttpSession session, @RequestBody StudyRoomSatisFactionDto studyRoomSatisFactionDto) {
+        UserDto userDto = (UserDto) session.getAttribute("userInfo");
+
+        RestResponseDto responseDto = new RestResponseDto();
+        reservationService.insertsatisfaction(studyRoomSatisFactionDto);
+        responseDto.setResult("success");
+        return responseDto;
+    }
+
+    @RequestMapping("hoogieInfoList")
+    public RestResponseDto hoogieInfoList(HttpSession session,
+    @RequestParam(value = "startDate", required = false)String startDate, 
+    @RequestParam(value = "endDate", required = false) String endDate, 
+    @RequestParam(value = "grade", required = false)String grade) {
+
+        System.out.println("startDate >> " + startDate);
+        System.out.println("endDate >> " + endDate);
+        System.out.println("grade >> " + startDate);
+        UserDto userDto = (UserDto) session.getAttribute("userInfo");
+        RestResponseDto responseDto = new RestResponseDto();
+        responseDto.add("hoogieInfoList" , reservationService.hoogieInfoList(startDate, endDate, grade));
+        responseDto.setResult("success");
+        return responseDto;
+    }
+
+
 
     
 

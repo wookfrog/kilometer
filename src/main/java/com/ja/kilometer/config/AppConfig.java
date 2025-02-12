@@ -27,7 +27,7 @@ public class AppConfig implements WebMvcConfigurer{
                     .addResourceLocations("file:///Users/test/kilometerImage/");
             System.out.println("OS:Mac");
         } else if (System.getProperty("os.name").charAt(0) == 'L') {
-            registry.addResourceHandler("/images/**").addResourceLocations("file:///kilometerImage/");
+            registry.addResourceHandler("/images/**").addResourceLocations("file:////home/ubuntu/kilometer/kilometerImage/");
         }
     }
 

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" th:href="@{/public/css/home/home.css}" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+
+  </head>
+  <body>
+    <div class="container-fluid container-mv">
+        <div class="row text-center mt-3 fs-0-9">
+            <div class="col">
+                <a class="text-black position-absolute start-0 ms-3" href="/user/myPage" ><i class="bi bi-chevron-left"></i></a><span class="ms-2 mb-2 fw-bolder" style="font-size: 1rem;">밀리즈 뉴스</span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col mt-5">
+                <img src="/public/image/home/밀릴릴볼.png" class="img-fluid w-100" style="height: 150px; object-fit: cover; border-radius: 15px;" onclick="detail1()">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col mt-3 fw-bolder ms-1">
+                <span>럭키 밀리볼이 궁금해?</span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col fs-0-7 mt-1 ms-1" style="color:  rgb(156, 156, 156);">
+                <span>2025.01.21</span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col mt-4">
+                <img src="/public/image/home/부스터파워팡팡.png" class="img-fluid w-100" style="height: 150px; object-fit: cover; border-radius: 15px;" onclick="detail2()">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col mt-3 fw-bolder ms-1">
+                <span>부스터 사용하면 포인트가 팡팡!</span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col fs-0-7 mt-1 ms-1" style="color:  rgb(156, 156, 156);">
+                <span>2024.08.14</span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col mt-4">
+                <img src="/public/image/home/리뷰를써보아요.png" class="img-fluid w-100" style="height: 150px; object-fit: cover; border-radius: 15px;" onclick="detail3()">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col mt-3 fw-bolder ms-1">
+                <span>리뷰를 써봐요!</span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col fs-0-7 mt-1 ms-1 mb-5" style="color:  rgb(156, 156, 156);">
+                <span>2024.07.29</span>
+            </div>
+        </div>
+
+
+        <div class="offcanvas offcanvas-end" tabindex="-1" id="satisfactionSurvey" aria-labelledby="offcanvasRightLabel">
+            <div class="offcanvas-header d-flex justify-content-center align-items-center">
+                <div class="row fs-0-9">
+                    <div class="col">
+                        <a class="text-black position-absolute start-0 ms-3" href="/studyroom/milizNews" ><i class="bi bi-chevron-left"></i></a><span class="ms-2 mb-2 fw-bolder" style="font-size: 1rem;">밀리즈 뉴스</span>
+                    </div>
+                </div>
+            </div>
+            <div class="offcanvas-body p-0">
+                <div class="row">
+                    <div class="col fw-bolder ms-3 mt-1">
+                        밀리볼이란?
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col fs-0-7 mt-1 mb-3 ms-3" style="color:  rgb(156, 156, 156);">
+                        2024.04.22
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col p-0">
+                        <img src="/public/image/home/밀리볼1.png" class="img-fluid w-100">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col p-0">
+                        <img src="/public/image/home/밀리볼 찐 2.png" class="img-fluid w-100">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col p-0">
+                        <img src="/public/image/home/밀리볼3.png" class="img-fluid w-100">
+                    </div>
+                </div>
+            </div>
+          </div>
+
+
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="detail2" aria-labelledby="offcanvasRightLabel">
+                <div class="offcanvas-header d-flex justify-content-center align-items-center">
+                    <div class="row fs-0-9">
+                        <div class="col">
+                            <a class="text-black position-absolute start-0 ms-3" href="/studyroom/milizNews" ><i class="bi bi-chevron-left"></i></a><span class="ms-2 mb-2 fw-bolder" style="font-size: 1rem;">밀리즈 뉴스</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="offcanvas-body p-0">
+                    <div class="row">
+                        <div class="col fw-bolder ms-3 mt-1">
+                            부스터 사용하면 포인트가 팡팡!
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col fs-0-7 mt-1 mb-3 ms-3" style="color:  rgb(156, 156, 156);">
+                            2024.04.26
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col p-0">
+                            <img src="/public/image/home/부스터팡팡1.png" class="img-fluid w-100">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col p-0">
+                            <img src="/public/image/home/부스터팡팡2.png" class="img-fluid w-100">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col p-0">
+                            <img src="/public/image/home/부스터팡팡3.png" class="img-fluid w-100">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col p-0">
+                            <img src="/public/image/home/부스터팡팡4.png" class="img-fluid w-100">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col p-0">
+                            <img src="/public/image/home/부스터팡팡5.png" class="img-fluid w-100">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="detail3" aria-labelledby="offcanvasRightLabel">
+                <div class="offcanvas-header d-flex justify-content-center align-items-center">
+                    <div class="row fs-0-9">
+                        <div class="col">
+                            <a class="text-black position-absolute start-0 ms-3" href="/studyroom/milizNews" ><i class="bi bi-chevron-left"></i></a><span class="ms-2 mb-2 fw-bolder" style="font-size: 1rem;">밀리즈 뉴스</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="offcanvas-body p-0">
+                    <div class="row">
+                        <div class="col fw-bolder ms-3 mt-1">
+                            리뷰를 써봐요!
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col fs-0-7 mt-1 mb-3 ms-3" style="color:  rgb(156, 156, 156);">
+                            2024.07.29
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col p-0">
+                            <img src="/public/image/home/밀리존 리뷰1.png" class="img-fluid w-100">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col p-0">
+                            <img src="/public/image/home/리뷰2.png" class="img-fluid w-100">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col p-0">
+                            <img src="/public/image/home/리뷰3.png" class="img-fluid w-100">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col p-0">
+                            <img src="/public/image/home/리뷰4.png" class="img-fluid w-100">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+          
+
+
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"></script>
+    
+    <script>
+        function detail1(){
+            const detail1 = new bootstrap.Offcanvas(document.getElementById('satisfactionSurvey'));
+            detail1.show();
+        }
+
+        function detail2(){
+            const detail2 = new bootstrap.Offcanvas(document.getElementById('detail2'));
+            detail2.show();
+        }
+
+        function detail3(){
+            const detail3 = new bootstrap.Offcanvas(document.getElementById('detail3'));
+            detail3.show();
+        }
+    </script>
+  </body>
+</html>

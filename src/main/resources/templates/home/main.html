@@ -17,7 +17,7 @@
         }
 
         .my_study_h{
-            background-color: #DCD0F6 !important;
+            background-color: #F9F6FD !important;
             border: 0;
             color: black !important;
             width: 100%;
@@ -46,7 +46,7 @@
             cursor: grabbing; /* 드래그 중일 때 */
         }
         .select{
-            background-color: #DCD0F6 !important;
+            background-color: #F9F6FD !important;
             color:#6F14DC !important;
             border: 1px solid #6F14DC !important;
         }
@@ -58,7 +58,7 @@
         
         }
         .top-button:hover{
-            background-color: #DCD0F6 !important;
+            background-color: #F9F6FD !important;
             color:#6F14DC !important;
             border: 1px solid #6F14DC !important;
         }
@@ -146,6 +146,15 @@
         }
 
     </style>
+    <script>
+        function handleButtonClick(clickedButton) {
+            // 모든 버튼에서 'select' 클래스 제거
+            document.querySelectorAll('.top-button').forEach(btn => btn.classList.remove('select'));
+            
+            // 클릭한 버튼에만 'select' 클래스 추가
+            clickedButton.classList.add('select');
+        }
+    </script>
 </head>
 <body>
     <div class="container-fluid container-mv shadow-sm"> 
@@ -471,35 +480,35 @@
                                 </div>
                                 <div class="row mt-2">
                                     <div class="col p-0 d-inline custom-scroll-container ms-1">
-                                        <button class="top-button select py-2 px-2 rounded-3 fs-0-7 d-flex align-items-center me-1">
+                                        <button onclick="handleButtonClick(this)" class="top-button select py-2 px-2 rounded-3 fs-0-7 d-flex align-items-center me-1">
                                             <img class="img-fluid" src="/public/image/icon/sprout_icon.png" alt="" style="width: 20px; height: 20px; vertical-align: middle;">
                                             <span class="fw-bold" style="line-height: 1; vertical-align: middle;">공부왕 꿈나무</span>
                                         </button>
-                                        <button class="top-button py-2 px-2 rounded-3 fs-0-7 d-flex align-items-center me-1">
+                                        <button onclick="handleButtonClick(this)" class="top-button py-2 px-2 rounded-3 fs-0-7 d-flex align-items-center me-1">
                                             <img class="img-fluid" src="/public/image/icon/tree_icon.png" alt="" style="width: 20px; height: 20px; vertical-align: middle;">
                                             <span class="fw-bold" style="line-height: 1; vertical-align: middle;">다 큰 공부왕</span>
                                         </button>
-                                        <button class="top-button py-2 px-2 rounded-3 fs-0-7 d-flex align-items-center me-1">
+                                        <button onclick="handleButtonClick(this)" class="top-button py-2 px-2 rounded-3 fs-0-7 d-flex align-items-center me-1">
                                             <img class="img-fluid" src="/public/image/icon/star_icon.png" alt="" style="width: 20px; height: 20px; vertical-align: middle;">
                                             <span class="fw-bold" style="line-height: 1; vertical-align: middle;">라이징 스타</span>
                                         </button>
-                                        <button class="top-button py-2 px-2 rounded-3 fs-0-7 d-flex align-items-center me-1">
+                                        <button onclick="handleButtonClick(this)" class="top-button py-2 px-2 rounded-3 fs-0-7 d-flex align-items-center me-1">
                                             <img class="img-fluid" src="/public/image/icon/car_icon.png" alt="" style="width: 20px; height: 20px; vertical-align: middle;">
                                             <span class="fw-bold" style="line-height: 1; vertical-align: middle;">챌린지 달려</span>
                                         </button>
-                                        <button class="top-button py-2 px-2 rounded-3 fs-0-7 d-flex align-items-center me-1">
+                                        <button onclick="handleButtonClick(this)" class="top-button py-2 px-2 rounded-3 fs-0-7 d-flex align-items-center me-1">
                                             <img class="img-fluid" src="/public/image/icon/dolar_icon.png" alt="" style="width: 20px; height: 20px; vertical-align: middle;">
                                             <span class="fw-bold" style="line-height: 1; vertical-align: middle;">브루주아</span>
                                         </button>
-                                        <button class="top-button py-2 px-2 rounded-3 fs-0-7 d-flex align-items-center me-1">
+                                        <button onclick="handleButtonClick(this)" class="top-button py-2 px-2 rounded-3 fs-0-7 d-flex align-items-center me-1">
                                             <img class="img-fluid" src="/public/image/icon/flex_icon.png" alt="" style="width: 20px; height: 20px; vertical-align: middle;">
                                             <span class="fw-bold" style="line-height: 1; vertical-align: middle;">FLEX</span>
                                         </button>
-                                        <button class="top-button py-2 px-2 rounded-3 fs-0-7 d-flex align-items-center me-1">
+                                        <button onclick="handleButtonClick(this)" class="top-button py-2 px-2 rounded-3 fs-0-7 d-flex align-items-center me-1">
                                             <img class="img-fluid" src="/public/image/icon/thumbsup_icon.png" alt="" style="width: 20px; height: 20px; vertical-align: middle;">
                                             <span class="fw-bold" style="line-height: 1; vertical-align: middle;">리스팩</span>
                                         </button>
-                                        <button class="top-button py-2 px-2 rounded-3 fs-0-7 d-flex align-items-center me-1">
+                                        <button onclick="handleButtonClick(this)" class="top-button py-2 px-2 rounded-3 fs-0-7 d-flex align-items-center me-1">
                                             <img class="img-fluid" src="/public/image/icon/fire_icon.png" alt="" style="width: 20px; height: 20px; vertical-align: middle;">
                                             <span class="fw-bold" style="line-height: 1; vertical-align: middle;">중.꺾.출</span>
                                         </button>
@@ -724,14 +733,7 @@
             getLocation();
         })
 
-        // document.addEventListener("DOMContentLoaded", function () {
-        //     var carouselElement = document.querySelector("#reportCarousel");
-        //     var carousel = new bootstrap.Carousel(carouselElement, {
-            //         touch: true
-            //     });
-            // });
-            
-            document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function () {
                 // 1. Popover 인스턴스 생성 또는 가져오기
             
 
@@ -1085,6 +1087,7 @@
             const kiloCheckIn = document.getElementById("kiloCheckIn");
             const kiloCheckOut = document.getElementById("kiloCheckOut");
             const studyTimeContainer = document.getElementById('studyTimeContainer');
+
             if(response.result == 'fail'){
                 console.log(data);
                 kiloCheckIn.classList.remove('d-none');
@@ -1097,6 +1100,7 @@
                 kiloCheckOut.classList.remove('d-none');
                 studyTimeContainer.classList.remove('d-none');
                 entryTime = data.isCheckIn.entry_time;
+                
                 updateStudyTime();
                 intervalId = setInterval(updateStudyTime,1000);
                 

@@ -15,7 +15,7 @@
         <div class="row">
             <div th:replace="~{home/common/nav::studyCafeSidebar}"></div>
              
-            <div class="col p-4">
+            <div class="col p-4" style="height: 100vh; max-width: 65%; overflow: auto;">
                 <h3 class="mb-4">스터디룸 이용 내역</h3>
 
                 <!-- 날짜 및 유형 선택 -->
@@ -49,12 +49,11 @@
                 </div>
 
                 <!-- 검색 결과 -->
-                <div id="resultContainer" class="row form-control mt-4">
+                <div id="resultContainer" class="row form-control mt-2 pb-2">
                     <div class="col">
-                        <h5 class="text-muted fw-bold mt-3">검색내역</h5>
-
+                        <h5 class="text-muted fw-bold mt-3">검색내역<span class="fs-0-7 ps-2">* 찾으시는 검색 내역은 날짜순으로 차례대로 출력됩니다.</span></h5> 
                     </div>
-                    <div class="row border-bottom mt-4 fw-bold ms-1">
+                    <div class="row fw-bold border-bottom border-secondary-subtle ms-1 mt-4" style="background-color: rgb(219, 218, 218);">
                         <div class="col  ms-2">
                             이름
                         </div>
@@ -65,17 +64,14 @@
                             날짜
                         </div>
                         <div class="col  ms-2">
-                            입실시간
-                        </div>
-                        <div class="col  ms-2">
-                            퇴실시간
+                            이용시간
                         </div>
                         <!-- <div class="col text-end invisible commentButton">
                           <span onclick="showUpdateForm()" class="btn btn-danger buttonUpdate">수정</span>
                           <span class="btn btn-primary buttonDelete">삭제</span>
                         </div> -->
                     </div>
-                    <div class="row mt-3">
+                    <div class="row">
                         <div id="reservationList" class="col">
                           
 
@@ -83,75 +79,80 @@
                     </div>
 
                     <div class="d-none" id="templete">
-                        <div class="row reservationListWrapper">
+                        <div class="row py-2 border-bottom reservationListWrapper">
                           <div class="col">
-                            <!-- <div class="row">
-                              <div class="col text-start">
-                                <span>작성자</span><span class="commentWriter">제원모</span>
-                              </div>
-                          </div> -->
-                          
-                          <div class="row border-bottom">
-                              <div class="col text-start ms-4">
-                                <span class="userName">학생이름</span>
-                              </div>
-                              <div class="col text-start ms-4">
-                                <span class="roomType">호실 유형</span>
-                              </div>
-                              <div class="col text-start ms-4">
-                                <span class="date">날짜</span>
-                              </div>
-                              <div class="col text-start ms-2">
-                                <span class="check_in_time">입실시간</span>
-                              </div>
-                              <div class="col text-star ms-2">
-                                <span class="check_out_time">퇴실시간</span>
-                              </div>
-                              <!-- <div class="col text-end invisible commentButton">
-                                <span onclick="showUpdateForm()" class="btn btn-danger buttonUpdate">수정</span>
-                                <span class="btn btn-primary buttonDelete">삭제</span>
-                              </div> -->
-                         </div>
-                         <!-- <div class="updateRow row d-none">
-                          <div class="col">
-                            <textarea class="inputTextForUpdate form-control"></textarea>
+                            <div class="row">
+                                <div class="col align-self-center text-start ms-4 fs-0-8">
+                                    <span class="userName">학생이름</span>
+                                </div>
+                                <div class="col align-self-center text-start ms-4 fs-0-8">
+                                    <span class="roomType">호실 유형</span>
+                                </div>
+                                <div class="col align-self-center text-start ms-4 fs-0-8">
+                                    <span class="date">날짜</span>
+                                </div>
+                                <div class="col align-self-center text-start ms-2 fs-0-8">
+                                    <span class="check_in_time">이용시간</span>
+                                </div>
+                            </div>
                           </div>
-                          <div class="col d-grid">
-                            <button class="updateButtonForProcess btn btn-primary">수정</button>
-                          </div>
-                         </div>
-                          </div>
-                        </div> -->
-                        
-                      </div>
-                    <!-- <div class="row mt-3">
-                        <div class="col"><a class="text-black text-decoration-none" href="#">이름</a></div>
-                        <div class="col"><a class="text-black text-decoration-none" href="#">호실</a></div>
-                        <div class="col">asd</div>
-                        <div class="col">asd</div>
-                    </div> -->
+                        </div>
+                    </div>
+                    <div class="row mt-5">
+                        <div class="col-auto  mx-auto">
+                            <nav aria-label="Page navigation example">
+                                <ul class="pagination">
+                                  <li class="page-item">
+                                    <a class="page-link" href="#" aria-label="Previous">
+                                      <span aria-hidden="true">&laquo;</span>
+                                    </a>
+                                  </li>
+                                  <li onclick="studyRoomList(1)" class="page-item"><a class="page-link" href="#">1</a></li>
+                                  <li onclick="studyRoomList(2)" class="page-item"><a class="page-link" href="#">2</a></li>
+                                  <li onclick="studyRoomList(3)" class="page-item"><a class="page-link" href="#">3</a></li>
+                                  <li onclick="studyRoomList(4)" class="page-item"><a class="page-link" href="#">4</a></li>
+                                  <li onclick="studyRoomList(5)" class="page-item"><a class="page-link" href="#">5</a></li>
+                                  <li class="page-item">
+                                      <a class="page-link" href="#" aria-label="Next">
+                                      <span aria-hidden="true">&raquo;</span>
+                                    </a>
+                                  </li>
+                                </ul>
+                              </nav>
+    
+    
+                        </div>
+                    </div>
                 </div>
+                
             </div>
         </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <script>
-        function studyRoomList() { // 리스트 조회
+
+        window.addEventListener("DOMContentLoaded" , () => {
+            studyRoomList();
+        })
+        function studyRoomList(pageaa) { // 리스트 조회
             let startDate = document.getElementById("check_in_time").value;
             let endDate = document.getElementById("check_out_time").value;
             let roomType = document.getElementById("room_Type").value;
-            console.log(startDate);
-            console.log(endDate);
+            let page;  // 기본 페이지 번호는 1
+            if(typeof pageaa === "undefined"){
+                page = 1;
+            } else{
+                page = pageaa;
+            }
+            console.log(pageaa);
             
             fetch('/api/studyroom/getlist',{
                 method: "POST",
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded'// body: "a=10&2=10"
-                    // 'Content-Type': 'multipart/form-data' //ajax 파일 업로드 시에 사용 JSON.stringify({ a:10, b:20}) //json으로 보낼때 사용
-                    // 'Content-Type': 'application/json' 
                 },
-                 body: `startDate=${startDate}&endDate=${endDate}&roomType=${roomType}` 
+                 body: `startDate=${startDate}&endDate=${endDate}&roomType=${roomType}&page=${page}` 
             }) 
             .then((r) => r.json())
             .then((response) => {
@@ -161,7 +162,7 @@
                 
                 for(listData of response.data.list){
 
-                    console.log(listData);
+                    console.log("listData >>> " + listData);
 
                 // document.getElementById("templete").getElementByClassName("commentWrapper"); == const document.querySelector("#templete commentWrapper");
                 // document.getElementById("templete").classList.remove("d-none");
@@ -171,27 +172,34 @@
                 const roomType = reservationWrapper.querySelector(".roomType");
                 const date = reservationWrapper.querySelector(".date");
                 const check_in_time = reservationWrapper.querySelector(".check_in_time");
-                const check_out_time = reservationWrapper.querySelector(".check_out_time");
                 
-
-                 // **시간만 추출**
-                const checkInDate = new Date(listData.roomReservationDto.check_in_time);
-                const checkOutDate = new Date(listData.roomReservationDto.check_out_time);
-
-                // Format to HH:mm:ss
-                const formattedCheckInTime = checkInDate.toTimeString().split(' ')[0];
-                const formattedCheckOutTime = checkOutDate.toTimeString().split(' ')[0];
-
                 const newDate = new Date(listData.roomReservationDto.date);
                 console.log('테스트');
                 console.log(listData.roomReservationDto.dateType1);
                 date.innerText = listData.roomReservationDto.dateType1;
 
-                check_in_time.innerText = formattedCheckInTime;
-                check_out_time.innerText = formattedCheckOutTime;
-                // check_in_time.innerText = listData.roomReservationDto.check_in_time;
-                // check_out_time.innerText = listData.roomReservationDto.check_in_time;
-                //commentDate.innerText = `${date.getFullYear()}.${date.getMonth()+1}.${date.getDate()}`;
+                let roomTime = "";
+                
+                 // ✅ 예약된 시간 목록 추가
+                 if (listData.reservationTimeList && listData.reservationTimeList.length > 0) {
+                    
+                    for (eyongsigan of listData.reservationTimeList) {
+                        console.log("eyongsigan >>> ", eyongsigan);
+                        console.log("reservation_time >>> ", eyongsigan.reservation_time);
+                        if (!eyongsigan.reservation_time) {
+                            console.error("reservation_time 값이 존재하지 않습니다!", eyongsigan);
+                        }
+
+                        // <li> 요소 생성 및 값 설정
+                        const timeItem = document.createElement("li");
+                        // timeItem.innerText = eyongsigan.reservation_time || "시간 정보 없음";
+                        roomTime = roomTime + eyongsigan.reservation_time + "시" + " ";
+                        // checkInTimeList.appendChild(timeItem);
+                    }
+
+                    check_in_time.innerText = roomTime;
+
+                }
                 userName.innerText = listData.userDto.name;
                 roomType.innerText = listData.studyroomDto.room_type;
                 if(listData.studyroomDto.room_type == 1){
@@ -204,16 +212,6 @@
                     roomType.innerText = "선택안함";
                 }
                 
-                // if(commentData.commentDto.user_id == sessionId){
-                //     const commentButton =  commentWrapper.querySelector(".commentButton")
-                //     commentButton.classList.remove("invisible");
-                // }
-                
-                // const buttonDelete = commentWrapper.querySelector(".buttonDelete");
-                // buttonDelete.setAttribute("onclick" , `deleteComment(${commentData.commentDto.id})`);
-
-                // const updateButtonForProcess = commentWrapper.querySelector(".updateButtonForProcess");
-                // updateButtonForProcess.setAttribute("onclick" , `updateComment(${commentData.commentDto.id})`);
                 listBox.appendChild(reservationWrapper);
 
                 }

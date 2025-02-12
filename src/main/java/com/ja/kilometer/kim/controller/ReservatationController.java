@@ -93,6 +93,9 @@ public class ReservatationController {
     public String registerRoomProcess(RoomReservationDto roomReservationDto, HttpSession session,@RequestParam("selectedTime") String selecteTime){
 
         UserDto userDto = (UserDto) session.getAttribute("userInfo");
+        if(userDto == null){
+            return "redirect:/home/login";
+        }
 
         roomReservationDto.setUser_id(userDto.getId());
         
@@ -108,6 +111,9 @@ public class ReservatationController {
     Map<String, Object> reservationInfo = reservationService.reservationInfo(reservationId);
 
     UserDto userDto = (UserDto) session.getAttribute("userInfo");
+        if(userDto == null){
+            return "redirect:/home/login";
+        }
     
         // 날짜를 포맷팅
             Date date = ((RoomReservationDto) reservationInfo.get("roomReservationDto")).getDate();
@@ -131,14 +137,46 @@ public class ReservatationController {
             return "redirect:/home/login";
         }
 
+        List<Map<String,Object>> hoogieInfo = reservationService.hoogieInfo(userDto.getId());
+
         // Map<String, Object> reservationInfo = reservationService.reservationInfo(id);
-        System.out.println(userDto);
 
         model.addAttribute("roomHistory", reservationService.studyRoomHistory(userDto,date,id));
+        model.addAttribute("hoogieInfo", hoogieInfo);
         // model.addAttribute("reservationInfo", reservationInfo);
 
         return "kim/studyRoomHistory";
     }
+
+    @RequestMapping("satisListPage")
+    public String satisListPage(){
+
+
+        return "kim/satisListPage";
+    }
+
+    @RequestMapping("noticePage")
+    public String noticePage(){
+
+
+        return "kim/noticePage";
+    }
+
+    @RequestMapping("noticeDetailPage")
+    public String noticeDetailPage(){
+
+
+        return "kim/noticeDetailPage";
+    }
+
+    @RequestMapping("milizNews")
+    public String milizNews(){
+
+
+        return "kim/milizNews";
+    }
+
+
 
     
 

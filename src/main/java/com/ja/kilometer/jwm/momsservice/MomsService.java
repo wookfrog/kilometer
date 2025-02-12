@@ -118,6 +118,19 @@ public class MomsService {
         return momsSqlMapper.notReceivedMomChance(parent_children_id);
    }
 
+   public MomChanceDto findUnderwayMomchanceByParentId(int parent_id){
+        Integer firstUserId = momsSqlMapper.findParentChildrenFirstUserId(parent_id);
+        if(firstUserId == null){
+            return null;
+        }
+        ParentChildrenDto parentChildrenDto = new ParentChildrenDto();
+        parentChildrenDto.setParent_id(parent_id);
+        parentChildrenDto.setUser_id(firstUserId);
+        int parent_children_id = momsSqlMapper.findParentChildrenIdByParentIdAndUserId(parentChildrenDto);
+
+        return momsSqlMapper.findUnderwayMomchanceByParentChildrenId(parent_children_id);
+   }
+
 
 
    public void deleteMomChance(int id){
@@ -243,6 +256,11 @@ public class MomsService {
         parentChildrenDto.setParent_id(parent_id);
         parentChildrenDto.setUser_id(firstUserId);
         int parent_children_id = momsSqlMapper.findParentChildrenIdByParentIdAndUserId(parentChildrenDto);
+
+        // System.out.println(parent_children_id);
+        // System.out.println(intervalMonth);
+        // System.out.println(orderBy);
+
 
         return momsSqlMapper.selectMomChanceHistory(parent_children_id , intervalMonth , orderBy);
 

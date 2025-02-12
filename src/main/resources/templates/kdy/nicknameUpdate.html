@@ -127,7 +127,6 @@
         <div class="col fs-0-7 text-secondary fw-bold-5">
             <div class="mb-1">[닉네임 유의사항]</div>
             <div class="mb-1">등록하신 닉네임은 킬로미터 서비스/빌보드 TV에서 사용돼요.</div>
-            <div class="mb-1">닉네임은 30일에 1번씩 변경할 수 있어요.</div>
             <div class="mb-1">부적절한 닉네임 등록 시, 관리자에 의해 임의 닉네임으로 강제 변경돼요.</div>
             <div class="mb-1">닉네임이 강제 변경된 경우, 60일 동안 변경이 불가능해요.</div>
             <div class="mb-1">밀리언즈는 혼란 및 불쾌감을 줄 수 있는 부적절한 닉네임 사용을 제한하고<br> 있어요.</div>
@@ -142,24 +141,72 @@
         </div>
        </div>
 
-       <div class="modal">
-        <div class="modal-popup">
-            <div class="row">
-                <div class="col">
-                    
+       <div id="registerModal" class="modal fade px-3" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+
+            <div class="modal-body">
+                <div class="row d-none" id="nicknameInputText">
+                    <div class="col">
+                        <div class="row pt-2 pb-4">
+                            <div class="col-auto mx-auto fs-0-9">닉네임을 확인 해 주세요</div>
+                        </div>
+                        <div class="row">
+                            <div class="col d-grid">
+                                <button type="button" class="btn rounded-3 fs-0-9 text-secondary border-0"  data-bs-dismiss="modal" style="background-color: #f7f7f7 !important">닫기</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="col"></div>
+                <div class="row d-none" id="registerContent">
+                    <div class="col">
+                        <div class="row py-3">
+                            <div class="col-auto mx-auto fs-1-1 fw-bold-500 text-secondary">
+                                닉네임을 바꿀까요?
+                            </div>
+                        </div>
+                        <div class="row py-2">
+                            <div class="col-auto mx-auto fs-0-9 fw-bold" id="updateNickname"></div>
+                        </div>
+                        <div class="row pb-4">
+                            <div class="col-auto mx-auto fs-0-8">새로운 닉네임을 확인 하세요</div>
+                        </div>
+                        <div class="row">
+                            <div class="col d-grid">
+                                <button type="button" class="btn rounded-3 fs-0-9 text-secondary border-0"  data-bs-dismiss="modal" style="background-color: #f7f7f7 !important">아니요</button>
+                            </div>
+                            <div class="col d-grid">
+                                <button onclick="updateNickname()" type="button" class="btn poinMall-btn rounded-3 fs-0-9">바꿀래요</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row d-none" id="updateSuccess">
+                    <div class="col">
+                        <div class="row pt-2 pb-4">
+                            <div class="col-auto mx-auto fs-0-9">새로운 닉네임으로 변경 되었어요~</div>
+                        </div>
+                        <div class="row">
+                            <div class="col d-grid">
+                                <button onclick="success()" type="button" class="btn rounded-3 fs-0-9 text-secondary border-0"  data-bs-dismiss="modal" style="background-color: #f7f7f7 !important">확인</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <button type="button" class="close_btn">닫기</button>
+           
+          </div>
         </div>
-       </div>
+      </div>
        
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <script>
+        const registerModal = bootstrap.Modal.getOrCreateInstance(document.getElementById("registerModal"));
         const nicknameInput = document.getElementById("nickname");
         const warningText = document.getElementById("warning-text");
         const textLenght = document.getElementById('textLenght');
+        let isNickname = false;
         
         nicknameInput.addEventListener('input',async (e)=>{
             const regex = /^[가-힣a-zA-Z0-9]{1,12}$/;
@@ -179,17 +226,20 @@
                 warningText.classList.remove("text-kilo");
                 warningText.classList.add("text-danger");
                 warningText.innerText = "닉네임은 최대 12자까지 입력 가능합니다.";
+                isNickname = false;
             } else if (input.value.length === 0) {
                 // 입력값이 비어있는 경우
                 warningText.innerText = "";
                 nicknameInput.classList.remove('input-error');
                 textLenght.classList.remove('text-danger');
                 textLenght.classList.add('text-secondary');
+                isNickname = false;
             } else if (!regex.test(input.value)) {
                 // 정규식 검사 실패
                 warningText.classList.remove("text-kilo");
                 warningText.classList.add("text-danger");
                 warningText.innerText = "닉네임은 한글, 영문, 숫자로만 이루어져야 하며, 2~12자여야 합니다.";
+                isNickname = false;
             } else {
                 // 정규식 통과한 경우 (닉네임 검증 결과 적용)
                 nicknameInput.classList.remove('input-error');
@@ -200,12 +250,15 @@
                     warningText.classList.remove("text-danger");
                     warningText.classList.add("text-kilo");
                     warningText.innerText = istext.reason;
+                    isNickname = true;
                 } else if (istext.result === "fail") {
                     warningText.classList.remove("text-kilo");
                     warningText.classList.add("text-danger");
                     warningText.innerText = istext.reason;
+                    isNickname = false;
                 } else {
                     warningText.innerText = "";
+                    isNickname = false;
                 }
             }
 
@@ -264,18 +317,44 @@
         //             location.href = kakaoPay.next_redirect_pc_url;
         //         }
         //     })
-        // })
+        // })   
         
-        //열기 버튼을 눌렀을 때 모달팝업이 열림
-        modalOpen.addEventListener('click',function(){
-            //'on' class 추가
-            modal.classList.add('on');
-        });
-        //닫기 버튼을 눌렀을 때 모달팝업이 닫힘
-        modalClose.addEventListener('click',function(){
-            //'on' class 제거
-            modal.classList.remove('on');
-        });
+        document.getElementById("modal_btn").addEventListener('click',() => {
+            const nicknameInputText = document.getElementById("nicknameInputText");
+            const registerContent =  document.getElementById("registerContent");
+            const updateNickname = document.getElementById("updateNickname");
+            if(isNickname == true){
+                nicknameInputText.classList.add("d-none");
+                registerContent.classList.remove("d-none");
+                updateNickname.innerText = `"${nicknameInput.value}"`;
+            }else{
+                nicknameInputText.classList.remove("d-none");
+                registerContent.classList.add("d-none");
+            }
+            registerModal.show();
+        })
+
+        function updateNickname(){
+            fetch(`/api/staff/updateNickname?nickname=${nicknameInput.value}`)
+            .then(r => r.json())
+            .then(response => {
+                const result = response.message;
+                const nicknameInputText = document.getElementById("nicknameInputText");
+                const registerContent =  document.getElementById("registerContent");
+                const updateSuccess =  document.getElementById("updateSuccess");
+                nicknameInputText.classList.add("d-none");
+                registerContent.classList.add("d-none");
+                updateSuccess.classList.remove("d-none");
+                console.log(message);
+            })
+        }
+        
+        function success(){
+            setTimeout(()=>{
+                location.href = "/user/myPage";
+            }
+            ,500)
+        }
     </script>
   </body>
 </html>

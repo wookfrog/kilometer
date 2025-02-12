@@ -97,16 +97,28 @@
     border: none;
     font-size: 2.8rem !important;
     width: 2.8rem; /* 버튼 크기를 아이콘 크기와 맞춤 */
+    height: 2.8rem; /* 정사각형으로 맞추기 */
     max-width: 600px !important;
     z-index: 10; /* 다른 요소 위에 표시 */
     padding: 0;
+    border-radius: 50%; /* 동그란 모양 유지 */
+    box-shadow: 0rem 0.25rem 0.375rem rgba(0, 0, 0, 0.3); /* 그림자 효과 */
+    justify-content: center;
+    align-items: center;
 }
 
 .plus-btn i {
     background: #6F14DC; /* 그라데이션 색상 */
     background-clip: text; /* 표준 속성 */
     color: transparent; /* 표준 속성 */
-    font-size: 2.8rem;
+    font-size: 2.85rem;
+    width: 2.85rem; /* 부모와 동일한 크기로 맞춤 */
+    height: 2.85rem; /* 부모와 동일한 크기로 맞춤 */
+    display: flex; /* 가운데 정렬 */
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%; /* 동그란 모양 유지 */
+    z-index: 10; /* 다른 요소 위에 표시 */
 }
 
 .mypage-btn{
@@ -284,42 +296,6 @@
     justify-content: start;
 }
 
-.info-overlay{
-    position: absolute;
-    bottom: -2.8rem; /* 이미지 하단에서 */
-    left: 50%; /* 이미지 왼쪽에서 */
-    transform: translateX(-50%); /* 중앙정렬 */
-    width: 90%;
-    z-index: 10; /* 이미지 위로(레이어 우선순위)*/
-}
-
-.info-box {
-    border-radius: 0.938rem;
-    background: linear-gradient(270deg, #6F14DC, #ff02eafa); /* 그라데이션 색상 */
-    font-weight: normal;
-    display: flex; /* 행 내부에서 동일 높이 유지 */
-    align-items: center; /* 행 내부 콘텐츠 수직 가운데 정렬 */
-    padding: 0.938rem 0.625rem !important; /* 보더와 콘텐츠 간 최소 여백 */
-}
-
-.info-box::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: #fff; /* 내부 배경색 */
-    border-radius: 0.813rem; /* 내부도 외부와 동일하게 둥글게 */
-    margin: 0.163rem; /* 테두리 두께 효과 */
-    z-index: 1; /* 내용 위로 올라오지 않도록 설정 */
-}
-
-.info-box > * {
-    position: relative;
-    z-index: 2; /* 내부 콘텐츠를 최상위로 표시 */
-}
-
 .text-column,
 .text-end-column {
     display: flex;
@@ -338,7 +314,7 @@
 .text-end-column {
     align-items: end; /* 가운데 정렬 */
     gap: 1.063rem;  /*아이콘 간의 간격*/
-    font-size: 0.7rem !important;
+    font-size: 0.8rem !important;
     font-weight: bold;
 }
 
