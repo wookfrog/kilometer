@@ -115,13 +115,11 @@ public class ReservatationController {
             return "redirect:/home/login";
         }
     
-        // 날짜를 포맷팅
             Date date = ((RoomReservationDto) reservationInfo.get("roomReservationDto")).getDate();
             LocalDate localDate = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd (EEEE)", Locale.KOREAN);
             String formattedDate = localDate.format(formatter);
 
-            // 포맷된 날짜를 Model에 추가
             model.addAttribute("formattedDate", formattedDate);
             model.addAttribute("reservationInfo", reservationInfo);
             model.addAttribute("cafeid", cafeid);  // 추가

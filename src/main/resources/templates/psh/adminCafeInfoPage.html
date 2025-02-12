@@ -64,8 +64,8 @@
         background-color: #e9ecef;
       }
       .image-preview {
-        max-width: 100%;
-        height: auto;
+        max-width: 150px;
+        max-height: 150px;
         margin-top: 0.5rem;
         border: 1px solid #dee2e6;
         border-radius: 8px;
@@ -94,7 +94,7 @@
             <!-- 스터디 카페 정보 섹션 시작 -->
             <div class="col-lg-8">
               <div class="info-container my-4">
-                <h2 class="info-title">스터디 카페 정보</h2>
+                <h2 class="info-title">정보관리</h2>
 
                 <!-- 이름 -->
                 <div class="info-row">
@@ -124,7 +124,8 @@
                 <div class="mb-3">
                   <span class="info-label"> <i class="bi bi-image"></i> 메인 이미지 </span>
                   <div>
-                    <img th:src="@{'/uploads/main/' + ${adminInfo.get('main_image')}}" alt="메인 이미지" class="image-preview" th:if="${adminInfo.get('main_image') != null}" />
+                    <!-- DB에 '/images/main/xxx.jpg'와 같이 저장되어 있다고 가정 -->
+                    <img th:src="@{${adminInfo.get('main_image')}}" alt="메인 이미지" class="image-preview" th:if="${adminInfo.get('main_image') != null}" />
                     <div th:if="${adminInfo.get('main_image') == null}">이미지가 없습니다</div>
                   </div>
                 </div>
@@ -133,8 +134,9 @@
                 <div class="mb-3">
                   <span class="info-label"> <i class="bi bi-images"></i> 상세 이미지 </span>
                   <div class="image-container">
+                    <!-- detail_image_list 안에 각각 '/images/detail/xxx.jpg'가 있다고 가정 -->
                     <div th:each="image : ${adminInfo.get('detail_image_list')}">
-                      <img th:src="@{'/uploads/detail/' + ${image}}" class="image-preview" th:if="${image != null}" />
+                      <img th:src="@{${image}}" class="image-preview" th:if="${image != null}" />
                     </div>
                     <div th:if="${adminInfo.get('detail_image_list') == null || adminInfo.get('detail_image_list').size() == 0}">이미지가 없습니다</div>
                   </div>
@@ -149,6 +151,7 @@
                   <span class="info-label">관리자 이메일</span>
                   <span class="info-value" th:text="${adminInfo.get('admin_email')}"></span>
                 </div>
+
                 <!-- 관리자 휴대폰 번호 -->
                 <div class="info-row mb-4">
                   <i class="bi bi-phone info-icon"></i>
@@ -179,12 +182,19 @@
                   <div class="card card-custom h-100">
                     <div class="card-body">
                       <h5 class="card-title" th:text="${product.product_type}">일일권</h5>
-                      <h6 class="price-tag" th:text="${product.product_price} + '원'"></h6>
+                      <!-- 가격은 3자리마다 콤마 처리 -->
+                      <h6 class="price-tag" th:text="${#numbers.formatInteger(product.product_price, 3, 'COMMA')} + '원'"></h6>
                       <p class="card-text" th:text="${product.product_description}">하루 동안 자유롭게 이용 가능</p>
-                      <strong> 남은 좌석: <span th:text="${product.available_slots}"></span>개 </strong>
+                      <strong>
+                        남은 좌석:
+                        <span th:text="${product.available_slots}"></span>개
+                      </strong>
                       <div class="text-end mt-3">
-                        <button onclick="updateProduct()" class="btn btn-sm btn-outline-dark" data-bs-toggle="modal" data-bs-target="#editProductModal">수정</button>
-                        <button class="btn btn-sm btn-dark">삭제</button>
+                        <button th:onclick="'populateEditModal(' + ${product.id} + ')'" class="btn btn-sm btn-outline-dark" data-bs-toggle="modal" data-bs-target="#editProductModal">수정</button>
+                        <form th:action="@{/cafe/admin/deleteProduct}" method="post" class="d-inline">
+                          <input type="hidden" name="productId" th:value="${product.id}" />
+                          <button type="submit" class="btn btn-sm btn-dark">삭제</button>
+                        </form>
                       </div>
                     </div>
                   </div>
@@ -196,9 +206,10 @@
           </div>
         </div>
       </div>
+
       <!-- 요금제 추가 모달 -->
       <div class="modal fade" id="addProductModal" tabindex="-1" aria-labelledby="addProductModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
+        <div class="modal-dialog modal-dialog-centered">
           <div class="modal-content">
             <div class="modal-header">
               <h5 class="modal-title" id="addProductModalLabel">요금제 추가</h5>
@@ -235,7 +246,7 @@
 
       <!-- 요금제 수정 모달 -->
       <div class="modal fade" id="editProductModal" tabindex="-1" aria-labelledby="editProductModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
+        <div class="modal-dialog modal-dialog-centered">
           <div class="modal-content">
             <div class="modal-header">
               <h5 class="modal-title" id="editProductModalLabel">요금제 수정</h5>
@@ -277,7 +288,7 @@
         fetch('/cafe/admin/getProducts')
           .then((response) => response.json())
           .then((data) => {
-            // 데이터 처리 로직 (페이지 로드시)
+            // 페이지 로드시 데이터 처리 (필요 시 추가)
             console.log(data.data);
           });
       }
@@ -298,6 +309,17 @@
           .then((response) => response.json())
           .then((data) => {
             console.log(data);
+          });
+      }
+
+      function populateEditModal(productId) {
+        fetch(`/cafe/admin/getProduct/${productId}`)
+          .then((response) => response.json())
+          .then((data) => {
+            document.getElementById('editProductType').value = data.product_type;
+            document.getElementById('editProductPrice').value = data.product_price;
+            document.getElementById('editAvailableSlots').value = data.available_slots;
+            document.getElementById('editProductDescription').value = data.product_description;
           });
       }
 
