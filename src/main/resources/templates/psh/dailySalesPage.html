@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>일일 매출내역</title>
+
+    <!-- Google Fonts: Roboto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+
+    <!-- Bootstrap & 아이콘 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <!-- Thymeleaf CSS (필요 시) -->
+    <link rel="stylesheet" th:href="@{/public/css/home/home.css}" />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+      body {
+        font-family: 'Roboto', sans-serif;
+        background: #f1f5f9;
+        color: #333;
+      }
+      .card-custom {
+        border-radius: 16px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      .card-header {
+        background-color: #6c63ff;
+        color: white;
+        border-top-left-radius: 16px;
+        border-top-right-radius: 16px;
+        font-weight: 500;
+        font-size: 1.2rem;
+      }
+      .price-tag {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: #6c63ff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid">
+      <!-- 네비게이션 (예시: Thymeleaf 조각) -->
+      <div th:replace="~{home/common/nav::studyCafeTopbar}"></div>
+
+      <div class="row">
+        <!-- 사이드바 (예시: Thymeleaf 조각) -->
+        <div th:replace="~{home/common/nav::studyCafeSidebar}"></div>
+        <div class="col mx-4">
+          <!-- 오늘의 매출 요약 카드 -->
+          <div class="row mb-4" style="margin-top: 2em">
+            <div class="col">
+              <div class="card card-custom">
+                <div class="card-header text-center" style="font-size: 1em">오늘의 매출 요약</div>
+                <div class="card-body">
+                  <div class="row text-center">
+                    <div class="col-md-4">
+                      <div class="h4 price-tag" id="dailyTotalSales" style="font-size: 1.3em">0원</div>
+                      <div style="font-size: 0.9em">총 매출액</div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="h4" id="dailyTotalTransactions" style="font-size: 1.3em">0건</div>
+                      <div style="font-size: 0.9em">총 거래 건수</div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="h4" id="dailyAverageSale" style="font-size: 1.3em">0원</div>
+                      <div style="font-size: 0.9em">평균 거래액</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 차트 영역: 시간대별 매출액 및 거래 건수 -->
+          <div class="row">
+            <div class="col-md-6">
+              <div class="card card-custom mb-4">
+                <div class="card-header text-center" style="font-size: 1em">시간대별 매출액</div>
+                <div class="card-body">
+                  <canvas id="hourlySalesChart"></canvas>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card card-custom mb-3">
+                <div class="card-header text-center" style="font-size: 1em">시간대별 거래 건수</div>
+                <div class="card-body">
+                  <canvas id="hourlyTransactionsChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 거래 내역 리스트 테이블 (거래별 리스트) -->
+          <div class="card card-custom">
+            <div class="card-header text-center" style="font-size: 1em">일일 매출 리스트</div>
+            <div class="card-body">
+              <table class="table table-striped">
+                <thead>
+                  <tr class="text-center" style="font-size: 0.9em">
+                    <th>유저 이름</th>
+                    <th>유저 아이디</th>
+                    <th>매출액</th>
+                    <th>상품 타입</th>
+                    <th>결제 시간</th>
+                  </tr>
+                </thead>
+                <tbody id="transactionTableBody" style="font-size: 0.9em" class="text-center">
+                  <!-- JavaScript로 동적으로 생성 -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <!-- 거래 내역 리스트 끝 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- 일일 매출내역 대시보드 스크립트 -->
+    <script>
+      // 더미 데이터: 시간대별 데이터 (예: 09:00 ~ 18:00)
+      const hourlyLabels = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00'];
+      const hourlySalesData = [150000, 200000, 180000, 220000, 170000, 190000, 210000, 230000, 180000, 160000];
+      const hourlyTransactionsData = [5, 8, 7, 9, 6, 7, 8, 10, 7, 6];
+
+      // 총 매출, 거래 건수, 평균 거래액 계산
+      const dailyTotalSales = hourlySalesData.reduce((sum, val) => sum + val, 0);
+      const dailyTotalTransactions = hourlyTransactionsData.reduce((sum, val) => sum + val, 0);
+      const dailyAverageSale = dailyTotalTransactions > 0 ? Math.round(dailyTotalSales / dailyTotalTransactions) : 0;
+
+      // 숫자에 3자리마다 콤마 추가 함수
+      function formatNumber(num) {
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      }
+
+      // 요약 카드 업데이트
+      document.getElementById('dailyTotalSales').innerText = formatNumber(dailyTotalSales) + '원';
+      document.getElementById('dailyTotalTransactions').innerText = formatNumber(dailyTotalTransactions) + '건';
+      document.getElementById('dailyAverageSale').innerText = formatNumber(dailyAverageSale) + '원';
+
+      // 기존 시간대별 매출 리스트 테이블은 삭제하고, 이제 개별 거래 내역 리스트 생성
+      // 더미 데이터: 거래 내역 리스트 (거래건수별로 개별 거래 내역)
+      const transactionList = [
+        { userName: '홍길동', userId: 'user001', salesAmount: 100000, productType: '일일권', paymentTime: '09:15' },
+        { userName: '김철수', userId: 'user002', salesAmount: 150000, productType: '7일권', paymentTime: '10:30' },
+        { userName: '이영희', userId: 'user003', salesAmount: 200000, productType: '30일권', paymentTime: '11:45' },
+        { userName: '박지민', userId: 'user004', salesAmount: 120000, productType: '일일권', paymentTime: '12:30' },
+        { userName: '최유리', userId: 'user005', salesAmount: 130000, productType: '7일권', paymentTime: '13:45' },
+      ];
+
+      // 거래 내역 리스트 테이블 동적 생성
+      const transactionTableBody = document.getElementById('transactionTableBody');
+      transactionList.forEach((tx) => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${tx.userName}</td>
+          <td>${tx.userId}</td>
+          <td>${formatNumber(tx.salesAmount)}원</td>
+          <td>${tx.productType}</td>
+          <td>${tx.paymentTime}</td>
+        `;
+        transactionTableBody.appendChild(row);
+      });
+
+      // 시간대별 매출액 라인 차트
+      const hourlySalesCtx = document.getElementById('hourlySalesChart').getContext('2d');
+      new Chart(hourlySalesCtx, {
+        type: 'line',
+        data: {
+          labels: hourlyLabels,
+          datasets: [
+            {
+              label: '매출액 (원)',
+              data: hourlySalesData,
+              backgroundColor: 'rgba(108, 99, 255, 0.2)',
+              borderColor: 'rgba(108, 99, 255, 1)',
+              borderWidth: 2,
+              fill: true,
+              tension: 0.3,
+              pointRadius: 4,
+            },
+          ],
+        },
+        options: {
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                callback: function (value) {
+                  return formatNumber(value);
+                },
+              },
+            },
+          },
+          plugins: {
+            legend: {
+              display: true,
+              position: 'top',
+            },
+          },
+        },
+      });
+
+      // 시간대별 거래 건수 바 차트
+      const hourlyTransactionsCtx = document.getElementById('hourlyTransactionsChart').getContext('2d');
+      new Chart(hourlyTransactionsCtx, {
+        type: 'bar',
+        data: {
+          labels: hourlyLabels,
+          datasets: [
+            {
+              label: '거래 건수',
+              data: hourlyTransactionsData,
+              backgroundColor: 'rgba(87, 74, 204, 0.6)',
+              borderColor: 'rgba(87, 74, 204, 1)',
+              borderWidth: 1,
+            },
+          ],
+        },
+        options: {
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                stepSize: 2,
+              },
+            },
+          },
+          plugins: {
+            legend: {
+              display: true,
+              position: 'top',
+            },
+          },
+        },
+      });
+    </script>
+  </body>
+</html>
