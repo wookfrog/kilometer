@@ -1,6 +1,7 @@
 package com.ja.kilometer.home.mapper;
 
 import java.util.List;
+import java.util.Map;
 
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
@@ -10,6 +11,7 @@ import com.ja.kilometer.kdy.dto.AttendanceLogDto;
 import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.kdy.dto.UserPointDto;
 import com.ja.kilometer.lhr.dto.KiloTalkComment;
+import com.ja.kilometer.lhr.dto.KiloTalkLike;
 import com.ja.kilometer.lhr.dto.UserKiloTalk;
 import com.ja.kilometer.psh.dto.StudyCafeDto;
 
@@ -78,4 +80,12 @@ public interface HomeMapper {
     List<KiloTalkComment> getCommentList(int id);
     // 댓글 삭제
     void removeComment(int id);
+
+    // 좋아요 메소드
+    int createKiloTalkLike(KiloTalkLike kiloTalkLike);
+    int updateKiloTalkLike(KiloTalkLike kiloTalkLike);
+    int deleteKiloTalkLike(KiloTalkLike kiloTalkLike);
+    KiloTalkLike getKiloTalkIsLike(KiloTalkLike kiloTalkLike);
+    Map<String, Integer> getKiloTalkLikeCount(int id);
+    Integer getKiloTalkLikeTotalCount(int id);
 }

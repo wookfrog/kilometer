@@ -322,4 +322,50 @@
         SET     is_delete = 1
         WHERE   id = #{id}
     </update>
+
+    <!-- 좋아요 생성 -->
+    <insert id="createKiloTalkLike">
+        INSERT INTO kilo_talk_like(kilo_talk_id, user_id, talk_like)
+        VALUES(#{kilo_talk_id}, #{user_id}, #{talk_like})
+    </insert>
+
+    <!-- 좋아요 업데이트 -->
+    <update id="updateKiloTalkLike">
+        UPDATE  kilo_talk_like
+        SET     talk_like = #{talk_like}
+        WHERE   kilo_talk_id = #{kilo_talk_id}
+        AND     user_id = #{user_id}
+    </update>
+
+    <!-- 좋아요 삭제 -->
+    <delete id="deleteKiloTalkLike">
+        DELETE FROM kilo_talk_like
+        WHERE   kilo_talk_id = #{kilo_talk_id}
+        AND     user_id = #{user_id}
+    </delete>
+
+    <!-- 좋아요 유무 -->
+    <select id="getKiloTalkIsLike" resultType="com.ja.kilometer.lhr.dto.KiloTalkLike">
+        SELECT *
+        FROM  kilo_talk_like ktl
+        WHERE kilo_talk_id = #{kilo_talk_id}
+        AND   user_id = #{user_id}
+    </select>
+    <!-- 게시물 좋아요 값 총 카운트 -->
+    <select id="getKiloTalkLikeTotalCount" resultType="int">
+        SELECT  COUNT(*)
+        FROM    kilo_talk_like
+        WHERE   kilo_talk_id = #{id}
+    </select>
+    <!-- 1~5번까지 좋아요 값 map으로 가져오기 -->
+    <select id="getKiloTalkLikeCount" resultType="map">
+        SELECT 
+                COUNT(CASE WHEN ktl.talk_like = 1 THEN 1 END) AS like_1,
+                COUNT(CASE WHEN ktl.talk_like = 2 THEN 1 END) AS like_2,
+                COUNT(CASE WHEN ktl.talk_like = 3 THEN 1 END) AS like_3,
+                COUNT(CASE WHEN ktl.talk_like = 4 THEN 1 END) AS like_4,
+                COUNT(CASE WHEN ktl.talk_like = 5 THEN 1 END) AS like_5
+        FROM    kilo_talk_like ktl 
+        WHERE   ktl.kilo_talk_id = #{id};
+    </select>
 </mapper>

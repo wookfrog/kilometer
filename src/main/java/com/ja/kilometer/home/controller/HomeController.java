@@ -2,19 +2,13 @@ package com.ja.kilometer.home.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.autoconfigure.security.SecurityProperties.User;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.multipart.MultipartFile;
 
 import com.ja.kilometer.home.service.HomeService;
 import com.ja.kilometer.kdy.dto.UserDto;
-import com.ja.kilometer.lhr.dto.UserKiloTalk;
-import com.ja.kilometer.util.AppUtil;
 
 import jakarta.servlet.http.HttpSession;
 
@@ -110,8 +104,11 @@ public class HomeController {
         homeService.addReadCount(id);
         model.addAttribute("kiloTalkDetail", homeService.getKiloTalkDetail(id));
         model.addAttribute("userInfo", userDto);
+        model.addAttribute("likeCount", homeService.getKiloTalkLikeCount(id));
         return "lhr/kiloTalkDetail";
     }
+
+    
     
     // 킬로토크 쓰기 페이지
     @RequestMapping("/user/kiloTalkWrite")
@@ -124,14 +121,13 @@ public class HomeController {
         return "lhr/kiloTalkWrite";
     }
     
-    
-  
 
     @RequestMapping("/user/virtual-study-room")
     public String virtualStudyRoom(){
         return "lhr/kilotalk";
     }
 
+    // 유저 체크인 리스트
     @RequestMapping("/user/checkInList")
     public String checkInList(HttpSession session){
         UserDto userDto = (UserDto) session.getAttribute("userInfo");
@@ -152,5 +148,6 @@ public class HomeController {
         model.addAttribute("myCommentKiloTalkList", homeService.getMyCommentKiloTalks(userDto.getId()));
         return "lhr/myKiloTalk";
     }
+    
     
 }

@@ -35,6 +35,10 @@
         font-size: 13px; /* placeholder만 크기 변경 */
     }
 
+    .like-no-select{
+        opacity: 50%;
+    }
+
   </style>
   <script>
     function back(){
@@ -44,7 +48,7 @@
   <body>
     <div class="container-fluid container-mv shadow-sm" style="min-height: 100vh;">
          <div class="row fixed-top mx-auto py-2 bg-white container-mv">
-            <div onclick="history.back()" class="col-auto me-auto fw-bold align-self-center fs-1-2" style="cursor: pointer;">
+            <div onclick="history.back()" class="col-auto me-auto fw-bold align-self-center fs-1-5" style="cursor: pointer;">
                 <i class="fw-bold bi bi-chevron-left"></i>
             </div>
             <div class="col-auto ms-auto fs-1-2" th:onclick="removeBtn([[${kiloTalkDetail.talkDetail.id}]],[[${kiloTalkDetail.talkDetail.user_id}]])" th:if="${session.userInfo.id == kiloTalkDetail.talkDetail.user_id}">
@@ -84,43 +88,80 @@
                 <span th:text="${kiloTalkDetail.talkDetail.read_count}">0</span>
             </div>
         </div>
-        <div class="row px-4 text-center">
-            <div class="col">
-                <img class="img-fluid" src="/public/image/icon/like_icon1.png" alt="" style="width: 3.5rem;">
+        <div class="row px-4 pb-4 text-center fs-0-7">
+            <div id="likeContainer1" class="col" onclick="like(1)">
+                <div class="row">
+                    <div class="col">
+                        <img class="img-fluid" src="/public/image/icon/like_icon1.png" alt="" style="width: 3.5rem;">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col"><span class="text-warning">좋아요!</span></div>
+                </div>
+                <div class="row">
+                    <div class="col"><span id="likeCount1" class="text-warning">1</span></div>
+                </div>
             </div>
-            <div class="col">
-                <img class="img-fluid" src="/public/image/icon/like_icon2.png" alt="" style="width: 3.5rem;">
+            <div id="likeContainer2" class="col" onclick="like(2)">
+                <div class="row">
+                    <div class="col">
+                        <img class="img-fluid" src="/public/image/icon/like_icon2.png" alt="" style="width: 3.5rem;">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col"><span style="color: pink;">설레요</span></div>
+                </div>
+                <div class="row">
+                    <div class="col"><span id="likeCount2" style="color: pink;">1</span></div>
+                </div>
             </div>
-            <div class="col">
-                <img class="img-fluid" src="/public/image/icon/like_icon3.png" alt="" style="width: 3.5rem;">
+            <div id="likeContainer3" class="col" onclick="like(3)">
+                <div class="row">
+                    <div class="col">
+                        <img class="img-fluid" src="/public/image/icon/like_icon3.png" alt="" style="width: 3.5rem;">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col"><span style="color: #6F14DC;">와우!</span></div>
+                </div>
+                <div class="row">
+                    <div class="col"><span id="likeCount3" style="color: #6F14DC;">2</span></div>
+                </div>
             </div>
-            <div class="col">
-                <img class="img-fluid" src="/public/image/icon/like_icon4.png" alt="" style="width: 3.5rem;">
+            <div id="likeContainer4" class="col" onclick="like(4)">
+                <div class="row">
+                    <div class="col">
+                        <img class="img-fluid" src="/public/image/icon/like_icon4.png" alt="" style="width: 3.5rem;">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col"><span style="color: rgb(78, 194, 194);">슬퍼요</span></div>
+                </div>
+                <div class="row">
+                    <div class="col"><span id="likeCount4" style="color: rgb(78, 194, 194);">3</span></div>
+                </div>
             </div>
-            <div class="col">
-                <img class="img-fluid" src="/public/image/icon/like_icon5.png" alt="" style="width: 3.5rem;">
+            <div id="likeContainer5" class="col" onclick="like(5)">
+                <div class="row">
+                    <div class="col">
+                        <img class="img-fluid" src="/public/image/icon/like_icon5.png" alt="" style="width: 3.5rem;">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col"><span style="color: rgba(146, 3, 3, 0.945);">화나요</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col"><span id="likeCount5" style="color: rgba(146, 3, 3, 0.945);">1</span></div>
+                </div>
             </div>
-        </div>
-        <div class="row px-4 text-center fs-0-7">
-            <div class="col"><span class="text-warning">좋아요!</span></div>
-            <div class="col"><span style="color: pink;">설레요</span></div>
-            <div class="col"><span style="color: #6F14DC;">와우!</span></div>
-            <div class="col"><span style="color: rgb(78, 194, 194);">슬퍼요</span></div>
-            <div class="col"><span style="color: rgba(146, 3, 3, 0.945);">화나요</span></div>
-        </div>
-        <div class="row px-4 text-center fs-0-7 pb-3">
-            <div class="col"><span class="text-warning">1</span></div>
-            <div class="col"><span style="color: pink;">1</span></div>
-            <div class="col"><span style="color: #6F14DC;">2</span></div>
-            <div class="col"><span style="color: rgb(78, 194, 194);">3</span></div>
-            <div class="col"><span style="color: rgba(146, 3, 3, 0.945);">1</span></div>
         </div>
         <div class="row py-1 bg-body-secondary"></div>
 
         <div class="row fs-0-7 px-3 pt-3">
             <div class="col py-2 rounded-3 bg-body-secondary">
                 킬로토크 이용가이드를 확인하고, 댓글을 작성해주세요. <br>
-                <a class="text-dark" href="">킬로토크 이용가이드</a>
+                <a class="text-dark" href="/staff/kiloTalkNotion">킬로토크 이용가이드</a>
             </div>
         </div>
 
@@ -280,9 +321,9 @@
                 segment = url.pathname.split("/");
                 lastSegment = segment[segment.length - 1];
                 await userInfo();
-                console.log("✅ lastSegment:", lastSegment);
 
                 if (lastSegment) {
+                    await likeList(lastSegment);
                     await getCommentList(lastSegment);
                 } else {
                     console.error("❌ lastSegment 값이 없습니다.");
@@ -309,7 +350,6 @@
         async function getCommentList(){
             const r = await fetch(`/api/staff/getCommentList?id=${lastSegment}`);
             const response = await r.json();
-            console.log(response);
             const list = response.data.comments;
             const commentNull = document.getElementById("commentNull");
             const commentContainer = document.getElementById("commentContainer");
@@ -430,6 +470,89 @@
                 resultText.innerText = response.message
 
             })
+        }
+
+        // 좋아요 리스트
+        async function likeList(id){
+            const r = await fetch(`/api/staff/getKiloLikeInfo?id=${id}`);
+            const response = await r.json();
+            const result = response.data;
+                
+            const likeContainer1 = document.getElementById("likeContainer1");
+            const likeContainer2 = document.getElementById("likeContainer2");
+            const likeContainer3 = document.getElementById("likeContainer3");
+            const likeContainer4 = document.getElementById("likeContainer4");
+            const likeContainer5 = document.getElementById("likeContainer5");
+
+            const likeCount1 = document.getElementById("likeCount1");
+            const likeCount2 = document.getElementById("likeCount2");
+            const likeCount3 = document.getElementById("likeCount3");
+            const likeCount4 = document.getElementById("likeCount4");
+            const likeCount5 = document.getElementById("likeCount5");
+            
+            selectLikeStyle();
+
+            likeCount1.innerText = result.likeMap.like_1;
+            likeCount2.innerText = result.likeMap.like_2;
+            likeCount3.innerText = result.likeMap.like_3;
+            likeCount4.innerText = result.likeMap.like_4;
+            likeCount5.innerText = result.likeMap.like_5;
+            
+            if(result.userLike != null){
+                likeContainer1.classList.add("like-no-select");
+                likeContainer2.classList.add("like-no-select");
+                likeContainer3.classList.add("like-no-select");
+                likeContainer4.classList.add("like-no-select");
+                likeContainer5.classList.add("like-no-select");
+                
+                if(result.userLike.talk_like == 1){
+                    likeContainer1.classList.remove("like-no-select");
+                }
+                
+                if(result.userLike.talk_like == 2){
+                    likeContainer2.classList.remove("like-no-select");
+                }
+                
+                if(result.userLike.talk_like == 3){
+                    likeContainer3.classList.remove("like-no-select");
+                }
+                
+                if(result.userLike.talk_like == 4){
+                    likeContainer4.classList.remove("like-no-select");
+                }
+                
+                if(result.userLike.talk_like == 5){
+                    likeContainer5.classList.remove("like-no-select");
+                }
+            }
+
+        }
+        // 좋아요 흐리기 클래스 지우기
+        function selectLikeStyle(){
+            const likeContainer1 = document.getElementById("likeContainer1");
+            const likeContainer2 = document.getElementById("likeContainer2");
+            const likeContainer3 = document.getElementById("likeContainer3");
+            const likeContainer4 = document.getElementById("likeContainer4");
+            const likeContainer5 = document.getElementById("likeContainer5");
+
+            likeContainer1.classList.remove("like-no-select");
+            likeContainer2.classList.remove("like-no-select");
+            likeContainer3.classList.remove("like-no-select");
+            likeContainer4.classList.remove("like-no-select");
+            likeContainer5.classList.remove("like-no-select");
+        }
+
+        // 좋아요 클릭릭
+        async function like(num){
+            const r = await fetch(`/api/staff/like`,{
+                        method:"POST",
+                        headers:{
+                            "Content-Type" : "application/x-www-form-urlencoded"
+                        },
+                        body:`kiloTalkId=${lastSegment}&talkLike=${num}`
+                    });
+            const response = await r.json();
+            await likeList(lastSegment);
         }
     </script>
     <script th:src="@{/public/js/home.js}"></script>

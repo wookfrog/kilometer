@@ -14,6 +14,7 @@ import com.ja.kilometer.kdy.dto.AttendanceLogDto;
 import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.kdy.dto.UserPointDto;
 import com.ja.kilometer.lhr.dto.KiloTalkComment;
+import com.ja.kilometer.lhr.dto.KiloTalkLike;
 import com.ja.kilometer.lhr.dto.UserKiloTalk;
 import com.ja.kilometer.psh.dto.StudyCafeDto;
 
@@ -186,8 +187,23 @@ public class HomeService {
      * 킬로토크 리스트
      * @return
      */
-    public List<UserKiloTalk> getUserKiloTalks(){
-        return homeMapper.getKiloTalkList();
+    public List<Map<String,Object>> getUserKiloTalks(){
+        List<Map<String,Object>> list = new ArrayList<>();
+        List<UserKiloTalk> kiloTalks = homeMapper.getKiloTalkList();
+        
+        for(UserKiloTalk kiloTalk : kiloTalks){
+            Map<String,Object> map = new HashMap<>();
+            int commentCount = homeMapper.commentCount(kiloTalk.getId());
+            
+            map.put("kiloTalk", kiloTalk);
+            map.put("commetCount", commentCount);
+            map.put("userDto",homeMapper.findById(kiloTalk.getUser_id()));
+            map.put("likeCount", homeMapper.getKiloTalkLikeTotalCount(kiloTalk.getId()));
+        
+            list.add(map);
+        }
+        
+        return list;
     }
 
     /**
@@ -263,6 +279,7 @@ public class HomeService {
     
                 map.put("kiloTalk", kiloTalk);
                 map.put("commentCount", commentCount);
+                map.put("userDto",homeMapper.findById(kiloTalk.getUser_id()));
                 list.add(map);
             }
         }
@@ -285,11 +302,42 @@ public class HomeService {
     
                 map.put("kiloTalk", kiloTalk);
                 map.put("commentCount", commentCount);
+                map.put("userDto",homeMapper.findById(kiloTalk.getUser_id()));
                 list.add(map);
             }
         }
             
         return list; 
 
+    }
+
+    public int likePorcess(KiloTalkLike params){
+        KiloTalkLike kiloTalkLike = homeMapper.getKiloTalkIsLike(params);
+
+        if(kiloTalkLike == null){
+           return homeMapper.createKiloTalkLike(params);
+        }
+
+        if(kiloTalkLike.getTalk_like() != params.getTalk_like()){
+            return homeMapper.updateKiloTalkLike(params);
+        }
+
+        if(kiloTalkLike.getTalk_like() == params.getTalk_like()){
+            return homeMapper.deleteKiloTalkLike(params);
+        }
+
+        return 0;
+    }
+
+    public Map<String, Integer> getKiloTalkLikeCount(int id){
+        return homeMapper.getKiloTalkLikeCount(id);
+    }
+
+    public Integer getKiloTalkTotalLikeCount(int id){
+        return homeMapper.getKiloTalkLikeTotalCount(id);
+    }
+
+    public KiloTalkLike getKiloTalkIsLike(KiloTalkLike params){
+        return homeMapper.getKiloTalkIsLike(params);
     }
 }
