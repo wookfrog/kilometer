@@ -98,7 +98,7 @@
         </if>
     </select>
 
-    <update id="cancelGiftOrder">
+    <update id="cancleGiftOrder">
         UPDATE gift_orders 
         SET status = '취소완료'
         WHERE id = #{id}        
@@ -131,6 +131,28 @@
             '기프티콘 구매 차감'
         )
     </insert>
+
+    <insert id="plusPoint">
+        INSERT INTO user_point (
+            user_id,
+            type_id,
+            plus_point,
+            minus_point,
+            current_point,
+            total_point,
+            reson 
+        )
+        VALUES (
+            #{user_id},
+            5,
+            #{plus_point},
+            0,
+            #{current_point},
+            #{total_point},
+            '기프티콘 환불'
+        )
+    </insert>
+
 
     <select id="findUserPoint">
         SELECT * FROM user_point
@@ -223,6 +245,27 @@
         DELETE FROM gift_like
         WHERE product_id = #{product_id} AND user_id = #{user_id}
     </delete>
+
+    <select id="getMyLikeCount">
+        SELECT COUNT(*) FROM gift_like
+        WHERE product_id = #{product_id} AND user_id = #{user_id}
+    </select>
+
+    <select id="getTotalLikeCount">
+        SELECT COUNT(id) FROM gift_like
+        WHERE product_id = #{product_id}
+    </select>
+
+    <select id="searchProducts" resultType="map">
+        SELECT * FROM gift_product
+        WHERE 1=1
+        <if test="name != null">
+            AND name LIKE CONCAT('%', #{name}, '%')
+        </if>
+        <if test="brand != null">
+            AND brand = #{brand}
+        </if>
+    </select>
 
 
 

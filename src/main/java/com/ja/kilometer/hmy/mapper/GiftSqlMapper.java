@@ -24,9 +24,10 @@ public interface GiftSqlMapper {
     public GiftProductDto findGiftProduct(int id);
     public void orderGiftProduct(GiftOrdersDto giftOrdersDto);
     public List<GiftOrdersDto> giftOrderList(@Param("category_id") int category_id, @Param("status") String status);
-    public void cancelGiftOrder(int id);
+    public void cancleGiftOrder(int id);
     public GiftOrdersDto findLastOrder(int user_id);
     public void minusPoint(UserPointDto userPointDto);
+    public void plusPoint(UserPointDto userPointDto);
     public UserPointDto findUserPoint(int id);
     public List<GiftProductDto> findCategoryProductList(@Param("category_id") int category_id, @Param("status") String status);
     public void updateGiftProductQuantity(Map<String, Object> params);
@@ -41,4 +42,8 @@ public interface GiftSqlMapper {
     public GiftBarcodeDto findByBarcode(int order_id);
     public void createLike(GiftLikeDto giftLikeDto);
     public void deleteLike(GiftLikeDto giftLikeDto);
+    public int getMyLikeCount(GiftLikeDto giftLikeDto);
+    public int getTotalLikeCount(int product_id);
+    public List<Map<String, Object>> searchProducts(@Param("name") String name, @Param("brand") String brand);
+
 }
