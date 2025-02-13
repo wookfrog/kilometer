@@ -268,10 +268,9 @@
                     
                     const giftId = document.getElementById('modalGiftId').value;
 
-                    fetch(`/api/gift/cancelGiftOrder?id=${giftId}`)
+                    fetch(`/api/gift/cancleGiftOrder?id=${giftId}`)
                     .then(r => r.json())
                     .then(response => {
-                        console.log("cancelId = " + giftId);
                         location.href="/gift/giftOrderListPage";
                         return;
                     })

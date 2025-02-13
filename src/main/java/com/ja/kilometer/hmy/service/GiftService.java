@@ -41,9 +41,15 @@ public class GiftService {
 
         for(GiftProductDto giftProductDto : giftProductDtoList){
             GiftCategoryDto giftCategoryDto = giftSqlMapper.findCategoryId(giftProductDto.getCategory_id());
+
+            GiftLikeDto giftLikeDto = new GiftLikeDto();
+
+            giftLikeDto.setProduct_id(giftProductDto.getId());
+
             Map<String, Object> map = new HashMap<>();
             map.put("giftProductDto", giftProductDto);
             map.put("giftCategoryDto", giftCategoryDto);
+            map.put("isLike", giftSqlMapper.getMyLikeCount(giftLikeDto));
 
             String formattedPrice = String.format("%,d", giftProductDto.getPrice());
             map.put("formattedPrice", formattedPrice);
@@ -130,6 +136,7 @@ public class GiftService {
             GiftCategoryDto giftCategoryDto = giftSqlMapper.findCategoryId(giftProductDto.getCategory_id());
             UserDto userDto = homeMapper.findById(giftOrdersDto.getUser_id());
             int buy_point = giftProductDto.getPrice() * giftOrdersDto.getOrder_quantity();
+
             Map<String, Object> map = new HashMap<>();
             map.put("giftOrdersDto", giftOrdersDto);
             map.put("giftProductDto", giftProductDto);
@@ -143,8 +150,21 @@ public class GiftService {
         return result;
     }
 
-    public void cancelGiftOrder(int id){
-        giftSqlMapper.cancelGiftOrder(id);
+    public void cancleGiftOrder(int id){
+        GiftOrdersDto giftOrdersDto = giftSqlMapper.findOrderById(id);
+
+        GiftProductDto giftProductDto = giftSqlMapper.findGiftProduct(giftOrdersDto.getProduct_id());
+
+        int total_price = giftProductDto.getPrice() * giftOrdersDto.getOrder_quantity();
+        giftOrdersDto.setTotal_price(total_price);
+
+        UserPointDto userPointDto = giftSqlMapper.findUserPoint(giftOrdersDto.getUser_id());
+        userPointDto.setPlus_point(total_price);
+        userPointDto.setCurrent_point(total_price);
+        userPointDto.setTotal_point(userPointDto.getTotal_point() + giftOrdersDto.getTotal_price());
+        giftSqlMapper.plusPoint(userPointDto);
+
+        giftSqlMapper.cancleGiftOrder(id);
     }
 
     public Map<String, Object> findLastOrder(int user_id){
@@ -179,24 +199,37 @@ public class GiftService {
         giftSqlMapper.minusPoint(userPointDto);
     }
 
+    public void plusPoint(UserPointDto userPointDto, int id){
+        userPointDto.setId(id);
+        giftSqlMapper.plusPoint(userPointDto);
+    }
+
     public UserPointDto findUserPoint(int id){
         UserPointDto userPointDto = giftSqlMapper.findUserPoint(id);
         return userPointDto;
     }
 
-    public List<Map<String, Object>> findByCategoryProductList(int id, String status){
+    public List<Map<String, Object>> findByCategoryProductList(int id, String status, int user_id){
 
         List<Map<String, Object>> result = new ArrayList<>();
 
         List<GiftProductDto> giftProductList = giftSqlMapper.findCategoryProductList(id, status);
+
         
         for(GiftProductDto giftProductDto : giftProductList){
             GiftCategoryDto giftCategoryDto = giftSqlMapper.findCategoryId(giftProductDto.getCategory_id());
 
+            GiftLikeDto giftLikeDto = new GiftLikeDto();
+
+            giftLikeDto.setProduct_id(giftProductDto.getId());
+            giftLikeDto.setUser_id(user_id);
             Map<String, Object> map = new HashMap<>();
 
             map.put("giftProductDto", giftProductDto);
             map.put("giftCategoryDto", giftCategoryDto);
+            if(user_id != 0){
+                map.put("isLike", giftSqlMapper.getMyLikeCount(giftLikeDto));
+            }
 
         //     String formattedPrice = String.format("%,d", giftProductDto.getPrice());
         //     map.put("formattedPrice", formattedPrice);
@@ -295,5 +328,17 @@ public class GiftService {
 
     public void deleteLike(GiftLikeDto giftLikeDto){
         giftSqlMapper.deleteLike(giftLikeDto);
+    }
+
+    public boolean getMyLikeCount(GiftLikeDto giftLikeDto){
+        return giftSqlMapper.getMyLikeCount(giftLikeDto) > 0;
+    }
+
+    public int getTotalLikeCount(int product_id){
+        return giftSqlMapper.getTotalLikeCount(product_id);
+    }
+
+    public List<Map<String, Object>> searchProducts(String name, String brand) {
+        return giftSqlMapper.searchProducts(name, brand);
     }
 }

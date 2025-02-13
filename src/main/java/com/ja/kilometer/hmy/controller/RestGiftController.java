@@ -34,13 +34,13 @@ public class RestGiftController {
         return responseDto;
     }
 
-    @RequestMapping("cancelGiftOrder")
-    public RestResponseDto cancelGiftOrder(@RequestParam("id") int id){
+    @RequestMapping("cancleGiftOrder")
+    public RestResponseDto cancleGiftOrder(@RequestParam("id") int id){
         RestResponseDto responseDto = new RestResponseDto();
 
         responseDto.setResult("success");
 
-        giftService.cancelGiftOrder(id);
+        giftService.cancleGiftOrder(id);
 
         return responseDto;
     }
@@ -66,13 +66,22 @@ public class RestGiftController {
     }
 
     @RequestMapping("findByCategoryProduct")
-    public RestResponseDto findByCategoryProduct(@RequestParam("category_id") int id,  @RequestParam(value = "status" , required = false) String status) {
+    public RestResponseDto findByCategoryProduct(HttpSession session, @RequestParam("category_id") int id,  @RequestParam(value = "status" , required = false) String status) {
         RestResponseDto responseDto = new RestResponseDto();
 
-        List<Map<String, Object>> gifts = giftService.findByCategoryProductList(id, status);
+        UserDto userInfo = (UserDto)session.getAttribute("userInfo");
+        int userId = 0;
+        if(session.getAttribute("userInfo") != null){
+            
+            userId = userInfo.getId();
+        }
 
+
+        List<Map<String, Object>> gifts = giftService.findByCategoryProductList(id, status, userId);
+        
         responseDto.setResult("success");
         responseDto.add("findByCategoryProduct", gifts);
+
 
         return responseDto;
     }
@@ -194,5 +203,72 @@ public class RestGiftController {
 
         return responseDto;
     }
+
+    @RequestMapping("isLiked")
+    public RestResponseDto isLiked(GiftLikeDto giftLikeDto){
+        RestResponseDto responseDto = new RestResponseDto();
+
+        responseDto.setResult("succuss");
+        responseDto.add("isLiked", giftService.getMyLikeCount(giftLikeDto));
+
+        return responseDto;
+    }
+
+    @RequestMapping("getTotalLikeCount")
+    public RestResponseDto getTotalLikeCount(@RequestParam("product_id") int product_id){
+        RestResponseDto responseDto = new RestResponseDto();
+
+        responseDto.setResult("success");
+        responseDto.add("totalCount", giftService.getTotalLikeCount(product_id));
+
+        return responseDto;
+    }
+
+    @RequestMapping("searchProducts")
+    public RestResponseDto searchProducts(
+            @RequestParam(required = false) String name,
+            @RequestParam(required = false) String brand) {
+
+        RestResponseDto responseDto = new RestResponseDto();
+        List<Map<String, Object>> products = giftService.searchProducts(name, brand);
+
+        responseDto.setResult("success");
+        responseDto.add("products", products);
+
+        return responseDto;
+    }
+
+    @RequestMapping("listCreateLike")
+    public RestResponseDto listCreateLike(GiftLikeDto giftLikeDto){
+        RestResponseDto responseDto = new RestResponseDto();
+
+        responseDto.setResult("success");
+        giftService.createLike(giftLikeDto);
+
+        return responseDto;
+    }
+
+    @RequestMapping("listDeleteLike")
+    public RestResponseDto listDeleteLike(GiftLikeDto giftLikeDto){
+        RestResponseDto responseDto = new RestResponseDto();
+
+        responseDto.setResult("success");
+
+        giftService.deleteLike(giftLikeDto);
+
+        return responseDto;
+    }
+
+    public RestResponseDto listIsLiked(GiftLikeDto giftLikeDto){
+        RestResponseDto responseDto = new RestResponseDto();
+
+        responseDto.setResult("success");
+
+        responseDto.add("listIsLiked", giftService.getMyLikeCount(giftLikeDto));
+
+        return responseDto;
+    }
+
+    
 
 }
