@@ -8,6 +8,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import com.ja.kilometer.kdy.dto.UserDto;
 import com.ja.kilometer.kdy.service.UserService;
 import com.ja.kilometer.psh.service.AdminService;
 
@@ -32,8 +33,17 @@ public class UserController {
   }
   
   @RequestMapping("userRegisterProcess")
-  public String userRegisterProcess(Model model){
-    return "home/common/main";
+  public String userRegisterProcess(UserDto userDto){
+
+    userService.registerUserInfo(userDto);
+
+    return "redirect:/user/registerComplatePage";
+  }
+
+  @RequestMapping("registerComplatePage")
+  public String registerComplatePage(){
+
+    return "kdy/registerComplatePage";
   }
 
   // 메인페이지 (템플릿 경로 변경 예정)

@@ -10,5 +10,26 @@
     ORDER BY id DESC LIMIT 1
   </select>
 
+  <insert id="registerUserInfo">
+    INSERT INTO user (
+      account_name,
+      password,
+      name,
+      nickname,
+      birth,
+      gender,
+      phone
+      )
+    VALUES (
+      #{account_name},
+      #{password},
+      #{name},
+      #{nickname},
+      #{birth},
+      #{gender},
+      #{phone}
+      )
+  </insert>
+
 
 </mapper>
