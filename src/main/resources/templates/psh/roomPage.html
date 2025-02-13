@@ -122,18 +122,18 @@
         <div class="col">
           <div class="row">
             <!-- 스터디룸 카드 -->
-            <div class="col-10">
+            <div class="col">
               <div class="button-container my-2 mt-2">
                 <button type="button" class="add-room-btn" onclick="registerModal()">+</button>
               </div>
             </div>
           </div>
-          <div class="row" >
-            <div class="col-auto px-4" th:each="list : ${roomList}" >
-                  <div class="card m-0" style="width: 18rem" th:onclick="roomDetail([[${list.studyRoomDto.id}]])">
+          <div class="row">
+            <div class="col-auto px-4 pb-4" th:each="list : ${roomList}" >
+                  <div class="card m-0" style="width: 15rem; height: 25rem;" th:onclick="roomDetail([[${list.studyRoomDto.id}]])">
                     <img th:src="|/images/${list.studyRoomDto.image_link}|" class="card-img-top" alt="스터디룸 이미지" />
                     <div class="card-body" style="background-color: RGB(247, 247, 249)">
-                      <h5 class="card-title border-bottom border-2 pb-2" th:text="${list.studyRoomDto.study_room_name}">스터디룸 1</h5>
+                      <h5 class="card-title border-bottom border-2 pb-2 fs-1-0" th:text="${list.studyRoomDto.study_room_name}">스터디룸 1</h5>
                       <!-- <p class="card-text" th:if="${list.studyRoomDto.room_type == '1'}">2-4인실</p>
                       <p class="card-text" th:if="${list.studyRoomDto.room_type == '2'}">4-6인실</p>
                       <p class="card-text" th:if="${list.studyRoomDto.room_type == '3'}">8인실 이상</p> -->
@@ -168,8 +168,6 @@
                       </p>
                     </div>
                   </div>
-                
-                
             </div>
           </div>
         </div>
