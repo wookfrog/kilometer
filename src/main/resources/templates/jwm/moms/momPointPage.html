@@ -99,6 +99,9 @@
     </head>
     <body  >
 
+        <input id="isKakaopayRedirect" th:if="${isKakaoRedirect != null}" type="hidden" value="1">
+        <input id="isKakaopayRedirect" th:unless="${isKakaoRedirect != null}" type="hidden" value="-1">
+
         <div class="container-fluid">
             <div class="row" style="background-color: #6F14DC; border-bottom-right-radius: 1rem;border-bottom-left-radius: 1rem;">
 
@@ -111,7 +114,7 @@
                                     <h6 class="fw-bold pt-1 mb-auto fs-5 " >포인트</h6>
                                 </div>
                                <div class="col text-end">
-                                <i onclick="history.back()" class="bi bi-x-lg text-white " style="font-size: 1.3rem;"></i>
+                                <i onclick="location.href='./momchancePage'" class="bi bi-x-lg text-white " style="font-size: 1.3rem;"></i>
                                </div>
                             </div>
 
@@ -125,7 +128,7 @@
                                     </div>
                                     <div class="row">
                                         <div class="col fs-1  text-white " style="font-weight: 600;">
-                                            <span>0</span> P
+                                            <span th:text="${walletInfo.point}">0</span> P
                                         </div>
                                         
                                     </div>
@@ -194,15 +197,16 @@
                 <div  class="row mt-3 pb-3 border-bottom " th:each="pointInfo: ${pointList}">
                       
                         <div class="col-2">
+                            <input type="hidden" class="hiddenPointId" th:value="${pointInfo.id}">
                             <img src="/public/image/icon/coin_icon.png" class="img-fluid" style="height: 2rem;" alt="" >
-                                
-        
                         </div>
                         <div class="col-auto text-start fs-08 my-auto" style="margin-left: -5%;" >
-                            포인트 <span th:text="${pointInfo.rechargeticket}">1000P</span>
+                            
+                            포인트 <span th:text="${pointInfo.rechargeticket}" class="ticketName">1000P</span>
                         </div>
                         <div class="col-3 ms-auto text-end d-grid">
-                            <button class="btn text-white btn-sm fs-08 kakaoPay" style="background-color: #6F14DC;"><span th:text="${pointInfo.cost}">1000</span>원</button>
+                            <input type="hidden" class="price" th:value="${pointInfo.cost}">
+                            <button class="btn text-white btn-sm fs-08 kakaoPay" style="background-color: #6F14DC;"><span class="" th:text="${#numbers.formatInteger(pointInfo.cost, 3, 'COMMA')}">1000</span>원</button>
                         </div>
 
                 </div>
@@ -250,6 +254,28 @@
 
               </div>
 
+
+              <div class="modal fade " id="exampleModal" tabindex="-1"  >
+                <div class="modal-dialog modal-dialog-centered mx-auto" style="width: 90%;">
+                  <div class="modal-content ">
+                    <div class="modal-body mx-3">
+                        <div class="row">
+                            <div class="col text-center fw-bold py-3 mb-3" id="modalcontent">
+                                결제 완료
+                            </div>
+                        </div>
+                      <div class="row mb-3  nextbar">
+                        <div class="col d-grid ">
+                            <button  onclick="myModal.hide()" type="submit" class="btn fw-bold  py-2"
+                            style="background-color: #6F14DC; color: #fff; font-size: 0.9em;"
+                             >확인</button>
+                        </div>
+                    </div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
                     
 
             
@@ -266,13 +292,12 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
         <script >
 
-            const data = {
-                partner_order_id: 'asd',
-                partner_user_id: 'sda',
-                item_name: '아이템 이름',
-                item_code: '2',
-                total_amount: 1,
-            };
+
+            const myModal = new bootstrap.Modal(document.getElementById('exampleModal'));
+            
+
+
+           
 
             function tab(param){
                 const target= event.target;
@@ -305,6 +330,19 @@
             }
 
             function kakaoPay(){
+                const target = event.target;
+                // console.log(target.closest(".row").querySelector(".hiddenPointId").value) ;
+                // console.log(target.closest(".row").querySelector(".ticketName").innerText) ;
+
+                const data = {
+                    partner_order_id: target.closest(".row").querySelector(".hiddenPointId").value,
+                    partner_user_id: -1,
+                    item_name: target.closest(".row").querySelector(".ticketName").innerText,
+                    item_code: '2',
+                    total_amount: target.closest(".row").querySelector(".price").value,
+                };
+
+
                 fetch(`/api/kakaoPay/Ready`, {
                         method: 'POST',
                         headers: {
@@ -340,6 +378,12 @@
 
 
             window.addEventListener("DOMContentLoaded",()=>{
+
+                console.log(document.getElementById("isKakaopayRedirect").value );
+
+                if(document.getElementById("isKakaopayRedirect").value == 1) myModal.show(); 
+
+
                 const navItem1 = document.querySelector("#navItem1");
                 navItem1.click();
                 const kakaoPayBtn = document.querySelectorAll(".kakaoPay");

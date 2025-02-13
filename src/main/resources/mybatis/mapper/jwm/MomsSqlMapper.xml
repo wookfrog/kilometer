@@ -2,6 +2,9 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.ja.kilometer.jwm.momsmapper.MomsSqlMapper">
     <insert id="insertParentUser">
+        <selectKey resultType="int" keyProperty="id" order="AFTER">
+            SELECT Max(id) FROM parent_user;
+        </selectKey>
         insert into parent_user (register_sns, email ,nickname,name , gender, phone )
         values(#{register_sns} , #{email}, #{nickname}, #{name}, #{gender}, #{phone})
     </insert>
@@ -212,6 +215,24 @@ CURDATE() &lt;= DATE_ADD(mc.acceptance_date , INTERVAL mc.period-1 day) ;
 
    <select id="getAllRechargePoint" resultType="map">
         SELECT * FROM recharge_point;
+   </select>
+
+   <insert id="createParentWallet">
+        INSERT into wallet (parent_user_id)
+        values(#{parent_user_id});
+   </insert>
+
+   <insert id="insertRechargeHistory">
+        INSERT into wallet_recharge(wallet_id , recharge_id)
+        values(#{wallet_id} , #{recharge_id});
+   </insert>
+
+   <update id="rechargeWallet">
+        update wallet set point = point + #{cost} where id = #{id}
+   </update>
+
+   <select id="findParentWallet" resultType="com.ja.kilometer.jwm.dto.WalletDto">
+        SELECT * FROM wallet w WHERE parent_user_id =#{parent_user_id};
    </select>
 
 

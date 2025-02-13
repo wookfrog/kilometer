@@ -275,20 +275,23 @@ public class MomsController {
 
 
     @RequestMapping("momPointPage")
-    public String momPointPage(Model model){
+    public String momPointPage(HttpSession session,Model model,@RequestParam(value = "isKakaoRedirect" , required = false) Integer isKakaoRedirect ){
+        ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
+        model.addAttribute("walletInfo", momsService.getMyWallet(parentUserDto.getId())) ;
         model.addAttribute("pointList", momsService.getAllRechargePoint()) ;
+        model.addAttribute("isKakaoRedirect", isKakaoRedirect);
         // System.out.println( momsService.getAllRechargePoint());
 
         return "jwm/moms/momPointPage";
     }
 
-    // @RequestMapping("rechargePage")
-    // public String rechargePage(@RequestParam("id") int id){
+    @RequestMapping("rechargeCompletePage")
+    public String rechargeCompletePage(){
         
-    //     // System.out.println(id);
+        // System.out.println(id);
 
-    //     return "jwm/moms/rechargePage";
-    // }
+        return "jwm/moms/rechargeCompletePage";
+    }
 
 
 

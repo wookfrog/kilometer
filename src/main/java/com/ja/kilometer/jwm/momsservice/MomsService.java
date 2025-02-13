@@ -13,6 +13,8 @@ import org.springframework.stereotype.Service;
 import com.ja.kilometer.jwm.dto.MomChanceDto;
 import com.ja.kilometer.jwm.dto.ParentChildrenDto;
 import com.ja.kilometer.jwm.dto.ParentUserDto;
+import com.ja.kilometer.jwm.dto.WalletDto;
+import com.ja.kilometer.jwm.dto.WalletRechargeDto;
 import com.ja.kilometer.jwm.dto.parentAlramDto;
 import com.ja.kilometer.jwm.momsmapper.MomsSqlMapper;
 import com.ja.kilometer.kdy.dto.AttendanceLogDto;
@@ -33,7 +35,9 @@ public class MomsService {
     }
 
     public void insertParentUser(ParentUserDto parentUserDto){
+
         momsSqlMapper.insertParentUser(parentUserDto);
+        momsSqlMapper.createParentWallet(parentUserDto.getId());
     }
     public Integer findUserByPhoneNum(String phone){
         return momsSqlMapper.findUserByPhoneNum(phone);
@@ -293,6 +297,20 @@ public class MomsService {
         return momsSqlMapper.getAllRechargePoint();
    }
 
+   public void rechargePoint(int parent_user_id , int rechargeticket_id,int cost){
+        WalletDto wallet = momsSqlMapper.findParentWallet(parent_user_id);
+        WalletRechargeDto walletRechargeDto = new WalletRechargeDto();
+        walletRechargeDto.setRecharge_id(rechargeticket_id);
+        walletRechargeDto.setWallet_id(wallet.getId());
+        momsSqlMapper.insertRechargeHistory(walletRechargeDto);
+        momsSqlMapper.rechargeWallet(cost, wallet.getId());
+
+   }
+
+   public WalletDto getMyWallet(int parent_user_id){
+    WalletDto wallet = momsSqlMapper.findParentWallet(parent_user_id);
+    return wallet;
+   }
 
 
 

@@ -9,6 +9,8 @@ import org.apache.ibatis.annotations.Param;
 import com.ja.kilometer.jwm.dto.MomChanceDto;
 import com.ja.kilometer.jwm.dto.ParentChildrenDto;
 import com.ja.kilometer.jwm.dto.ParentUserDto;
+import com.ja.kilometer.jwm.dto.WalletDto;
+import com.ja.kilometer.jwm.dto.WalletRechargeDto;
 import com.ja.kilometer.jwm.dto.parentAlramDto;
 import com.ja.kilometer.kdy.dto.AttendanceLogDto;
 import com.ja.kilometer.kdy.dto.UserDto;
@@ -70,5 +72,10 @@ public interface MomsSqlMapper {
     public MomChanceDto findUnderwayMomchanceByParentChildrenId(int parent_children_id);
 
     public List<Map<String,Object>> getAllRechargePoint();
+    public void createParentWallet(int parent_user_id);
+
+    public void  insertRechargeHistory(WalletRechargeDto walletRechargeDto);
+    public void rechargeWallet(@Param("cost") int cost , @Param("id") int id);
+    public WalletDto findParentWallet(int parent_user_id);
 
 }
