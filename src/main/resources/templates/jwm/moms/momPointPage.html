@@ -57,6 +57,42 @@
     justify-content: center;
 }
 
+        .purplefilter{
+
+        outline: 1px solid #6F14DC !important;
+        background-color: #e6d5fb8d !important;
+        display: inline-block;
+        color: #6F14DC;
+        }
+        .grayfilter{
+            outline: 1px solid #dee2e6 !important;
+            display: inline-block;
+            color: gray;
+        }
+        
+
+        .nav-underline .nav-link:hover {
+            border-bottom-color: #fff !important
+        }
+
+        .nav-underline .nav-link.active {
+            font-weight: 400;
+            color: #6F14DC !important; /* !important를 사용하여 우선순위 부여 */
+            border-bottom-color: #6F14DC !important;
+        }
+
+        .accordion-button:focus {
+            box-shadow: none !important;
+            outline: none !important;
+        }
+        .accordion-button:not(.collapsed) {
+            color: var(--bs-accordion-active-color);
+            background-color: #fff;
+            box-shadow: inset 0 calc(-1* var(--bs-accordion-border-width)) 0 var(--bs-accordion-border-color);
+        }
+
+        
+
 
 
         </style>
@@ -68,31 +104,35 @@
 
                 <div class="col">
                     <div class="row sticky-top mt-3 border-bottom rounded-3 border-0" style=" box-shadow: 0.2em 0.3em 0.3em rgba(127, 126, 126, 0.1);">
-                        <div class="col ">
+                        <div class="col mx-1">
                             
-                            <div class="row">
+                            <div class="row ">
+                                <div class="col-5  text-white">
+                                    <h6 class="fw-bold pt-1 mb-auto fs-5 " >포인트</h6>
+                                </div>
                                <div class="col text-end">
-                                <i class="bi bi-x-lg text-white " style="font-size: 1.3rem;"></i>
+                                <i onclick="history.back()" class="bi bi-x-lg text-white " style="font-size: 1.3rem;"></i>
                                </div>
                             </div>
 
                             
-                            <div class="row mt-3">
+                            <div class="row mt-3 pb-4">
                                 <div class="col">
                                     <div class="row">
-                                        <div class="col fs-07 text-white">
+                                        <div class="col text-white fs-07">
                                             잔여 포인트
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col fs-1  text-white " style="font-weight: 600;">
+                                            <span>0</span> P
                                         </div>
                                         
                                     </div>
-                                    <div class="row">
-                                        <div class="col">
-
-                                        </div>
-                                    </div>
+                                    
                                 </div>
-                                <div class="col-2 ms-auto">
-                                    <img src="/kmj/image/coin.png" class="img-fluid" alt="" >
+                                <div class="col-2 ms-auto mt-2">
+                                    <img src="/public/image/icon/coin_icon.png" class="img-fluid" alt="" >
                                 </div>
                             </div>
 
@@ -114,22 +154,105 @@
                 </div>
             </div>
 
+            <ul class="nav nav-underline  nav-fill fs-08">
+                <li class="nav-item" >
+                  <a id="navItem1" class="nav-link active " onclick="tab(1)"  >포인트 내역</a>
+                </li>
+                <li class="nav-item" >
+                  <a id="navItem2" class="nav-link text-secondary border-0" onclick="tab(2)">포인트 충전</a>
+                </li>
+               
+                
+            </ul>
 
 
-                    
-            <div class="row" style="height: 50vh;">
-                <div class="col text-secondary fs-09 align-center-center">
-                    내역 없음
+              <div class="" id="historyTab" >
+
+
+                  <div class="row mt-4" >
+                      <div class="col hstack gap-2">
+                          <span class="border  purplefilter rounded-1 px-2 py-1 fs-08"  >전체</span>
+                          <span class="border grayfilter   rounded-1 px-2 py-1 fs-08"  >충전</span>
+                          <span class="border   grayfilter rounded-1 px-2 py-1 fs-08"  >결제</span>
+                          
+                      </div>
+                  </div>
+
+                  <div class="row" style="height: 50vh;">
+                      <div class="col text-secondary fs-08 align-center-center">
+                          내역 없음
+                      </div>
+                  </div>
+
+              </div>
+
+
+
+
+              <div class="d-none" id="rechargeTab">
+
+                <div  class="row mt-3 pb-3 border-bottom " th:each="pointInfo: ${pointList}">
+                      
+                        <div class="col-2">
+                            <img src="/public/image/icon/coin_icon.png" class="img-fluid" style="height: 2rem;" alt="" >
+                                
+        
+                        </div>
+                        <div class="col-auto text-start fs-08 my-auto" style="margin-left: -5%;" >
+                            포인트 <span th:text="${pointInfo.rechargeticket}">1000P</span>
+                        </div>
+                        <div class="col-3 ms-auto text-end d-grid">
+                            <button class="btn text-white btn-sm fs-08 kakaoPay" style="background-color: #6F14DC;"><span th:text="${pointInfo.cost}">1000</span>원</button>
+                        </div>
+
                 </div>
-            </div>
 
-            <div class="row mt-3 mb-3">
-                <div class="col">
-                    <div  class="border-0   form-control text-center rounded-3  text-white fw-bold"  style="background-color: #6F14DC;padding-top: 3%;padding-bottom: 3%; " >
-                        맘 찬스 취소
+                
+
+                <div class="accordion" id="mapAccordion">
+
+
+                    <div class="accordion-item border-0">
+                        <h2 class="accordion-header" id="headingThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                <span class="text-secondary fs-08">이용안내</span>
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse border-top" aria-labelledby="headingThree">
+                            <div class="accordion-body">
+                                <div class="row">
+                                    <div class="col mt-1 fs-07 text-secondary  " style="margin-left: -2rem;">
+                                        <ul class="">
+                                            
+                                            <li>
+                                                포인트를 사용하여 맘 찬스를 이용하실 수 있습니다.
+                                            </li>
+                                            
+                                            <li>
+                                                기본 적립금은 300원으로 자녀에게 보낸 맘 찬스 배수(1~10배) 기준으로 자녀에게 포인트를 적립할 수 있습니다.
+                                            </li>
+                                            
+                                            <li>
+                                                맘찬스 진행 중이나 후, 맘 찬스에서 자녀의 공부시간을 확인 후 포인트를 보낼 수 있습니다.
+                                            </li>
+                                            
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
+
+
+
+
+              </div>
+
+                    
+
+            
             
               
              
@@ -143,6 +266,92 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
         <script >
 
+            const data = {
+                partner_order_id: 'asd',
+                partner_user_id: 'sda',
+                item_name: '아이템 이름',
+                item_code: '2',
+                total_amount: 1,
+            };
+
+            function tab(param){
+                const target= event.target;
+                
+                const historyTab = document.getElementById("historyTab");
+                const rechargeTab = document.getElementById("rechargeTab");
+                if(param == 1){
+                    target.classList.add("active");
+                target.classList.remove("text-secondary");
+                    const navitem2 = document.querySelector("#navItem2");
+                    navitem2.classList.remove("active");
+                    navitem2.classList.add("text-secondary");
+                    historyTab.classList.remove("d-none");
+                    rechargeTab.classList.add("d-none");
+
+                }
+                if(param ==2){
+                    target.classList.add("active");
+                target.classList.remove("text-secondary");
+                    const navitem1 = document.querySelector("#navItem1");
+                    navitem1.classList.remove("active");
+                    navitem1.classList.add("text-secondary");
+                    target.classList.remove("border-0");
+                    rechargeTab.classList.remove("d-none");
+                    historyTab.classList.add("d-none");
+
+                }
+                
+
+            }
+
+            function kakaoPay(){
+                fetch(`/api/kakaoPay/Ready`, {
+                        method: 'POST',
+                        headers: {
+                        'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(data),
+                    })
+                    .then((r) => r.json())
+                    .then((response) => {
+                    const kakaoPay = response.data.kakaoPay;
+                    // User-Agent로 모바일/PC 구분
+                    const userAgent = navigator.userAgent.toLowerCase();
+                    const isMobile = /iphone|ipad|ipod|android|blackberry|webos|windows phone/i.test(userAgent);
+
+                    // if (isMobile) {
+                    //     location.href = kakaoPay.next_redirect_mobile_url;
+                    // } else {
+                    //     location.href = kakaoPay.next_redirect_pc_url;
+                    // }
+                    const redirectUrl =  kakaoPay.next_redirect_pc_url;
+        
+                    // 새 탭에서 카카오페이 결제 페이지 열기
+                    // window.open(redirectUrl, '_blank');
+                    location.href =  redirectUrl;
+                    });
+    
+
+
+
+            }
+
+
+
+
+            window.addEventListener("DOMContentLoaded",()=>{
+                const navItem1 = document.querySelector("#navItem1");
+                navItem1.click();
+                const kakaoPayBtn = document.querySelectorAll(".kakaoPay");
+                for(e of kakaoPayBtn){
+                    e.addEventListener('click',()=>{
+                        kakaoPay();
+
+                    })
+                }
+
+
+            })
 
             
         </script>

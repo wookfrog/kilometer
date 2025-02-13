@@ -37,14 +37,16 @@
         <div class="container-fluid ">
 
 
-            <div class="row  pt-4 pb-2 fixed-top" style="background-color:#d3d3d3;">
+            <div class="row  py-3 fixed-top" style="background-color:#fff;">
                 <div class="col-5 ">
-                    <img src="/public/image/home/logo_mom.png" class="img-fluid ms-2" style="height: 80%;width: 100%;" alt="">
+                    <img src="/public/image/home/logo_mom.png" class="img-fluid ms-2"  alt="">
                 </div>
-                <div class="col-auto"></div>
-                <div class="col-6 text-end   pb-1 hstack gap-4">
-                    <span class="text-end ms-auto"><a href="./alramPage"><img src="/public/image/home/alramgray.jpg" class="img-fluid" style="height: 1.5em;" alt=""></a></span>
-                    <a href="./childrenSelectPage"><span class="text-end "><img src="/public/image/home/filter.jpg" class="img-fluid" style="height: 1.7em;" alt=""></span></a>
+                <div class="col-5 ms-auto text-end    ">
+                    <span class="text-end ms-auto"><a href="./alramPage"><i class="bi bi-bell text-black fs-4"></i></a></span>
+                </div>
+                <div class="col text-center me-2 " style="margin-top: -0.5%;">
+                    <a href="./childrenSelectPage"><span class="text-end "><i class="bi bi-list text-black fs-2" ></i></span></a>
+
                 </div>
                 
             </div>    
@@ -195,8 +197,15 @@
                 const checkInBadge= document.getElementById("checkInBadge");
                 if(response.data.isCheckIn != null){
                     checkInBadge.innerText = '입실중';
-                    checkInBadge.style.backgroundColor="#6F14DC";
+                    checkInBadge.style.cssText=`color:#3EC07E !important;
+                                                background-color:#CEFFD9;`
                     checkInBadge.classList.add('text-white');
+                    const card = checkInBadge.closest(".card");
+                    card.style.cssText=`background: linear-gradient(white, white) padding-box,
+                                        linear-gradient(45deg, #ffcc00, #ff9900, #6F14DC) border-box;
+                                        border: 4px solid transparent;
+                                        border-radius: 10px; `
+                                                                                                                        
 
                     entryTime = new Date(response.data.isCheckIn.entry_time);
                     updateTime();

@@ -8,6 +8,6 @@ import lombok.Data;
 public class WalletRechargeDto {
     private int id;
     private int wallet_id;
-    private int recharge;
+    private int recharge_id;
     private Date created_at;
 }

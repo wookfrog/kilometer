@@ -69,4 +69,6 @@ public interface MomsSqlMapper {
 
     public MomChanceDto findUnderwayMomchanceByParentChildrenId(int parent_children_id);
 
+    public List<Map<String,Object>> getAllRechargePoint();
+
 }

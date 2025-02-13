@@ -69,17 +69,19 @@
     <body>
 
         <div class="container-fluid">
-            <div class="row  pt-4 pb-2 fixed-top" style="background-color:#d3d3d3;">
-                <div class="col-5 ">
+            <div class="row  py-3 fixed-top" style="background-color:#fff;">
+                <div class="col-5  ">
                     <h6 class="fw-bold pt-1 mb-auto fs-5 ms-3" >맘 찬스</h6>
                 </div>
-                <div class="col-auto"></div>
-                <div class="col-6 text-end   pb-1 hstack gap-4">
-                    <span class="text-end ms-auto"><a href="./alramPage"><img src="/public/image/home/alramgray.jpg" class="img-fluid" style="height: 1.5em;" alt=""></a></span>
-                    <a href="./childrenSelectPage"><span class="text-end "><img src="/public/image/home/filter.jpg" class="img-fluid" style="height: 1.7em;" alt=""></span></a>
+                <div class="col-5 ms-auto text-end    ">
+                    <span class="text-end ms-auto"><a href="./alramPage"><i class="bi bi-bell text-black fs-4"></i></a></span>
+                </div>
+                <div class="col text-center me-2 " style="margin-top: -0.5%;">
+                    <a href="./childrenSelectPage"><span class="text-end "><i class="bi bi-list text-black fs-2 "  ></i></span></a>
+
                 </div>
                 
-            </div>  
+            </div>   
             
             <div class="row mt-3" th:if="${userInfo.userDto == null}" style="padding-top: 10vh;">
                 <div class="col">
@@ -274,7 +276,7 @@
 
             <div class="row mt-3">
                 <div class="col">
-                    <div class="card py-2  mx-2 border-4 rounded-4 " style="border-color: #ebebeb; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
+                    <div onclick="window.location.href='./momPointPage'" class="card py-2  mx-2 border-4 rounded-4 " style="border-color: #ebebeb; box-shadow: 0.2em 0.2em 1em rgba(127, 126, 126, 0.279);">
                         <div class="row" >
                             <div  class="col d-flex justify-content-center align-items-center py-2">
                                 <span><img src="/public/image/home/plusbtn.jpg" class="img-fluid " style="height: 1.5em;" alt=""></span><span class="fs-08 ms-1 fw-bold pt-1 text-secondary" >포인트 충전</span>
@@ -286,7 +288,7 @@
 
 
             
-            <div class="row mt-2">
+            <div class="row mt-4 mx-auto">
                 <div class="col-4  my-auto text-secondary fs-07" >
                     <span class="" id="selectedIntervalMonth">이번달</span>
                     <span>ㆍ</span>
@@ -294,9 +296,10 @@
                 </div>
                 
                 <div class="col-auto ms-auto">
-                    <img src="/public/image/home/momchancefilter.jpg" 
+                    <!-- <img src="/public/image/home/momchancefilter.jpg" 
                     id="filterBtn" 
-                    style="height: 2em;" class="img-fluid" alt="">
+                    style="height: 2em;" class="img-fluid" alt=""> -->
+                    <i id="filterBtn" class=" bi bi-sliders text-secondary" style=" transform: rotate(270deg); display: inline-block;" ></i>
                 </div>
             </div>
 
@@ -380,7 +383,7 @@
                 </div>
             </div>
 
-            <div class="row mt-3 " >
+            <div class="row mt-1 " >
                 <div  class="col" id="historyListBox">
                     
                     
@@ -393,23 +396,35 @@
 
             <div class="d-none" id="momchaneHistoryTemplate">
 
-                <div  class="row mx-2 mt-2 momchanceHistoryList">
+                <div  class="row mx-2 mt-3 momchanceHistoryList">
 
                     <div onclick="savingHistory()"  class="col border-0 rounded-3 py-3" style="background-color: #e9ecef87;">
                         <div class="row">
-                            <div class="col  " style="font-size: 0.9rem;" >
-                                <input type="hidden" class="momchanceId">
-                                맘 찬스 x <span class="boosterNum">5</span>  | <span class="receivePoint">0</span>p
-    
+                            <div class="col">
+
+
+                                <div class="row">
+                                    <div class="col  " style="font-size: 0.9rem;" >
+                                        <input type="hidden" class="momchanceId">
+                                        맘 찬스 x <span class="boosterNum">5</span>  | <span class="receivePoint">0</span>p
+            
+                                    </div>
+                                </div>
+                                <div class="row mt-2">
+                                    <div class="col text-secondary" style="font-size: 0.7rem;">
+        
+                                        <span class="acceptanceDate">2025.01.24</span> - <span class="acceptanceDatePlusPeriod">2025.01.24</span>
+                                    </div>
+        
+                                </div>
+                            </div>
+
+                            <div class="col-2 text-center ms-auto my-auto">
+                                <i class="bi bi-chevron-right fw-bold " style="color: lightgrey;"></i>
                             </div>
                         </div>
-                        <div class="row mt-2">
-                            <div class="col text-secondary" style="font-size: 0.7rem;">
 
-                                <span class="acceptanceDate">2025.01.24</span> - <span class="acceptanceDatePlusPeriod">2025.01.24</span>
-                            </div>
 
-                        </div>
 
                     </div>
                 </div>

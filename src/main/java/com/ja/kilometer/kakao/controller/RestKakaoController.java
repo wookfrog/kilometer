@@ -42,15 +42,19 @@ public class RestKakaoController {
     }
 
     @RequestMapping("success")
-    public void sucess(@RequestParam("pg_token")String pgToken, Model model, HttpServletResponse response){
+    public void sucess(@RequestParam("pg_token")String pgToken, Model model, HttpServletResponse response)throws IOException{
         KakaoApproveResponseDto approveResponseDto = kakaoPayService.KakaoPayApprove(pgToken);
         System.out.println(approveResponseDto);
         if(approveResponseDto.getItem_code().equals("1")){
+
+            System.out.println("관리자쪽카카오페이");
             
         }
 
         if(approveResponseDto.getItem_code().equals("2")){
+            System.out.println("맘쪽카카오페이");
 
+            response.sendRedirect("/moms/momPointPage");//결제 완료 페이지로 바꾸기
         }
     }
 

@@ -452,10 +452,26 @@
                     const plusPreMinute = Number(splitminute)+ Number(preMinute);
                     let plusMinute = plusPreMinute.toString().padStart(2 , '0');
                     time = splithour +":" + plusMinute +":"+ splitsecond;
+                    
+                }
+                
+                const splitminute = time.split(":")[1];
+                
+                if(Number(splitminute) >= 60){
+                    const splithour= time.split(":")[0];
+                    const splitminute= time.split(":")[1];
+                    const splitsecond= time.split(":")[2];
+                    const plusPrehour = Number(splithour)+ 1;
+                    // console.log(plusPrehour);
+                    let plusHour = plusPrehour.toString().padStart(2 , '0');
+                    const plusPreMinute = Number(splitminute)- 60;
+                    let plusMinute = plusPreMinute.toString().padStart(2 , '0');
+                    time = plusHour +":" + plusMinute +":"+ splitsecond;
                 }
                 
                 studyTime.innerText = time;
                 const splithour= time.split(":")[0];
+
                 for(let i =0 ; i < 9; i++){
                     if(Number(splithour) == i ){
                         const rect = document.getElementsByClassName(`d-none ${i-1}-${i}`);

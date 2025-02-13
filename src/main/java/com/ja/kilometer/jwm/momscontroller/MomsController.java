@@ -147,7 +147,7 @@ public class MomsController {
                 jwmUserService.rejectMomchance(momChanceDto.getId());
 
             }else{
-                System.out.println(momChanceDto);
+                // System.out.println(momChanceDto);
 
                 model.addAttribute("momchance", momChanceDto);
             }
@@ -275,10 +275,20 @@ public class MomsController {
 
 
     @RequestMapping("momPointPage")
-    public String momPointPage(){
-        
+    public String momPointPage(Model model){
+        model.addAttribute("pointList", momsService.getAllRechargePoint()) ;
+        // System.out.println( momsService.getAllRechargePoint());
+
         return "jwm/moms/momPointPage";
     }
+
+    // @RequestMapping("rechargePage")
+    // public String rechargePage(@RequestParam("id") int id){
+        
+    //     // System.out.println(id);
+
+    //     return "jwm/moms/rechargePage";
+    // }
 
 
 

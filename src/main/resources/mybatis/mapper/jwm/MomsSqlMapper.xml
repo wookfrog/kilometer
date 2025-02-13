@@ -210,6 +210,10 @@
 CURDATE() &lt;= DATE_ADD(mc.acceptance_date , INTERVAL mc.period-1 day) ;
    </select>
 
+   <select id="getAllRechargePoint" resultType="map">
+        SELECT * FROM recharge_point;
+   </select>
+
 
 
     

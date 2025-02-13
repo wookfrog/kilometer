@@ -288,6 +288,11 @@ public class MomsService {
 
    }
 
+   public List<Map<String,Object>> getAllRechargePoint(){
+
+        return momsSqlMapper.getAllRechargePoint();
+   }
+
 
 
 
