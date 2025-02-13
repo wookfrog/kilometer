@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--모바일 최적화-->
+  <link rel="stylesheet" th:href="@{/public/css/home/home.css}"> <!--공통 css-->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/kmj/css/challenge.css" /> <!--my css-->
+
+</head>
+
+  <style>
+
+    .search-content {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .input-container {
+      position: relative;
+      width: 100%;
+    }
+
+    .input-container input {
+      width: 100%;
+      padding: 0.3rem;
+      padding-left: 2.5rem;
+      border: 0.063rem solid #ccc;
+      border-radius: 0.8rem;
+      font-size: 0.7rem;
+      background: #f0f0f0;
+      color: gray;
+    }
+
+    .input-container button {
+      position: absolute;
+      left: 0.3rem;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-size: 1rem;
+      color: gray;
+    }
+
+    /* 아코디언 전체 스타일 */
+    .custom-accordion {
+      width: 100%;
+      max-width: 600px;
+    }
+
+    /* 아코디언 헤더 스타일 */
+    .custom-accordion-header {
+      text-align: left;
+    }
+
+    /* 버튼 스타일 */
+    .custom-accordion-button {
+      width: 100%;
+      padding: 0.5rem;
+      background-color: #fff;
+      color: #333;
+      font-size: 0.8rem;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      font-weight: 400;
+    }
+
+    /* 버튼 클릭 시 색상 변화 */
+    /* .custom-accordion-button.active {
+      background-color: #e7f7e7;
+    } */
+
+    /* 아코디언 바디 스타일 */
+    .custom-accordion-body {
+      display: none;
+      padding: 0.8rem;
+      background-color: #F9F6FD;
+      font-weight: 400;
+      font-size: 0.8rem;
+      line-height: 1.6;
+      border-top: 0.063rem solid #ddd;
+    }
+
+    .cat-btn{
+      border: none;
+      background: #f9f9f9;
+      color: black;
+      font-size: 0.7rem;
+      font-weight: 400;
+      width: 7rem;
+      height: 4rem;
+      border-radius: 0.7rem;
+    }
+
+
+  </style>
+
+<body>
+  <div class="container-fluid container-mv">
+    <!-- header -->
+    <div class="row d-flex align-items-center pt-3">
+      <button class="my-back-btn" type="button" onclick="history.back()">
+        <i class="col-1 text-start bi bi-chevron-left"></i>
+      </button>
+      <span class="col fs-0-9 fw-medium text-center">
+        고객센터
+      </span>
+      <div class="col-1"></div>
+    </div>
+    <!-- 본문 -->
+    <div style="padding-left: 0.5rem; padding-right: 0.5rem;">
+      <div class="row mt-3 fw-medium">
+        <div class="fs-0-9 col-12">안녕하세요 :)</div>
+        <div class="fs-0-9 col-12">무엇을 도와드릴까요?</div>
+      </div>
+      <div class="search-content mt-2">
+        <form class="input-container">
+          <button type="button">
+            <i class="bi bi-search"></i>
+          </button>
+          <input type="text" placeholder="궁금한 내용을 검색해보세요.">
+        </form>
+      </div>
+      <div class="row mt-4 mb-2">
+        <div class="col-12 fs-0-8 fw-medium">자주 묻는 질문</div>
+      </div>
+      <div class="custom-accordion" id="customAccordionExample">
+        <div class="custom-accordion-item">
+          <div class="custom-accordion-header">
+            <button class="custom-accordion-button" onclick="toggleCustomAccordion('custom-collapseOne')">
+              체크인 방법이 궁금해요.
+            </button>
+          </div>
+          <div id="custom-collapseOne" class="custom-accordion-body">
+            킬로존(킬리언즈 제휴 지점)에 설치된 곳에서 체크인이 가능하고, 반드시 체크인 눌러야 공부시간 기록이 시작돼요.
+          </div>
+        </div>
+        <div class="custom-accordion-item">
+          <div class="custom-accordion-header">
+            <button class="custom-accordion-button" onclick="toggleCustomAccordion('custom-collapseTwo')">
+              챌린지 달성률이 0%에서 올라가지 않아요.
+            </button>
+          </div>
+          <div id="custom-collapseTwo" class="custom-accordion-body"
+            style="white-space: pre-line; margin-top: 0; padding-top: 0;">
+            공부시간이 기록되고 있지만 챌린지 달성률이 0%에서 올라가지 않는다면 챌린지 종류를 확인해주세요.
+            '하루 공부시간 챌린지'는
+            챌린지 도전 기간 동안 매일 목표한 하루 공부시간 달성에 도전하는 챌린지로 목표 공부시간을 모두 달성해야 달성률이 반영돼요.
+          </div>
+        </div>
+        <div class="custom-accordion-item">
+          <div class="custom-accordion-header">
+            <button class="custom-accordion-button" onclick="toggleCustomAccordion('custom-collapseThree')">
+              킬리언즈를 이용하려면 어떻게 해야 하나요?
+            </button>
+          </div>
+          <div id="custom-collapseThree" class="custom-accordion-body"
+            style="white-space: pre-line; margin-top: 0; padding-top: 0;">
+            킬리언즈와 제휴된 곳을 다니고 있다면 공부시간을 기록할 수 있어요.
+            킬리존에 도착했다면 잊지 말고 꼭 체크인 해주세요!
+          </div>
+        </div>
+        <div class="custom-accordion-item">
+          <div class="custom-accordion-header">
+            <button class="custom-accordion-button" onclick="toggleCustomAccordion('custom-collapseFour')">
+              킬리언즈 맘이 궁금해요.
+            </button>
+          </div>
+          <div id="custom-collapseFour" class="custom-accordion-body"
+            style="white-space: pre-line; margin-top: 0; padding-top: 0;">
+            킬리언즈 맘은 보호자 전용 앱이에요.
+            킬리언즈 맘 앱 다운로드 후 보호자와 회원이 연동 완료된 이후부터는 보호자가 연동된 회원의 공부시간과 입, 퇴실 기록을 확인할 수 있고, 맘 찬스를 시작하면 더 많은 포인트를 적립 받을 수 있어요.
+            지금 바로 보호자에게 연동 요청하고, 맘 찬스도 바로 시작해 보세요!
+          </div>
+        </div>
+      </div>
+      <!-- 카테고리 찾기 -->
+      <div class="row mt-4 mb-3">
+        <div class="col-12 fs-0-8 fw-medium">카테고리에서 찾기</div>
+      </div>
+      <div class="row mb-2">
+        <div class="col d-flex align-items-center justify-content-center gap-2">
+          <button type="button" class="cat-btn">공부시간</button>
+          <button type="button" class="cat-btn">킬리볼</button>
+          <button type="button" class="cat-btn">부스터</button>
+        </div>
+      </div>
+      <div class="row mb-2">
+        <div class="col d-flex align-items-center justify-content-center gap-2">
+          <button type="button" class="cat-btn">챌린지</button>
+          <button type="button" class="cat-btn">빌보드</button>
+          <button type="button" class="cat-btn">킬리맵</button>
+        </div>
+      </div>
+      <div class="row mb-2">
+        <div class="col d-flex align-items-center justify-content-center gap-2">
+          <button type="button" class="cat-btn">포인트</button>
+          <button type="button" class="cat-btn">포인트몰</button>
+          <button type="button" class="cat-btn">회원/프로필</button>
+        </div>
+      </div>
+      <div class="row mb-4">
+        <div class="col d-flex align-items-center justify-content-center gap-2">
+          <button type="button" class="cat-btn">킬리토크</button>
+          <button type="button" class="cat-btn">학교 생활</button>
+          <button type="button" class="cat-btn">킬리언즈 맘</button>
+        </div>
+      </div>
+    </div>
+    
+
+
+    
+  </div>
+
+  <script>
+    function toggleCustomAccordion(id) {
+      const element = document.getElementById(id);
+      const allBodies = document.querySelectorAll('.custom-accordion-body');
+
+      allBodies.forEach((body) => {
+        if (body !== element) {
+          body.style.display = 'none';
+        }
+      });
+
+      if (element.style.display === 'none' || element.style.display === '') {
+        element.style.display = 'block';
+      } else {
+        element.style.display = 'none';
+      }
+    }
+
+
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--모바일 최적화-->
+  <link rel="stylesheet" th:href="@{/public/css/home/home.css}"> <!--공통 css-->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/kmj/css/challenge.css" /> <!--my css-->
+
+</head>
+
+<style>
+  .back-btn{
+    position: absolute;
+    border: none;
+    background: none;
+    width: 1.5rem;
+    cursor: pointer;
+    font-size: 1.5rem;
+  }
+
+  .rule{
+    display: inline-block;
+    font-size: 0.8rem;
+    white-space: pre-line;
+    margin: 0rem;
+    padding-top: 0rem;
+  }
+  
+</style>
+
+<body>
+  <div class="container-fluid container-mv">
+    <!-- 이미지 -->
+    <div class="row align-items-center" style="position: relative;">
+      <img src="/kmj/image/review.jpg" style="padding: 0rem;">
+      <button class="fixed-top back-btn" type="button" onclick="history.back()">
+        <i class="col-1 text-start bi bi-chevron-left"></i>
+      </button>
+    </div>
+    <!-- 유의사항 -->
+    <div class="row mt-2">
+      <div class="col fs-0-9 fw-medium">유의 사항</div>
+      <div class="rule">
+        <span>&bull; 본 이벤트는 당사 사정에 의하여 예고 없이 변경 또는 조기 종료될 수 있습니다.</span>
+        <span>&bull; 경품은 매주 금요일 지급됩니다.</span>
+        <span>&bull; 해당 경품은 기프티콘 형식으로 발송됩니다.</span>
+        <span>&bull; 상기 이벤트는 선착순 300건 한정 진행되며, 해당 건 모두 접수 완료 시 자동 종료됩니다.</span>
+        <span>&bull; 1인당 최대 3건에 한 해 참여 가능합니다.</span>
+        <span>&bull; 캡처 이미지 내 필수 사용(상호명, 내 리뷰, 작성 리뷰, 작성일) 미확인될 시 이벤트 참여에 자동 제외됩니다.</span>
+        <span>&bull; 당첨자 발표일 기준 마케팅 수신 동의자가 아닐 경우 당첨 제외 대상이므로 수신 동의 설정을 사전에 확인해 주시기를 바랍니다.</span>
+        <span>&bull; 해당 리뷰는 킬리언즈 홍보 목적으로 캠퍼스 빌보드TV 및 SNS 등에 활용될 수 있습니다.</span>
+        <span>&bull; 이벤트 문의: [앱 내 고객센터] 하단의 마이 탭 > 고객센터</span>
+        <span>&bull; 위 이벤트는 킬리언즈에서 자체적으로 진행하는 이벤트로 APPLE / Google과 무관합니다.</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
+  </script>
+</body>
+
+</html>

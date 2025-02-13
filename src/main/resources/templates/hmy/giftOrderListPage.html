@@ -208,7 +208,7 @@
                     wrapper.querySelector(".quantity").innerText = e.giftOrdersDto.order_quantity;
                     const price = Number(e.buy_point).toLocaleString();
                     wrapper.querySelector(".price").innerText = price + "P";
-                    wrapper.querySelector(".user").innerText = e.userDto.name;
+                    wrapper.querySelector(".user").innerText = e.userDto.nickname;
                     wrapper.querySelector(".status").innerText = e.giftOrdersDto.status;
 
                     box.appendChild(wrapper);
@@ -251,7 +251,7 @@
                 console.log(data);
 
                 document.getElementById("modalGiftImage").src = data.giftProductDto.title_image;
-                document.getElementById('modalGiftUser').textContent = data.userInfo.name;
+                document.getElementById('modalGiftUser').textContent = data.userInfo.nickname;
                 document.getElementById('modalGiftName').textContent = data.giftProductDto.name;
                 document.getElementById('modalGiftBrand').textContent = data.giftProductDto.brand;
                 document.getElementById('modalGiftCategory').textContent = data.giftCategoryDto.category_name;

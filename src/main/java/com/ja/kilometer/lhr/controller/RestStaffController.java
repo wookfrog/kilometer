@@ -17,9 +17,10 @@ import com.ja.kilometer.home.service.HomeService;
 import com.ja.kilometer.jwm.dto.RestResponseDto;
 import com.ja.kilometer.kdy.dto.AttendanceLogDto;
 import com.ja.kilometer.kdy.dto.UserDto;
-import com.ja.kilometer.lhr.dto.KiloTalkComment;
+import com.ja.kilometer.lhr.dto.KiloTalkCommentDto;
+import com.ja.kilometer.lhr.dto.KiloTalkLikeDto;
 import com.ja.kilometer.lhr.dto.StaffDto;
-import com.ja.kilometer.lhr.dto.UserKiloTalk;
+import com.ja.kilometer.lhr.dto.UserKiloTalkDto;
 import com.ja.kilometer.lhr.service.StaffService;
 import com.ja.kilometer.psh.dto.StudyCafeAdminDto;
 import com.ja.kilometer.psh.dto.StudyCafeDto;
@@ -300,7 +301,7 @@ public class RestStaffController {
      * @return
      */
     @RequestMapping("registerComment")
-    public RestResponseDto registerComment(HttpSession session, KiloTalkComment params) {
+    public RestResponseDto registerComment(HttpSession session, KiloTalkCommentDto params) {
         RestResponseDto responseDto = new RestResponseDto();
         UserDto userInfo = getSessionUserInfo(session);
         
@@ -359,7 +360,7 @@ public class RestStaffController {
                                     @RequestParam("content") String content,
                                     @RequestParam(value = "img", required = false) MultipartFile img){
         RestResponseDto responseDto = new RestResponseDto();
-        UserKiloTalk kiloTalk = new UserKiloTalk();
+        UserKiloTalkDto kiloTalk = new UserKiloTalkDto();
 
         UserDto userInfo = getSessionUserInfo(session);
 
@@ -433,6 +434,50 @@ public class RestStaffController {
         responseDto.setMessage("삭제 성공");
         return responseDto;
     }
+    
+    @RequestMapping("like")
+    public RestResponseDto like(HttpSession session,
+                                @RequestParam("kiloTalkId")int kiloTalkId,
+                                @RequestParam("talkLike")int talkLike){
+        RestResponseDto responseDto = new RestResponseDto();
+        UserDto userInfo = getSessionUserInfo(session);
+        if(userInfo == null){
+            responseDto.setResult("fail");
+            responseDto.setMessage("로그인이 필요합니다.");
+        }
+        KiloTalkLikeDto kiloTalkLike = new KiloTalkLikeDto();
+        kiloTalkLike.setUser_id(userInfo.getId());
+        kiloTalkLike.setKilo_talk_id(kiloTalkId);
+        kiloTalkLike.setTalk_like(talkLike);
+        int result = homeService.likePorcess(kiloTalkLike);
+        
+        if(result == 0){
+            responseDto.setResult("fail");
+            responseDto.setMessage("프로세스 실행이 실패했습니다.");
+            return responseDto;
+        }
+        responseDto.setResult("success");
+        responseDto.setMessage("프로세스 실행이 성공했습니다.");
+        return responseDto;
+    }
+    
+    @RequestMapping("getKiloLikeInfo")
+    public RestResponseDto getKiloLikeInfo(HttpSession session,@RequestParam("id")int id){
+        RestResponseDto responseDto = new RestResponseDto();
+        UserDto userInfo = getSessionUserInfo(session);
+        if(userInfo == null){
+            responseDto.setResult("fail");
+            responseDto.setMessage("로그인이 필요합니다.");
+        }
+        KiloTalkLikeDto kiloTalkLike = new KiloTalkLikeDto();
+        kiloTalkLike.setUser_id(userInfo.getId());
+        kiloTalkLike.setKilo_talk_id(id);
+        responseDto.add("likeMap", homeService.getKiloTalkLikeCount(id));
+        responseDto.add("userLike", homeService.getKiloTalkIsLike(kiloTalkLike));
+        return responseDto;
+    }
+    
+    
     private UserDto getSessionUserInfo(HttpSession session){
         return (UserDto)session.getAttribute("userInfo");
     }

@@ -115,6 +115,7 @@ public class GiftController {
         model.addAttribute("formattedPrice", result.get("formattedPrice"));
         model.addAttribute("userPointDto", result.get("userPointDto"));
         model.addAttribute("formattedTotalPrice", result.get("formattedTotalPrice"));
+        model.addAttribute("giftBarcodeDto", result.get("giftBarcodeDto"));
 
         return "hmy/giftOrderCompletePage";
     }
@@ -123,6 +124,12 @@ public class GiftController {
     public String userOrderListPage(){
 
         return "hmy/userOrderListPage";
+    }
+
+    @RequestMapping("userOrderDetailPage")
+    public String userOrderDetailPage(){
+
+        return "hmy/userOrderDetailPage";
     }
 
 

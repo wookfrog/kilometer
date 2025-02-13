@@ -65,6 +65,21 @@ public class AdminController {
         return "psh/adminCafeInfoPage";
     }
 
+    @RequestMapping("totalSalesPage")
+    public String totalSalesPage() {
+        return "psh/totalSalesPage";
+    }
+
+    @RequestMapping("dailySalesPage")
+    public String dailySalesPage() {
+        return "psh/dailySalesPage";
+    }
+
+    @RequestMapping("userManagementPage")
+    public String userManagementPage() {
+        return "psh/userManagementPage";
+    }
+
     /** 전체 카페 리스트 */
     @RequestMapping("cafeListPage")
     public String cafeListPage(Model model) {
@@ -147,6 +162,7 @@ public class AdminController {
         return "psh/adminChangeInfoPage";
     }
 
+
     /** 관리자 정보 업데이트 */
     @PostMapping("/admin/updateInfo")
     public String updateInfo(
@@ -207,7 +223,7 @@ public class AdminController {
         adminService.saveDetailImages(studyCafeAdminDto.getId(), detail_image_paths);
 
         // 수정 후 이동할 페이지 (필요에 따라 경로 변경)
-        return "redirect:/cafe/viewCafeInfoPage";
+        return "redirect:/cafe/adminCafeInfoPage";
     }
 
     /* =====================
@@ -241,7 +257,7 @@ public class AdminController {
         return "redirect:/cafe/adminCafeInfoPage";
     }
 
-    // 단건 조회 (Ajax)
+    // 단건 조회 
     @GetMapping("/admin/getProduct/{productId}")
     @ResponseBody
     public StudyCafeProductDto getProduct(@PathVariable("productId") int productId) {

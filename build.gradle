@@ -37,7 +37,8 @@ dependencies {
 	// implementation 'org.springframework.boot:spring-boot-starter-oauth2-client'
 	// annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
 	implementation 'org.springframework.boot:spring-boot-starter-webflux'
-	
+	implementation 'com.google.zxing:core:3.4.1'
+	implementation 'com.google.zxing:javase:3.4.1'
 	
 }
 

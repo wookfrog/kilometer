@@ -5,7 +5,7 @@ import java.util.Date;
 import lombok.Data;
 
 @Data
-public class UserKiloTalk {
+public class UserKiloTalkDto {
     private int id;
     private int user_id;
     private String title;
