@@ -9,13 +9,16 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.ja.kilometer.jwm.dto.ParentUserDto;
 import com.ja.kilometer.jwm.dto.RestResponseDto;
+import com.ja.kilometer.jwm.momsservice.MomsService;
 import com.ja.kilometer.kakao.dto.KakaoApproveResponseDto;
 import com.ja.kilometer.kakao.dto.KakaoResponseDto;
 import com.ja.kilometer.kakao.dto.KakaopayRequestDto;
 import com.ja.kilometer.kakao.service.KakaoPayService;
 
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 @RestController
 @RequestMapping("api/kakaoPay")
@@ -23,6 +26,8 @@ public class RestKakaoController {
 
     @Autowired
     private KakaoPayService kakaoPayService;
+    @Autowired
+    private MomsService momsService;
 
     /**
      * 카카오페이 준비
@@ -42,7 +47,7 @@ public class RestKakaoController {
     }
 
     @RequestMapping("success")
-    public void sucess(@RequestParam("pg_token")String pgToken, Model model, HttpServletResponse response)throws IOException{
+    public void sucess(HttpSession session,@RequestParam("pg_token")String pgToken, Model model, HttpServletResponse response)throws IOException{
         KakaoApproveResponseDto approveResponseDto = kakaoPayService.KakaoPayApprove(pgToken);
         System.out.println(approveResponseDto);
         if(approveResponseDto.getItem_code().equals("1")){
@@ -53,8 +58,15 @@ public class RestKakaoController {
 
         if(approveResponseDto.getItem_code().equals("2")){
             System.out.println("맘쪽카카오페이");
+            ParentUserDto parentUserDto =(ParentUserDto) session.getAttribute("parentUser");
+            momsService.rechargePoint(parentUserDto.getId(),Integer.parseInt(approveResponseDto.getPartner_order_id()),approveResponseDto.getAmount().getTotal());
+            
 
-            response.sendRedirect("/moms/momPointPage");//결제 완료 페이지로 바꾸기
+
+
+
+            String redirectUrl = "/moms/momPointPage?isKakaoRedirect=1";
+            response.sendRedirect(redirectUrl);
         }
     }
 

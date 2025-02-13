@@ -251,9 +251,6 @@ public class RestReservationController {
     @RequestParam(value = "endDate", required = false) String endDate, 
     @RequestParam(value = "grade", required = false)String grade) {
 
-        System.out.println("startDate >> " + startDate);
-        System.out.println("endDate >> " + endDate);
-        System.out.println("grade >> " + startDate);
         UserDto userDto = (UserDto) session.getAttribute("userInfo");
         RestResponseDto responseDto = new RestResponseDto();
         responseDto.add("hoogieInfoList" , reservationService.hoogieInfoList(startDate, endDate, grade));
