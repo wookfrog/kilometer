@@ -41,7 +41,8 @@ public class ReservatationController {
     }
 
     @RequestMapping("listPage")
-    public String roomListPage(){
+    public String roomListPage(HttpSession session){
+        
         return "kim/listPage";
     }
 
