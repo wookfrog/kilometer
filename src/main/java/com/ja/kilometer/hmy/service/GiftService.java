@@ -95,8 +95,8 @@ public class GiftService {
         // 4. 사용자 포인트 차감
         UserPointDto userPointDto = giftSqlMapper.findUserPoint(giftOrdersDto.getUser_id());
         userPointDto.setMinus_point(total_price);
-        userPointDto.setCurrent_point(total_price);
-        userPointDto.setTotal_point(userPointDto.getTotal_point() - giftOrdersDto.getTotal_price());
+        userPointDto.setCurrent_point(userPointDto.getCurrent_point() - giftOrdersDto.getTotal_price());
+        userPointDto.setTotal_point(userPointDto.getTotal_point());
         giftSqlMapper.minusPoint(userPointDto);
     
         // 5. 상품 카테고리 설정
@@ -160,7 +160,7 @@ public class GiftService {
 
         UserPointDto userPointDto = giftSqlMapper.findUserPoint(giftOrdersDto.getUser_id());
         userPointDto.setPlus_point(total_price);
-        userPointDto.setCurrent_point(total_price);
+        userPointDto.setCurrent_point(userPointDto.getCurrent_point() + giftOrdersDto.getTotal_price());
         userPointDto.setTotal_point(userPointDto.getTotal_point() + giftOrdersDto.getTotal_price());
         giftSqlMapper.plusPoint(userPointDto);
 

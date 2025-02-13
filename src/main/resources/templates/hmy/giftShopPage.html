@@ -268,7 +268,7 @@
                     wrapper.querySelector(".card-img").src=e.giftProductDto.title_image;
                     wrapper.querySelector(".brand").innerText=e.giftProductDto.brand;
                     wrapper.querySelector(".name").innerText=e.giftProductDto.name;
-                    productId = wrapper.querySelector(".product_id").value = e.giftProductDto.id;
+                    let productId = wrapper.querySelector(".product_id").value = e.giftProductDto.id;
 
                     console.log(e.isLike);
                     if(e.isLike){
