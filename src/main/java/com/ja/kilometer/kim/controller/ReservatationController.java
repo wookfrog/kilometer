@@ -175,6 +175,13 @@ public class ReservatationController {
         return "kim/milizNews";
     }
 
+    @RequestMapping("registerPage")
+    public String registerPage(){
+
+
+        return "kim/registerPage";
+    }
+
 
 
     
